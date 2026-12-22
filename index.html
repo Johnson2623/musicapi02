@@ -549,6 +549,194 @@
       .card { padding: 14px; }
       .action-row button { flex: 1 1 auto; }
     }
+
+    .audio-preview {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .audio-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .audio-preview audio {
+      width: 100%;
+      height: 36px;
+      outline: none;
+    }
+    .energy-bars {
+      gap: 2px;
+      height: 58px;
+      position: relative;
+      cursor: pointer;
+    }
+    .energy-bar {
+      position: relative;
+      transition: opacity 0.12s, transform 0.12s;
+    }
+    .energy-bar:hover { opacity: 1; transform: scaleY(1.06); transform-origin: bottom; }
+    .energy-bar.sec-boundary {
+      border-left: 2px solid rgba(251, 191, 36, 0.85);
+    }
+    .energy-bar.played {
+      background: linear-gradient(180deg, #2dd4bf, #0ea5e9) !important;
+    }
+    .band-chart {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      padding: 12px 10px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .band-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .band-track {
+      width: 100%;
+      max-width: 44px;
+      height: 76px;
+      border-radius: 6px;
+      background: #1b2438;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .band-fill {
+      width: 100%;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, #2dd4bf, #3b82f6);
+      min-height: 3px;
+    }
+    .seek-btn {
+      min-height: 28px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      font-family: var(--mono);
+      background: rgba(91, 140, 255, 0.14);
+      border-color: rgba(91, 140, 255, 0.4);
+      color: #c5d9ff;
+    }
+    .seek-btn:hover { background: rgba(91, 140, 255, 0.25); }
+    .slice-btn {
+      min-height: 26px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      margin-top: 4px;
+    }
+    .row-playing td {
+      background: rgba(45, 212, 191, 0.09);
+    }
+    .offline-tune-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+    .key-cand-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    @media (max-width: 760px) {
+      .offline-tune-grid { grid-template-columns: 1fr; }
+      .band-chart { gap: 4px; padding: 10px 6px 6px; }
+    }
+
+
+    .suno-pack-card {
+      background: linear-gradient(145deg, rgba(91, 140, 255, 0.10), rgba(45, 212, 191, 0.06));
+      border: 1px solid rgba(91, 140, 255, 0.42);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .suno-pack-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .suno-pack-head h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #e6efff;
+    }
+    .suno-pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .suno-pack-preview-wrap {
+      margin-top: 10px;
+    }
+    .suno-pack-preview-wrap textarea {
+      min-height: 220px;
+      font-size: 0.8rem;
+    }
+    .json-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .json-upload-label:hover { border-color: #5370a8; background: #222e47; }
+    .json-upload-label input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    @media (max-width: 760px) {
+      .suno-pack-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -629,7 +817,14 @@
       </div>
 
       <div id="fileMetaBox" class="meta-strip hidden"></div>
-      <div id="localEnergyBars" class="energy-bars hidden" aria-label="本機音訊能量簡圖"></div>
+      <div id="localEnergyBars" class="energy-bars hidden" title="點擊波形條可跳轉試聽位置" aria-label="本機音訊能量簡圖"></div>
+      <div id="audioPreviewBox" class="audio-preview hidden">
+        <div class="audio-preview-head">
+          <span><strong>本機試聽播放器</strong>（點擊上方波形或表格時間即可跳轉）</span>
+          <span id="nowPlayingSection">目前段落：--</span>
+        </div>
+        <audio id="audioPreviewPlayer" controls preload="metadata"></audio>
+      </div>
 
       <div class="form-grid" style="margin-top: 14px;">
         <div class="field">
@@ -673,7 +868,51 @@
     <!-- 3. 無 Key 匯出 / 手動貼回解析器 -->
     <section class="card">
       <details id="offlineDetails" class="panel">
-        <summary>3. 無 Key 模式專用：匯出分析 Prompt ＋ 貼回 JSON 容錯解析器</summary>
+        <summary>3. 無 Key 模式專用：離線偏好微調 ＋ 匯出分析 Prompt ＋ 貼回 JSON 解析器</summary>
+        <div class="offline-tune-grid">
+          <div class="field">
+            <label for="offLangSelect">目標語言（離線骨架提示）</label>
+            <select id="offLangSelect">
+              <option value="auto">自動／未指定</option>
+              <option value="zh-TW">繁體華語（Mandarin）</option>
+              <option value="nan-TW">台語（Taiwanese Hokkien）</option>
+              <option value="en">英語（English）</option>
+              <option value="ko">韓語（K-Pop / Korean）</option>
+              <option value="ja">日語（J-Pop / Japanese）</option>
+              <option value="instrumental">純樂器（Instrumental）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="offVocalSelect">人聲類型偏好（選填）</label>
+            <select id="offVocalSelect">
+              <option value="auto">自動依聲學判斷</option>
+              <option value="female_warm">溫暖女中低音</option>
+              <option value="female_clear">清亮女高音</option>
+              <option value="male_warm">沉穩男聲</option>
+              <option value="male_bright">明亮男聲 / 搖滾</option>
+              <option value="duet">男女對唱 / 和聲</option>
+              <option value="rap">說唱 / 饒舌</option>
+              <option value="instrumental">無人聲純音樂</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="offGenreSelect">曲風傾向覆寫（選填）</label>
+            <select id="offGenreSelect">
+              <option value="auto">自動依 DSP 聲學推論</option>
+              <option value="ballad">抒情慢歌 Ballad</option>
+              <option value="pop">流行 Pop / City Pop</option>
+              <option value="rock">搖滾 / 樂團 Rock</option>
+              <option value="electronic">電音 / 舞曲 Electronic</option>
+              <option value="hiphop">嘻哈 / R&amp;B / Trap</option>
+              <option value="acoustic">民謠 / 木吉他 Acoustic</option>
+              <option value="cinematic">電影配樂 / 交響 Cinematic</option>
+            </select>
+          </div>
+          <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button id="recomputeOfflineBtn" type="button" class="primary sm">套用設定並秒速更新離線分析</button>
+            <span class="hint">修改後直接沿用本機 DSP 快取（免重解碼），立刻更新下方 Suno / DeeVid 提示詞與歌詞骨架。</span>
+          </div>
+        </div>
         <div class="form-grid">
           <div class="field full">
             <div class="action-row" style="margin-top: 0;">
@@ -687,6 +926,10 @@
             <textarea id="pasteJsonInput" placeholder='貼上 { "api_tier_context": ... } 或整段 ```json ... ``` 回覆'></textarea>
             <div class="action-row" style="margin-top: 8px;">
               <button id="applyPastedJsonBtn" type="button" class="primary sm">解析並套用進下方儀表板</button>
+              <label class="json-upload-label" title="直接匯入之前下載的 song-analysis-*.json 檔案">
+                上傳 .json 分析檔
+                <input id="importJsonFileInput" type="file" accept=".json,application/json" />
+              </label>
             </div>
           </div>
         </div>
@@ -698,6 +941,8 @@
       <div class="card-title">
         <span>4. 歌曲分析結果與雙平台提示詞</span>
         <div class="badges">
+          <button id="quickCopySunoPackBtn" type="button" class="primary sm">複製 Suno v6 指令包</button>
+          <button id="downloadCsvBtn" type="button" class="sm">匯出時間軸 CSV</button>
           <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
           <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
         </div>
@@ -713,7 +958,75 @@
 
       <div id="tab-overview" class="tab-pane active"></div>
       <div id="tab-music" class="tab-pane"></div>
-      <div id="tab-suno" class="tab-pane"></div>
+      <div id="tab-suno" class="tab-pane">
+        <div id="sunoPackCard" class="suno-pack-card">
+          <div class="suno-pack-head">
+            <h3>一鍵打包：交給 ChatGPT / Gemini 生成 Suno v6 指令包</h3>
+            <span id="sunoPackSourceBadge" class="badge info">來源：待載入 JSON</span>
+          </div>
+          <p class="hint" style="margin:0 0 10px;">自動將目前載入的分析 JSON、Suno v6 欄位字元上限規則（<code>Styles</code> / <code>Exclude Styles</code> / <code>Lyrics</code> 分離）、滑桿建議與下方自訂主題組裝成完整指令，複製貼給 ChatGPT 或 Gemini 即可生成原創音樂風格與歌詞。</p>
+
+          <div class="suno-pack-grid">
+            <div class="field">
+              <label for="sunoPackTargetSelect">目標對話 AI 分工</label>
+              <select id="sunoPackTargetSelect">
+                <option value="both">雙模型通用（ChatGPT / Gemini）</option>
+                <option value="chatgpt">ChatGPT 強化（字數／押韻／字元硬校驗）</option>
+                <option value="gemini">Gemini 強化（意象／氣口潤飾＋視覺企劃）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sunoPackLangSelect">新歌目標語言</label>
+              <select id="sunoPackLangSelect">
+                <option value="auto">自動對齊目前 JSON 語系</option>
+                <option value="zh-TW">繁體華語（sung in Mandarin）</option>
+                <option value="nan-TW">台語（含倒字／韻尾覆核提醒）</option>
+                <option value="en">英語（sung in English）</option>
+                <option value="ko">韓語（K-Pop / sung in Korean）</option>
+                <option value="ja">日語（J-Pop / sung in Japanese）</option>
+                <option value="instrumental">純樂器（Instrumental, no vocals）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sunoPackModeSelect">輸出模式</label>
+              <select id="sunoPackModeSelect">
+                <option value="single">完整單曲（超 ~3,000 字元自動轉 Extend）</option>
+                <option value="extend">強制拆為 Extend Part 1 / Part 2（長曲／RAP）</option>
+                <option value="abc">一曲多風 A/B/C 三版本平行變奏</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="sunoPackThemeInput">新歌主題／故事構想（可留白，留白時請 AI 自行發想 1 個原創方向）</label>
+              <input id="sunoPackThemeInput" type="text" placeholder="例：深夜下班搭車回家，從疲憊轉為對明天微弱期待" />
+            </div>
+            <div class="field full">
+              <label for="sunoPackStyleNoteInput">風格微調補充（選填）</label>
+              <input id="sunoPackStyleNoteInput" type="text" placeholder="例：保留原 BPM 與情緒曲線，副歌加明亮女聲三度和聲，樂器偏木吉他與大提琴" />
+            </div>
+          </div>
+
+          <div class="check-row" style="margin-top:10px;">
+            <label><input id="sunoPackVisualChk" type="checkbox" checked />附加 1:1 專輯封面＋16:9 縮圖構圖 Prompt</label>
+            <label><input id="sunoPackMvChk" type="checkbox" />附加 4–8 秒逐鏡 MV 分鏡＋9:16 短影音高潮建議</label>
+            <label><input id="sunoPackCompactChk" type="checkbox" checked />緊湊壓縮 JSON（省 Tokens／減短貼上長度）</label>
+          </div>
+
+          <div class="action-row" style="margin-top:12px;">
+            <button id="copySunoPackBtn" type="button" class="primary sm">一鍵複製 Suno v6 指令包</button>
+            <button id="toggleSunoPackPreviewBtn" type="button" class="sm">預覽／收合指令內容</button>
+            <button id="downloadSunoPackBtn" type="button" class="sm">下載指令包 .txt</button>
+            <span id="sunoPackStats" class="hint">預估長度：0 字元</span>
+          </div>
+
+          <div id="sunoPackPreviewWrap" class="suno-pack-preview-wrap hidden">
+            <textarea id="sunoPackPreviewArea" readonly placeholder="載入分析結果後，這裡會顯示組裝完成的 Suno v6 指令包內容..."></textarea>
+          </div>
+        </div>
+        <div id="tab-suno-fields"></div>
+      </div>
       <div id="tab-deevid" class="tab-pane"></div>
       <div id="tab-raw" class="tab-pane"></div>
     </section>
@@ -1315,6 +1628,14 @@
         audioFileInput: $("audioFileInput"),
         fileMetaBox: $("fileMetaBox"),
         localEnergyBars: $("localEnergyBars"),
+        audioPreviewBox: $("audioPreviewBox"),
+        audioPreviewPlayer: $("audioPreviewPlayer"),
+        nowPlayingSection: $("nowPlayingSection"),
+        offLangSelect: $("offLangSelect"),
+        offVocalSelect: $("offVocalSelect"),
+        offGenreSelect: $("offGenreSelect"),
+        recomputeOfflineBtn: $("recomputeOfflineBtn"),
+        downloadCsvBtn: $("downloadCsvBtn"),
         scopeSelect: $("scopeSelect"),
         sliceRangeField: $("sliceRangeField"),
         sliceStartInput: $("sliceStartInput"),
@@ -1333,6 +1654,24 @@
         exportedPromptArea: $("exportedPromptArea"),
         pasteJsonInput: $("pasteJsonInput"),
         applyPastedJsonBtn: $("applyPastedJsonBtn"),
+        importJsonFileInput: $("importJsonFileInput"),
+        quickCopySunoPackBtn: $("quickCopySunoPackBtn"),
+        sunoPackSourceBadge: $("sunoPackSourceBadge"),
+        sunoPackTargetSelect: $("sunoPackTargetSelect"),
+        sunoPackLangSelect: $("sunoPackLangSelect"),
+        sunoPackModeSelect: $("sunoPackModeSelect"),
+        sunoPackThemeInput: $("sunoPackThemeInput"),
+        sunoPackStyleNoteInput: $("sunoPackStyleNoteInput"),
+        sunoPackVisualChk: $("sunoPackVisualChk"),
+        sunoPackMvChk: $("sunoPackMvChk"),
+        sunoPackCompactChk: $("sunoPackCompactChk"),
+        copySunoPackBtn: $("copySunoPackBtn"),
+        toggleSunoPackPreviewBtn: $("toggleSunoPackPreviewBtn"),
+        downloadSunoPackBtn: $("downloadSunoPackBtn"),
+        sunoPackStats: $("sunoPackStats"),
+        sunoPackPreviewWrap: $("sunoPackPreviewWrap"),
+        sunoPackPreviewArea: $("sunoPackPreviewArea"),
+        tabSunoFields: $("tab-suno-fields"),
         loadDemoBtn: $("loadDemoBtn"),
         resultsSection: $("resultsSection"),
         downloadJsonBtn: $("downloadJsonBtn"),
@@ -1354,6 +1693,19 @@
         file: null,
         mimeType: "",
         localMeta: null,
+        fileFingerprint: "",
+        audioObjectUrl: "",
+        offLang: "auto",
+        offVocal: "auto",
+        offGenre: "auto",
+        sunoPackTarget: "both",
+        sunoPackLang: "auto",
+        sunoPackMode: "single",
+        sunoPackTheme: "",
+        sunoPackStyleNote: "",
+        sunoPackVisual: true,
+        sunoPackMv: false,
+        sunoPackCompact: true,
         lastResult: null,
         cooldownUntil: 0,
         cooldownTimerId: null,
@@ -1362,6 +1714,9 @@
 
       // 無損暫存可複製文字，避免長字串塞入 HTML data-* 屬性
       let copyStore = [];
+      // 依檔案指紋快取本機 DSP 分析結果（最多保留 8 筆避免過度佔用記憶體）
+      const dspCache = new Map();
+      const DSP_CACHE_MAX = 8;
 
       /* ========================
          5. 工具函式
@@ -1478,6 +1833,17 @@
           if (Number.isFinite(saved.sliceEnd)) state.sliceEnd = saved.sliceEnd;
           if (typeof saved.localTrim === "boolean") state.localTrim = saved.localTrim;
           if (state.rememberKey && typeof saved.apiKey === "string") state.apiKey = saved.apiKey;
+          if (typeof saved.offLang === "string") state.offLang = saved.offLang;
+          if (typeof saved.offVocal === "string") state.offVocal = saved.offVocal;
+          if (typeof saved.offGenre === "string") state.offGenre = saved.offGenre;
+          if (["both", "chatgpt", "gemini"].includes(saved.sunoPackTarget)) state.sunoPackTarget = saved.sunoPackTarget;
+          if (["auto", "zh-TW", "nan-TW", "en", "ko", "ja", "instrumental"].includes(saved.sunoPackLang)) state.sunoPackLang = saved.sunoPackLang;
+          if (["single", "extend", "abc"].includes(saved.sunoPackMode)) state.sunoPackMode = saved.sunoPackMode;
+          if (typeof saved.sunoPackTheme === "string") state.sunoPackTheme = saved.sunoPackTheme;
+          if (typeof saved.sunoPackStyleNote === "string") state.sunoPackStyleNote = saved.sunoPackStyleNote;
+          if (typeof saved.sunoPackVisual === "boolean") state.sunoPackVisual = saved.sunoPackVisual;
+          if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
+          if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
         } catch {
           // 忽略損壞的 localStorage 資料
         }
@@ -1494,7 +1860,18 @@
             sliceStart: state.sliceStart,
             sliceEnd: state.sliceEnd,
             localTrim: state.localTrim,
-            apiKey: state.rememberKey ? state.apiKey : ""
+            apiKey: state.rememberKey ? state.apiKey : "",
+            offLang: state.offLang,
+            offVocal: state.offVocal,
+            offGenre: state.offGenre,
+            sunoPackTarget: state.sunoPackTarget,
+            sunoPackLang: state.sunoPackLang,
+            sunoPackMode: state.sunoPackMode,
+            sunoPackTheme: state.sunoPackTheme,
+            sunoPackStyleNote: state.sunoPackStyleNote,
+            sunoPackVisual: state.sunoPackVisual,
+            sunoPackMv: state.sunoPackMv,
+            sunoPackCompact: state.sunoPackCompact
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch {
@@ -1616,6 +1993,17 @@
         els.sliceStartInput.value = state.sliceStart;
         els.sliceEndInput.value = state.sliceEnd;
         els.localTrimChk.checked = state.localTrim;
+        if (els.offLangSelect) els.offLangSelect.value = state.offLang;
+        if (els.offVocalSelect) els.offVocalSelect.value = state.offVocal;
+        if (els.offGenreSelect) els.offGenreSelect.value = state.offGenre;
+        if (els.sunoPackTargetSelect) els.sunoPackTargetSelect.value = state.sunoPackTarget;
+        if (els.sunoPackLangSelect) els.sunoPackLangSelect.value = state.sunoPackLang;
+        if (els.sunoPackModeSelect) els.sunoPackModeSelect.value = state.sunoPackMode;
+        if (els.sunoPackThemeInput) els.sunoPackThemeInput.value = state.sunoPackTheme;
+        if (els.sunoPackStyleNoteInput) els.sunoPackStyleNoteInput.value = state.sunoPackStyleNote;
+        if (els.sunoPackVisualChk) els.sunoPackVisualChk.checked = state.sunoPackVisual;
+        if (els.sunoPackMvChk) els.sunoPackMvChk.checked = state.sunoPackMv;
+        if (els.sunoPackCompactChk) els.sunoPackCompactChk.checked = state.sunoPackCompact;
         els.sliceRangeField.classList.toggle("hidden", state.scope !== "sliced_highlight_segment");
 
         updateModelHint();
@@ -1648,68 +2036,737 @@
       }
 
       /* ========================
-         9. 本機 Web Audio API 解析與 16 kHz 單聲道 WAV 裁切
+         9. 高效能純前端 DSP 深度音訊分析引擎（零相依）與 WAV 裁切
       ======================== */
-      function estimateBpmFromMono(samples, sampleRate) {
-        const winSize = Math.floor(sampleRate * 0.05);
-        const maxSamples = Math.min(samples.length, sampleRate * 60);
-        const startOffset = samples.length > sampleRate * 75 ? sampleRate * 15 : 0;
-        const energies = [];
+      const KS_MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
+      const KS_MINOR = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
+      const PITCH_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+      const RELATIVE_MINOR_MAP = { C: "A minor", "C#": "Bb minor", D: "B minor", Eb: "C minor", E: "C# minor", F: "D minor", "F#": "Eb minor", G: "E minor", Ab: "F minor", A: "F# minor", Bb: "G minor", B: "Ab minor" };
+      const RELATIVE_MAJOR_MAP = { C: "Eb major", "C#": "E major", D: "F major", Eb: "F# major", E: "G major", F: "Ab major", "F#": "A major", G: "Bb major", Ab: "B major", A: "C major", Bb: "C# major", B: "D major" };
 
-        for (let i = startOffset; i + winSize < Math.min(samples.length, startOffset + maxSamples); i += winSize) {
-          let sum = 0;
-          for (let j = 0; j < winSize; j++) {
-            const v = samples[i + j];
-            sum += v * v;
-          }
-          energies.push(Math.sqrt(sum / winSize));
+      function yieldToUI() {
+        return new Promise((resolve) => setTimeout(resolve, 0));
+      }
+
+      function clamp(val, lo, hi) {
+        return Math.max(lo, Math.min(hi, val));
+      }
+
+      function pearsonCorr(x, y) {
+        let mx = 0, my = 0;
+        const n = x.length;
+        for (let i = 0; i < n; i++) { mx += x[i]; my += y[i]; }
+        mx /= n; my /= n;
+        let num = 0, dx = 0, dy = 0;
+        for (let i = 0; i < n; i++) {
+          const a = x[i] - mx, b = y[i] - my;
+          num += a * b; dx += a * a; dy += b * b;
         }
-        if (energies.length < 40) return null;
+        const denom = Math.sqrt(dx * dy);
+        return denom > 1e-12 ? num / denom : 0;
+      }
 
-        const mean = energies.reduce((a, b) => a + b, 0) / energies.length;
-        const std = Math.sqrt(energies.reduce((a, b) => a + (b - mean) ** 2, 0) / energies.length);
-        const threshold = mean + std * 0.75;
+      function cosineSim(a, b) {
+        let dot = 0, na = 0, nb = 0;
+        for (let i = 0; i < a.length; i++) {
+          dot += a[i] * b[i];
+          na += a[i] * a[i];
+          nb += b[i] * b[i];
+        }
+        const d = Math.sqrt(na * nb);
+        return d > 1e-12 ? dot / d : 0;
+      }
 
-        const peaks = [];
-        for (let i = 1; i < energies.length - 1; i++) {
-          if (energies[i] > threshold && energies[i] >= energies[i - 1] && energies[i] >= energies[i + 1]) {
-            const t = i * 0.05;
-            if (!peaks.length || t - peaks[peaks.length - 1] >= 0.25) {
-              peaks.push(t);
+      // 預計算 Radix-2 Cooley-Tukey FFT，重用緩衝區降低行動裝置 GC 壓力
+      function createFftEngine(N) {
+        const half = N >> 1;
+        const rev = new Uint32Array(N);
+        const bits = Math.round(Math.log2(N));
+        for (let i = 0; i < N; i++) {
+          let r = 0, x = i;
+          for (let b = 0; b < bits; b++) { r = (r << 1) | (x & 1); x >>= 1; }
+          rev[i] = r;
+        }
+        const cosTbl = new Float32Array(half);
+        const sinTbl = new Float32Array(half);
+        for (let i = 0; i < half; i++) {
+          const ang = (-2 * Math.PI * i) / N;
+          cosTbl[i] = Math.cos(ang);
+          sinTbl[i] = Math.sin(ang);
+        }
+        const hann = new Float32Array(N);
+        for (let i = 0; i < N; i++) {
+          hann[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+        }
+        const re = new Float32Array(N);
+        const im = new Float32Array(N);
+        const mag = new Float32Array(half);
+
+        function computeMagFromSlice(src, offset, len) {
+          for (let i = 0; i < N; i++) {
+            const v = i < len && offset + i < src.length ? src[offset + i] : 0;
+            re[rev[i]] = v * hann[i];
+            im[rev[i]] = 0;
+          }
+          for (let size = 2; size <= N; size <<= 1) {
+            const halfSize = size >> 1;
+            const step = N / size;
+            for (let i = 0; i < N; i += size) {
+              for (let k = 0; k < halfSize; k++) {
+                const tIdx = k * step;
+                const wr = cosTbl[tIdx], wi = sinTbl[tIdx];
+                const p = i + k, q = p + halfSize;
+                const vr = re[q] * wr - im[q] * wi;
+                const vi = re[q] * wi + im[q] * wr;
+                re[q] = re[p] - vr;
+                im[q] = im[p] - vi;
+                re[p] += vr;
+                im[p] += vi;
+              }
+            }
+          }
+          for (let b = 0; b < half; b++) {
+            mag[b] = Math.hypot(re[b], im[b]);
+          }
+          return mag;
+        }
+
+        return { N, half, computeMagFromSlice };
+      }
+
+      // 混合為單聲道並以 boxcar 平均降採樣至 ~11,025 Hz，節省手機記憶體與運算量
+      function decimateToMonoAnalysis(audioBuf, targetSr = 11025) {
+        const nativeSr = audioBuf.sampleRate;
+        const chCount = audioBuf.numberOfChannels;
+        const ch0 = audioBuf.getChannelData(0);
+        const ch1 = chCount > 1 ? audioBuf.getChannelData(1) : null;
+        const total = ch0.length;
+        const ratio = Math.max(1, Math.floor(nativeSr / targetSr));
+        const outSr = nativeSr / ratio;
+        const outLen = Math.floor(total / ratio);
+        const out = new Float32Array(outLen);
+        const inv = ch1 ? 0.5 / ratio : 1 / ratio;
+
+        for (let i = 0; i < outLen; i++) {
+          let sum = 0;
+          const base = i * ratio;
+          if (ch1) {
+            for (let k = 0; k < ratio; k++) sum += ch0[base + k] + ch1[base + k];
+          } else {
+            for (let k = 0; k < ratio; k++) sum += ch0[base + k];
+          }
+          out[i] = sum * inv;
+        }
+        return { samples: out, sr: outSr };
+      }
+
+      // 快速三頻段起始點包絡（O(N) 單極濾波，4 分鐘音檔僅需數毫秒）
+      function computeOnsetAndBpm(mono, sr) {
+        const fps = 100;
+        const hop = Math.max(1, Math.round(sr / fps));
+        const actualFps = sr / hop;
+        const nFrames = Math.floor(mono.length / hop);
+        if (nFrames < 250) {
+          return {
+            bpm: null, tempoConfidence: 0, altHalf: null, altDouble: null,
+            meter: "4/4", meterConfidence: 0, swingHint: "straight",
+            avgOnsetRate: 0, secOnsetRate: [], secVocalOnsetRate: []
+          };
+        }
+
+        const aLow = 1 - Math.exp((-2 * Math.PI * 180) / sr);
+        const aMid = 1 - Math.exp((-2 * Math.PI * 2200) / sr);
+        let lpLow = 0, lpMid = 0;
+
+        const lowE = new Float32Array(nFrames);
+        const midE = new Float32Array(nFrames);
+        const hiE = new Float32Array(nFrames);
+        const env = new Float32Array(nFrames);
+        const lowEnv = new Float32Array(nFrames);
+
+        for (let f = 0; f < nFrames; f++) {
+          let sL = 0, sM = 0, sH = 0;
+          const start = f * hop;
+          const end = start + hop;
+          for (let i = start; i < end; i++) {
+            const x = mono[i];
+            lpLow += aLow * (x - lpLow);
+            lpMid += aMid * (x - lpMid);
+            const m = lpMid - lpLow;
+            const h = x - lpMid;
+            sL += lpLow * lpLow;
+            sM += m * m;
+            sH += h * h;
+          }
+          lowE[f] = Math.log1p(25 * Math.sqrt(sL / hop));
+          midE[f] = Math.log1p(25 * Math.sqrt(sM / hop));
+          hiE[f] = Math.log1p(25 * Math.sqrt(sH / hop));
+          if (f > 0) {
+            const dL = Math.max(0, lowE[f] - lowE[f - 1]);
+            const dM = Math.max(0, midE[f] - midE[f - 1]);
+            const dH = Math.max(0, hiE[f] - hiE[f - 1]);
+            lowEnv[f] = dL;
+            env[f] = 0.36 * dL + 0.44 * dM + 0.20 * dH;
+          }
+        }
+
+        const winR = 12;
+        const proc = new Float32Array(nFrames);
+        const prefix = new Float32Array(nFrames + 1);
+        for (let i = 0; i < nFrames; i++) prefix[i + 1] = prefix[i] + env[i];
+        let posSum = 0;
+        for (let i = 0; i < nFrames; i++) {
+          const l = Math.max(0, i - winR), r = Math.min(nFrames, i + winR + 1);
+          const avg = (prefix[r] - prefix[l]) / (r - l);
+          const v = Math.max(0, env[i] - avg * 1.05);
+          proc[i] = v;
+          posSum += v;
+        }
+        const posMean = posSum / nFrames;
+        let sqVar = 0;
+        for (let i = 0; i < nFrames; i++) sqVar += (proc[i] - posMean) ** 2;
+        const peakThr = posMean + Math.sqrt(sqVar / nFrames) * 0.9;
+
+        const durSec = Math.max(1, Math.ceil(nFrames / actualFps));
+        const secOnsetRate = new Float32Array(durSec);
+        const secVocalOnsetRate = new Float32Array(durSec);
+
+        const mFlux = new Float32Array(nFrames);
+        for (let i = 1; i < nFrames; i++) mFlux[i] = Math.max(0, midE[i] - midE[i - 1]);
+        const mPrefix = new Float32Array(nFrames + 1);
+        for (let i = 0; i < nFrames; i++) mPrefix[i + 1] = mPrefix[i] + mFlux[i];
+        const mProc = new Float32Array(nFrames);
+        let mSum = 0;
+        for (let i = 0; i < nFrames; i++) {
+          const l = Math.max(0, i - 10), r = Math.min(nFrames, i + 11);
+          const v = Math.max(0, mFlux[i] - ((mPrefix[r] - mPrefix[l]) / (r - l)) * 1.15);
+          mProc[i] = v;
+          mSum += v;
+        }
+        const mMean = mSum / nFrames;
+        let mSq = 0;
+        for (let i = 0; i < nFrames; i++) mSq += (mProc[i] - mMean) ** 2;
+        const mThr = mMean + Math.sqrt(mSq / nFrames) * 0.85;
+
+        let lastAllP = -99, lastVocP = -99, allPeaks = 0;
+        for (let i = 1; i < nFrames - 1; i++) {
+          const sec = Math.min(durSec - 1, Math.floor(i / actualFps));
+          if (proc[i] > peakThr && proc[i] >= proc[i - 1] && proc[i] >= proc[i + 1] && i - lastAllP >= 11) {
+            secOnsetRate[sec] += 1;
+            allPeaks++;
+            lastAllP = i;
+          }
+          if (mProc[i] > mThr && mProc[i] >= mProc[i - 1] && mProc[i] >= mProc[i + 1] && i - lastVocP >= 12) {
+            secVocalOnsetRate[sec] += 1;
+            lastVocP = i;
+          }
+        }
+
+        const acFrames = Math.min(nFrames, 9000);
+        let bestStart = 0;
+        if (nFrames > acFrames) {
+          let maxEnergy = -1;
+          for (let s = 0; s <= nFrames - acFrames; s += 500) {
+            const e = prefix[s + acFrames] - prefix[s];
+            if (e > maxEnergy) { maxEnergy = e; bestStart = s; }
+          }
+        }
+        const segLen = Math.min(acFrames, nFrames - bestStart);
+        let segMean = 0;
+        for (let i = 0; i < segLen; i++) segMean += proc[bestStart + i];
+        segMean /= segLen;
+        const ce = new Float32Array(segLen);
+        let denomSum = 0;
+        for (let i = 0; i < segLen; i++) {
+          const v = proc[bestStart + i] - segMean;
+          ce[i] = v; denomSum += v * v;
+        }
+        const denom = denomSum / segLen || 1;
+
+        const getAc = (arr, d, lagF) => {
+          const li = Math.round(lagF);
+          if (li <= 1 || li >= arr.length - 10) return 0;
+          let sum = 0;
+          const cnt = arr.length - li;
+          for (let i = 0; i < cnt; i++) sum += arr[i] * arr[i + li];
+          return sum / (cnt * d);
+        };
+
+        const minLag = Math.max(2, Math.round((60 * actualFps) / 200));
+        const maxLag = Math.min(Math.floor(segLen / 3), Math.round((60 * actualFps) / 52));
+        const ac = new Float32Array(maxLag + 2);
+        for (let lag = minLag; lag <= maxLag; lag++) ac[lag] = getAc(ce, denom, lag);
+
+        let bestCombo = -Infinity, bestRaw = 0, bestLag = 50;
+        for (let lag = minLag; lag <= maxLag; lag++) {
+          const bpm = (60 * actualFps) / lag;
+          const a1 = ac[lag];
+          const a2 = getAc(ce, denom, 2 * lag);
+          const a05 = getAc(ce, denom, lag * 0.5);
+          const prior = Math.exp(-0.5 * (Math.log2(bpm / 115) / 0.78) ** 2);
+          let combo = (0.62 * a1 + 0.38 * Math.max(0, a2)) * (0.70 + 0.30 * prior);
+          if (a05 > 0.55 * a1 && bpm < 88) combo *= 0.85;
+          if (combo > bestCombo) { bestCombo = combo; bestRaw = a1; bestLag = lag; }
+        }
+
+        const halfLag = bestLag * 0.5;
+        if (halfLag >= minLag) {
+          const aHalf = getAc(ce, denom, halfLag);
+          const currBpm = (60 * actualFps) / bestLag;
+          if (currBpm < 86 && aHalf >= 0.72 * bestRaw) {
+            bestLag = Math.round(halfLag);
+            bestRaw = aHalf;
+          }
+        }
+
+        let refinedLag = bestLag;
+        if (bestLag > minLag && bestLag < maxLag) {
+          const a = ac[bestLag - 1], b = ac[bestLag], c = ac[bestLag + 1];
+          const d = a - 2 * b + c;
+          if (Math.abs(d) > 1e-9) refinedLag = bestLag + clamp((0.5 * (a - c)) / d, -0.5, 0.5);
+        }
+
+        const bpm = Math.round((60 * actualFps) / refinedLag);
+        const tempoConfidence = Math.round(clamp(((bestRaw - 0.04) / 0.58) * 100, 12, 99));
+
+        let lMean = 0;
+        for (let i = 0; i < segLen; i++) lMean += lowEnv[bestStart + i];
+        lMean /= segLen;
+        const cl = new Float32Array(segLen);
+        let lDenSum = 0;
+        for (let i = 0; i < segLen; i++) {
+          const v = lowEnv[bestStart + i] - lMean;
+          cl[i] = v; lDenSum += v * v;
+        }
+        const lDen = lDenSum / segLen || 1;
+        const c3 = getAc(cl, lDen, 3 * refinedLag);
+        const c4 = getAc(cl, lDen, 4 * refinedLag);
+        const c6 = getAc(cl, lDen, 6 * refinedLag);
+
+        let meter = "4/4";
+        let meterConfidence = 58;
+        if (c3 > c4 * 1.05 && c3 > c4 + 0.03 && c3 > 0.20) {
+          meter = "3/4";
+          meterConfidence = Math.round(clamp(55 + (c3 - c4) * 120, 55, 88));
+        } else if (c6 > c4 * 1.12 && c6 > c3 * 1.05 && bpm >= 100) {
+          meter = "6/8";
+          meterConfidence = Math.round(clamp(55 + (c6 - c4) * 110, 55, 86));
+        } else {
+          meterConfidence = Math.round(clamp(58 + (c4 - c3) * 110, 55, 92));
+        }
+
+        const cHalf = getAc(ce, denom, 0.5 * refinedLag);
+        const cTrip = getAc(ce, denom, 0.667 * refinedLag);
+        const swingHint = cTrip > cHalf * 1.18 && cTrip > 0.14 ? "swung/triplet" : "straight";
+
+        return {
+          bpm,
+          tempoConfidence,
+          altHalf: bpm >= 108 ? Math.round(bpm / 2) : null,
+          altDouble: bpm <= 105 ? Math.round(bpm * 2) : null,
+          meter,
+          meterConfidence,
+          swingHint,
+          avgOnsetRate: Number((allPeaks / (nFrames / actualFps)).toFixed(2)),
+          secOnsetRate: Array.from(secOnsetRate),
+          secVocalOnsetRate: Array.from(secVocalOnsetRate)
+        };
+      }
+
+      // 24 調性偵測（Krumhansl-Schmuckler）
+      function detectKeysFromChroma(chroma) {
+        const list = [];
+        for (let root = 0; root < 12; root++) {
+          const rot = new Array(12);
+          for (let i = 0; i < 12; i++) rot[i] = chroma[(i + root) % 12];
+          const rm = pearsonCorr(rot, KS_MAJOR);
+          const rn = pearsonCorr(rot, KS_MINOR);
+          const pName = PITCH_NAMES[root];
+          list.push({ name: `${pName} major`, root: pName, mode: "major", corr: rm, relative: RELATIVE_MINOR_MAP[pName] });
+          list.push({ name: `${pName} minor`, root: pName, mode: "minor", corr: rn, relative: RELATIVE_MAJOR_MAP[pName] });
+        }
+        list.sort((a, b) => b.corr - a.corr);
+        const top = list[0];
+        const second = list[1];
+        const gap = Math.max(0, top.corr - second.corr);
+        const confidence = Math.round(clamp(top.corr * 68 + gap * 160, 20, 98));
+        return {
+          best: top,
+          confidence,
+          top3: list.slice(0, 3).map((k) => ({ name: k.name, mode: k.mode, score: Number(k.corr.toFixed(3)) }))
+        };
+      }
+
+      // 原生取樣率：6 頻段能量、頻譜質心/滾降/平坦度與立體聲寬度（零迴圈配置）
+      function extractNativeSpectrumAndStereo(audioBuf, frameCount = 84) {
+        const nativeSr = audioBuf.sampleRate;
+        const chCount = audioBuf.numberOfChannels;
+        const ch0 = audioBuf.getChannelData(0);
+        const ch1 = chCount > 1 ? audioBuf.getChannelData(1) : null;
+        const total = ch0.length;
+        const N = 2048;
+        const fft = createFftEngine(N);
+        const monoFrame = new Float32Array(N);
+        const sideFrame = ch1 ? new Float32Array(N) : null;
+        const magCopy = ch1 ? new Float32Array(N >> 1) : null;
+
+        const actualFrames = Math.max(1, Math.min(frameCount, Math.floor(total / N)));
+        const step = actualFrames > 1 ? Math.floor((total - N) / (actualFrames - 1)) : 0;
+
+        const bandDefs = [
+          { key: "sub", label: "超低頻", range: "20–60Hz", lo: 20, hi: 60 },
+          { key: "bass", label: "低頻", range: "60–250Hz", lo: 60, hi: 250 },
+          { key: "lowMid", label: "中低頻", range: "250–600Hz", lo: 250, hi: 600 },
+          { key: "vocalMid", label: "人聲核心", range: "600–2.5k", lo: 600, hi: 2500 },
+          { key: "presence", label: "明晰存在", range: "2.5–6k", lo: 2500, hi: 6000 },
+          { key: "air", label: "空氣感", range: "6k–16k", lo: 6000, hi: Math.min(16000, nativeSr * 0.48) }
+        ];
+        const bandSum = new Float64Array(6);
+
+        let centSum = 0, rollSum = 0, flatSum = 0, zcrSum = 0, validCnt = 0;
+        let midSqTotal = 0, sideSqTotal = 0, vocMidSq = 0, vocSideSq = 0;
+        const hzPerBin = nativeSr / N;
+        const loV = Math.max(1, Math.floor(300 / hzPerBin));
+        const hiV = Math.min(fft.half - 1, Math.floor(3400 / hzPerBin));
+        const bStart = Math.max(1, Math.floor(20 / hzPerBin));
+        const bEnd = Math.min(fft.half - 1, Math.floor(Math.min(16000, nativeSr * 0.48) / hzPerBin));
+
+        for (let f = 0; f < actualFrames; f++) {
+          const off = f * step;
+          let zc = 0, frameRmsSq = 0, fMidSq = 0, fSideSq = 0;
+          for (let i = 0; i < N; i++) {
+            const l = ch0[off + i] || 0;
+            const r = ch1 ? (ch1[off + i] || 0) : l;
+            const m = 0.5 * (l + r);
+            const s = 0.5 * (l - r);
+            monoFrame[i] = m;
+            if (sideFrame) sideFrame[i] = s;
+            frameRmsSq += m * m;
+            fMidSq += m * m;
+            fSideSq += s * s;
+            if (i > 0 && ((m >= 0) !== (monoFrame[i - 1] >= 0))) zc++;
+          }
+          const rms = Math.sqrt(frameRmsSq / N);
+          if (rms < 0.004) continue;
+          validCnt++;
+          midSqTotal += fMidSq;
+          sideSqTotal += fSideSq;
+          zcrSum += zc / N;
+
+          const mag = fft.computeMagFromSlice(monoFrame, 0, N);
+          let totalE = 0, weightedFreq = 0, logGeoSum = 0, arithSum = 0, binCnt = 0;
+          for (let b = bStart; b <= bEnd; b++) {
+            const freq = b * hzPerBin;
+            const m = mag[b];
+            const p = m * m;
+            if (magCopy && b >= loV && b <= hiV) magCopy[b] = p;
+            totalE += p;
+            weightedFreq += freq * p;
+            logGeoSum += Math.log(p + 1e-12);
+            arithSum += p + 1e-12;
+            binCnt++;
+            for (let k = 0; k < 6; k++) {
+              if (freq >= bandDefs[k].lo && freq < bandDefs[k].hi) { bandSum[k] += p; break; }
+            }
+          }
+
+          if (totalE > 1e-10) {
+            centSum += weightedFreq / totalE;
+            let cum = 0;
+            const tgt = totalE * 0.85;
+            let rollF = bEnd * hzPerBin;
+            for (let b = bStart; b <= bEnd; b++) {
+              cum += mag[b] * mag[b];
+              if (cum >= tgt) { rollF = b * hzPerBin; break; }
+            }
+            rollSum += rollF;
+            flatSum += clamp(Math.exp(logGeoSum / Math.max(1, binCnt)) / (arithSum / Math.max(1, binCnt)), 0, 1);
+          }
+
+          if (sideFrame && magCopy) {
+            const sMag = fft.computeMagFromSlice(sideFrame, 0, N);
+            for (let b = loV; b <= hiV; b++) {
+              vocMidSq += magCopy[b];
+              vocSideSq += sMag[b] * sMag[b];
             }
           }
         }
-        if (peaks.length < 6) return null;
 
-        const buckets = new Map();
-        for (let i = 0; i < peaks.length - 1; i++) {
-          for (let j = 1; j <= 3 && i + j < peaks.length; j++) {
-            const dt = peaks[i + j] - peaks[i];
-            if (dt < 0.28 || dt > 1.8) continue;
-            let bpm = 60 / dt;
-            while (bpm < 62) bpm *= 2;
-            while (bpm > 176) bpm /= 2;
-            const rounded = Math.round(bpm / 2) * 2;
-            buckets.set(rounded, (buckets.get(rounded) || 0) + 1);
-          }
-        }
-        let bestBpm = null;
-        let bestCnt = 0;
-        buckets.forEach((cnt, bpm) => {
-          if (cnt > bestCnt) {
-            bestCnt = cnt;
-            bestBpm = bpm;
-          }
-        });
-        return bestBpm;
+        const totalBandE = bandSum.reduce((a, b) => a + b, 0) || 1;
+        const bands = bandDefs.map((d, i) => ({
+          key: d.key,
+          label: d.label,
+          range: d.range,
+          ratio: Number(((bandSum[i] / totalBandE) * 100).toFixed(1))
+        }));
+
+        const isStereo = chCount >= 2;
+        const midRms = Math.sqrt(midSqTotal / Math.max(1, validCnt * N));
+        const sideRms = Math.sqrt(sideSqTotal / Math.max(1, validCnt * N));
+        const stereoWidth = isStereo ? Number(clamp((sideRms / Math.max(1e-6, midRms + sideRms)) * 2.1, 0, 1).toFixed(2)) : 0;
+        const vocalCenterFocus = isStereo ? Number(clamp(vocMidSq / Math.max(1e-6, vocMidSq + vocSideSq * 2.0), 0, 1).toFixed(2)) : 0.7;
+
+        return {
+          isStereo,
+          stereoWidth,
+          vocalCenterFocus,
+          bands,
+          spectralCentroidHz: Math.round(centSum / Math.max(1, validCnt)),
+          spectralRolloffHz: Math.round(rollSum / Math.max(1, validCnt)),
+          spectralFlatness: Number((flatSum / Math.max(1, validCnt)).toFixed(3)),
+          zcr: Number((zcrSum / Math.max(1, validCnt)).toFixed(3))
+        };
       }
 
+      // Foote Checkerboard Novelty 段落切分與重複段落標註
+      function segmentStructure(secFeats, durationSec, onsetStats, keyMode) {
+        const T = secFeats.length;
+        if (T < 16) {
+          return [{
+            id: "sec_01", order: 1, label: "Verse",
+            start_mmss: "00:00", end_mmss: fmtMMSS(durationSec),
+            start_sec: 0, end_sec: durationSec,
+            energy_level: 5, vocal_presence: "lead_only",
+            dynamic_role: "短音檔整體段落",
+            arrangement_shift: "Short clip unified arrangement",
+            transition_sfx: "none",
+            _avgVocalOnset: Number((onsetStats.avgOnsetRate || 2).toFixed(2)),
+            _avgOnset: Number((onsetStats.avgOnsetRate || 2).toFixed(2)),
+            _tensionPhase: "setup", _valence: keyMode === "major" ? 1.0 : -1.0, _intensity: 5
+          }];
+        }
+
+        const frameSim = (i, j) => {
+          const a = secFeats[i], b = secFeats[j];
+          const sc = cosineSim(a.chroma, b.chroma);
+          const st = cosineSim(a.timbre, b.timbre);
+          const sr = 1 - Math.min(1, Math.abs(a.rmsNorm - b.rmsNorm) * 1.35);
+          return 0.42 * sc + 0.33 * st + 0.25 * sr;
+        };
+
+        const L = clamp(Math.round(T / 18), 6, 13);
+        const novelty = new Float32Array(T);
+        const sigma = L * 0.5;
+        const gWeights = new Float32Array(L * 2);
+        for (let k = -L; k < L; k++) {
+          const d = k + 0.5;
+          gWeights[k + L] = Math.exp(-(d * d) / (2 * sigma * sigma));
+        }
+        for (let t = L; t < T - L; t++) {
+          let within = 0, across = 0, wW = 0, wA = 0;
+          for (let di = -L; di < L; di++) {
+            const wi = gWeights[di + L];
+            const gi = di < 0 ? 0 : 1;
+            for (let dj = di; dj < L; dj++) {
+              const w = wi * gWeights[dj + L];
+              const s = frameSim(t + di, t + dj);
+              const gj = dj < 0 ? 0 : 1;
+              if (gi === gj) { within += w * s; wW += w; }
+              else { across += w * s; wA += w; }
+            }
+          }
+          novelty[t] = Math.max(0, (wW ? within / wW : 0) - (wA ? across / wA : 0));
+        }
+
+        const novSm = new Float32Array(T);
+        for (let t = 1; t < T - 1; t++) {
+          novSm[t] = 0.25 * novelty[t - 1] + 0.5 * novelty[t] + 0.25 * novelty[t + 1];
+        }
+
+        const minLen = clamp(Math.round(T / 14), 8, 18);
+        const targetCount = clamp(Math.round(T / 28), 4, 10);
+        const candPeaks = [];
+        for (let t = Math.max(minLen, 7); t < T - Math.max(minLen, 7); t++) {
+          if (novSm[t] > 0.025 && novSm[t] >= novSm[t - 1] && novSm[t] >= novSm[t + 1]) {
+            candPeaks.push({ t, score: novSm[t] });
+          }
+        }
+        candPeaks.sort((a, b) => b.score - a.score);
+
+        const cuts = [0];
+        for (const p of candPeaks) {
+          if (cuts.length - 1 >= targetCount - 1) break;
+          if (cuts.every((c) => Math.abs(c - p.t) >= minLen) && T - p.t >= minLen) {
+            cuts.push(p.t);
+          }
+        }
+        cuts.push(T);
+        cuts.sort((a, b) => a - b);
+
+        if (cuts.length <= 2 && T >= 45) {
+          const k = clamp(Math.round(T / 30), 3, 6);
+          cuts.length = 0;
+          for (let i = 0; i <= k; i++) cuts.push(Math.round((i * T) / k));
+        }
+
+        const rawSegs = [];
+        for (let s = 0; s < cuts.length - 1; s++) {
+          const a = cuts[s], b = cuts[s + 1];
+          const len = Math.max(1, b - a);
+          let rSum = 0, bSum = 0, fSum = 0, oSum = 0, voSum = 0, hiSum = 0, loSum = 0, midSum = 0;
+          const chrAvg = new Float32Array(12);
+          for (let t = a; t < b; t++) {
+            const ft = secFeats[t];
+            rSum += ft.rmsNorm;
+            bSum += ft.brightnessNorm;
+            fSum += ft.flatness;
+            loSum += ft.timbre[0];
+            midSum += ft.timbre[1];
+            hiSum += ft.timbre[2];
+            oSum += onsetStats.secOnsetRate[t] ?? onsetStats.avgOnsetRate;
+            voSum += onsetStats.secVocalOnsetRate[t] ?? 0;
+            for (let k = 0; k < 12; k++) chrAvg[k] += ft.chroma[k];
+          }
+          for (let k = 0; k < 12; k++) chrAvg[k] /= len;
+
+          let transitionSfx = "none";
+          if (s > 0 && a >= 2) {
+            const prevHi = (secFeats[a - 2].timbre[2] + secFeats[a - 1].timbre[2]) * 0.5;
+            const prevRms = (secFeats[a - 2].rmsNorm + secFeats[a - 1].rmsNorm) * 0.5;
+            const currRms = secFeats[a].rmsNorm;
+            const currOnset = onsetStats.secOnsetRate[a] ?? 0;
+            if (prevRms < 0.25 && currRms > 0.55) transitionSfx = "dramatic pause / impact drop";
+            else if (secFeats[a - 1].timbre[2] > secFeats[a - 2].timbre[2] * 1.18 && currRms >= prevRms) transitionSfx = "riser swell / reverse cymbal";
+            else if (currOnset >= 4 && currRms > prevRms + 0.12) transitionSfx = "drum fill";
+            else if (prevHi > hiSum / len + 0.15) transitionSfx = "cymbal decay";
+          }
+
+          rawSegs.push({
+            start: a, end: Math.min(durationSec, b), len,
+            avgRmsNorm: rSum / len, avgBrightness: bSum / len, avgFlatness: fSum / len,
+            avgOnset: oSum / len, avgVocalOnset: voSum / len,
+            avgLow: loSum / len, avgMid: midSum / len, avgHi: hiSum / len,
+            chrAvg, transitionSfx
+          });
+        }
+
+        const maxSegRms = Math.max(...rawSegs.map((s) => s.avgRmsNorm), 0.1);
+        const minSegRms = Math.min(...rawSegs.map((s) => s.avgRmsNorm), 0);
+        const rmsSpan = Math.max(0.18, maxSegRms - minSegRms);
+
+        rawSegs.forEach((s) => {
+          const relRms = (s.avgRmsNorm - minSegRms) / rmsSpan;
+          const onBoost = clamp(s.avgOnset / 5.0, 0, 1) * 0.18;
+          s.energyLevel = Math.round(clamp(1 + (relRms * 0.85 + onBoost) * 9, 1, 10));
+        });
+
+        const peakE = Math.max(...rawSegs.map((s) => s.energyLevel));
+        const highIndices = rawSegs
+          .map((s, idx) => ({ idx, e: s.energyLevel }))
+          .filter((x) => x.e >= Math.max(7, peakE - 1))
+          .map((x) => x.idx);
+        const lastHighIdx = highIndices.length ? highIndices[highIndices.length - 1] : -1;
+
+        const labels = new Array(rawSegs.length).fill("Verse");
+        rawSegs.forEach((s, idx) => {
+          const posRatio = ((s.start + s.end) * 0.5) / Math.max(1, durationSec);
+          if (idx === 0 && rawSegs.length >= 3 && s.energyLevel <= 5) labels[idx] = "Intro";
+          else if (idx === rawSegs.length - 1 && rawSegs.length >= 3 && s.energyLevel <= 5) labels[idx] = "Outro";
+          else if (highIndices.includes(idx)) {
+            labels[idx] = (idx === lastHighIdx && highIndices.length >= 2 && posRatio > 0.62) ? "Final Chorus" : "Chorus";
+          } else if (idx + 1 < rawSegs.length && highIndices.includes(idx + 1) && s.energyLevel >= 4 && s.energyLevel < rawSegs[idx + 1].energyLevel && idx > 0) {
+            labels[idx] = "Pre-Chorus";
+          } else if (posRatio >= 0.55 && posRatio <= 0.86 && s.len <= 36) {
+            const refSeg = rawSegs[Math.min(1, rawSegs.length - 1)];
+            const chromaDiff = 1 - cosineSim(s.chrAvg, refSeg.chrAvg);
+            if (s.energyLevel <= 4 && s.avgMid < 0.45) labels[idx] = "Breakdown";
+            else if (chromaDiff > 0.14) labels[idx] = "Bridge";
+            else labels[idx] = "Verse";
+          } else if (s.avgVocalOnset < 0.9 && s.energyLevel <= 5 && idx > 0 && idx < rawSegs.length - 1) {
+            labels[idx] = "Interlude";
+          } else if (s.avgVocalOnset >= 4.8 && s.energyLevel >= 5) {
+            labels[idx] = "Rap";
+          } else {
+            labels[idx] = "Verse";
+          }
+        });
+
+        return rawSegs.map((s, idx) => {
+          const lbl = labels[idx];
+          const prevE = idx > 0 ? rawSegs[idx - 1].energyLevel : s.energyLevel;
+          const nextE = idx + 1 < rawSegs.length ? rawSegs[idx + 1].energyLevel : s.energyLevel;
+
+          let vocalPresence = "lead_only";
+          if (lbl === "Intro" || lbl === "Outro" || lbl === "Interlude") {
+            vocalPresence = s.avgVocalOnset < 1.1 ? "instrumental" : "adlib_humming";
+          } else if (s.avgVocalOnset >= 4.8) vocalPresence = "spoken";
+          else if (s.energyLevel >= 8) vocalPresence = "lead_with_backing";
+          else if (s.avgMid < 0.34 && s.avgVocalOnset < 1.2) vocalPresence = "instrumental";
+
+          let tensionPhase = "setup";
+          if (lbl === "Outro") tensionPhase = "lingering";
+          else if (lbl === "Final Chorus" || s.energyLevel === peakE) tensionPhase = "peak";
+          else if (lbl === "Chorus") tensionPhase = "release";
+          else if (lbl === "Pre-Chorus" || nextE > s.energyLevel + 1) tensionPhase = "build";
+          else if (lbl === "Bridge" || lbl === "Breakdown" || (prevE >= 7 && s.energyLevel <= prevE - 2)) tensionPhase = "pullback";
+
+          const modeBase = keyMode === "major" ? 1.1 : -1.1;
+          const valence = Number(clamp(modeBase + (s.avgBrightness - 0.45) * 3.8 + (s.energyLevel - 5) * 0.25, -5, 5).toFixed(1));
+
+          let roleDesc = "中段敘事與織度維持";
+          let shiftDesc = "Balanced mid-range harmonic bed";
+          if (lbl === "Intro") { roleDesc = "建立空間感與基礎調性"; shiftDesc = "Sparse opening texture, gentle entry"; }
+          else if (lbl === "Outro") { roleDesc = "能量收束淡出留下餘韻"; shiftDesc = "Gradual decay into sparse tail"; }
+          else if (lbl === "Pre-Chorus") { roleDesc = "能量與張力上推蓄力"; shiftDesc = "Rising rhythmic density, building low-mid tension"; }
+          else if (lbl === "Chorus") { roleDesc = "高能量記憶點與情緒釋放"; shiftDesc = "Fuller spectrum, brighter upper mids, expanded dynamics"; }
+          else if (lbl === "Final Chorus") { roleDesc = "全曲最高動態與情緒高峰"; shiftDesc = "Peak dynamic lift, densest harmonic layers"; }
+          else if (lbl === "Bridge") { roleDesc = "和聲與織度對比轉折"; shiftDesc = "Contrasting harmonic color, shifted dynamic contour"; }
+          else if (lbl === "Breakdown") { roleDesc = "抽空低頻或織度製造留白"; shiftDesc = "Reduced density pullback before lift"; }
+          else if (lbl === "Interlude") { roleDesc = "器樂過渡與呼吸喘息"; shiftDesc = "Instrumental passage with lower vocal-band activity"; }
+          else if (lbl === "Rap") { roleDesc = "高密集節奏與咬字推進"; shiftDesc = "High rhythmic attack density, percussive mid-band focus"; }
+          else if (s.avgLow > s.avgMid + 0.1) { roleDesc = "低頻鋪底、主體穩健推進"; shiftDesc = "Warm bass-heavy groove supporting steady phrasing"; }
+
+          return {
+            id: `sec_${String(idx + 1).padStart(2, "0")}`,
+            order: idx + 1,
+            label: lbl,
+            start_mmss: fmtMMSS(s.start),
+            end_mmss: fmtMMSS(s.end),
+            start_sec: s.start,
+            end_sec: s.end,
+            energy_level: s.energyLevel,
+            vocal_presence: vocalPresence,
+            dynamic_role: roleDesc,
+            arrangement_shift: shiftDesc,
+            transition_sfx: s.transitionSfx,
+            _avgVocalOnset: Number(s.avgVocalOnset.toFixed(2)),
+            _avgOnset: Number(s.avgOnset.toFixed(2)),
+            _tensionPhase: tensionPhase,
+            _valence: valence,
+            _intensity: s.energyLevel
+          };
+        });
+      }
+
+      // 依檔案指紋執行完整非阻塞離線聲學分析
       async function inspectAudioLocally(file) {
+        const fp = `${file.name}|${file.size}|${file.lastModified}`;
+        state.fileFingerprint = fp;
         state.localMeta = null;
         els.localEnergyBars.classList.add("hidden");
 
-        if (file.size > 120 * 1024 * 1024) {
-          renderFileMeta(file, null, "檔案較大，略過本機解碼（直接走 Files API）");
+        if (state.audioObjectUrl) {
+          try { URL.revokeObjectURL(state.audioObjectUrl); } catch {}
+        }
+        try {
+          state.audioObjectUrl = URL.createObjectURL(file);
+          els.audioPreviewPlayer.src = state.audioObjectUrl;
+          els.audioPreviewBox.classList.remove("hidden");
+          els.nowPlayingSection.textContent = "目前段落：準備試聽";
+        } catch {
+          els.audioPreviewBox.classList.add("hidden");
+        }
+
+        if (dspCache.has(fp)) {
+          state.localMeta = dspCache.get(fp);
+          renderLocalAnalysisPreview(file, state.localMeta);
+          if (state.tier === "no_key") renderResults(buildOfflineSkeletonResult());
+          showToast(`已從快取載入聲學分析（${state.localMeta.elapsedMs} ms）`);
+          return;
+        }
+
+        if (file.size > 150 * 1024 * 1024) {
+          renderFileMeta(file, null, "檔案超過 150 MB，略過本機深度解碼（請直接走 Files API）");
           return;
         }
 
@@ -1719,40 +2776,166 @@
           return;
         }
 
+        const t0 = performance.now();
+        setStatus("正在解碼音訊檔案（本機離線處理，不上傳外部）...", 12);
         const ctx = new AudioCtx();
+        let audioBuf = null;
         try {
           const buf = await file.arrayBuffer();
-          const audioBuf = await ctx.decodeAudioData(buf.slice(0));
-          const ch0 = audioBuf.getChannelData(0);
-          const durationSec = Math.round(audioBuf.duration);
-          const estBpm = estimateBpmFromMono(ch0, audioBuf.sampleRate);
+          audioBuf = await ctx.decodeAudioData(buf);
+          ctx.close().catch(() => {});
 
-          const barCount = 32;
-          const step = Math.max(1, Math.floor(ch0.length / barCount));
-          const bars = [];
-          let maxRms = 0.0001;
+          const durationSec = Math.max(1, Math.round(audioBuf.duration));
+          const nativeSr = audioBuf.sampleRate;
+          const channels = audioBuf.numberOfChannels;
+
+          await yieldToUI();
+          setStatus("分析頻譜能量分布、動態範圍與立體聲寬度...", 28);
+          const specStats = extractNativeSpectrumAndStereo(audioBuf, 84);
+
+          await yieldToUI();
+          setStatus("降採樣並偵測 BPM 速度、拍號與起始點密度...", 46);
+          const { samples: mono, sr: aSr } = decimateToMonoAnalysis(audioBuf, 11025);
+          audioBuf = null;
+
+          let sumSq = 0, peakAbs = 0;
+          for (let i = 0; i < mono.length; i += 2) {
+            const v = Math.abs(mono[i]);
+            if (v > peakAbs) peakAbs = v;
+            sumSq += v * v;
+          }
+          const avgRms = Math.sqrt(sumSq / Math.max(1, Math.ceil(mono.length / 2)));
+          const avgRmsDb = avgRms > 1e-6 ? Number((20 * Math.log10(avgRms)).toFixed(1)) : -60;
+          const peakDb = peakAbs > 1e-6 ? Number((20 * Math.log10(peakAbs)).toFixed(1)) : -60;
+          const crestFactorDb = Number(clamp(peakDb - avgRmsDb, 0, 30).toFixed(1));
+
+          const barCount = 64;
+          const barStep = Math.max(1, Math.floor(mono.length / barCount));
+          const rawBars = [];
           for (let b = 0; b < barCount; b++) {
-            let sum = 0;
-            const start = b * step;
-            const end = Math.min(ch0.length, start + step);
-            const stride = Math.max(1, Math.floor((end - start) / 400));
-            let cnt = 0;
-            for (let k = start; k < end; k += stride) {
-              sum += ch0[k] * ch0[k];
-              cnt++;
+            let s = 0, c = 0;
+            const st = b * barStep;
+            const ed = Math.min(mono.length, st + barStep);
+            const strd = Math.max(1, Math.floor((ed - st) / 500));
+            for (let k = st; k < ed; k += strd) { s += mono[k] * mono[k]; c++; }
+            rawBars.push(Math.sqrt(s / Math.max(1, c)));
+          }
+          const maxBar = Math.max(...rawBars, 0.0001);
+          const bars = rawBars.map((v) => Math.max(6, Math.round((v / maxBar) * 100)));
+
+          const onsetStats = computeOnsetAndBpm(mono, aSr);
+
+          await yieldToUI();
+          setStatus("執行 4096-pt FFT 色度圖與 24 調性偵測...", 68);
+          const fft4 = createFftEngine(4096);
+          const hzBin4 = aSr / 4096;
+          const minBin = Math.max(1, Math.floor(60 / hzBin4));
+          const maxBin = Math.min(fft4.half - 1, Math.floor(2600 / hzBin4));
+          const secFeats = [];
+          const globalChroma = new Float64Array(12);
+          const frameDbs = [];
+          const maxRmsApprox = maxBar || 1;
+
+          const binPc = new Int8Array(maxBin + 1).fill(-1);
+          const binWt = new Float32Array(maxBin + 1);
+          const binFreq = new Float32Array(maxBin + 1);
+          for (let b = minBin; b <= maxBin; b++) {
+            const f = b * hzBin4;
+            binFreq[b] = f;
+            const midi = 12 * Math.log2(f / 440) + 69;
+            const pc = ((midi % 12) + 12) % 12;
+            const nearest = Math.round(pc) % 12;
+            const diff = Math.abs(pc - Math.round(pc));
+            if (diff <= 0.45) {
+              binPc[b] = nearest;
+              binWt[b] = 1 - diff / 0.45;
             }
-            const rms = Math.sqrt(sum / Math.max(1, cnt));
-            bars.push(rms);
-            if (rms > maxRms) maxRms = rms;
           }
 
-          state.localMeta = {
-            durationSec,
-            sampleRate: audioBuf.sampleRate,
-            channels: audioBuf.numberOfChannels,
-            estBpm,
-            bars: bars.map((v) => Math.max(6, Math.round((v / maxRms) * 100)))
+          for (let sec = 0; sec < durationSec; sec++) {
+            const center = Math.floor((sec + 0.5) * aSr);
+            const off = clamp(center - 2048, 0, Math.max(0, mono.length - 4096));
+            const winLen = Math.min(4096, mono.length - off);
+            const s0 = Math.floor(sec * aSr);
+            const s1 = Math.min(mono.length, Math.floor((sec + 1) * aSr));
+            let sSq = 0, sCnt = 0;
+            const sStride = Math.max(1, Math.floor((s1 - s0) / 800));
+            for (let i = s0; i < s1; i += sStride) { sSq += mono[i] * mono[i]; sCnt++; }
+            const sRms = Math.sqrt(sSq / Math.max(1, sCnt));
+            const db = sRms > 1e-6 ? 20 * Math.log10(sRms) : -60;
+            frameDbs.push(db);
+            const rmsNorm = clamp(sRms / maxRmsApprox, 0, 1);
+
+            const mag = fft4.computeMagFromSlice(mono, off, winLen);
+            let fMax = 0, eLo = 0, eMid = 0, eHi = 0, logG = 0, arS = 0, bc = 0, wFreq = 0, eTot = 0;
+            for (let b = minBin; b <= maxBin; b++) {
+              const m = mag[b];
+              if (m > fMax) fMax = m;
+              const p = m * m;
+              const f = binFreq[b];
+              if (f < 250) eLo += p;
+              else if (f < 1200) eMid += p;
+              else eHi += p;
+              eTot += p; wFreq += f * p;
+              logG += Math.log(p + 1e-12); arS += p + 1e-12; bc++;
+            }
+            const flatness = eTot > 1e-10 ? clamp(Math.exp(logG / bc) / (arS / bc), 0, 1) : 1;
+            const tonality = clamp(1 - flatness, 0.05, 1);
+            const chroma = new Float32Array(12);
+            if (fMax > 1e-5) {
+              for (let b = minBin; b <= maxBin; b++) {
+                const pIdx = binPc[b];
+                if (pIdx >= 0) chroma[pIdx] += Math.log1p((12 * mag[b]) / fMax) * binWt[b];
+              }
+              if (db > avgRmsDb - 14 && tonality > 0.25) {
+                const wt = tonality * (0.4 + 0.6 * rmsNorm);
+                for (let k = 0; k < 12; k++) globalChroma[k] += chroma[k] * wt;
+              }
+            }
+            const tSum = eLo + eMid + eHi || 1;
+            const brightNorm = clamp((eTot > 1e-10 ? wFreq / eTot : 500) / 1800, 0, 1);
+            secFeats.push({
+              rmsNorm, flatness, brightnessNorm: brightNorm, chroma,
+              timbre: [eLo / tSum, eMid / tSum, eHi / tSum, flatness, brightNorm]
+            });
+
+            if (sec > 0 && sec % 40 === 0) {
+              setStatus(`分析色度與音色特徵（${sec}/${durationSec} 秒）...`, 68 + Math.round((sec / durationSec) * 16));
+              await yieldToUI();
+            }
+          }
+
+          const sortedDb = frameDbs.filter((d) => d > -55).sort((a, b) => a - b);
+          const dynamicRangeDb = sortedDb.length >= 5
+            ? Number(clamp(sortedDb[Math.floor(sortedDb.length * 0.95)] - sortedDb[Math.floor(sortedDb.length * 0.1)], 0, 40).toFixed(1))
+            : 0;
+
+          const keyInfo = detectKeysFromChroma(Array.from(globalChroma));
+
+          setStatus("正在切分段落結構與建立離線情緒曲線...", 88);
+          await yieldToUI();
+          const sections = segmentStructure(secFeats, durationSec, onsetStats, keyInfo.best.mode);
+
+          const elapsedMs = Math.round(performance.now() - t0);
+          const meta = {
+            durationSec, sampleRate: nativeSr, channels,
+            estBpm: onsetStats.bpm || 80, tempoConfidence: onsetStats.tempoConfidence,
+            altBpmHalf: onsetStats.altHalf, altBpmDouble: onsetStats.altDouble,
+            meter: onsetStats.meter, meterConfidence: onsetStats.meterConfidence,
+            swingHint: onsetStats.swingHint, avgOnsetRate: onsetStats.avgOnsetRate,
+            estKey: keyInfo.best.name, keyMode: keyInfo.best.mode,
+            keyConfidence: keyInfo.confidence, keyRelative: keyInfo.best.relative,
+            keyTop3: keyInfo.top3,
+            avgRmsDb, peakDb, crestFactorDb, dynamicRangeDb,
+            specStats, bars, sections, elapsedMs
           };
+
+          if (dspCache.size >= DSP_CACHE_MAX) {
+            const oldestKey = dspCache.keys().next().value;
+            dspCache.delete(oldestKey);
+          }
+          dspCache.set(fp, meta);
+          state.localMeta = meta;
 
           if (state.tier === "free_key" && durationSec > API_TIER_OPTIONS.free_key.suggestSliceOverSec && state.scope === "full_track") {
             showToast("歌曲超過 4 分鐘，建議免費層改選「重點段落／副歌切片」省額度");
@@ -1764,18 +2947,37 @@
             els.sliceEndInput.value = state.sliceEnd;
           }
 
-          renderFileMeta(file, state.localMeta);
-          els.localEnergyBars.innerHTML = state.localMeta.bars
-            .map((h) => `<div class="energy-bar" style="height:${h}%"></div>`)
-            .join("");
-          els.localEnergyBars.classList.remove("hidden");
-        } catch {
-          renderFileMeta(file, null, "此音訊格式未能於本機解碼（仍可嘗試直接上傳給 API）");
-        } finally {
+          renderLocalAnalysisPreview(file, meta);
+          setStatus(`本機深度 DSP 分析完成（耗時 ${(elapsedMs / 1000).toFixed(2)} 秒）`, 100);
+          setTimeout(hideStatus, 900);
+
+          if (state.tier === "no_key") {
+            renderResults(buildOfflineSkeletonResult());
+            showToast(`離線深度分析完成（${(elapsedMs / 1000).toFixed(2)} 秒）`);
+          }
+        } catch (err) {
           ctx.close().catch(() => {});
+          hideStatus();
+          renderFileMeta(file, null, `此音訊格式未能於本機解碼（${err?.message || "格式不支援"}），仍可嘗試直接上傳給 API`);
+        } finally {
           updateModelHint();
           updateRouteBadge();
         }
+      }
+
+      function renderLocalAnalysisPreview(file, meta) {
+        renderFileMeta(file, meta);
+        const dur = Math.max(1, meta.durationSec);
+        const cuts = new Set((meta.sections || []).slice(1).map((s) => s.start_sec));
+        els.localEnergyBars.innerHTML = meta.bars.map((h, idx) => {
+          const tSec = Math.round((idx / meta.bars.length) * dur);
+          const nextTSec = Math.round(((idx + 1) / meta.bars.length) * dur);
+          const hasBoundary = Array.from(cuts).some((c) => c >= tSec && c < nextTSec);
+          const secMatch = (meta.sections || []).find((s) => tSec >= s.start_sec && tSec < s.end_sec);
+          const tip = escapeHtml(`${fmtMMSS(tSec)} ${secMatch ? secMatch.label : ""}（點擊跳轉試聽）`);
+          return `<div class="energy-bar${hasBoundary ? " sec-boundary" : ""}" data-seek-sec="${tSec}" title="${tip}" style="height:${h}%"></div>`;
+        }).join("");
+        els.localEnergyBars.classList.remove("hidden");
       }
 
       function renderFileMeta(file, meta, extraNote = "") {
@@ -1786,9 +2988,17 @@
           `<span class="meta-item">MIME：<strong>${escapeHtml(state.mimeType)}</strong></span>`
         ];
         if (meta) {
-          parts.push(`<span class="meta-item">長度：<strong>${fmtMMSS(meta.durationSec)}</strong>（${meta.durationSec}s）</span>`);
-          parts.push(`<span class="meta-item">取樣：<strong>${meta.sampleRate} Hz / ${meta.channels}ch</strong></span>`);
-          parts.push(`<span class="meta-item">粗估 BPM：<strong>${meta.estBpm ? `約 ${meta.estBpm}` : "不明顯"}</strong></span>`);
+          const altTxt = [meta.altBpmHalf ? `半拍 ${meta.altBpmHalf}` : "", meta.altBpmDouble ? `倍拍 ${meta.altBpmDouble}` : ""].filter(Boolean).join("/");
+          parts.push(`<span class="meta-item">長度：<strong>${fmtMMSS(meta.durationSec)}</strong></span>`);
+          parts.push(`<span class="meta-item">BPM：<strong>~${meta.estBpm}</strong>（信心 ${meta.tempoConfidence}%${altTxt ? `｜${altTxt}` : ""}）</span>`);
+          parts.push(`<span class="meta-item">調性：<strong>${escapeHtml(meta.estKey)}</strong>（信心 ${meta.keyConfidence}%）</span>`);
+          parts.push(`<span class="meta-item">拍號：<strong>${escapeHtml(meta.meter)}</strong></span>`);
+          parts.push(`<span class="meta-item">動態 Crest：<strong>${meta.crestFactorDb} dB</strong></span>`);
+          if (meta.specStats?.isStereo) {
+            parts.push(`<span class="meta-item">立體聲寬度：<strong>${Math.round(meta.specStats.stereoWidth * 100)}%</strong></span>`);
+          }
+          parts.push(`<span class="meta-item">偵測段落：<strong>${meta.sections?.length || 0} 段</strong></span>`);
+          parts.push(`<span class="meta-item" style="color:var(--ok)">本機耗時：<strong>${(meta.elapsedMs / 1000).toFixed(2)}s</strong></span>`);
         }
         if (extraNote) {
           parts.push(`<span class="meta-item" style="color:var(--warn)">${escapeHtml(extraNote)}</span>`);
@@ -1869,6 +3079,24 @@
         });
       }
 
+      function buildAcousticCoordinateSummary() {
+        const m = state.localMeta;
+        if (!m) return "";
+        const bandStr = (m.specStats?.bands || []).map((b) => `${b.label} ${b.ratio}%`).join(" / ");
+        const secStr = (m.sections || []).map((s) => `${s.start_mmss}-${s.end_mmss} ${s.label}(E${s.energy_level})`).join(", ");
+        const altStr = [m.altBpmHalf ? `半拍~${m.altBpmHalf}` : "", m.altBpmDouble ? `倍拍~${m.altBpmDouble}` : ""].filter(Boolean).join(" / ");
+        return [
+          "【本機 Web Audio DSP 實測參考座標】",
+          `- 總長 ${fmtMMSS(m.durationSec)} (${m.durationSec}s)、${m.sampleRate} Hz / ${m.channels}ch`,
+          `- 粗估 BPM ~${m.estBpm}（信心 ${m.tempoConfidence}%${altStr ? `；${altStr}` : ""}）、拍號傾向 ${m.meter}（信心 ${m.meterConfidence}%）、律動 ${m.swingHint}`,
+          `- 調性候選：${(m.keyTop3 || []).map((k) => `${k.name}(${k.score})`).join(" / ")}（主判信心 ${m.keyConfidence}%）`,
+          `- 響度動態：平均 ${m.avgRmsDb} dBFS、峰值 ${m.peakDb} dBFS、Crest Factor ${m.crestFactorDb} dB、動態跨度 ${m.dynamicRangeDb} dB`,
+          `- 頻譜分佈：${bandStr}｜質心 ${m.specStats?.spectralCentroidHz || 0} Hz｜滾降 ${m.specStats?.spectralRolloffHz || 0} Hz｜平坦度 ${m.specStats?.spectralFlatness ?? 0}${m.specStats?.isStereo ? `｜立體聲寬度 ${Math.round(m.specStats.stereoWidth * 100)}%｜人聲置中度 ${Math.round(m.specStats.vocalCenterFocus * 100)}%` : ""}`,
+          `- 偵測段落邊界：${secStr}`,
+          "（註：以上為本機聲學訊號粗估，請以實際聆聽為主並補齊音色、樂器、情緒語意與歌詞骨架細節。）"
+        ].join("\n");
+      }
+
       /* ========================
          10. 動態 System Instruction & Prompt 組裝
       ======================== */
@@ -1905,7 +3133,7 @@ ${tierRule}`;
       function buildUserPromptText(clippedInfo) {
         const lines = ["請分析這份音檔並嚴格依照 JSON Schema 回傳結果。"];
         if (state.localMeta?.durationSec) {
-          lines.push(`本機 Web Audio 輔助數據：原始總長約 ${state.localMeta.durationSec} 秒（${fmtMMSS(state.localMeta.durationSec)}），取樣率 ${state.localMeta.sampleRate} Hz，粗估 BPM 約 ${state.localMeta.estBpm || "不明"}（僅供參考校準，請以實際聽感為主）。`);
+          lines.push(buildAcousticCoordinateSummary());
         }
         if (clippedInfo?.trimmed) {
           lines.push(`注意：此音檔是從原曲 ${fmtMMSS(clippedInfo.startSec)}–${fmtMMSS(clippedInfo.endSec)} 裁切出的重點段落，請聚焦分析此段，並可在 sections 時間軸標記對應相對時間。`);
@@ -2069,87 +3297,472 @@ ${tierRule}`;
          12. 主執行流程
       ======================== */
       function buildOfflineSkeletonResult() {
-        const dur = state.localMeta?.durationSec || 0;
-        const bpm = state.localMeta?.estBpm || 80;
+        const m = state.localMeta;
         const fileName = state.file ? state.file.name : "未選擇音檔";
+        const notes = els.userNotesInput.value.trim();
+
+        if (!m) {
+          return {
+            api_tier_context: {
+              user_api_tier: "no_key",
+              tier_label_zh: "沒有 Gemini API Key",
+              execution_mode: "offline_or_manual_prompt",
+              selected_model_id: "none_offline",
+              audio_scope_strategy: "local_metadata_only",
+              data_training_policy: "local_only_no_api_upload",
+              paid_features_unlocked: false,
+              tier_recommendation_zh: "請先上傳可解碼音檔（MP3/WAV/M4A/FLAC/OGG）以自動執行本機 DSP 深度聲學分析；也可複製上方匯出 Prompt 貼給網頁版 AI。"
+            },
+            track_overview: {
+              duration_mmss: "00:00", duration_sec: 0, estimated_bpm: 80, time_signature: "4/4（待確認）",
+              estimated_key: "未偵測", genre_primary: "Offline Local Scan", genre_blend: [],
+              era_vibe: "待上傳音檔", vocal_gender_and_style: "待上傳音檔",
+              overall_arrangement_summary_zh: `尚未取得「${fileName}」的解碼音訊。上傳音檔後將立即在本機完成 BPM、24 調性、6 頻段光譜、動態範圍、段落自動切分與 Suno/DeeVid 離線提示詞組裝。`
+            },
+            sections: [],
+            emotion_arc: {
+              overall_mood_en: "pending audio", overall_mood_zh: "待上傳音檔",
+              valence_overall: 0, arousal_overall: 5, climax_mmss: "00:00",
+              emotional_turning_point_zh: "上傳音檔後自動產生聲學情緒曲線。", curve_points: []
+            },
+            instrumentation: {
+              core_instruments: [], percussion_groove: "待分析", bass_behavior: "待分析",
+              vocal_production_profile: "待分析", mix_and_space_impression: "待分析", non_speech_sfx: []
+            },
+            lyric_blueprint: {
+              primary_language: "未指定", secondary_languages: [], code_switching_note_zh: "離線模式不辨識語音歌詞",
+              theme_summary_zh: "離線聲學模式無法辨識歌詞語意。", hook_concept_zh: "待分析",
+              rhyme_pattern_overall: "待自訂", sections_skeleton: []
+            },
+            suno_export: {
+              title_for_suno: "Untitled Draft", title_zh: "離線草稿",
+              style_short: "Pending audio analysis", style_long: "Upload an audio file to auto-generate acoustic BPM, key, dynamics, and arrangement tags offline.",
+              exclude_styles: "unwanted distortion, clipping",
+              metatag_template: "[Intro]\n\n[Verse 1]\n（待填入原創詞句）\n\n[Chorus]\n（待填入副歌）\n\n[Outro]\n[End]",
+              extend_part_1_cue: "待分析", extend_part_2_cue: "待分析"
+            },
+            deevid_export: {
+              pure_style_tags: ["Offline Draft"], genre_mood_tags: "pending audio",
+              instrument_vocal_tags: "pending audio", bpm_key_tag: "pending audio",
+              structure_cue_blocks: [], negative_tags: "distortion, clipping",
+              combined_prompt_en: "Upload an audio file to populate offline acoustic tags."
+            },
+            compliance_and_confidence: {
+              artist_names_excluded: true, copyright_safe_skeleton_only: true,
+              estimated_fields_note_zh: "尚未解碼音訊。", audio_analysis_limitations_zh: "無 API Key 模式下不執行雲端語音轉錄或語意辨識。",
+              billing_privacy_warning_zh: "無 Key 本機模式，資料未上傳任何外部伺服器。", quota_budget_note_zh: "消耗 0 Gemini API 配額。"
+            }
+          };
+        }
+
+        const sp = m.specStats || { bands: [], spectralCentroidHz: 1400, spectralRolloffHz: 5000, spectralFlatness: 0.15, zcr: 0.08, isStereo: false, stereoWidth: 0, vocalCenterFocus: 0.7 };
+        const bandMap = Object.fromEntries((sp.bands || []).map((b) => [b.key, b.ratio]));
+        const subR = bandMap.sub ?? 5, bassR = bandMap.bass ?? 25, lowMidR = bandMap.lowMid ?? 20, vocMidR = bandMap.vocalMid ?? 30, presR = bandMap.presence ?? 12, airR = bandMap.air ?? 8;
+        const lowTotal = subR + bassR;
+        const hiTotal = presR + airR;
+
+        const genreScores = {
+          ballad: (m.estBpm < 88 ? 3 : 0) + (m.crestFactorDb >= 11 ? 2 : 0) + (m.avgOnsetRate < 2.3 ? 2 : 0) + (lowMidR + vocMidR > 50 ? 1 : 0),
+          electronic: (m.estBpm >= 116 && m.estBpm <= 136 ? 2 : 0) + (subR >= 10 ? 3 : 0) + (airR >= 10 ? 2 : 0) + (m.crestFactorDb < 8.5 ? 2 : 0),
+          hiphop: (m.estBpm >= 72 && m.estBpm <= 108 ? 2 : 0) + (lowTotal >= 38 ? 3 : 0) + (m.avgOnsetRate >= 3.2 ? 2 : 0),
+          rock: (m.estBpm >= 100 && m.estBpm <= 155 ? 2 : 0) + (presR >= 14 ? 3 : 0) + (sp.spectralFlatness >= 0.12 ? 2 : 0) + (m.crestFactorDb < 10.5 ? 1 : 0),
+          acoustic: (m.crestFactorDb >= 12 ? 3 : 0) + (subR < 6 ? 2 : 0) + (m.avgOnsetRate < 2.6 ? 1 : 0) + (lowMidR >= 22 ? 1 : 0),
+          cinematic: (m.dynamicRangeDb >= 14 ? 3 : 0) + (m.tempoConfidence < 48 ? 2 : 0) + (sp.stereoWidth >= 0.5 ? 2 : 0),
+          pop: 2.5
+        };
+
+        const pickedGenre = state.offGenre !== "auto"
+          ? state.offGenre
+          : Object.entries(genreScores).sort((a, b) => b[1] - a[1])[0][0];
+
+        const genreProfiles = {
+          ballad: { en: "Emotional Pop Ballad", blends: ["Intimate Acoustic", "Cinematic Slow Build"], era: "timeless warm modern ballad production", excl: "trap hi-hats, heavy metal distortion, aggressive EDM drop, harsh auto-tune" },
+          electronic: { en: "Modern Electronic Pop / Dance", blends: ["Synthwave Texture", "Club Pulse"], era: "contemporary glossy electronic production", excl: "muddy acoustic room mic, loose unquantized tempo, mono lo-fi crackle" },
+          hiphop: { en: "Modern Hip-Hop / R&B Groove", blends: ["Urban Bass", "Rhythmic Cadence"], era: "contemporary punchy urban mix", excl: "symphonic waltz, heavy rock power chords, excessive hall reverb" },
+          rock: { en: "Melodic Pop Rock / Band", blends: ["Alternative Drive", "Live Drum Energy"], era: "dynamic modern band production", excl: "808 trap sub drops, fragile whispered lullaby, robotic club synth" },
+          acoustic: { en: "Warm Acoustic Folk / Indie", blends: ["Singer-Songwriter", "Organic Room Tone"], era: "natural unadorned studio acoustic sound", excl: "heavy sub-bass distortion, EDM riser drop, robotic auto-tune" },
+          cinematic: { en: "Cinematic Atmospheric Crossover", blends: ["Dynamic Swell", "Ambient Score"], era: "widescreen evocative filmic mix", excl: "dry slapback rap beat, harsh compressed radio pop" },
+          pop: { en: "Contemporary Mid-Tempo Pop", blends: ["Melodic Groove", "Polished Modern Mix"], era: "clean contemporary stereo pop production", excl: "extreme noise metal, muddy clipping, harsh dissonant static" }
+        };
+        const gp = genreProfiles[pickedGenre] || genreProfiles.pop;
+
+        const langMap = {
+          auto: { code: "未偵測語音語系（離線聲學估算）", tag: "" },
+          "zh-TW": { code: "zh-TW (繁體華語／使用者指定)", tag: "Mandarin" },
+          "nan-TW": { code: "nan-TW (台語／使用者指定)", tag: "Taiwanese Hokkien" },
+          en: { code: "en (英語／使用者指定)", tag: "English" },
+          ko: { code: "ko (韓語／使用者指定)", tag: "Korean K-Pop style" },
+          ja: { code: "ja (日語／使用者指定)", tag: "Japanese J-Pop style" },
+          instrumental: { code: "Instrumental (純樂器／使用者指定)", tag: "Instrumental, no vocals" }
+        };
+        const vocMap = {
+          auto: sp.vocalCenterFocus >= 0.62 ? "Centered expressive lead vocal with balanced presence" : "Integrated vocal texture blended into wide harmonic field",
+          female_warm: "Warm breathy female alto vocal, intimate close-mic phrasing",
+          female_clear: "Clear airy female soprano vocal, soaring sustained chorus tones",
+          male_warm: "Warm grounded male baritone/tenor vocal, natural intimate delivery",
+          male_bright: "Bright expressive male tenor vocal, energetic phrasing",
+          duet: "Expressive male and female duet with layered harmonic interplay",
+          rap: "Tight rhythmic spoken-cadence rap flow with punchy vocal clarity",
+          instrumental: "No lead vocal, purely instrumental arrangement"
+        };
+        const langInfo = langMap[state.offLang] || langMap.auto;
+        const vocalStyle = state.offLang === "instrumental" ? vocMap.instrumental : (vocMap[state.offVocal] || vocMap.auto);
+        const primaryGenreLabel = (langInfo.tag && state.offLang !== "instrumental") ? `${langInfo.tag} ${gp.en}` : gp.en;
+
+        const dynLabel = m.crestFactorDb >= 12 ? "open wide dynamics" : (m.crestFactorDb >= 8.5 ? "balanced polished dynamics" : "dense modern compressed loudness");
+        const brightLabel = sp.spectralCentroidHz >= 2100 ? "bright crisp top-end" : (sp.spectralCentroidHz >= 1300 ? "balanced warm-clear tone" : "warm dark mellow tone");
+        const widthLabel = sp.isStereo ? (sp.stereoWidth >= 0.48 ? "wide spacious stereo field" : (sp.stereoWidth >= 0.28 ? "moderate balanced stereo image" : "focused intimate mono-centered image")) : "mono centered image";
+        const moodEn = m.keyMode === "major"
+          ? (m.estBpm >= 112 ? "uplifting, bright, energetic, hopeful" : "warm, nostalgic, gentle, hopeful")
+          : (m.estBpm >= 112 ? "driving, dramatic, intense, yearning" : "melancholic, reflective, bittersweet, intimate");
+        const moodZh = m.keyMode === "major"
+          ? (m.estBpm >= 112 ? "明朗正向、節奏感鮮明且帶有推動力" : "溫潤懷舊、舒緩抒情且蘊含微光希望")
+          : (m.estBpm >= 112 ? "戲劇張力強烈、內斂衝擊與推進感並存" : "微苦沉思、情感細膩且富餘韻");
+
+        const percDesc = m.avgOnsetRate >= 3.4
+          ? `Active percussive groove (~${m.avgOnsetRate} attacks/s), ${m.swingHint} ${m.meter} pulse near ${m.estBpm} BPM.`
+          : m.avgOnsetRate >= 1.9
+          ? `Steady moderate pulse (~${m.avgOnsetRate} attacks/s), ${m.swingHint} ${m.meter} feel near ${m.estBpm} BPM.`
+          : `Sparse restrained rhythmic accents (~${m.avgOnsetRate} attacks/s), gentle ${m.meter} pacing near ${m.estBpm} BPM.`;
+
+        const bassDesc = lowTotal >= 38
+          ? `Prominent low-end foundation (Sub ${subR}% + Bass ${bassR}%), deep anchored bottom.`
+          : lowTotal >= 24
+          ? `Balanced warm bass foundation (Sub ${subR}% + Bass ${bassR}%), supporting harmonic movement.`
+          : `Light restrained bass weight (Sub ${subR}% + Bass ${bassR}%), keeping focus on mids and acoustics.`;
+
+        const coreInst = [
+          {
+            name_en: lowTotal >= 38 ? "Deep Bass / Sub Foundation" : "Warm Bass Foundation",
+            name_zh: lowTotal >= 38 ? "厚實低頻／Sub 基底" : "溫潤低音基底",
+            role: "bass_foundation",
+            playing_style: lowTotal >= 38 ? "anchored pulsing low end" : "sustained supporting root movement",
+            active_sections: m.sections.filter((s) => s.energy_level >= 4).map((s) => s.label).slice(0, 4),
+            timbre_note: `Sub ${subR}% / Bass ${bassR}%`
+          },
+          {
+            name_en: lowMidR >= 22 ? "Warm Mid-Low Harmonic Keys/Pad" : "Clear Mid Harmonic Bed",
+            name_zh: lowMidR >= 22 ? "溫厚中低頻和聲鋪底（鋼琴/木吉他/Pad 傾向）" : "均衡中頻和聲織度",
+            role: "harmony_chords",
+            playing_style: sp.spectralFlatness < 0.12 ? "tonal sustained or arpeggiated chords" : "textured rhythmic chord backing",
+            active_sections: m.sections.map((s) => s.label).slice(0, 5),
+            timbre_note: `Low-Mid ${lowMidR}% / Flatness ${sp.spectralFlatness}`
+          },
+          {
+            name_en: state.offVocal === "instrumental" || state.offLang === "instrumental" ? "Lead Melodic Voice (Instrumental)" : "Vocal-Core Mid Focus",
+            name_zh: state.offVocal === "instrumental" || state.offLang === "instrumental" ? "主旋律中頻焦點（純樂器）" : "人聲核心頻段焦點",
+            role: "lead_melody",
+            playing_style: m.avgOnsetRate >= 3.2 ? "articulated dense phrasing" : "expressive melodic line",
+            active_sections: m.sections.filter((s) => s.vocal_presence !== "instrumental").map((s) => s.label).slice(0, 5),
+            timbre_note: `600–2.5kHz ${vocMidR}%`
+          },
+          {
+            name_en: hiTotal >= 20 ? "Crisp Transient & Air Top Layer" : "Soft High-End Shimmer",
+            name_zh: hiTotal >= 20 ? "清亮打擊瞬態與空氣感高頻" : "柔和收斂的高頻細節",
+            role: hiTotal >= 20 ? "rhythm_groove" : "pad_texture",
+            playing_style: m.avgOnsetRate >= 2.8 ? "crisp hi-hats/percussive attack" : "gentle brushed highs or subtle air",
+            active_sections: m.sections.filter((s) => s.energy_level >= 5).map((s) => s.label).slice(0, 4),
+            timbre_note: `Presence ${presR}% / Air ${airR}%`
+          }
+        ];
+
+        const cleanSections = m.sections.map((s) => ({
+          id: s.id, order: s.order, label: s.label,
+          start_mmss: s.start_mmss, end_mmss: s.end_mmss,
+          start_sec: s.start_sec, end_sec: s.end_sec,
+          energy_level: s.energy_level, vocal_presence: s.vocal_presence,
+          dynamic_role: s.dynamic_role, arrangement_shift: s.arrangement_shift,
+          transition_sfx: s.transition_sfx
+        }));
+
+        const curvePoints = m.sections.map((s) => ({
+          mmss: s.start_mmss,
+          section_label: s.label,
+          emotion_tag_zh: s._intensity >= 8 ? "能量高漲" : s._tensionPhase === "build" ? "推進蓄力" : s._tensionPhase === "pullback" ? "抽空轉折" : s._tensionPhase === "lingering" ? "餘韻淡出" : "穩定鋪陳",
+          valence: s._valence,
+          intensity: s._intensity,
+          tension_phase: s._tensionPhase
+        }));
+
+        const peakSeg = m.sections.reduce((best, cur) => (cur._intensity > best._intensity ? cur : best), m.sections[0]);
+        const avgValence = Number((curvePoints.reduce((a, p) => a + p.valence, 0) / Math.max(1, curvePoints.length)).toFixed(1));
+        const avgArousal = Math.round(curvePoints.reduce((a, p) => a + p.intensity, 0) / Math.max(1, curvePoints.length));
+
+        const barSec = (60 / Math.max(40, m.estBpm)) * (m.meter === "3/4" ? 3 : 4);
+        const sectionsSkeleton = m.sections
+          .filter((s) => s.vocal_presence !== "instrumental" && state.offLang !== "instrumental" && state.offVocal !== "instrumental")
+          .slice(0, 6)
+          .map((s) => {
+            const vRate = s._avgVocalOnset || 1.8;
+            const density = vRate >= 4.8 ? "rapid_rap" : vRate >= 3.2 ? "dense" : vRate >= 1.8 ? "moderate" : "sparse";
+            const estCharsPerLine = clamp(Math.round(barSec * Math.min(vRate * 0.92, 4.2)), 5, 16);
+            const estLines = clamp(Math.round((s.end_sec - s.start_sec) / Math.max(3.2, barSec * 1.4)), 2, 6);
+            const feelZh = density === "rapid_rap"
+              ? `高密度說唱節奏（人聲頻段起音 ~${vRate}/s），適合短音節緊密押韻。`
+              : density === "dense"
+              ? `詞句較緊湊（~${vRate}/s），留意換氣口切分。`
+              : density === "moderate"
+              ? `中速抒情／敘事密度（~${vRate}/s），句尾可自然銜接延音。`
+              : `留白較多、偏慢速長音（~${vRate}/s），適合開放母音拖拍。`;
+            const hint = s.label === "Chorus" || s.label === "Final Chorus" ? "副歌主旨／Hook 重複" : s.label === "Pre-Chorus" ? "情緒堆疊導向副歌" : s.label === "Bridge" ? "視角轉折對比" : "情境敘事與細節鋪陳";
+            const lines = Array.from({ length: estLines }, (_, idx) => ({
+              line_no: idx + 1,
+              char_or_syllable_count: estCharsPerLine + (idx % 2 === 1 ? -1 : 0),
+              end_rhyme_vowel_hint: idx % 2 === 0 ? "-A（自訂）" : "-A/B（自訂）",
+              phrasing_note: estCharsPerLine >= 10 ? "約 4+4+切分" : `${Math.floor(estCharsPerLine / 2)}+${estCharsPerLine - Math.floor(estCharsPerLine / 2)}`,
+              imagery_function_zh: `${hint}（離線節奏估算）`
+            }));
+            return {
+              section_id: s.id, section_label: s.label,
+              rhyme_scheme: density === "rapid_rap" ? "AABB / 內韻" : "AABB 或 ABAB（自訂）",
+              syllable_density: density, delivery_feel: feelZh, lines
+            };
+          });
+
+        const metatagLines = m.sections.map((s) => {
+          const sk = sectionsSkeleton.find((x) => x.section_id === s.id);
+          const tag = `[${s.label} - ${s.arrangement_shift.toLowerCase()}, energy ${s.energy_level}/10]`;
+          if (s.vocal_presence === "instrumental" || state.offLang === "instrumental" || state.offVocal === "instrumental") return `${tag}\n`;
+          const avgChars = sk?.lines?.[0]?.char_or_syllable_count || 8;
+          const cnt = sk?.lines?.length || 4;
+          return `${tag}\n（此段建議填入 ${cnt} 句｜每句約 ${avgChars} 字／音節｜${s.dynamic_role}）\n`;
+        });
+        metatagLines.push("[End]");
+
+        const midIdx = Math.max(1, Math.min(m.sections.length - 1, Math.floor(m.sections.length * 0.5)));
+        const splitSeg = m.sections[midIdx];
+        const altBpmText = [m.altBpmHalf ? `半拍參考 ~${m.altBpmHalf}` : "", m.altBpmDouble ? `倍拍參考 ~${m.altBpmDouble}` : ""].filter(Boolean).join("／");
+        const styleShort = `${primaryGenreLabel}, ${m.estBpm} BPM, ${m.meter}, ${m.estKey}, ${moodEn.split(",")[0].trim()}, ${brightLabel}, ${dynLabel}`.slice(0, 195);
+        const styleLong = `${primaryGenreLabel} at around ${m.estBpm} BPM in ${m.meter} (${m.swingHint} feel), estimated key ${m.estKey}. ${moodEn} atmosphere with ${brightLabel}, ${dynLabel}, and ${widthLabel}. ${percDesc} ${bassDesc} Vocal impression: ${vocalStyle}. Dynamic arc progresses from ${m.sections[0]?.label || "Intro"} (${m.sections[0]?.energy_level || 3}/10) to peak ${peakSeg?.label || "Chorus"} around ${peakSeg?.start_mmss || "01:30"} (${peakSeg?.energy_level || 8}/10), resolving into ${m.sections[m.sections.length - 1]?.label || "Outro"}.${notes ? ` Custom note: ${notes}` : ""}`;
+
+        const pureTags = [
+          primaryGenreLabel,
+          ...moodEn.split(",").map((x) => x.trim()).slice(0, 3),
+          `${m.estBpm} BPM`, m.estKey, brightLabel, dynLabel,
+          sp.isStereo ? (sp.stereoWidth >= 0.45 ? "Wide Stereo" : "Focused Stereo") : "Mono"
+        ];
+
         return {
           api_tier_context: {
             user_api_tier: "no_key",
             tier_label_zh: "沒有 Gemini API Key",
             execution_mode: "offline_or_manual_prompt",
-            selected_model_id: "none_offline",
+            selected_model_id: "local_web_audio_dsp_v3",
             audio_scope_strategy: "local_metadata_only",
             data_training_policy: "local_only_no_api_upload",
             paid_features_unlocked: false,
-            tier_recommendation_zh: "目前為無 Key 本機模式。請複製上方「匯出分析 Prompt＋Schema」連同音檔貼至 Gemini 或 ChatGPT 網頁版，再將回傳的 JSON 貼回解析。"
+            tier_recommendation_zh: `已完成本機 DSP 深度聲學分析（耗時 ${(m.elapsedMs / 1000).toFixed(2)} 秒，零 API 費用）。可在上方「3. 無 Key 模式專用」調整語系／人聲／曲風微調秒速重算；若需要真實辨識歌詞內容與具體樂器名稱，可點「匯出 Prompt＋Schema」貼給網頁版 AI，或切換至免費／付費 API Key。`
           },
           track_overview: {
-            duration_mmss: dur ? fmtMMSS(dur) : "00:00",
-            duration_sec: dur,
-            estimated_bpm: bpm,
-            time_signature: "4/4（待確認）",
-            estimated_key: "未偵測（需 AI 聆聽）",
-            genre_primary: "Offline Local Scan",
-            genre_blend: [],
-            era_vibe: "待網頁版 AI 分析填入",
-            vocal_gender_and_style: "待網頁版 AI 分析填入",
-            overall_arrangement_summary_zh: `已完成檔案「${fileName}」的本機基本讀取（未上傳 API）。若要獲得段落時間軸、情緒曲線與雙平台提示詞，請使用匯出 Prompt 功能或填入 API Key。`
+            duration_mmss: fmtMMSS(m.durationSec),
+            duration_sec: m.durationSec,
+            estimated_bpm: m.estBpm,
+            time_signature: `${m.meter}（信心 ${m.meterConfidence}%）`,
+            estimated_key: `${m.estKey}（信心 ${m.keyConfidence}%｜關係調 ${m.keyRelative}）`,
+            genre_primary: primaryGenreLabel,
+            genre_blend: gp.blends,
+            era_vibe: gp.era,
+            vocal_gender_and_style: vocalStyle,
+            overall_arrangement_summary_zh: `本機 DSP 掃描全曲共 ${m.sections.length} 段，速度約 ${m.estBpm} BPM（信心 ${m.tempoConfidence}%${altBpmText ? `，${altBpmText}` : ""}）、主判調性 ${m.estKey}（候選：${(m.keyTop3 || []).map((k) => k.name).join(" / ")}）。動態 Crest Factor 為 ${m.crestFactorDb} dB（${m.crestFactorDb >= 11 ? "動態開闊自然" : m.crestFactorDb >= 8 ? "流行均衡壓縮" : "現代高響度壓縮"}），頻譜重心 ${sp.spectralCentroidHz} Hz（低頻 ${lowTotal.toFixed(1)}% / 人聲核心 ${vocMidR}% / 高頻與空氣感 ${hiTotal.toFixed(1)}%）。`
           },
-          sections: [],
+          sections: cleanSections,
           emotion_arc: {
-            overall_mood_en: "pending analysis",
-            overall_mood_zh: "待 AI 聽感解析",
-            valence_overall: 0,
-            arousal_overall: 5,
-            climax_mmss: "00:00",
-            emotional_turning_point_zh: "離線模式下僅提供基礎波形能量條；完整情緒曲線請經由網頁版 AI 或填入 API Key 產生。",
-            curve_points: []
+            overall_mood_en: moodEn,
+            overall_mood_zh: `${moodZh}（離線聲學推論）`,
+            valence_overall: avgValence,
+            arousal_overall: avgArousal,
+            climax_mmss: peakSeg?.start_mmss || "00:00",
+            emotional_turning_point_zh: `聲學能量最高點出現在 ${peakSeg?.start_mmss || "00:00"}–${peakSeg?.end_mmss || "00:00"}（${peakSeg?.label || "Chorus"}，強度 ${peakSeg?._intensity || 8}/10）。若需剪輯 9:16 短影音，建議優先取此區間前後 15–30 秒。`,
+            curve_points: curvePoints
           },
           instrumentation: {
-            core_instruments: [],
-            percussion_groove: "待分析",
-            bass_behavior: "待分析",
-            vocal_production_profile: "待分析",
-            mix_and_space_impression: "離線模式未讀取音色細節",
-            non_speech_sfx: []
+            core_instruments: coreInst,
+            percussion_groove: percDesc,
+            bass_behavior: bassDesc,
+            vocal_production_profile: `${vocalStyle} | Center-focus ratio: ${Math.round((sp.vocalCenterFocus || 0.7) * 100)}% (offline estimate).`,
+            mix_and_space_impression: `Avg RMS ${m.avgRmsDb} dBFS, Peak ${m.peakDb} dBFS, Crest ${m.crestFactorDb} dB, Dynamic Range ${m.dynamicRangeDb} dB, Centroid ${sp.spectralCentroidHz} Hz, Rolloff85 ${sp.spectralRolloffHz} Hz, ${widthLabel}.`,
+            non_speech_sfx: sp.spectralFlatness >= 0.16 ? ["percussive/ambient texture noise detected (acoustic estimate)"] : []
           },
           lyric_blueprint: {
-            primary_language: "待分析",
+            primary_language: langInfo.code,
             secondary_languages: [],
-            code_switching_note_zh: "無",
-            theme_summary_zh: "無 Key 離線模式不會辨識歌詞語意。",
-            hook_concept_zh: "待分析",
-            rhyme_pattern_overall: "待分析",
-            sections_skeleton: []
+            code_switching_note_zh: "離線 DSP 模式無法辨識歌詞文字與語言切換；建議於上方「目標語言」指定後套用節奏骨架，或匯出 Prompt 交由網頁版 AI 聆聽補全。",
+            theme_summary_zh: "（離線聲學分析不含語意歌詞辨識；請自訂主題或貼回網頁版 AI JSON 補完）",
+            hook_concept_zh: `全曲能量高峰在 ${peakSeg?.label || "Chorus"}（${peakSeg?.start_mmss || "00:00"}），建議將主旨句與開放母音長音安排在此段。`,
+            rhyme_pattern_overall: "依段落起音密度自動估算字數骨架，押韻規則可依目標語言自由指定。",
+            sections_skeleton: sectionsSkeleton
           },
           suno_export: {
-            title_for_suno: "Untitled Draft",
-            title_zh: "離線草稿",
-            style_short: `${bpm} BPM, 4/4, 待補曲風與情緒標籤`,
-            style_long: `Tempo around ${bpm} BPM (local estimate). Export prompt above to Gemini web to fill instrumentation, genre, era vibe, and vocal texture.`,
-            exclude_styles: "unwanted distortion, clipping",
-            metatag_template: "[Intro]\n\n[Verse 1]\n（待填入原創詞句）\n\n[Chorus]\n（待填入副歌）\n\n[Outro]\n[End]",
-            extend_part_1_cue: "待分析",
-            extend_part_2_cue: "待分析"
+            title_for_suno: "Untitled Acoustic Blueprint",
+            title_zh: `${fileName.replace(/\.[^.]+$/, "").slice(0, 20)}（離線藍圖）`,
+            style_short: styleShort,
+            style_long: styleLong,
+            exclude_styles: gp.excl,
+            metatag_template: metatagLines.join("\n"),
+            extend_part_1_cue: `00:00–${splitSeg?.start_mmss || fmtMMSS(m.durationSec * 0.5)}（前半段共 ${midIdx} 個偵測段落）`,
+            extend_part_2_cue: `自 ${splitSeg?.start_mmss || fmtMMSS(m.durationSec * 0.5)} 接續 ${splitSeg?.label || "Verse 2"} → 尾奏 [End]`
           },
           deevid_export: {
-            pure_style_tags: [`${bpm} BPM`, "Offline Draft"],
-            genre_mood_tags: "pending analysis",
-            instrument_vocal_tags: "pending analysis",
-            bpm_key_tag: `${bpm} BPM, 4/4`,
-            structure_cue_blocks: [],
-            negative_tags: "distortion, clipping",
-            combined_prompt_en: `Draft at ~${bpm} BPM. Paste web AI analysis JSON to populate full tags.`
+            pure_style_tags: pureTags,
+            genre_mood_tags: `${primaryGenreLabel}, ${moodEn}`,
+            instrument_vocal_tags: `${coreInst.map((i) => i.name_en).slice(0, 3).join(", ")}, ${vocalStyle.split(",")[0]}`,
+            bpm_key_tag: `${m.estBpm} BPM, ${m.meter}, ${m.estKey}`,
+            structure_cue_blocks: m.sections.map((s) => ({
+              section_tag: `[${s.label}]`,
+              copy_cue: `${s.arrangement_shift}, energy ${s.energy_level}/10${s.transition_sfx !== "none" ? `, transition ${s.transition_sfx}` : ""}`
+            })),
+            negative_tags: gp.excl,
+            combined_prompt_en: styleShort
           },
           compliance_and_confidence: {
             artist_names_excluded: true,
             copyright_safe_skeleton_only: true,
-            estimated_fields_note_zh: "僅有檔案時長與粗估 BPM 由瀏覽器 Web Audio API 計算。",
-            audio_analysis_limitations_zh: "本機未呼叫雲端 AI 模型，無樂器、調性、情緒與歌詞骨架解析。",
-            billing_privacy_warning_zh: "目前為無 Key 本機模式，資料未經由 API 傳送至外部伺服器。",
-            quota_budget_note_zh: "無消耗任何 Gemini API 配額。"
+            estimated_fields_note_zh: `BPM 信心 ${m.tempoConfidence}%、調性信心 ${m.keyConfidence}%、拍號信心 ${m.meterConfidence}%。曲風名稱、段落標籤（Intro/Verse/Chorus）、人聲配置與情緒效價均由本機聲學訊號啟發式推論，可能與主觀聽感存在差異（例如無鼓慢歌容易出現半拍／倍拍誤差，或關係大小調互換）。`,
+            audio_analysis_limitations_zh: "無 API Key 離線 DSP 不執行語音辨識（ASR），無法轉錄歌詞文字、語言或判斷具體樂器品牌／編制；請搭配試聽播放器驗證切點，或將「匯出 Prompt」連同音檔貼至網頁版 AI 進行語意與編曲補全。",
+            billing_privacy_warning_zh: "目前為無 Key 本機模式，所有解碼、FFT 與結構分析皆在你的瀏覽器端執行，音檔未上傳至任何外部伺服器。",
+            quota_budget_note_zh: `消耗 0 Gemini API 配額（本機 DSP 耗時 ${(m.elapsedMs / 1000).toFixed(2)} 秒，結果已快取）。`
           }
         };
+      }
+
+      /* ========================
+         12B. Suno v6（ChatGPT / Gemini 轉譯）指令包產生器
+      ======================== */
+      function resolveSunoPackLanguage(data) {
+        const picked = state.sunoPackLang;
+        const jsonLang = String(data?.lyric_blueprint?.primary_language || "");
+        const langDefs = {
+          "zh-TW": { code: "zh-TW", label: "繁體華語", stylesPrefix: "sung in Mandarin", isHokkien: false, isInstrumental: false },
+          "nan-TW": { code: "nan-TW", label: "台語（臺灣台語）", stylesPrefix: "sung in Taiwanese Hokkien", isHokkien: true, isInstrumental: false },
+          "en": { code: "en", label: "英語", stylesPrefix: "sung in English", isHokkien: false, isInstrumental: false },
+          "ko": { code: "ko", label: "韓語（K-Pop）", stylesPrefix: "sung in Korean", isHokkien: false, isInstrumental: false },
+          "ja": { code: "ja", label: "日語（J-Pop）", stylesPrefix: "sung in Japanese", isHokkien: false, isInstrumental: false },
+          "instrumental": { code: "instrumental", label: "純樂器（無人聲）", stylesPrefix: "Instrumental, no vocals", isHokkien: false, isInstrumental: true }
+        };
+
+        if (picked !== "auto" && langDefs[picked]) return langDefs[picked];
+        const low = jsonLang.toLowerCase();
+        if (low.includes("instrumental") || low.includes("純樂器")) return langDefs.instrumental;
+        if (low.includes("nan-tw") || low.includes("台語") || low.includes("hokkien")) return langDefs["nan-TW"];
+        if (low.includes("ko") || low.includes("韓")) return langDefs.ko;
+        if (low.includes("ja") || low.includes("日")) return langDefs.ja;
+        if (low.includes("zh") || low.includes("華語") || low.includes("mandarin") || low.includes("中文")) return langDefs["zh-TW"];
+        if (low.includes("en") || low.includes("英")) return langDefs.en;
+        return { code: "auto", label: jsonLang || "繁體華語（未明確偵測，預設中文）", stylesPrefix: "sung in Mandarin (or match JSON primary_language)", isHokkien: false, isInstrumental: false };
+      }
+
+      function buildSunoV6InstructionPack(data) {
+        if (!data) return "";
+        const tc = data.api_tier_context || {};
+        const modelTag = String(tc.selected_model_id || "");
+        const isOfflineDsp = modelTag === "local_web_audio_dsp_v3" || modelTag === "none_offline";
+        const lang = resolveSunoPackLanguage(data);
+
+        const themeTxt = state.sunoPackTheme.trim() || "（未指定；請依原 JSON 的情緒曲線與風格氛圍，自行發想 1 個鮮明且富故事感的原創主題）";
+        const styleNoteTxt = state.sunoPackStyleNote.trim() || (isOfflineDsp
+          ? "保留實測 BPM、拍號、調性候選與段落能量起伏；因屬離線 DSP JSON，請依頻譜與情緒幫我補齊 3–4 種具體樂器與人聲質感。"
+          : "保留原 JSON 的 BPM、調性與情緒起伏，樂器編制與唱腔質感維持相近氛圍。");
+
+        const roleBlock = state.sunoPackTarget === "chatgpt"
+          ? "你是精準重視格律與規則校驗的華語／跨界音樂製作人與 Suno v6 提示詞工程師。請嚴格執行每句字數／音節統計、押韻標記檢查（AABB／ABAB）、實算 Styles 與 Lyrics 的總字元數，並確保 Styles 中沒有任何否定排除詞。"
+          : state.sunoPackTarget === "gemini"
+          ? "你是擅長情感描寫、畫面意象與人聲氣口的資深音樂製作人與 Suno v6 提示詞工程師。請在嚴守字數骨架與段落標籤的前提下，把歌詞打磨出自然口語、具電影畫面感與副歌記憶點（Hook）的層次。"
+          : "你是資深華語／跨界音樂製作人與 Suno v6 提示詞工程師。請同時兼顧「字數格律／字元上限校驗」與「自然口語、富畫面感且好唱的詞意表現」。";
+
+        const modeRule = state.sunoPackMode === "extend"
+          ? "強制拆分為分段延伸版：**Part 1**（前半段至 JSON 建議切點 `extend_part_1_cue`，自然收束）與 **Part 2**（依 `extend_part_2_cue` 接續 Bridge / Final Chorus 至 `[End]`），並附上各自可獨立複製的 Lyrics 區塊與銜接語氣說明。"
+          : state.sunoPackMode === "abc"
+          ? "一曲多風 A/B/C 平行變奏：鎖定同一組 BPM、拍號與 `emotion_arc` 起伏，一次設計 **3 套不同編曲路線（A 原味忠實版／B 都會流行或復古跨界版／C 戲劇張力或原聲極簡版）**，各自輸出獨立的 `Styles`、`Exclude Styles` 與滑桿建議，搭配 1 份主歌詞草稿（若某版節奏密度需微調請標出修改句）。"
+          : "完整單曲（若歌詞預估超過約 3,000 字元或屬於高密度 RAP，請自動改拆為 Extend Part 1 與 Part 2，避免單次生成搶拍壓縮）。";
+
+        const extraItems = [];
+        if (state.sunoPackVisual) {
+          extraItems.push("額外提供 **1 組 1:1 專輯封面英文 Prompt** 與 **1 組 16:9 YouTube 縮圖構圖 Prompt＋標題字文案提案**（風格須呼應 `emotion_arc.overall_mood_en` 與新歌主題，不含浮水印與真實藝人）。");
+        }
+        if (state.sunoPackMv) {
+          extraItems.push("額外依 `sections` 時間軸、`energy_level`、`transition_sfx` 與 `emotion_arc.climax_mmss`，規劃 **4–8 秒一鏡的 MV 分鏡表**（含景別、運鏡、首幀靜態生圖英文 Prompt、圖生影片動態英文 Prompt）與 **1 組 9:16 短影音高潮精華（20–30 秒）切片建議**。");
+        }
+
+        const offlineNotice = isOfflineDsp
+          ? "\n2. 【離線 DSP 資料補充規則】本 JSON 來自無 API Key 本機聲學引擎（`local_web_audio_dsp_v3`），內含實測 BPM、拍號、Top 3 調性候選、動態 Crest Factor、6 頻段比例與段落時間軸，但不含原曲歌詞語意與具體樂器品牌名稱。請尊重這些實測聲學座標作為骨架，並主動補足具體樂器配置、演奏手法與原創歌詞意象。"
+          : "\n2. 【雲端／AI JSON 繼承規則】請直接沿用 `lyric_blueprint.sections_skeleton` 的每句字數／音節、停頓切分與敘事功能，以及 `sections` 的能量推進與轉場音效線索；禁止照抄或拼貼任何受版權保護的原詞句子。";
+
+        const hokkienRule = lang.isHokkien
+          ? "\n- 台語特別檢查：請兼顧台語自然口語、尾韻開口度與七聲八調（含連續變調）唱感，並在自檢摘要中**另外列出容易出現「倒字」或建議人工覆核發音的詞句**。"
+          : "";
+
+        const lyricFormatRule = lang.isInstrumental
+          ? "   (E) Structure Arrangement Cue（純樂器模式，不填歌詞）：依 JSON `sections` 輸出完整中括號段落與演奏動態指示（例如 `[Intro: felt piano arpeggios, sparse ambience]` → `[Chorus: soaring strings, wide dynamics]` → `[End]`）。"
+          : "   (E) Lyrics（含中括號段落演出提示，如 `[Verse 1: intimate close-mic vocal, sparse piano]`，背景和聲／氣音用圓括號 `()` 標註，結尾加上 `[End]`；Suno 網頁版硬上限 5,000 字元，單次實用甜區約 1,500–3,000 字元，並標出實際字元數）";
+
+        const jsonStr = state.sunoPackCompact
+          ? JSON.stringify(data)
+          : JSON.stringify(data, null, 2);
+
+        return `${roleBlock}
+
+請讀取下方附帶的歌曲分析 JSON，在「不抄襲原曲歌詞、不出現真實歌手／樂團／作曲人／唱片公司／原曲歌名」的前提下，產出可直接複製貼入 Suno v6 Custom 模式的完整創作方案。
+
+【本次創作目標】
+- 目標語言：${lang.label}（\`Styles\` 開頭請加上 \`${lang.stylesPrefix}\`）
+- 新歌主題：${themeTxt}
+- 風格微調：${styleNoteTxt}
+- 輸出模式：${modeRule}
+${extraItems.length ? extraItems.map((x) => `- 附加產出：${x}`).join("\n") : ""}
+
+【Suno v6 格式與硬規則】
+1. 輸出順序固定如下：
+   (A) 原創歌名：英文 Title + 繁體中文歌名（網頁版 Title 上限 100 字元，跨工具建議控制在 80 字元內）
+   (B) Styles：單行英文逗號分隔，**純正面標籤**。嚴禁寫 \`"no ..."\` 否定句，也嚴禁寫入滑桿數值（例如 \`"weirdness 30%"\`）。權重由前至後排序：**語言 → 曲風／年代感 → 情緒 → BPM → 調性感 → 3–4 種具體樂器 → 人聲質感 → 製作氛圍**。硬上限 1,000 字元，實用甜區建議控制在 **250–450 字元**，並標出實際字元數。
+   (C) Exclude Styles：單行英文逗號分隔，只填**純名詞排除詞**（不加 \`"no"\`），精選 **4–6 個**關鍵項（硬上限 1,000 字元）。
+   (D) 建議滑桿設定：提供 \`Variety\` / \`Weirdness\` / \`Style Influence\` 建議區間（提醒：想忠實保留自訂標籤不被自動改寫，可將 \`Variety\` 設為 \`0\`；流行結構常見 \`Weirdness\` 約 30–50%、\`Style Influence\` 約 75–85%）。
+${lyricFormatRule}
+   (F) 自檢摘要：逐段核對是否貼合 JSON 的 \`energy_level\`、情緒轉折與每句字數密度；列出需留意估計信心較低之欄位（例如 BPM 半拍／倍拍或關係大小調）。${hokkienRule}${offlineNotice}
+
+【附帶的歌曲分析 JSON】
+\`\`\`json
+${jsonStr}
+\`\`\``;
+      }
+
+      function updateSunoPackPreview() {
+        if (!els.sunoPackSourceBadge || !els.sunoPackStats) return;
+        const data = state.lastResult;
+        if (!data) {
+          els.sunoPackSourceBadge.textContent = "來源：待載入 JSON";
+          els.sunoPackSourceBadge.className = "badge info";
+          els.sunoPackStats.textContent = "預估長度：0 字元（請先分析音檔、匯入 JSON 或載入範例）";
+          if (els.sunoPackPreviewArea) els.sunoPackPreviewArea.value = "";
+          return;
+        }
+
+        const modelId = String(data.api_tier_context?.selected_model_id || "");
+        if (data === DEMO_RESULT) {
+          els.sunoPackSourceBadge.textContent = "來源：內建範例預覽";
+          els.sunoPackSourceBadge.className = "badge info";
+        } else if (modelId === "local_web_audio_dsp_v3" || modelId === "none_offline") {
+          els.sunoPackSourceBadge.textContent = "來源：無 Key 離線 DSP 藍圖";
+          els.sunoPackSourceBadge.className = "badge warn";
+        } else {
+          els.sunoPackSourceBadge.textContent = `來源：AI 分析（${modelId || "已載入 JSON"}）`;
+          els.sunoPackSourceBadge.className = "badge ok";
+        }
+
+        const packText = buildSunoV6InstructionPack(data);
+        const charLen = packText.length;
+        els.sunoPackStats.textContent = `指令包長度：${charLen.toLocaleString()} 字元（含 JSON 與 Suno v6 規則）`;
+        if (els.sunoPackPreviewArea) els.sunoPackPreviewArea.value = packText;
+      }
+
+      function ensureSunoPackText() {
+        if (!state.lastResult) {
+          showToast("請先分析音檔、匯入 JSON 或點「載入範例結果預覽」");
+          return null;
+        }
+        const txt = buildSunoV6InstructionPack(state.lastResult);
+        if (els.sunoPackPreviewArea) els.sunoPackPreviewArea.value = txt;
+        updateSunoPackPreview();
+        return txt;
       }
 
       function generateExportedPrompt() {
@@ -2442,8 +4055,11 @@ ${tierRule}`;
               </thead>
               <tbody>
                 ${secs.length ? secs.map((s) => `
-                  <tr>
-                    <td style="white-space:nowrap;font-family:var(--mono)">${escapeHtml(s.start_mmss)}–${escapeHtml(s.end_mmss)}</td>
+                  <tr class="sec-row" data-start="${Number(s.start_sec) || 0}" data-end="${Number(s.end_sec) || 0}" data-label="${escapeHtml(s.label)}">
+                    <td style="white-space:nowrap;font-family:var(--mono)">
+                      <button type="button" class="seek-btn" data-seek-sec="${Number(s.start_sec) || 0}" title="跳轉試聽 ${escapeHtml(s.start_mmss)}">▶ ${escapeHtml(s.start_mmss)}–${escapeHtml(s.end_mmss)}</button>
+                      <div><button type="button" class="slice-btn" data-slice-start="${Number(s.start_sec) || 0}" data-slice-end="${Number(s.end_sec) || 0}">設為切片</button></div>
+                    </td>
                     <td><strong>${escapeHtml(s.label)}</strong></td>
                     <td style="white-space:nowrap"><span class="e-bar-inline"><span style="width:${Math.max(5, Math.min(100, (Number(s.energy_level) || 0) * 10))}%"></span></span>${escapeHtml(s.energy_level)}/10</td>
                     <td>${escapeHtml(s.vocal_presence)}</td>
@@ -2457,6 +4073,22 @@ ${tierRule}`;
         const coreInst = Array.isArray(inst.core_instruments) ? inst.core_instruments : [];
         const skelSecs = Array.isArray(lb.sections_skeleton) ? lb.sections_skeleton : [];
         $("tab-music").innerHTML = `
+          ${state.localMeta?.specStats?.bands?.length ? `
+          <h3 style="margin:0 0 8px;font-size:0.96rem;">本機 DSP 六頻段能量光譜與調性候選</h3>
+          <div class="band-chart">
+            ${state.localMeta.specStats.bands.map((b) => `
+              <div class="band-col">
+                <div class="band-track"><div class="band-fill" style="height:${Math.max(5, Math.min(100, Math.round(b.ratio * 2.2)))}%"></div></div>
+                <strong>${b.ratio}%</strong>
+                <span>${escapeHtml(b.label)}<br/>${escapeHtml(b.range)}</span>
+              </div>`).join("")}
+          </div>
+          <div class="alert neutral" style="margin-bottom:14px;">
+            <div><strong>調性候選 Top 3（Krumhansl-Schmuckler）：</strong>
+              <span class="key-cand-strip">${(state.localMeta.keyTop3 || []).map((k, i) => `<span class="chip">${i === 0 ? "★ " : ""}${escapeHtml(k.name)} (${k.score})</span>`).join("")}</span>
+            </div>
+            <div class="kpi-sub">平均 RMS ${state.localMeta.avgRmsDb} dBFS｜峰值 ${state.localMeta.peakDb} dBFS｜Crest Factor ${state.localMeta.crestFactorDb} dB｜動態跨度 ${state.localMeta.dynamicRangeDb} dB｜質心 ${state.localMeta.specStats.spectralCentroidHz} Hz｜滾降 ${state.localMeta.specStats.spectralRolloffHz} Hz｜平坦度 ${state.localMeta.specStats.spectralFlatness}${state.localMeta.specStats.isStereo ? `｜立體聲寬度 ${Math.round(state.localMeta.specStats.stereoWidth * 100)}%` : "｜單聲道"}</div>
+          </div>` : ""}
           <h3 style="margin:0 0 8px;font-size:0.96rem;">樂器編制與混音印象</h3>
           <div class="inst-grid">
             ${coreInst.length ? coreInst.map((i) => `
@@ -2502,7 +4134,7 @@ ${tierRule}`;
             </div>`).join("") || `<div class="hint">尚無逐段骨架資料</div>`}
         `;
 
-        $("tab-suno").innerHTML = `
+        (els.tabSunoFields || $("tab-suno-fields")).innerHTML = `
           ${renderCopyBlock("原創參考歌名（Suno Title / 中文對照）", `${suno.title_for_suno || ""} / ${suno.title_zh || ""}`)}
           ${renderCopyBlock("Style 短版（精簡標籤）", suno.style_short, { showLen: true, limit: 200 })}
           ${renderCopyBlock("Style 長版（完整編曲製作描述）", suno.style_long, { showLen: true, limit: 900 })}
@@ -2548,6 +4180,7 @@ ${tierRule}`;
           ${renderCopyBlock("完整 JSON 輸出", JSON.stringify(data, null, 2))}
         `;
 
+        updateSunoPackPreview();
         els.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
@@ -2680,6 +4313,81 @@ ${tierRule}`;
           }
         });
 
+        if (els.importJsonFileInput) {
+          els.importJsonFileInput.addEventListener("change", async (e) => {
+            const jf = e.target.files?.[0];
+            if (!jf) return;
+            hideError();
+            try {
+              const raw = await jf.text();
+              if (raw.length <= 120000 && els.pasteJsonInput) {
+                els.pasteJsonInput.value = raw;
+              }
+              const parsed = parseJsonResilient(raw);
+              renderResults(parsed);
+              els.tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === "suno"));
+              document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.toggle("active", pane.id === "tab-suno"));
+              showToast(`已載入 ${jf.name}，可直接複製 Suno v6 指令包`);
+            } catch (err) {
+              showError(`<strong>匯入 JSON 檔案失敗：</strong>${escapeHtml(err.message)}`);
+            } finally {
+              e.target.value = "";
+            }
+          });
+        }
+
+        // Suno v6 指令包事件綁定
+        const bindSunoPackField = (el, key, isCheckbox = false, evt = "change") => {
+          if (!el) return;
+          el.addEventListener(evt, () => {
+            state[key] = isCheckbox ? el.checked : el.value;
+            saveState();
+            updateSunoPackPreview();
+          });
+        };
+        bindSunoPackField(els.sunoPackTargetSelect, "sunoPackTarget");
+        bindSunoPackField(els.sunoPackLangSelect, "sunoPackLang");
+        bindSunoPackField(els.sunoPackModeSelect, "sunoPackMode");
+        bindSunoPackField(els.sunoPackThemeInput, "sunoPackTheme", false, "input");
+        bindSunoPackField(els.sunoPackStyleNoteInput, "sunoPackStyleNote", false, "input");
+        bindSunoPackField(els.sunoPackVisualChk, "sunoPackVisual", true);
+        bindSunoPackField(els.sunoPackMvChk, "sunoPackMv", true);
+        bindSunoPackField(els.sunoPackCompactChk, "sunoPackCompact", true);
+
+        const handleCopySunoPack = async () => {
+          const txt = ensureSunoPackText();
+          if (!txt) return;
+          await copyText(txt, `已複製 Suno v6 指令包（${txt.length.toLocaleString()} 字元）`);
+        };
+        if (els.copySunoPackBtn) els.copySunoPackBtn.addEventListener("click", handleCopySunoPack);
+        if (els.quickCopySunoPackBtn) els.quickCopySunoPackBtn.addEventListener("click", handleCopySunoPack);
+
+        if (els.toggleSunoPackPreviewBtn && els.sunoPackPreviewWrap) {
+          els.toggleSunoPackPreviewBtn.addEventListener("click", () => {
+            const willOpen = els.sunoPackPreviewWrap.classList.contains("hidden");
+            if (willOpen) ensureSunoPackText();
+            els.sunoPackPreviewWrap.classList.toggle("hidden", !willOpen);
+            els.toggleSunoPackPreviewBtn.textContent = willOpen ? "收合指令內容" : "預覽／收合指令內容";
+          });
+        }
+
+        if (els.downloadSunoPackBtn) {
+          els.downloadSunoPackBtn.addEventListener("click", () => {
+            const txt = ensureSunoPackText();
+            if (!txt) return;
+            const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `suno-v6-prompt-pack-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("已下載 Suno v6 指令包 .txt");
+          });
+        }
+
         els.loadDemoBtn.addEventListener("click", () => {
           renderResults(DEMO_RESULT);
           showToast("已載入範例分析結果");
@@ -2712,13 +4420,92 @@ ${tierRule}`;
           });
         });
 
+        if (els.offLangSelect) els.offLangSelect.addEventListener("change", () => { state.offLang = els.offLangSelect.value; saveState(); });
+        if (els.offVocalSelect) els.offVocalSelect.addEventListener("change", () => { state.offVocal = els.offVocalSelect.value; saveState(); });
+        if (els.offGenreSelect) els.offGenreSelect.addEventListener("change", () => { state.offGenre = els.offGenreSelect.value; saveState(); });
+        if (els.recomputeOfflineBtn) {
+          els.recomputeOfflineBtn.addEventListener("click", () => {
+            if (!state.localMeta) {
+              showToast("請先上傳音檔以執行本機 DSP 分析");
+              return;
+            }
+            renderResults(buildOfflineSkeletonResult());
+            generateExportedPrompt();
+            showToast("已依偏好與 DSP 快取秒速更新結果");
+          });
+        }
+
+        if (els.downloadCsvBtn) {
+          els.downloadCsvBtn.addEventListener("click", () => {
+            const secs = state.lastResult?.sections || [];
+            if (!secs.length) { showToast("目前沒有段落時間軸可匯出"); return; }
+            const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+            const header = ["Order", "Label", "Start_MMSS", "End_MMSS", "Start_Sec", "End_Sec", "Energy_1_10", "Vocal_Presence", "Dynamic_Role", "Arrangement_Shift", "Transition_SFX"];
+            const rows = secs.map((s) => [s.order, s.label, s.start_mmss, s.end_mmss, s.start_sec, s.end_sec, s.energy_level, s.vocal_presence, s.dynamic_role, s.arrangement_shift, s.transition_sfx].map(esc).join(","));
+            const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `song-timeline-${Date.now()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("已匯出段落時間軸 CSV");
+          });
+        }
+
+        if (els.audioPreviewPlayer) {
+          els.audioPreviewPlayer.addEventListener("timeupdate", () => {
+            const cur = els.audioPreviewPlayer.currentTime || 0;
+            const dur = state.localMeta?.durationSec || els.audioPreviewPlayer.duration || 1;
+            const barEls = els.localEnergyBars.querySelectorAll(".energy-bar");
+            const progressRatio = clamp(cur / Math.max(1, dur), 0, 1);
+            const playedIdx = Math.floor(progressRatio * barEls.length);
+            barEls.forEach((b, i) => b.classList.toggle("played", i <= playedIdx));
+
+            let activeLabel = "";
+            document.querySelectorAll("tr.sec-row").forEach((tr) => {
+              const st = Number(tr.getAttribute("data-start")) || 0;
+              const ed = Number(tr.getAttribute("data-end")) || 0;
+              const hit = cur >= st && cur < Math.max(st + 0.5, ed);
+              tr.classList.toggle("row-playing", hit);
+              if (hit) activeLabel = `${fmtMMSS(st)}–${fmtMMSS(ed)} ${tr.getAttribute("data-label") || ""}`;
+            });
+            els.nowPlayingSection.textContent = activeLabel ? `目前段落：${activeLabel}` : `播放時間：${fmtMMSS(cur)}`;
+          });
+        }
+
         document.addEventListener("click", (e) => {
-          const btn = e.target.closest(".copy-trigger");
-          if (btn) {
-            const idx = Number(btn.getAttribute("data-copy-idx"));
+          const copyBtn = e.target.closest(".copy-trigger");
+          if (copyBtn) {
+            const idx = Number(copyBtn.getAttribute("data-copy-idx"));
             if (Number.isInteger(idx) && idx >= 0 && idx < copyStore.length) {
               copyText(copyStore[idx], "已複製");
             }
+            return;
+          }
+
+          const seekEl = e.target.closest("[data-seek-sec]");
+          if (seekEl && els.audioPreviewPlayer?.src) {
+            const sec = Number(seekEl.getAttribute("data-seek-sec")) || 0;
+            els.audioPreviewPlayer.currentTime = sec;
+            els.audioPreviewPlayer.play().catch(() => {});
+            showToast(`已跳轉至 ${fmtMMSS(sec)}`);
+            return;
+          }
+
+          const sliceBtn = e.target.closest("[data-slice-start]");
+          if (sliceBtn) {
+            const s0 = Math.max(0, Math.round(Number(sliceBtn.getAttribute("data-slice-start")) || 0));
+            const s1 = Math.max(s0 + 5, Math.round(Number(sliceBtn.getAttribute("data-slice-end")) || s0 + 30));
+            state.scope = "sliced_highlight_segment";
+            state.sliceStart = s0;
+            state.sliceEnd = s1;
+            saveState();
+            syncTierUI();
+            showToast(`已設為切片範圍：${fmtMMSS(s0)}–${fmtMMSS(s1)}`);
           }
         });
       }
