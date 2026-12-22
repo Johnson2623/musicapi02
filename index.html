@@ -894,6 +894,92 @@
     }
     .suno-model-tip strong { color: var(--tab-suno); }
 
+    /* ============ High-Fidelity Original Recreation Prompt Field ============ */
+    .fidelity-prompt-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--tab-suno-border);
+      border-left: 5px solid var(--tab-suno);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .fidelity-prompt-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .fidelity-prompt-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--tab-suno);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .fidelity-prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .fidelity-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--tab-suno-border);
+    }
+    .fidelity-seg-btn {
+      min-height: 28px;
+      padding: 2px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .fidelity-seg-btn:hover:not(.active) {
+      background: var(--tab-suno-bg);
+      color: var(--tab-suno);
+      border-color: transparent;
+    }
+    .fidelity-seg-btn.active {
+      background: var(--tab-suno);
+      color: var(--tab-suno-cta-text);
+      border-color: var(--tab-suno);
+    }
+    .fidelity-copy-btn {
+      background: var(--tab-suno);
+      border-color: var(--tab-suno);
+      color: var(--tab-suno-cta-text);
+    }
+    .fidelity-copy-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      background: var(--tab-suno);
+      border-color: var(--tab-suno);
+      color: var(--tab-suno-cta-text);
+    }
+    .fidelity-copy-btn.copied {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok) !important;
+      color: var(--ok-text) !important;
+    }
+    .fidelity-prompt-card pre.code-out {
+      background: var(--bg-chart);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      max-height: 360px;
+    }
+
     .json-upload-label {
       display: inline-flex;
       align-items: center;
@@ -2120,6 +2206,7 @@
         sunoPackVisual: true,
         sunoPackMv: false,
         sunoPackCompact: true,
+        fidelityPromptTarget: "both",
         lastResult: null,
         cooldownUntil: 0,
         cooldownTimerId: null,
@@ -2266,6 +2353,7 @@
           if (typeof saved.sunoPackVisual === "boolean") state.sunoPackVisual = saved.sunoPackVisual;
           if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
           if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
+          if (["both", "chatgpt", "gemini"].includes(saved.fidelityPromptTarget)) state.fidelityPromptTarget = saved.fidelityPromptTarget;
         } catch {
           // 忽略損壞的 localStorage 資料
         }
@@ -2301,7 +2389,8 @@
             sunoPackIncludeProg: state.sunoPackIncludeProg,
             sunoPackVisual: state.sunoPackVisual,
             sunoPackMv: state.sunoPackMv,
-            sunoPackCompact: state.sunoPackCompact
+            sunoPackCompact: state.sunoPackCompact,
+            fidelityPromptTarget: state.fidelityPromptTarget
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch {
@@ -4432,6 +4521,192 @@ ${jsonStr}
         if (els.sunoPackPreviewArea) els.sunoPackPreviewArea.value = packText;
       }
 
+      function buildMaxFidelityRecreationPrompt(data, variant) {
+        if (!data) return "";
+        const target = ["both", "chatgpt", "gemini"].includes(variant) ? variant : (state.fidelityPromptTarget || "both");
+        const tc = data.api_tier_context || {};
+        const ov = data.track_overview || {};
+        const ea = data.emotion_arc || {};
+        const inst = data.instrumentation || {};
+        const lb = data.lyric_blueprint || {};
+        const suno = data.suno_export || {};
+        const secs = Array.isArray(data.sections) ? data.sections : [];
+        const coreInst = Array.isArray(inst.core_instruments) ? inst.core_instruments : [];
+        const curvePts = Array.isArray(ea.curve_points) ? ea.curve_points : [];
+        const skelSecs = Array.isArray(lb.sections_skeleton) ? lb.sections_skeleton : [];
+        const modelTag = String(tc.selected_model_id || "");
+        const isOfflineDsp = modelTag === "local_web_audio_dsp_v3" || modelTag === "none_offline";
+        const keyColor = getKeyColorHint(data);
+        const progHint = suggestProgressionSentence(data);
+
+        // 語言判別（優先以原曲 JSON primary_language 為準，實現最大程度還原）
+        const rawLang = String(lb.primary_language || "");
+        const lowLang = rawLang.toLowerCase();
+        let stylesLangTag = "sung in Mandarin";
+        let isInstrumental = false;
+        let isHokkien = false;
+        let isMandarin = false;
+        if (lowLang.includes("instrumental") || lowLang.includes("純樂器")) {
+          stylesLangTag = "Instrumental, no vocals";
+          isInstrumental = true;
+        } else if (lowLang.includes("nan-tw") || lowLang.includes("台語") || lowLang.includes("hokkien")) {
+          stylesLangTag = "sung in Taiwanese Hokkien";
+          isHokkien = true;
+        } else if (lowLang.includes("ko") || lowLang.includes("韓")) {
+          stylesLangTag = "sung in Korean";
+        } else if (lowLang.includes("ja") || lowLang.includes("日")) {
+          stylesLangTag = "sung in Japanese";
+        } else if (lowLang.includes("en") || lowLang.includes("英")) {
+          stylesLangTag = "sung in English";
+        } else if (lowLang.includes("zh") || lowLang.includes("華語") || lowLang.includes("mandarin") || lowLang.includes("中文")) {
+          stylesLangTag = "sung in Mandarin";
+          isMandarin = true;
+        } else {
+          const resolved = resolveSunoPackLanguage(data);
+          stylesLangTag = resolved.stylesPrefix;
+          isInstrumental = resolved.isInstrumental;
+          isHokkien = resolved.isHokkien;
+          isMandarin = resolved.code === "zh-TW" || resolved.code === "auto";
+        }
+
+        const roleIntro = target === "chatgpt"
+          ? "【ChatGPT 高保真還原模式】你是精準掌控編曲工程、格律對齊與 Suno v6 參數的資深音樂製作人兼作詞人。請嚴格對照下方原曲拆解規格，實算 Styles 與 Lyrics 字元數、逐句核對字數／拍點切分／尾韻母音／段落轉場，產出零錯誤且還原度最高的 Suno v6 Custom 指令。"
+          : target === "gemini"
+          ? "【Gemini 高保真還原模式】你是擅長捕捉原曲聽感質地、情感曲線、電影畫面與人聲氣口的資深製作人兼作詞人。請深度消化下方原曲所有音樂元素與歌詞風格訴求，在守住節奏骨架與段落標籤分離的前提下，最大化還原原曲的靈魂氛圍、副歌記憶點與演唱張力。"
+          : "【ChatGPT / Gemini 通用高保真還原模式】你是資深音樂製作人、編曲拆解師、作詞人與 Suno v6 提示詞工程師。請同時兼顧「音樂編制與格律的精準還原」與「情感訴求、自然口語和人聲氣口的高度神似」。";
+
+        // 1. 整理核心樂器清單
+        const instLines = coreInst.length
+          ? coreInst.map((item, idx) => {
+              const active = Array.isArray(item.active_sections) && item.active_sections.length
+                ? `｜出場：${item.active_sections.join(", ")}`
+                : "";
+              return `  ${idx + 1}. ${item.name_zh || ""} (${item.name_en || ""})｜角色：${item.role || ""}｜演奏技法：${item.playing_style || ""}｜音色：${item.timbre_note || ""}${active}`;
+            }).join("\n")
+          : "  （未列出細部樂器，請依主曲風、年代感與編曲概覽補齊 3–4 種代表性樂器與具體演奏技法）";
+
+        // 2. 整理段落時間軸
+        const secLines = secs.length
+          ? secs.map((s) => {
+              const sfx = s.transition_sfx && s.transition_sfx !== "none" ? `｜轉場 SFX：${s.transition_sfx}` : "";
+              return `  - ${s.start_mmss || ""}–${s.end_mmss || ""} [${s.label || ""}]｜能量 ${s.energy_level ?? "-"}/10｜人聲：${s.vocal_presence || ""}｜角色：${s.dynamic_role || ""}｜編曲變化：${s.arrangement_shift || ""}${sfx}`;
+            }).join("\n")
+          : "  （無細部段落表，請依標準起承轉合結構展開）";
+
+        // 3. 整理情緒曲線
+        const curveLines = curvePts.length
+          ? curvePts.map((p) => `  - ${p.mmss || ""} ${p.section_label || ""}：${p.emotion_tag_zh || ""}（強度 ${p.intensity ?? "-"}/10｜效價 ${p.valence ?? 0}｜張力相位 ${p.tension_phase || ""}）`).join("\n")
+          : "  （請依上方段落能量曲線還原起伏）";
+
+        // 4. 整理本機 DSP 額外聲學數據（若來源為離線 DSP）
+        let dspBlock = "";
+        if (isOfflineDsp && state.localMeta?.specStats?.bands?.length) {
+          const lm = state.localMeta;
+          const bandsTxt = lm.specStats.bands.map((b) => `${b.label}(${b.range}) ${b.ratio}%`).join(" / ");
+          const altTxt = [lm.altBpmHalf ? `半拍~${lm.altBpmHalf}` : "", lm.altBpmDouble ? `倍拍~${lm.altBpmDouble}` : ""].filter(Boolean).join(" / ");
+          dspBlock = `\n- 本機 DSP 實測聲學座標（請據此補齊具體樂器音色與混音動態）：`
+            + `\n  • 頻段能量比：${bandsTxt}`
+            + `\n  • 動態與空間：平均 RMS ${lm.avgRmsDb} dBFS｜Crest Factor ${lm.crestFactorDb} dB｜動態跨度 ${lm.dynamicRangeDb} dB｜頻譜質心 ${lm.specStats.spectralCentroidHz} Hz${lm.specStats.isStereo ? `｜立體聲寬度 ${Math.round(lm.specStats.stereoWidth * 100)}%` : "｜單聲道"}`
+            + (altTxt ? `\n  • 速度備選參考：${altTxt}（BPM 信心 ${lm.tempoConfidence}%）` : "");
+        }
+
+        // 5. 整理逐段歌詞格律骨架
+        const skeletonLines = skelSecs.length
+          ? skelSecs.map((ss) => {
+              const lnTxt = Array.isArray(ss.lines) && ss.lines.length
+                ? ss.lines.map((ln) => `    第${ln.line_no}句：約 ${ln.char_or_syllable_count} 字/音節｜韻母 ${ln.end_rhyme_vowel_hint || "-"}｜切分 ${ln.phrasing_note || "-"}｜訴求/意象功能：${ln.imagery_function_zh || "-"}`).join("\n")
+                : "    （請依本段音節密度與氣口撰寫 2–4 句）";
+              return `  • [${ss.section_label || ""}] 韻腳：${ss.rhyme_scheme || "-"}｜密度：${ss.syllable_density || "-"}｜氣口咬字：${ss.delivery_feel || "-"}\n${lnTxt}`;
+            }).join("\n")
+          : "  （尚無逐句骨架；請依原曲段落長度、BPM 與語系自然分配字數密度，主歌留白、導歌漸緊、副歌精煉重複）";
+
+        const langFidelityNote = isHokkien
+          ? "\n  • 台語高保真要求：必須使用地道台語口語與句型（禁止國語逐字硬翻）；副歌長音與高音尾音避開入聲短促韻（-p/-t/-k/-h），優先選舒聲開放母音；白話字／臺羅拼音與倒字覆核註解只能放在 (F) 檢核區，嚴禁寫入 (E) Lyrics。"
+          : isMandarin
+          ? "\n  • 華語高保真要求：語氣自然口語、貼近原曲年代與情感溫度，避免生硬翻譯腔與文言倒裝；高音延音句尾優先使用開放母音（-a/-o/-an/-ang），必要時允許自然近韻換取流暢氣口。"
+          : isInstrumental
+          ? ""
+          : "\n  • 外語／混語高保真要求：重音節對齊強拍、避免副歌塞入拗口多音節字；若原曲有語系切換，依原比例重現於 Hook 或情緒轉折處。";
+
+        const sfxList = Array.isArray(inst.non_speech_sfx) && inst.non_speech_sfx.length
+          ? inst.non_speech_sfx.join(", ")
+          : "無明顯特殊環境音效";
+
+        const blendTxt = Array.isArray(ov.genre_blend) && ov.genre_blend.length
+          ? ov.genre_blend.join(", ")
+          : "無";
+
+        const secLangsTxt = Array.isArray(lb.secondary_languages) && lb.secondary_languages.length
+          ? `（次要語言：${lb.secondary_languages.join(", ")}）`
+          : "";
+
+        const lyricTaskBlock = isInstrumental
+          ? "   (E) Suno v6 Structure Arrangement Cue（純樂器高還原編排，不填歌詞）：\n"
+            + "       - 依原曲完整段落順序，每個中括號獨立一行、段落間空一行，格式 `[Section | 對應原曲該段的樂器進出、演奏技法與轉場 SFX]`（嚴禁寫 `energy x/10` 或重複全域曲風），結尾設計明確收法並加上 `[End]`。"
+          : "   (E) Suno v6 Lyrics（最大程度重現原曲歌詞風格、訴求、氣口與段落編曲推進）：\n"
+            + "       - 段落標籤格式：完全對應原曲段落順序，每個中括號獨立一行、段落間空一行，格式 `[Section | 該段相較上一段的 1–2 個關鍵樂器／人聲／轉場變化]`（嚴禁重複全域曲風或寫 `energy 8/10` 等評分字樣），尾奏寫明具體收法並加上 `[End]`。\n"
+            + "       - 圓括號 `()` 規範：`()` 內只能放真的要唱出來的和聲、回聲或氣音襯詞（例如 `(ooh)`），嚴禁放演奏或情緒說明以免被唱出來。\n"
+            + "       - 歌詞風格與訴求還原：完整繼承原曲的「主題訴求方向、敘事視角溫度、意象質地、Hook 記憶點結構與情緒轉折節點」，以 100% 全新原創詞句與具體場景重寫（`Verse 2` 推進情境、`Bridge` 完成視角或張力轉折）。\n"
+            + "       - 格律與氣口貼齊：逐句貼合上方骨架的字數／音節（允許 ±1 字彈性以維持最佳可唱性）、拍點切分、韻母類型與換氣留白。"
+            + langFidelityNote + "\n"
+            + "       - 字元控制：Suno 網頁版上限 5,000 字元，單次建議 1,500–3,000 字元（若原曲偏長或屬高密度說唱，請依原曲建議切點自動拆為 `Extend Part 1` 與 `Extend Part 2`），並標出實際字元數。";
+
+        return `${roleIntro}
+
+【任務最高原則（高保真還原 × 版權安全）】
+請根據以下原曲完整音樂與歌詞骨架拆解資料，**最大程度重現原曲的所有樂曲元素（曲風、年代感、BPM、拍號、調性色彩、樂器編制、演奏技法、鼓與低音律動、人聲聲線與唱腔、混音空間、非人聲氛圍 SFX、段落能量與轉場動態、情緒起伏曲線）以及原曲的歌詞風格訴求（語言質感、情感核心、敘事語氣、意象密度、押韻切分與副歌 Hook 機制）**，產出可直接複製貼入 **Suno v6 Custom 模式** 的最終作品。
+※ 嚴格版權界線：所有輸出皆禁止出現真實歌手、作詞作曲人、樂團名稱、唱片公司或原曲歌名，且禁止抄寫或改寫拼貼原曲任何一句完整歌詞；必須用純音樂聲學詞彙與 100% 原創詞句達成高度神似的聽覺與情感體驗。
+
+==============================
+【一、必須最大程度重現的原曲樂曲元素規格】
+- 總長／速度／拍號／調性：${ov.duration_mmss || "-"}｜${ov.estimated_bpm || "-"} BPM｜${ov.time_signature || "4/4"}｜${ov.estimated_key || "-"}（寫入 Styles 時請轉為調性色彩詞，例如 \`${keyColor}\`）
+- 主曲風與融合元素：${ov.genre_primary || "-"}｜混合：${blendTxt}
+- 年代感與製作氛圍：${ov.era_vibe || "-"}
+- 整體編曲概覽：${ov.overall_arrangement_summary_zh || "-"}
+- 人聲聲線與演唱風格：${ov.vocal_gender_and_style || "-"}
+- 人聲混音與和聲配置：${inst.vocal_production_profile || "-"}
+- 鼓組與節奏律動：${inst.percussion_groove || "-"}
+- 低音線條與表現：${inst.bass_behavior || "-"}
+- 空間感與混音印象：${inst.mix_and_space_impression || "-"}
+- 非人聲氛圍／環境音效 SFX：${sfxList}${dspBlock}
+- 核心樂器編制與演奏技法（請保留同樣的編制層次與技法特徵）：
+${instLines}
+- 段落時間軸、能量推進與轉場動態（請忠實對應各段進出層次）：
+${secLines}
+- 情緒起伏曲線與高潮轉折：
+  • 整體情緒：${ea.overall_mood_zh || "-"}（${ea.overall_mood_en || "-"}）｜平均效價 ${ea.valence_overall ?? 0}｜張力 ${ea.arousal_overall ?? "-"}/10｜高潮點 ${ea.climax_mmss || "-"}
+  • 關鍵情緒轉折：${ea.emotional_turning_point_zh || "-"}
+${curveLines}
+- 既有基準參考（請在此基礎上精修補強，使 Suno v6 執行度更高）：
+  • 基準 Style 長版：${suno.style_long || suno.style_short || "-"}
+  • 基準 Exclude Styles：${suno.exclude_styles || "-"}
+  • 建議 Extend 切點：Part 1 = ${suno.extend_part_1_cue || "-"}｜Part 2 = ${suno.extend_part_2_cue || "-"}
+
+==============================
+【二、必須最大程度重現的原曲歌詞風格、訴求與格律骨架】
+- 語系與混語特徵：${rawLang || "依原曲語系"}${secLangsTxt}｜${lb.code_switching_note_zh || "-"}（\`Styles\` 開頭請加上 \`${stylesLangTag}\`）
+- 原曲核心主題與情感訴求（請保留相同的情感內核、訴求氣質與代入視角，以全新原創事件重寫）：${lb.theme_summary_zh || "-"}
+- 原曲副歌 Hook 記憶點設計（請重現相同的重複結構與拖拍張力）：${lb.hook_concept_zh || "-"}
+- 整體押韻策略：${lb.rhyme_pattern_overall || "-"}
+- 逐段逐句格律、氣口與意象功能骨架：
+${skeletonLines}
+
+==============================
+【三、給 Suno v6 Custom 模式的輸出格式與還原硬規則】
+請嚴格按下列 (A) 至 (F) 順序輸出，確保每一欄都可直接單鍵複製進 Suno v6：
+   (A) 原創歌名：英文 Title + 繁體中文歌名（80 字元內），並標註副歌核心 Hook 句落點。
+   (B) Suno v6 \`Styles\`：單行英文，**純正面音樂描述**，精準囊括：**語言（\`${stylesLangTag}\`）→ 主曲風與融合曲風／年代感 → 整體情緒 → BPM 與拍號律動感 → 調性色彩詞（\`${keyColor}\`）→ 上方全部核心樂器與具體演奏技法 → 鼓組與低音律動 → 人聲聲線、唱腔與和聲混音 → 空間與氛圍 SFX**，並於尾端附上 **1 句簡短英文動態走向句**（貫穿 Intro → Build → Climax → Outro；可參考並微調：\`${progHint}\`）。嚴禁寫 \`"no ..."\` 否定句、滑桿數值或真實藝人名；實用甜區 **300–550 字元**（硬上限 1,000 字元），並標明實際字元數。
+   (C) Suno v6 \`Exclude Styles\`：單行英文逗號分隔，只填**純名詞排除詞**（不加 \`"no"\`），精選 **5–8 個**最容易破壞原曲曲風、年代感、配器或收尾氣質的相反元素（若原曲屬自然收束非淡出，請加入 \`fade out\`）。
+   (D) Suno v6 高保真參數建議：
+       - 推薦模型：優先使用 **\`v6\`**（精準忠實還原編曲與標籤）
+       - 進階選項：**\`Vocal Gender\`**（對齊原曲人聲性別與音域）與明確的**結尾收法（Ending）**
+       - 建議滑桿：**\`Variety = 0\`**（避免系統自動改寫你的 Styles 標籤）、**\`Style Influence = 80–90%\`**（高權重鎖定原曲編制與音色）、**\`Weirdness = 20–35%\`**（穩定貼近原曲結構，不隨意偏離；實際仍隨曲風波動）
+${lyricTaskBlock}
+   (F) 還原度逐項核對表（原曲規格 vs 本次成品）：
+       - 以精簡清單逐項確認：① 曲風／年代 ② BPM／拍號律動 ③ 調性色彩 ④ 核心樂器與演奏技法 ⑤ 鼓與低音 ⑥ 人聲聲線與和聲 ⑦ 段落能量與轉場 SFX ⑧ 情緒高潮轉折 ⑨ 歌詞情感訴求與副歌 Hook ⑩ 逐句字數切分與押韻，是否皆已忠實重現；同時確認「零真實藝人名、零原詞抄襲、Styles 零否定詞」。
+       - 補一句試聽微調建議：建議先鎖定同一份歌詞與 \`Variety = 0\`，聽完 Suno 單次產出的 2 個 take 後，若局部樂器或唱腔有落差，一次只微調 1 個標籤再重抽。`;
+      }
+
       function ensureSunoPackText() {
         if (!state.lastResult) {
           showToast("請先分析音檔、匯入 JSON 或點「載入範例結果預覽」");
@@ -4817,7 +5092,28 @@ ${jsonStr}
             </div>`).join("") || `<div class="hint">尚無逐段骨架資料</div>`}
         `;
 
+        const fidelityPromptText = buildMaxFidelityRecreationPrompt(data, state.fidelityPromptTarget);
+        const fTgt = state.fidelityPromptTarget || "both";
         (els.tabSunoFields || $("tab-suno-fields")).innerHTML = `
+          <div class="fidelity-prompt-card">
+            <div class="fidelity-prompt-head">
+              <div class="fidelity-prompt-title">
+                <span>原曲樂曲元素＋歌詞風格訴求「最高還原」Prompt（ChatGPT / Gemini → Suno v6）</span>
+                <span id="fidelityPromptLen" class="char-count">${fidelityPromptText.length.toLocaleString()} 字元</span>
+              </div>
+              <div class="fidelity-prompt-actions">
+                <div class="fidelity-seg" role="group" aria-label="切換高還原 Prompt 目標 AI">
+                  <button type="button" class="fidelity-seg-btn${fTgt === "both" ? " active" : ""}" data-fidelity-target="both">雙平台通用</button>
+                  <button type="button" class="fidelity-seg-btn${fTgt === "chatgpt" ? " active" : ""}" data-fidelity-target="chatgpt">ChatGPT 版</button>
+                  <button type="button" class="fidelity-seg-btn${fTgt === "gemini" ? " active" : ""}" data-fidelity-target="gemini">Gemini 版</button>
+                </div>
+                <button type="button" class="sm fidelity-copy-btn" data-action="copy-fidelity-prompt">複製還原 Prompt</button>
+                <button type="button" class="sm" data-action="download-fidelity-prompt">下載 .txt</button>
+              </div>
+            </div>
+            <div class="hint" style="margin-bottom:8px;">已完整展開原曲 BPM／調性色彩／所有核心樂器與演奏技法／鼓與貝斯／人聲混音／段落能量與轉場 SFX／情緒曲線／歌詞情感訴求與逐句格律骨架；直接複製貼給 ChatGPT 或 Gemini 即可要求 Suno v6 最大程度還原原曲元素與詞風（零藝人名、不抄原詞）。</div>
+            <pre id="fidelityPromptOut" class="code-out">${escapeHtml(fidelityPromptText)}</pre>
+          </div>
           ${renderCopyBlock("原創參考歌名（Suno Title / 中文對照）", `${suno.title_for_suno || ""} / ${suno.title_zh || ""}`)}
           ${renderCopyBlock("Style 短版（精簡標籤）", suno.style_short, { showLen: true, limit: 200 })}
           ${renderCopyBlock("Style 長版（完整編曲製作描述）", suno.style_long, { showLen: true, limit: 900 })}
@@ -5225,6 +5521,68 @@ ${jsonStr}
         }
 
         document.addEventListener("click", (e) => {
+          const fidSegBtn = e.target.closest("[data-fidelity-target]");
+          if (fidSegBtn) {
+            const tgt = fidSegBtn.getAttribute("data-fidelity-target");
+            if (["both", "chatgpt", "gemini"].includes(tgt)) {
+              state.fidelityPromptTarget = tgt;
+              saveState();
+              document.querySelectorAll("[data-fidelity-target]").forEach((b) => {
+                b.classList.toggle("active", b.getAttribute("data-fidelity-target") === tgt);
+              });
+              if (state.lastResult) {
+                const txt = buildMaxFidelityRecreationPrompt(state.lastResult, tgt);
+                const outEl = $("fidelityPromptOut");
+                const lenEl = $("fidelityPromptLen");
+                if (outEl) outEl.textContent = txt;
+                if (lenEl) lenEl.textContent = `${txt.length.toLocaleString()} 字元`;
+              }
+              const lbl = tgt === "chatgpt" ? "ChatGPT 精準校驗版" : tgt === "gemini" ? "Gemini 情感氣口版" : "雙平台通用版";
+              showToast(`已切換高還原 Prompt：${lbl}`);
+            }
+            return;
+          }
+
+          const fidCopyBtn = e.target.closest('[data-action="copy-fidelity-prompt"]');
+          if (fidCopyBtn) {
+            if (!state.lastResult) {
+              showToast("請先分析音檔、匯入 JSON 或載入範例預覽");
+              return;
+            }
+            const txt = buildMaxFidelityRecreationPrompt(state.lastResult, state.fidelityPromptTarget);
+            copyText(txt, `已複製高還原 Prompt（${txt.length.toLocaleString()} 字元）`);
+            const origLabel = fidCopyBtn.getAttribute("data-orig-label") || fidCopyBtn.textContent;
+            fidCopyBtn.setAttribute("data-orig-label", origLabel);
+            fidCopyBtn.textContent = "✓ 已複製";
+            fidCopyBtn.classList.add("copied");
+            clearTimeout(fidCopyBtn._flashTimer);
+            fidCopyBtn._flashTimer = setTimeout(() => {
+              fidCopyBtn.textContent = origLabel;
+              fidCopyBtn.classList.remove("copied");
+            }, 1300);
+            return;
+          }
+
+          const fidDlBtn = e.target.closest('[data-action="download-fidelity-prompt"]');
+          if (fidDlBtn) {
+            if (!state.lastResult) {
+              showToast("請先分析音檔、匯入 JSON 或載入範例預覽");
+              return;
+            }
+            const txt = buildMaxFidelityRecreationPrompt(state.lastResult, state.fidelityPromptTarget);
+            const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `suno-max-fidelity-${state.fidelityPromptTarget}-${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("已下載高還原 Prompt .txt");
+            return;
+          }
+
           const copyBtn = e.target.closest(".copy-trigger");
           if (copyBtn) {
             const idx = Number(copyBtn.getAttribute("data-copy-idx"));
