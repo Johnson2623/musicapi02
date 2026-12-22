@@ -1389,7 +1389,7 @@
             <h3>一鍵打包：交給 ChatGPT / Gemini 生成 Suno v6 指令包</h3>
             <span id="sunoPackSourceBadge" class="badge info">來源：待載入 JSON</span>
           </div>
-          <p class="hint" style="margin:0 0 10px;">已升級詞曲創作規則：支援<strong>改編幅度／敘事視角／情緒轉折／反套詞禁用表</strong>，並自動附上 <strong>Styles 動態走向句</strong>、<strong>Suno v6 模型建議</strong>、可唱性氣口、禁用詞檢查與 <code>[Section | 局部變化]</code> 分離格式。</p>
+          <p class="hint" style="margin:0 0 10px;">支援<strong>改編幅度／敘事視角／情緒轉折／反套詞禁用表</strong>，並自動附上 <strong>Styles 動態走向句</strong>、<strong>Suno v6 模型建議</strong>、可唱性氣口、禁用詞檢查與 <code>[Section | 局部變化]</code> 分離格式。</p>
 
           <div class="suno-pack-grid">
             <div class="field">
@@ -5098,7 +5098,7 @@ ${lyricTaskBlock}
           <div class="fidelity-prompt-card">
             <div class="fidelity-prompt-head">
               <div class="fidelity-prompt-title">
-                <span>原曲樂曲元素＋歌詞風格訴求「最高還原」Prompt（ChatGPT / Gemini → Suno v6）</span>
+                <span>原曲樂曲元素＋歌詞風格訴求「最高程度還原」Prompt（ChatGPT / Gemini → Suno ,本單元目的在測試 Gemini/本機電腦 + Gemini/ChatGPT + SUNO 對上傳樂曲的還原能力）</span>
                 <span id="fidelityPromptLen" class="char-count">${fidelityPromptText.length.toLocaleString()} 字元</span>
               </div>
               <div class="fidelity-prompt-actions">
@@ -5107,7 +5107,7 @@ ${lyricTaskBlock}
                   <button type="button" class="fidelity-seg-btn${fTgt === "chatgpt" ? " active" : ""}" data-fidelity-target="chatgpt">ChatGPT 版</button>
                   <button type="button" class="fidelity-seg-btn${fTgt === "gemini" ? " active" : ""}" data-fidelity-target="gemini">Gemini 版</button>
                 </div>
-                <button type="button" class="sm fidelity-copy-btn" data-action="copy-fidelity-prompt">複製還原 Prompt</button>
+                <button type="button" class="sm fidelity-copy-btn" data-action="copy-fidelity-prompt">複製最高程度還原 Prompt</button>
                 <button type="button" class="sm" data-action="download-fidelity-prompt">下載 .txt</button>
               </div>
             </div>
