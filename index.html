@@ -828,27 +828,39 @@
       font-size: 0.84rem;
       font-weight: 700;
       border-radius: var(--radius-sm);
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       background: transparent;
-      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
-    .tab-btn:hover:not(.active) { background: var(--bg-soft); color: var(--text-primary); border-color: var(--border); }
     .tab-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* 各分頁在未選取、滑鼠移入、選取狀態下皆維持各自語意文字色 */
+    .tab-btn[data-tab="overview"] { color: var(--tab-overview); }
+    .tab-btn[data-tab="music"] { color: var(--tab-music); }
+    .tab-btn[data-tab="suno"] { color: var(--tab-suno); }
+    .tab-btn[data-tab="deevid"] { color: var(--tab-deevid); }
+    .tab-btn[data-tab="raw"] { color: var(--tab-raw); }
+
     .tab-btn[data-tab="overview"] .tab-dot { background: var(--tab-overview); }
     .tab-btn[data-tab="music"] .tab-dot { background: var(--tab-music); }
     .tab-btn[data-tab="suno"] .tab-dot { background: var(--tab-suno); }
     .tab-btn[data-tab="deevid"] .tab-dot { background: var(--tab-deevid); }
     .tab-btn[data-tab="raw"] .tab-dot { background: var(--tab-raw); }
 
-    .tab-btn.active[data-tab="overview"] { background: var(--tab-overview-bg); color: var(--tab-overview); border-color: var(--tab-overview); }
-    .tab-btn.active[data-tab="music"] { background: var(--tab-music-bg); color: var(--tab-music); border-color: var(--tab-music); }
-    .tab-btn.active[data-tab="suno"] { background: var(--tab-suno-bg); color: var(--tab-suno); border-color: var(--tab-suno); }
-    .tab-btn.active[data-tab="deevid"] { background: var(--tab-deevid-bg); color: var(--tab-deevid); border-color: var(--tab-deevid); }
-    .tab-btn.active[data-tab="raw"] { background: var(--tab-raw-bg); color: var(--tab-raw); border-color: var(--tab-raw); }
+    .tab-btn[data-tab="overview"]:hover:not(.active) { background: var(--tab-overview-bg); color: var(--tab-overview); border-color: var(--tab-overview); }
+    .tab-btn[data-tab="music"]:hover:not(.active) { background: var(--tab-music-bg); color: var(--tab-music); border-color: var(--tab-music); }
+    .tab-btn[data-tab="suno"]:hover:not(.active) { background: var(--tab-suno-bg); color: var(--tab-suno); border-color: var(--tab-suno); }
+    .tab-btn[data-tab="deevid"]:hover:not(.active) { background: var(--tab-deevid-bg); color: var(--tab-deevid); border-color: var(--tab-deevid); }
+    .tab-btn[data-tab="raw"]:hover:not(.active) { background: var(--tab-raw-bg); color: var(--tab-raw); border-color: var(--tab-raw); }
+
+    .tab-btn.active[data-tab="overview"] { background: var(--tab-overview-bg); color: var(--tab-overview); border-color: var(--tab-overview); box-shadow: inset 0 -2px 0 var(--tab-overview); }
+    .tab-btn.active[data-tab="music"] { background: var(--tab-music-bg); color: var(--tab-music); border-color: var(--tab-music); box-shadow: inset 0 -2px 0 var(--tab-music); }
+    .tab-btn.active[data-tab="suno"] { background: var(--tab-suno-bg); color: var(--tab-suno); border-color: var(--tab-suno); box-shadow: inset 0 -2px 0 var(--tab-suno); }
+    .tab-btn.active[data-tab="deevid"] { background: var(--tab-deevid-bg); color: var(--tab-deevid); border-color: var(--tab-deevid); box-shadow: inset 0 -2px 0 var(--tab-deevid); }
+    .tab-btn.active[data-tab="raw"] { background: var(--tab-raw-bg); color: var(--tab-raw); border-color: var(--tab-raw); box-shadow: inset 0 -2px 0 var(--tab-raw); }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
