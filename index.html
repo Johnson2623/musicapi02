@@ -6405,9 +6405,7 @@ ${srcBlock}`;
 
         if (els.nbAddBtn) {
           els.nbAddBtn.addEventListener("click", () => {
-            const content = (els.nbContentInput?.value || "").replace(/
-/g, "
-").trim();
+            const content = (els.nbContentInput?.value || "").replace(/\r\n/g, "\n").trim();
             if (!content) {
               showToast("請先輸入或貼上素材內容");
               if (els.nbContentInput) els.nbContentInput.focus();
