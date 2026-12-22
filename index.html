@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI 歌曲分析與 Suno / DeeVid 提示詞工作站</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-card: #131a29;
+      --bg-soft: #1a2336;
+      --bg-input: #0e1422;
+      --border: #28344e;
+      --border-focus: #5b8cff;
+      --text: #e9eef8;
+      --text-muted: #9aa7c0;
+      --accent: #5b8cff;
+      --accent-hover: #739dff;
+      --ok: #2dd4bf;
+      --ok-bg: rgba(45, 212, 191, 0.12);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.12);
+      --err: #fb7185;
+      --err-bg: rgba(251, 113, 133, 0.12);
+      --info-bg: rgba(91, 140, 255, 0.12);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #16223d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px 14px max(48px, env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 6px 2px 2px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .badge.ok { border-color: rgba(45, 212, 191, 0.45); background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { border-color: rgba(251, 191, 36, 0.45); background: var(--warn-bg); color: var(--warn); }
+    .badge.info { border-color: rgba(91, 140, 255, 0.45); background: var(--info-bg); color: #a7c4ff; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tier-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .tier-option:hover { border-color: #466094; }
+    .tier-option:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .tier-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+    }
+    .tier-option.active {
+      border-color: var(--accent);
+      background: rgba(91, 140, 255, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(91, 140, 255, 0.45);
+    }
+    .tier-option .t-title { font-size: 0.94rem; font-weight: 700; }
+    .tier-option .t-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .alert.neutral { background: var(--bg-soft); color: var(--text-muted); }
+    .alert.warn { background: var(--warn-bg); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .alert.ok { background: var(--ok-bg); border-color: rgba(45, 212, 191, 0.45); color: #99f6e4; }
+    .alert.err { background: var(--err-bg); border-color: rgba(251, 113, 133, 0.45); color: #fecdd3; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.84rem; font-weight: 600; color: #cfd8eb; }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--border-focus); }
+    textarea { font-family: var(--mono); font-size: 0.86rem; line-height: 1.5; resize: vertical; min-height: 110px; }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .input-row > input { flex: 1; min-width: 0; }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    .hint { font-size: 0.79rem; color: var(--text-muted); }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 15px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    button:hover:not(:disabled) { border-color: #5370a8; background: #222e47; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07101f;
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button.sm { min-height: 34px; padding: 5px 11px; font-size: 0.8rem; }
+    button.danger { color: var(--err); border-color: rgba(251, 113, 133, 0.35); }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed #36496e;
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      background: rgba(14, 20, 34, 0.75);
+      transition: border-color 0.15s, background 0.15s;
+      cursor: pointer;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: rgba(91, 140, 255, 0.1); }
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .dropzone .dz-main { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
+    .dropzone .dz-sub { font-size: 0.81rem; color: var(--text-muted); }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      font-size: 0.82rem;
+    }
+    .meta-item { color: var(--text-muted); }
+    .meta-item strong { color: var(--text); font-weight: 600; }
+
+    .energy-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 44px;
+      margin-top: 10px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+    .energy-bar {
+      flex: 1;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      border-radius: 3px 3px 0 0;
+      min-height: 3px;
+      opacity: 0.85;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #232f48;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.25s ease;
+    }
+
+    details.panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      padding: 10px 14px;
+    }
+    details.panel summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      list-style: none;
+    }
+    details.panel summary::-webkit-details-marker { display: none; }
+    details.panel summary::before {
+      content: "▸ ";
+      display: inline-block;
+      transition: transform 0.15s;
+    }
+    details.panel[open] summary::before { content: "▾ "; }
+    details.panel[open] summary { margin-bottom: 12px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      color: var(--text-muted);
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      background: rgba(91, 140, 255, 0.1);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .kpi .k-label { font-size: 0.75rem; color: var(--text-muted); }
+    .kpi .k-val { font-size: 1rem; font-weight: 700; margin-top: 2px; word-break: break-word; }
+
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--text-muted); font-weight: 600; background: var(--bg-soft); white-space: nowrap; }
+
+    .e-bar-inline {
+      display: inline-block;
+      width: 56px;
+      height: 7px;
+      border-radius: 999px;
+      background: #232f48;
+      overflow: hidden;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .e-bar-inline > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+    }
+
+    .copy-block {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .copy-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .copy-head strong { font-size: 0.86rem; color: #dbe5fa; }
+    .copy-head .char-count { font-size: 0.76rem; color: var(--text-muted); }
+    pre.code-out {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #dde6f7;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #35476b;
+      background: var(--bg-soft);
+      color: #d6e2fa;
+    }
+
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .inst-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .chart-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px 6px 0;
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 760px) {
+      .tier-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .card { padding: 14px; }
+      .action-row button { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AI 歌曲分析與雙平台提示詞工作站</h1>
+        <p class="subtitle">單檔零相依版 · 上傳含歌詞音檔，產出段落時間軸、情緒曲線、樂器編制、歌詞骨架與 Suno / DeeVid 提示詞</p>
+      </div>
+      <div class="badges">
+        <span id="badgeTier" class="badge info">層級：讀取中</span>
+        <span id="badgeRoute" class="badge">通道：待選檔</span>
+        <span id="badgeCooldown" class="badge warn hidden">冷卻：0s</span>
+      </div>
+    </header>
+
+    <!-- 1. API Key 層級與設定 -->
+    <section class="card">
+      <div class="card-title">
+        <span>1. Gemini API Key 層級與分析依據</span>
+        <button id="loadDemoBtn" type="button" class="sm">載入範例結果預覽</button>
+      </div>
+
+      <div class="tier-grid" id="tierSelector" role="radiogroup" aria-label="Gemini API Key 層級">
+        <label class="tier-option" data-tier="no_key">
+          <input type="radio" name="apiTier" value="no_key" />
+          <span class="t-title">1. 沒有 Gemini API Key</span>
+          <span class="t-desc">本機偵測 BPM/能量＋匯出 Prompt 貼到網頁版</span>
+        </label>
+        <label class="tier-option" data-tier="free_key">
+          <input type="radio" name="apiTier" value="free_key" />
+          <span class="t-title">2. 有 Gemini API 免費 Key</span>
+          <span class="t-desc">單次節流分析（12 秒冷卻）＋建議副歌切片</span>
+        </label>
+        <label class="tier-option" data-tier="paid_key">
+          <input type="radio" name="apiTier" value="paid_key" />
+          <span class="t-title">3. 有 Gemini API 付費 Key</span>
+          <span class="t-desc">全曲深度解析＋解鎖旗艦模型與高輸出上限</span>
+        </label>
+      </div>
+
+      <div id="privacyBanner" class="alert neutral" role="status"></div>
+
+      <div id="keySection" class="form-grid hidden">
+        <div class="field">
+          <label for="apiKeyInput">Gemini API Key（僅於本機瀏覽器直連 Google API）</label>
+          <div class="input-row">
+            <input id="apiKeyInput" type="password" placeholder="貼上 AIza... 金鑰" autocomplete="off" spellcheck="false" />
+            <button id="toggleKeyBtn" type="button" class="sm">顯示</button>
+            <button id="clearKeyBtn" type="button" class="sm danger">清除</button>
+          </div>
+          <div class="check-row">
+            <label><input id="rememberKeyChk" type="checkbox" checked />記住 Key 於此裝置 localStorage</label>
+            <label><input id="autoDeleteChk" type="checkbox" checked />Files API 分析完自動刪除暫存檔</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="modelSelect">動態模型選單（依所選層級自動過濾）</label>
+          <select id="modelSelect"></select>
+          <div id="modelHint" class="hint"></div>
+          <div id="paidUnlockNote" class="hint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 上傳音檔與分析範圍 -->
+    <section class="card">
+      <div class="card-title">
+        <span>2. 上傳含歌詞歌曲與分析範圍</span>
+        <span class="hint">原始檔約 14.5 MB 以下（Base64 後 &lt; 20 MB）走 inlineData，以上走 Files API</span>
+      </div>
+
+      <div id="dropZone" class="dropzone">
+        <input id="audioFileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm" />
+        <div class="dz-main">拖放音檔到這裡，或點擊選擇檔案</div>
+        <div class="dz-sub">支援 MP3 / WAV / M4A / OGG / FLAC / AAC（Files API 單檔上限約 2 GB、保留 48 小時）</div>
+      </div>
+
+      <div id="fileMetaBox" class="meta-strip hidden"></div>
+      <div id="localEnergyBars" class="energy-bars hidden" aria-label="本機音訊能量簡圖"></div>
+
+      <div class="form-grid" style="margin-top: 14px;">
+        <div class="field">
+          <label for="scopeSelect">音訊處理範圍（audio_scope_strategy）</label>
+          <select id="scopeSelect">
+            <option value="full_track">全曲分析（full_track）</option>
+            <option value="sliced_highlight_segment">重點段落／副歌切片（省 Token）</option>
+          </select>
+        </div>
+
+        <div class="field" id="sliceRangeField">
+          <label>指定段落秒數（起始 / 結束）</label>
+          <div class="input-row">
+            <input id="sliceStartInput" type="number" min="0" step="1" value="45" placeholder="起始秒" />
+            <input id="sliceEndInput" type="number" min="5" step="1" value="105" placeholder="結束秒" />
+          </div>
+          <div class="check-row">
+            <label><input id="localTrimChk" type="checkbox" checked />優先以本機 16 kHz 單聲道 WAV 實際裁切後上傳</label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="userNotesInput">補充分析備註（選填，例如改詞目標語言、關注樂器）</label>
+          <input id="userNotesInput" type="text" placeholder="例：這是台語抒情 Demo，希望強調副歌長音與木吉他指彈細節，方便之後改寫新詞" />
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="analyzeBtn" type="button" class="primary">開始分析</button>
+        <button id="abortBtn" type="button" class="danger hidden">取消請求</button>
+      </div>
+
+      <div id="statusBox" class="status-box hidden">
+        <div id="statusText">準備中...</div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div id="errorBox" class="alert err hidden" style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- 3. 無 Key 匯出 / 手動貼回解析器 -->
+    <section class="card">
+      <details id="offlineDetails" class="panel">
+        <summary>3. 無 Key 模式專用：匯出分析 Prompt ＋ 貼回 JSON 容錯解析器</summary>
+        <div class="form-grid">
+          <div class="field full">
+            <div class="action-row" style="margin-top: 0;">
+              <button id="exportPromptBtn" type="button">產生並複製網頁版分析 Prompt＋Schema</button>
+              <button id="copyExportedBtn" type="button" class="sm">複製下方文字</button>
+            </div>
+            <textarea id="exportedPromptArea" readonly placeholder="點擊上方按鈕後，這裡會產生可直接連同音檔貼到 Gemini / ChatGPT 網頁版的完整指令與 Schema..."></textarea>
+          </div>
+          <div class="field full">
+            <label for="pasteJsonInput">將網頁版 AI 回傳的 JSON 貼到下方（自動剝離 Markdown 標記）</label>
+            <textarea id="pasteJsonInput" placeholder='貼上 { "api_tier_context": ... } 或整段 ```json ... ``` 回覆'></textarea>
+            <div class="action-row" style="margin-top: 8px;">
+              <button id="applyPastedJsonBtn" type="button" class="primary sm">解析並套用進下方儀表板</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. 結果儀表板 -->
+    <section id="resultsSection" class="card hidden">
+      <div class="card-title">
+        <span>4. 歌曲分析結果與雙平台提示詞</span>
+        <div class="badges">
+          <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
+          <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="overview">總覽與情緒曲線</button>
+        <button type="button" class="tab-btn" data-tab="music">樂器與歌詞骨架</button>
+        <button type="button" class="tab-btn" data-tab="suno">Suno AI 專區</button>
+        <button type="button" class="tab-btn" data-tab="deevid">DeeVid AI 專區</button>
+        <button type="button" class="tab-btn" data-tab="raw">層級合規與原始 JSON</button>
+      </div>
+
+      <div id="tab-overview" class="tab-pane active"></div>
+      <div id="tab-music" class="tab-pane"></div>
+      <div id="tab-suno" class="tab-pane"></div>
+      <div id="tab-deevid" class="tab-pane"></div>
+      <div id="tab-raw" class="tab-pane"></div>
+    </section>
+
+    <footer>
+      API 金鑰僅儲存於本機瀏覽器並直連 Google <code>generativelanguage.googleapis.com</code>；請勿將個人付費 Key 寫死在公開儲存庫。<br />
+      免費層每日請求額度（RPD）一般於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。實際配額與單價請以 Google AI Studio 帳戶頁面為準；另留意 <code>gemini-3.8-flash</code> 目前優惠至 2026/12/31，2027/01/01 起預期調為 $1.50 / $7.50（每百萬 tokens）。
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ========================
+         1. 核心常數與三層分流設定
+      ======================== */
+      const STORAGE_KEY = "ai_song_analyzer_state_v1";
+      // 原始檔 ~14.5 MB 經 Base64 (+33%) 約達 ~19.3 MB，保留安全餘裕給 JSON Schema / Prompt
+      const INLINE_SAFE_LIMIT_BYTES = Math.floor(14.5 * 1024 * 1024);
+      const GEMINI_API_BASE = "https://generativelanguage.googleapis.com";
+      const AUDIO_TOKENS_PER_SEC = 32;
+
+      const API_TIER_OPTIONS = {
+        no_key: {
+          code: "1",
+          value: "no_key",
+          label: "沒有 Gemini API Key",
+          badgeText: "1. 無 Key（離線／匯出）",
+          requiresApiKey: false,
+          executionMode: "offline_or_manual_prompt",
+          defaultModel: "none_offline",
+          allowedModels: [],
+          maxOutputTokens: 0,
+          minCooldownMs: 0,
+          suggestSliceOverSec: 0,
+          unlocksPaidFeatures: false,
+          dataTrainingPolicy: "local_only_no_api_upload",
+          alertClass: "neutral",
+          privacyAlertZh: "音檔僅在瀏覽器本機讀取（估算時長、能量與粗估 BPM），不會透過 API 上傳至外部。可於下方「3. 無 Key 模式專用」匯出 Prompt＋Schema 手動貼給網頁版 AI，再貼回 JSON 解析。",
+          buttonLabel: "本機掃描並匯出分析 Prompt"
+        },
+        free_key: {
+          code: "2",
+          value: "free_key",
+          label: "有 Gemini API 免費 Key",
+          badgeText: "2. 免費 Key（節流模式）",
+          requiresApiKey: true,
+          executionMode: "single_pass_throttled",
+          defaultModel: "gemini-4-hydrogen",
+          allowedModels: [
+            { id: "gemini-4-hydrogen", name: "gemini-4-hydrogen（推薦）", inPrice: 0, outPrice: 0, note: "免費層可用，音訊與 JSON 輸出穩定度佳" },
+            { id: "gemini-3.8-flash", name: "gemini-3.8-flash", inPrice: 0, outPrice: 0, note: "免費層可用，注意每分鐘請求限制（約 5 RPM，已啟用 12 秒冷卻）" },
+            { id: "gemini-3.5-flash-lite", name: "gemini-3.5-flash-lite（省額度備援）", inPrice: 0, outPrice: 0, note: "配額較寬鬆，適合快速拆解或備援切換" }
+          ],
+          maxOutputTokens: 6144,
+          minCooldownMs: 12000,
+          suggestSliceOverSec: 240,
+          unlocksPaidFeatures: false,
+          dataTrainingPolicy: "unpaid_may_improve_products",
+          alertClass: "warn",
+          privacyAlertZh: "隱私警示：免費層（Unpaid Services）提交的音檔與提示內容可能被 Google 用於改善產品，請避免上傳未公開原創機密 Demo。若歌曲超過 4 分鐘，建議改用「重點段落／副歌切片」以節省免費 TPM / RPD 額度。",
+          buttonLabel: "以免費 Key 單次分析歌曲"
+        },
+        paid_key: {
+          code: "3",
+          value: "paid_key",
+          label: "有 Gemini API 付費 Key",
+          badgeText: "3. 付費 Key（完整解析）",
+          requiresApiKey: true,
+          executionMode: "full_multistage_api",
+          defaultModel: "gemini-4-hydrogen",
+          allowedModels: [
+            { id: "gemini-4-hydrogen", name: "gemini-4-hydrogen（主力推薦）", inPrice: 1.5, outPrice: 7.5, note: "性價比高；參考單價 $1.50 / $7.50 每百萬 tokens" },
+            { id: "gemini-4-carbon", name: "gemini-4-carbon（旗艦深度編曲）", inPrice: 4.0, outPrice: 20.0, note: "複雜編曲與細節推理；參考單價 $4.00 / $20.00" },
+            { id: "gemini-4-neon", name: "gemini-4-neon（高階多模態）", inPrice: 3.0, outPrice: 15.0, note: "參考單價 $3.00 / $15.00 每百萬 tokens" },
+            { id: "gemini-3.1-pro-preview", name: "gemini-3.1-pro-preview（長上下文對比）", inPrice: 2.0, outPrice: 12.0, note: "200K tokens 內參考單價 $2.00 / $12.00" },
+            { id: "gemini-3.8-flash", name: "gemini-3.8-flash（優惠價至 2026/12/31）", inPrice: 0.75, outPrice: 3.75, note: "2026/12/31 前約 $0.75 / $3.75；2027/01/01 起調為 $1.50 / $7.50" },
+            { id: "gemini-3.5-flash-lite", name: "gemini-3.5-flash-lite（低價大量）", inPrice: 0.3, outPrice: 2.5, note: "參考單價 $0.30 / $2.50 每百萬 tokens" }
+          ],
+          maxOutputTokens: 8192,
+          minCooldownMs: 0,
+          suggestSliceOverSec: 0,
+          unlocksPaidFeatures: true,
+          dataTrainingPolicy: "paid_excluded_from_product_improvement",
+          alertClass: "ok",
+          privacyAlertZh: "付費專案提示：一般 Standard / Batch 付費層內容不會用於改善 Google 產品。建議於 AI Studio 確認帳戶已設定預算上限，並留意單次高階模型與長音檔呼叫成本。",
+          buttonLabel: "以付費 Key 完整分析歌曲"
+        }
+      };
+
+      /* ========================
+         2. 完整新版 Gemini REST responseSchema（OpenAPI 3.0 子集）
+      ======================== */
+      const RESPONSE_SCHEMA = {
+        type: "OBJECT",
+        propertyOrdering: [
+          "api_tier_context",
+          "track_overview",
+          "sections",
+          "emotion_arc",
+          "instrumentation",
+          "lyric_blueprint",
+          "suno_export",
+          "deevid_export",
+          "compliance_and_confidence"
+        ],
+        required: [
+          "api_tier_context",
+          "track_overview",
+          "sections",
+          "emotion_arc",
+          "instrumentation",
+          "lyric_blueprint",
+          "suno_export",
+          "deevid_export",
+          "compliance_and_confidence"
+        ],
+        properties: {
+          api_tier_context: {
+            type: "OBJECT",
+            description: "本次分析依據的使用者 Gemini API Key 層級與執行策略。",
+            required: [
+              "user_api_tier",
+              "tier_label_zh",
+              "execution_mode",
+              "selected_model_id",
+              "audio_scope_strategy",
+              "data_training_policy",
+              "paid_features_unlocked",
+              "tier_recommendation_zh"
+            ],
+            properties: {
+              user_api_tier: { type: "STRING", enum: ["no_key", "free_key", "paid_key"] },
+              tier_label_zh: {
+                type: "STRING",
+                enum: ["沒有 Gemini API Key", "有 Gemini API 免費 Key", "有 Gemini API 付費 Key"]
+              },
+              execution_mode: {
+                type: "STRING",
+                enum: ["offline_or_manual_prompt", "single_pass_throttled", "full_multistage_api"]
+              },
+              selected_model_id: { type: "STRING" },
+              audio_scope_strategy: {
+                type: "STRING",
+                enum: ["local_metadata_only", "sliced_highlight_segment", "full_track"]
+              },
+              data_training_policy: {
+                type: "STRING",
+                enum: [
+                  "local_only_no_api_upload",
+                  "unpaid_may_improve_products",
+                  "paid_excluded_from_product_improvement"
+                ]
+              },
+              paid_features_unlocked: { type: "BOOLEAN" },
+              tier_recommendation_zh: { type: "STRING" }
+            }
+          },
+          track_overview: {
+            type: "OBJECT",
+            required: [
+              "duration_mmss",
+              "duration_sec",
+              "estimated_bpm",
+              "time_signature",
+              "estimated_key",
+              "genre_primary",
+              "genre_blend",
+              "era_vibe",
+              "vocal_gender_and_style",
+              "overall_arrangement_summary_zh"
+            ],
+            properties: {
+              duration_mmss: { type: "STRING" },
+              duration_sec: { type: "INTEGER" },
+              estimated_bpm: { type: "INTEGER" },
+              time_signature: { type: "STRING" },
+              estimated_key: { type: "STRING" },
+              genre_primary: { type: "STRING" },
+              genre_blend: { type: "ARRAY", items: { type: "STRING" } },
+              era_vibe: { type: "STRING" },
+              vocal_gender_and_style: { type: "STRING" },
+              overall_arrangement_summary_zh: { type: "STRING" }
+            }
+          },
+          sections: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              required: [
+                "id",
+                "order",
+                "label",
+                "start_mmss",
+                "end_mmss",
+                "start_sec",
+                "end_sec",
+                "energy_level",
+                "vocal_presence",
+                "dynamic_role",
+                "arrangement_shift",
+                "transition_sfx"
+              ],
+              properties: {
+                id: { type: "STRING" },
+                order: { type: "INTEGER" },
+                label: {
+                  type: "STRING",
+                  enum: [
+                    "Intro", "Verse", "Pre-Chorus", "Chorus", "Post-Chorus",
+                    "Interlude", "Bridge", "Rap", "Instrumental Solo",
+                    "Breakdown", "Final Chorus", "Outro"
+                  ]
+                },
+                start_mmss: { type: "STRING" },
+                end_mmss: { type: "STRING" },
+                start_sec: { type: "NUMBER" },
+                end_sec: { type: "NUMBER" },
+                energy_level: { type: "INTEGER" },
+                vocal_presence: {
+                  type: "STRING",
+                  enum: ["instrumental", "spoken", "lead_only", "lead_with_backing", "choir_or_group", "adlib_humming"]
+                },
+                dynamic_role: { type: "STRING" },
+                arrangement_shift: { type: "STRING" },
+                transition_sfx: { type: "STRING" }
+              }
+            }
+          },
+          emotion_arc: {
+            type: "OBJECT",
+            required: [
+              "overall_mood_en",
+              "overall_mood_zh",
+              "valence_overall",
+              "arousal_overall",
+              "climax_mmss",
+              "emotional_turning_point_zh",
+              "curve_points"
+            ],
+            properties: {
+              overall_mood_en: { type: "STRING" },
+              overall_mood_zh: { type: "STRING" },
+              valence_overall: { type: "NUMBER" },
+              arousal_overall: { type: "INTEGER" },
+              climax_mmss: { type: "STRING" },
+              emotional_turning_point_zh: { type: "STRING" },
+              curve_points: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["mmss", "section_label", "emotion_tag_zh", "valence", "intensity", "tension_phase"],
+                  properties: {
+                    mmss: { type: "STRING" },
+                    section_label: { type: "STRING" },
+                    emotion_tag_zh: { type: "STRING" },
+                    valence: { type: "NUMBER" },
+                    intensity: { type: "INTEGER" },
+                    tension_phase: {
+                      type: "STRING",
+                      enum: ["setup", "build", "peak", "pullback", "release", "lingering"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          instrumentation: {
+            type: "OBJECT",
+            required: [
+              "core_instruments",
+              "percussion_groove",
+              "bass_behavior",
+              "vocal_production_profile",
+              "mix_and_space_impression",
+              "non_speech_sfx"
+            ],
+            properties: {
+              core_instruments: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["name_en", "name_zh", "role", "playing_style", "active_sections", "timbre_note"],
+                  properties: {
+                    name_en: { type: "STRING" },
+                    name_zh: { type: "STRING" },
+                    role: {
+                      type: "STRING",
+                      enum: [
+                        "lead_melody", "harmony_chords", "bass_foundation",
+                        "rhythm_groove", "counter_melody", "pad_texture", "percussion_accent"
+                      ]
+                    },
+                    playing_style: { type: "STRING" },
+                    active_sections: { type: "ARRAY", items: { type: "STRING" } },
+                    timbre_note: { type: "STRING" }
+                  }
+                }
+              },
+              percussion_groove: { type: "STRING" },
+              bass_behavior: { type: "STRING" },
+              vocal_production_profile: { type: "STRING" },
+              mix_and_space_impression: { type: "STRING" },
+              non_speech_sfx: { type: "ARRAY", items: { type: "STRING" } }
+            }
+          },
+          lyric_blueprint: {
+            type: "OBJECT",
+            required: [
+              "primary_language",
+              "secondary_languages",
+              "code_switching_note_zh",
+              "theme_summary_zh",
+              "hook_concept_zh",
+              "rhyme_pattern_overall",
+              "sections_skeleton"
+            ],
+            properties: {
+              primary_language: { type: "STRING" },
+              secondary_languages: { type: "ARRAY", items: { type: "STRING" } },
+              code_switching_note_zh: { type: "STRING" },
+              theme_summary_zh: { type: "STRING" },
+              hook_concept_zh: { type: "STRING" },
+              rhyme_pattern_overall: { type: "STRING" },
+              sections_skeleton: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["section_id", "section_label", "rhyme_scheme", "syllable_density", "delivery_feel", "lines"],
+                  properties: {
+                    section_id: { type: "STRING" },
+                    section_label: { type: "STRING" },
+                    rhyme_scheme: { type: "STRING" },
+                    syllable_density: { type: "STRING", enum: ["sparse", "moderate", "dense", "rapid_rap"] },
+                    delivery_feel: { type: "STRING" },
+                    lines: {
+                      type: "ARRAY",
+                      items: {
+                        type: "OBJECT",
+                        required: [
+                          "line_no",
+                          "char_or_syllable_count",
+                          "end_rhyme_vowel_hint",
+                          "phrasing_note",
+                          "imagery_function_zh"
+                        ],
+                        properties: {
+                          line_no: { type: "INTEGER" },
+                          char_or_syllable_count: { type: "INTEGER" },
+                          end_rhyme_vowel_hint: { type: "STRING" },
+                          phrasing_note: { type: "STRING" },
+                          imagery_function_zh: { type: "STRING" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          suno_export: {
+            type: "OBJECT",
+            required: [
+              "title_for_suno",
+              "title_zh",
+              "style_short",
+              "style_long",
+              "exclude_styles",
+              "metatag_template",
+              "extend_part_1_cue",
+              "extend_part_2_cue"
+            ],
+            properties: {
+              title_for_suno: { type: "STRING" },
+              title_zh: { type: "STRING" },
+              style_short: { type: "STRING" },
+              style_long: { type: "STRING" },
+              exclude_styles: { type: "STRING" },
+              metatag_template: { type: "STRING" },
+              extend_part_1_cue: { type: "STRING" },
+              extend_part_2_cue: { type: "STRING" }
+            }
+          },
+          deevid_export: {
+            type: "OBJECT",
+            required: [
+              "pure_style_tags",
+              "genre_mood_tags",
+              "instrument_vocal_tags",
+              "bpm_key_tag",
+              "structure_cue_blocks",
+              "negative_tags",
+              "combined_prompt_en"
+            ],
+            properties: {
+              pure_style_tags: { type: "ARRAY", items: { type: "STRING" } },
+              genre_mood_tags: { type: "STRING" },
+              instrument_vocal_tags: { type: "STRING" },
+              bpm_key_tag: { type: "STRING" },
+              structure_cue_blocks: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["section_tag", "copy_cue"],
+                  properties: {
+                    section_tag: { type: "STRING" },
+                    copy_cue: { type: "STRING" }
+                  }
+                }
+              },
+              negative_tags: { type: "STRING" },
+              combined_prompt_en: { type: "STRING" }
+            }
+          },
+          compliance_and_confidence: {
+            type: "OBJECT",
+            required: [
+              "artist_names_excluded",
+              "copyright_safe_skeleton_only",
+              "estimated_fields_note_zh",
+              "audio_analysis_limitations_zh",
+              "billing_privacy_warning_zh",
+              "quota_budget_note_zh"
+            ],
+            properties: {
+              artist_names_excluded: { type: "BOOLEAN" },
+              copyright_safe_skeleton_only: { type: "BOOLEAN" },
+              estimated_fields_note_zh: { type: "STRING" },
+              audio_analysis_limitations_zh: { type: "STRING" },
+              billing_privacy_warning_zh: { type: "STRING" },
+              quota_budget_note_zh: { type: "STRING" }
+            }
+          }
+        }
+      };
+
+      /* ========================
+         3. 範例資料（供立即預覽儀表板）
+      ======================== */
+      const DEMO_RESULT = {
+        api_tier_context: {
+          user_api_tier: "paid_key",
+          tier_label_zh: "有 Gemini API 付費 Key",
+          execution_mode: "full_multistage_api",
+          selected_model_id: "gemini-4-hydrogen",
+          audio_scope_strategy: "full_track",
+          data_training_policy: "paid_excluded_from_product_improvement",
+          paid_features_unlocked: true,
+          tier_recommendation_zh: "此為內建範例預覽；正式使用付費 Key 後，若需要逐字字幕可另外呼叫 gemini-transcribe-1，或將純樂器伴奏送給 lyria-4 進行多輪編曲延伸。"
+        },
+        track_overview: {
+          duration_mmss: "03:42",
+          duration_sec: 222,
+          estimated_bpm: 72,
+          time_signature: "4/4",
+          estimated_key: "A major",
+          genre_primary: "Mandarin Pop Ballad",
+          genre_blend: ["Cinematic Ballad", "Acoustic Folk Pop"],
+          era_vibe: "late-2000s warm nostalgic East Asian ballad",
+          vocal_gender_and_style: "Breathy close-mic female alto with tender restraint in verses and open sustained belting in final chorus",
+          overall_arrangement_summary_zh: "以毛氈直立鋼琴與雨聲鋪開靜謐夜感，主歌維持極簡織度凸顯呼吸感；進入副歌後大提琴與弦樂團層層推升，尾奏退回獨奏鋼琴留下餘韻。"
+        },
+        sections: [
+          { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:22", start_sec: 0, end_sec: 22, energy_level: 2, vocal_presence: "instrumental", dynamic_role: "奠定雨夜空間感與調性", arrangement_shift: "Felt piano arpeggios, soft rain bed", transition_sfx: "soft breath swell" },
+          { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:22", end_mmss: "00:58", start_sec: 22, end_sec: 58, energy_level: 3, vocal_presence: "lead_only", dynamic_role: "近距離敘事鋪陳", arrangement_shift: "Sparse piano chords, intimate vocal", transition_sfx: "none" },
+          { id: "sec_03", order: 3, label: "Pre-Chorus", start_mmss: "00:58", end_mmss: "01:20", start_sec: 58, end_sec: 80, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "低音與刷鼓進入蓄力", arrangement_shift: "Warm bass root notes, brushed snare, cello line", transition_sfx: "reverse cymbal" },
+          { id: "sec_04", order: 4, label: "Chorus", start_mmss: "01:20", end_mmss: "01:58", start_sec: 80, end_sec: 118, energy_level: 8, vocal_presence: "lead_with_backing", dynamic_role: "首次情緒釋放", arrangement_shift: "Full strings, stacked vocal thirds, light kit", transition_sfx: "soft drum fill" },
+          { id: "sec_05", order: 5, label: "Bridge", start_mmss: "02:30", end_mmss: "02:56", start_sec: 150, end_sec: 176, energy_level: 6, vocal_presence: "lead_with_backing", dynamic_role: "抽空半拍後轉向高音張力", arrangement_shift: "Drops drums briefly, rising string tremolo", transition_sfx: "riser swell" },
+          { id: "sec_06", order: 6, label: "Final Chorus", start_mmss: "02:56", end_mmss: "03:28", start_sec: 176, end_sec: 208, energy_level: 9, vocal_presence: "lead_with_backing", dynamic_role: "全曲張力最高點", arrangement_shift: "Wide soaring strings, full crash accents", transition_sfx: "cymbal decay" },
+          { id: "sec_07", order: 7, label: "Outro", start_mmss: "03:28", end_mmss: "03:42", start_sec: 208, end_sec: 222, energy_level: 2, vocal_presence: "adlib_humming", dynamic_role: "收斂回靜謐尾韻", arrangement_shift: "Solo felt piano fading into rain ambience", transition_sfx: "none" }
+        ],
+        emotion_arc: {
+          overall_mood_en: "bittersweet, nostalgic, restrained yearning, gentle release",
+          overall_mood_zh: "微苦懷舊、克制思念，最終迎向溫柔釋懷",
+          valence_overall: -0.8,
+          arousal_overall: 5,
+          climax_mmss: "03:08",
+          emotional_turning_point_zh: "02:50 橋段短暫抽鼓留白後，於 02:56 進入最後副歌並加入三度和聲，情緒從遺憾轉為釋然。",
+          curve_points: [
+            { mmss: "00:00", section_label: "Intro", emotion_tag_zh: "靜謐孤單", valence: -1.5, intensity: 2, tension_phase: "setup" },
+            { mmss: "00:22", section_label: "Verse", emotion_tag_zh: "克制回想", valence: -1.8, intensity: 3, tension_phase: "setup" },
+            { mmss: "00:58", section_label: "Pre-Chorus", emotion_tag_zh: "隱約牽掛", valence: -1.0, intensity: 5, tension_phase: "build" },
+            { mmss: "01:20", section_label: "Chorus", emotion_tag_zh: "思念湧現", valence: -0.4, intensity: 8, tension_phase: "release" },
+            { mmss: "02:30", section_label: "Bridge", emotion_tag_zh: "猶豫轉折", valence: -1.2, intensity: 6, tension_phase: "pullback" },
+            { mmss: "03:08", section_label: "Final Chorus", emotion_tag_zh: "溫柔釋懷", valence: 1.5, intensity: 9, tension_phase: "peak" },
+            { mmss: "03:28", section_label: "Outro", emotion_tag_zh: "淡然餘韻", valence: 0.6, intensity: 2, tension_phase: "lingering" }
+          ]
+        },
+        instrumentation: {
+          core_instruments: [
+            { name_en: "Felt Upright Piano", name_zh: "毛氈直立鋼琴", role: "harmony_chords", playing_style: "gentle broken arpeggios", active_sections: ["Intro", "Verse", "Outro"], timbre_note: "warm muted woody tone" },
+            { name_en: "Cello", name_zh: "大提琴", role: "counter_melody", playing_style: "sustained legato swells", active_sections: ["Pre-Chorus", "Chorus", "Bridge"], timbre_note: "expressive dark mid-lows" },
+            { name_en: "Chamber Strings", name_zh: "室內弦樂組", role: "pad_texture", playing_style: "sweeping harmonic beds", active_sections: ["Chorus", "Final Chorus"], timbre_note: "silky cinematic legato" },
+            { name_en: "Brushed Acoustic Kit", name_zh: "刷鼓爵士鼓組", role: "rhythm_groove", playing_style: "soft brush sweep and light rim clicks", active_sections: ["Pre-Chorus", "Chorus", "Final Chorus"], timbre_note: "organic room mic" }
+          ],
+          percussion_groove: "Laid-back 72 BPM straight 8ths with soft brushed snare entering only at Pre-Chorus.",
+          bass_behavior: "Warm sustained electric bass root notes reinforcing chord changes in choruses.",
+          vocal_production_profile: "Close-mic intimate breathy lead in verses, stacked soft thirds harmonies and gentle plate reverb in chorus.",
+          mix_and_space_impression: "Forward vocal placement over a warm acoustic hall feel (coarse estimate due to mono audio downsampling).",
+          non_speech_sfx: ["gentle rain ambience", "subtle vinyl floor warmth"]
+        },
+        lyric_blueprint: {
+          primary_language: "zh-TW (繁體華語)",
+          secondary_languages: [],
+          code_switching_note_zh: "純單一語系，未夾雜外語副詞。",
+          theme_summary_zh: "透過夜晚通勤與窗邊雨景的物件細節，刻畫對舊日關係的懷念與和解。",
+          hook_concept_zh: "副歌首句重複短節奏並以開放母音拖拍收尾，創造記憶點。",
+          rhyme_pattern_overall: "主歌偏向 AABB 敘事押韻；副歌多用開放母音 (-a / -an) 利於延音抒情。",
+          sections_skeleton: [
+            {
+              section_id: "sec_02",
+              section_label: "Verse",
+              rhyme_scheme: "AABB",
+              syllable_density: "sparse",
+              delivery_feel: "偏說話感，短句間保留 1–2 拍換氣空白。",
+              lines: [
+                { line_no: 1, char_or_syllable_count: 8, end_rhyme_vowel_hint: "-an", phrasing_note: "4+4", imagery_function_zh: "交代雨夜場景與光線" },
+                { line_no: 2, char_or_syllable_count: 7, end_rhyme_vowel_hint: "-an", phrasing_note: "3+4", imagery_function_zh: "動作細節引出回憶" },
+                { line_no: 3, char_or_syllable_count: 9, end_rhyme_vowel_hint: "-ou", phrasing_note: "4+5", imagery_function_zh: "視線遠眺與時間感" },
+                { line_no: 4, char_or_syllable_count: 7, end_rhyme_vowel_hint: "-ou", phrasing_note: "2+5 尾音輕收", imagery_function_zh: "自我對話留下懸念" }
+              ]
+            },
+            {
+              section_id: "sec_04",
+              section_label: "Chorus",
+              rhyme_scheme: "AABA",
+              syllable_density: "moderate",
+              delivery_feel: "字數略密但每句末字拉長 2 拍以上。",
+              lines: [
+                { line_no: 1, char_or_syllable_count: 7, end_rhyme_vowel_hint: "-a", phrasing_note: "3+4 長拍延音", imagery_function_zh: "點出副歌核心主題句" },
+                { line_no: 2, char_or_syllable_count: 8, end_rhyme_vowel_hint: "-a", phrasing_note: "4+4", imagery_function_zh: "情緒畫面呼應第一句" },
+                { line_no: 3, char_or_syllable_count: 9, end_rhyme_vowel_hint: "-i", phrasing_note: "4+5 轉折上揚", imagery_function_zh: "拋出問句或釋懷願望" },
+                { line_no: 4, char_or_syllable_count: 7, end_rhyme_vowel_hint: "-a", phrasing_note: "2+5 緩慢落地", imagery_function_zh: "溫柔收束副歌鉤子" }
+              ]
+            }
+          ]
+        },
+        suno_export: {
+          title_for_suno: "Rainy Window Station",
+          title_zh: "雨夜月台",
+          style_short: "Warm Mandarin pop ballad, 72 BPM, A major, felt piano, cello swells, intimate female alto, brushed snare, slow emotional build, nostalgic filmic atmosphere",
+          style_long: "Warm nostalgic Mandarin pop ballad at 72 BPM in 4/4, A major. Opens with intimate felt upright piano arpeggios and gentle rain ambience, leading into a breathy close-mic female alto vocal with restrained phrasing. Pre-chorus introduces warm bass root notes, cello counter-melody, and soft brushed snare. Chorus blooms with stacked female harmonies in thirds, sweeping cinematic strings, and open sustained vowels. Brief pullback bridge dropping drums before a cathartic final chorus and quiet solo piano outro fading naturally.",
+          exclude_styles: "trap hi-hats, heavy metal guitar, auto-tune, edm drop, aggressive rap, loud crowd noise",
+          metatag_template: "[Intro - felt piano arpeggios, soft rain ambience]\n\n[Verse 1 - breathy close-mic female vocal, sparse piano]\n（第 1 句｜約 8 字｜韻母 -an｜雨夜場景與光線）\n（第 2 句｜約 7 字｜韻母 -an｜動作細節帶出回憶）\n（第 3 句｜約 9 字｜韻母 -ou｜視線遠眺與時間感）\n（第 4 句｜約 7 字｜韻母 -ou｜自我對話留下懸念）\n\n[Pre-Chorus - warm bass, cello swell, brushed snare]\n（填入 2–4 句漸強鋪陳句）\n\n[Chorus - soaring female vocal, lush strings, stacked harmonies]\n（第 1 句｜約 7 字｜韻母 -a｜核心主題句）\n（第 2 句｜約 8 字｜韻母 -a｜畫面呼應）\n（第 3 句｜約 9 字｜韻母 -i｜情緒轉折上揚）\n（第 4 句｜約 7 字｜韻母 -a｜溫柔收束）\n\n[Bridge - drums drop out, rising string tremolo]\n（填入 2–4 句情緒轉折）\n\n[Final Chorus - wide emotional peak, full strings]\n（重複並昇華副歌）\n\n[Outro - solo felt piano fading out]\n[End]",
+          extend_part_1_cue: "0:00–1:58（Intro → Verse 1 → Pre-Chorus → Chorus 1 完整收尾）",
+          extend_part_2_cue: "自 1:58 Extend 接續 Verse 2 / Bridge → Final Chorus → Outro [End]"
+        },
+        deevid_export: {
+          pure_style_tags: ["Mandarin Pop Ballad", "Nostalgic", "Bittersweet", "Felt Piano", "Cello", "Chamber Strings", "Female Alto", "Slow Build"],
+          genre_mood_tags: "Mandarin Pop Ballad, Nostalgic, Bittersweet, Cinematic, Emotional",
+          instrument_vocal_tags: "Felt Upright Piano, Cello, Chamber Strings, Brushed Snare, Breathy Female Alto, Soft Harmonies",
+          bpm_key_tag: "72 BPM, 4/4, A major",
+          structure_cue_blocks: [
+            { section_tag: "[Intro]", copy_cue: "Felt piano arpeggios, gentle rain ambience, quiet late-night mood" },
+            { section_tag: "[Verse 1]", copy_cue: "Sparse piano chords, close-mic breathy female vocal" },
+            { section_tag: "[Pre-Chorus]", copy_cue: "Warm bass root notes, cello swell, soft brushed snare enters" },
+            { section_tag: "[Chorus]", copy_cue: "Sweeping lush strings, stacked thirds vocal harmonies, emotional lift" },
+            { section_tag: "[Bridge]", copy_cue: "Drums drop briefly, rising string tremolo, tender pullback" },
+            { section_tag: "[Final Chorus]", copy_cue: "Wide cinematic peak, soaring sustained vowels, gentle crash accents" },
+            { section_tag: "[Outro]", copy_cue: "Solo felt piano fading smoothly into soft rain ambience" }
+          ],
+          negative_tags: "heavy distortion, trap beats, electronic synth drop, robotic auto-tune",
+          combined_prompt_en: "Nostalgic bittersweet Mandarin pop ballad, 72 BPM, 4/4, A major, felt upright piano, cello and sweeping chamber strings, brushed snare, intimate breathy female alto with stacked thirds harmonies, slow cinematic build"
+        },
+        compliance_and_confidence: {
+          artist_names_excluded: true,
+          copyright_safe_skeleton_only: true,
+          estimated_fields_note_zh: "調性 A major 與 BPM 72 為範例數值；實際分析時若音檔無明顯鼓組，BPM 可能被判為半拍或倍拍，建議對照本機粗估值。",
+          audio_analysis_limitations_zh: "Gemini 音訊理解一般會壓縮為單聲道低碼率，不適合據此判斷精準立體聲像、母帶 EQ 曲線或細微混響尾音。",
+          billing_privacy_warning_zh: "此範例以付費層欄位呈現。實際使用免費層 API Key 時，提交內容可能用於改善 Google 產品；使用付費層一般不含於產品訓練用途。",
+          quota_budget_note_zh: "3 分 42 秒音檔約佔 ~7,100 音訊 tokens；加上 Schema 與 JSON 輸出，單次分析總量約落在 12K–15K tokens 區間。"
+        }
+      };
+
+      /* ========================
+         4. DOM 參照與狀態管理
+      ======================== */
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        badgeTier: $("badgeTier"),
+        badgeRoute: $("badgeRoute"),
+        badgeCooldown: $("badgeCooldown"),
+        tierOptions: Array.from(document.querySelectorAll(".tier-option")),
+        privacyBanner: $("privacyBanner"),
+        keySection: $("keySection"),
+        apiKeyInput: $("apiKeyInput"),
+        toggleKeyBtn: $("toggleKeyBtn"),
+        clearKeyBtn: $("clearKeyBtn"),
+        rememberKeyChk: $("rememberKeyChk"),
+        autoDeleteChk: $("autoDeleteChk"),
+        modelSelect: $("modelSelect"),
+        modelHint: $("modelHint"),
+        paidUnlockNote: $("paidUnlockNote"),
+        dropZone: $("dropZone"),
+        audioFileInput: $("audioFileInput"),
+        fileMetaBox: $("fileMetaBox"),
+        localEnergyBars: $("localEnergyBars"),
+        scopeSelect: $("scopeSelect"),
+        sliceRangeField: $("sliceRangeField"),
+        sliceStartInput: $("sliceStartInput"),
+        sliceEndInput: $("sliceEndInput"),
+        localTrimChk: $("localTrimChk"),
+        userNotesInput: $("userNotesInput"),
+        analyzeBtn: $("analyzeBtn"),
+        abortBtn: $("abortBtn"),
+        statusBox: $("statusBox"),
+        statusText: $("statusText"),
+        progressFill: $("progressFill"),
+        errorBox: $("errorBox"),
+        offlineDetails: $("offlineDetails"),
+        exportPromptBtn: $("exportPromptBtn"),
+        copyExportedBtn: $("copyExportedBtn"),
+        exportedPromptArea: $("exportedPromptArea"),
+        pasteJsonInput: $("pasteJsonInput"),
+        applyPastedJsonBtn: $("applyPastedJsonBtn"),
+        loadDemoBtn: $("loadDemoBtn"),
+        resultsSection: $("resultsSection"),
+        downloadJsonBtn: $("downloadJsonBtn"),
+        copyAllJsonBtn: $("copyAllJsonBtn"),
+        tabButtons: Array.from(document.querySelectorAll(".tab-btn")),
+        toast: $("toast")
+      };
+
+      const state = {
+        tier: "no_key",
+        modelId: "gemini-4-hydrogen",
+        apiKey: "",
+        rememberKey: true,
+        autoDeleteRemoteFile: true,
+        scope: "full_track",
+        sliceStart: 45,
+        sliceEnd: 105,
+        localTrim: true,
+        file: null,
+        mimeType: "",
+        localMeta: null,
+        lastResult: null,
+        cooldownUntil: 0,
+        cooldownTimerId: null,
+        abortCtrl: null
+      };
+
+      // 無損暫存可複製文字，避免長字串塞入 HTML data-* 屬性
+      let copyStore = [];
+
+      /* ========================
+         5. 工具函式
+      ======================== */
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtMMSS(sec) {
+        const s = Math.max(0, Math.round(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+
+      function fmtMB(bytes) {
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+      }
+
+      async function copyText(text, label = "已複製到剪貼簿") {
+        const content = String(text ?? "");
+        try {
+          await navigator.clipboard.writeText(content);
+          showToast(label);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = content;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast(label);
+          } catch {
+            showToast("複製失敗，請手動選取文字複製");
+          }
+          ta.remove();
+        }
+      }
+
+      function normalizeAudioMime(file) {
+        const raw = (file.type || "").toLowerCase().trim();
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        const map = {
+          mp3: "audio/mp3",
+          wav: "audio/wav",
+          m4a: "audio/mp4",
+          aac: "audio/aac",
+          ogg: "audio/ogg",
+          opus: "audio/ogg",
+          flac: "audio/flac",
+          webm: "audio/webm",
+          aif: "audio/aiff",
+          aiff: "audio/aiff"
+        };
+        if (raw === "audio/x-m4a") return "audio/mp4";
+        if (raw === "audio/x-wav" || raw === "audio/wave") return "audio/wav";
+        if (raw === "audio/x-flac") return "audio/flac";
+        if (raw && raw.startsWith("audio/")) return raw;
+        return map[ext] || "audio/mp3";
+      }
+
+      function setStatus(text, pct = null) {
+        els.statusBox.classList.remove("hidden");
+        els.statusText.textContent = text;
+        if (pct !== null) {
+          els.progressFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        }
+      }
+
+      function hideStatus() {
+        els.statusBox.classList.add("hidden");
+        els.progressFill.style.width = "0%";
+      }
+
+      function showError(htmlContent) {
+        els.errorBox.innerHTML = htmlContent;
+        els.errorBox.classList.remove("hidden");
+      }
+
+      function hideError() {
+        els.errorBox.classList.add("hidden");
+        els.errorBox.innerHTML = "";
+      }
+
+      /* ========================
+         6. localStorage 狀態同步
+      ======================== */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (API_TIER_OPTIONS[saved.tier]) state.tier = saved.tier;
+          if (typeof saved.modelId === "string" && saved.modelId) state.modelId = saved.modelId;
+          if (typeof saved.rememberKey === "boolean") state.rememberKey = saved.rememberKey;
+          if (typeof saved.autoDeleteRemoteFile === "boolean") state.autoDeleteRemoteFile = saved.autoDeleteRemoteFile;
+          if (saved.scope === "full_track" || saved.scope === "sliced_highlight_segment") state.scope = saved.scope;
+          if (Number.isFinite(saved.sliceStart)) state.sliceStart = saved.sliceStart;
+          if (Number.isFinite(saved.sliceEnd)) state.sliceEnd = saved.sliceEnd;
+          if (typeof saved.localTrim === "boolean") state.localTrim = saved.localTrim;
+          if (state.rememberKey && typeof saved.apiKey === "string") state.apiKey = saved.apiKey;
+        } catch {
+          // 忽略損壞的 localStorage 資料
+        }
+      }
+
+      function saveState() {
+        try {
+          const payload = {
+            tier: state.tier,
+            modelId: state.modelId,
+            rememberKey: state.rememberKey,
+            autoDeleteRemoteFile: state.autoDeleteRemoteFile,
+            scope: state.scope,
+            sliceStart: state.sliceStart,
+            sliceEnd: state.sliceEnd,
+            localTrim: state.localTrim,
+            apiKey: state.rememberKey ? state.apiKey : ""
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch {
+          // 無痕模式或配額限制時靜默略過
+        }
+      }
+
+      /* ========================
+         7. UI 更新與動態模型 / 隱私警示
+      ======================== */
+      function getEffectiveDurationSec() {
+        const full = state.localMeta?.durationSec || 0;
+        if (state.scope === "sliced_highlight_segment") {
+          return Math.max(1, (Number(state.sliceEnd) || 0) - (Number(state.sliceStart) || 0));
+        }
+        return full;
+      }
+
+      function updateModelHint() {
+        const tierObj = API_TIER_OPTIONS[state.tier];
+        if (!tierObj.requiresApiKey) {
+          els.modelHint.textContent = "";
+          els.paidUnlockNote.textContent = "";
+          return;
+        }
+        const m = tierObj.allowedModels.find((x) => x.id === state.modelId) || tierObj.allowedModels[0];
+        if (!m) return;
+
+        let estText = "";
+        if (state.tier === "paid_key" && state.localMeta?.durationSec) {
+          const dur = getEffectiveDurationSec();
+          const estIn = Math.round(dur * AUDIO_TOKENS_PER_SEC + 2600);
+          const estOut = 4200;
+          const usd = (estIn / 1e6) * m.inPrice + (estOut / 1e6) * m.outPrice;
+          estText = `｜目前範圍約 ${estIn.toLocaleString()} 輸入 tokens，粗估 $${usd.toFixed(4)} USD（不含未來價格異動）。`;
+        } else if (state.tier === "free_key") {
+          estText = `｜輸出上限 ${tierObj.maxOutputTokens} tokens；單次結束後冷卻 ${tierObj.minCooldownMs / 1000} 秒。`;
+        }
+        els.modelHint.textContent = `${m.note}${estText}`;
+        els.paidUnlockNote.textContent = tierObj.unlocksPaidFeatures
+          ? "已解鎖付費模型選項（本工具專注 Gemini 分析；如需純樂器基底編輯可另外串接 lyria-4 API，或用 gemini-transcribe-1 取逐字字幕）。"
+          : "免費層未解鎖 gemini-4-carbon、gemini-4-neon、gemini-3.1-pro-preview 與 lyria-4。";
+      }
+
+      function updateRouteBadge() {
+        if (!state.file) {
+          els.badgeRoute.textContent = "通道：待選檔";
+          els.badgeRoute.className = "badge";
+          return;
+        }
+        if (state.tier === "no_key") {
+          els.badgeRoute.textContent = "通道：僅本機讀取（不上傳）";
+          els.badgeRoute.className = "badge";
+          return;
+        }
+        const willTrimLocal =
+          state.scope === "sliced_highlight_segment" &&
+          state.localTrim &&
+          state.localMeta?.durationSec > 0;
+        const estBytes = willTrimLocal
+          ? Math.max(100000, getEffectiveDurationSec() * 16000 * 2 + 44)
+          : state.file.size;
+
+        if (estBytes > INLINE_SAFE_LIMIT_BYTES) {
+          els.badgeRoute.textContent = `通道：Files API（${fmtMB(estBytes)}）`;
+          els.badgeRoute.className = "badge warn";
+        } else {
+          els.badgeRoute.textContent = `通道：inlineData（${fmtMB(estBytes)}）`;
+          els.badgeRoute.className = "badge ok";
+        }
+      }
+
+      function syncTierUI() {
+        const tierObj = API_TIER_OPTIONS[state.tier];
+
+        els.tierOptions.forEach((lbl) => {
+          const input = lbl.querySelector("input");
+          const isActive = lbl.dataset.tier === state.tier;
+          lbl.classList.toggle("active", isActive);
+          input.checked = isActive;
+        });
+
+        els.badgeTier.textContent = tierObj.badgeText;
+        els.badgeTier.className = `badge ${state.tier === "paid_key" ? "ok" : state.tier === "free_key" ? "warn" : "info"}`;
+
+        els.privacyBanner.className = `alert ${tierObj.alertClass}`;
+        els.privacyBanner.textContent = tierObj.privacyAlertZh;
+
+        els.keySection.classList.toggle("hidden", !tierObj.requiresApiKey);
+        els.analyzeBtn.textContent = tierObj.buttonLabel;
+        if (!state.abortCtrl) {
+          els.analyzeBtn.disabled = state.tier === "free_key" && Date.now() < state.cooldownUntil;
+        }
+
+        // 無 Key 模式自動展開匯出 / 貼回面板
+        els.offlineDetails.open = state.tier === "no_key";
+
+        // 動態重填模型選單
+        els.modelSelect.innerHTML = "";
+        if (tierObj.allowedModels.length > 0) {
+          tierObj.allowedModels.forEach((m) => {
+            const opt = document.createElement("option");
+            opt.value = m.id;
+            opt.textContent = m.name;
+            els.modelSelect.appendChild(opt);
+          });
+          const exists = tierObj.allowedModels.some((m) => m.id === state.modelId);
+          if (!exists) {
+            state.modelId = tierObj.defaultModel;
+            saveState();
+          }
+          els.modelSelect.value = state.modelId;
+        }
+
+        els.apiKeyInput.value = state.apiKey;
+        els.rememberKeyChk.checked = state.rememberKey;
+        els.autoDeleteChk.checked = state.autoDeleteRemoteFile;
+        els.scopeSelect.value = state.scope;
+        els.sliceStartInput.value = state.sliceStart;
+        els.sliceEndInput.value = state.sliceEnd;
+        els.localTrimChk.checked = state.localTrim;
+        els.sliceRangeField.classList.toggle("hidden", state.scope !== "sliced_highlight_segment");
+
+        updateModelHint();
+        updateRouteBadge();
+      }
+
+      /* ========================
+         8. 免費層冷卻計時器
+      ======================== */
+      function startCooldown(ms) {
+        if (ms <= 0) return;
+        state.cooldownUntil = Date.now() + ms;
+        clearInterval(state.cooldownTimerId);
+        const tick = () => {
+          const left = Math.ceil((state.cooldownUntil - Date.now()) / 1000);
+          if (left <= 0) {
+            clearInterval(state.cooldownTimerId);
+            els.badgeCooldown.classList.add("hidden");
+            if (!state.abortCtrl) els.analyzeBtn.disabled = false;
+            return;
+          }
+          els.badgeCooldown.classList.remove("hidden");
+          els.badgeCooldown.textContent = `節流冷卻：${left}s`;
+          if (!state.abortCtrl) {
+            els.analyzeBtn.disabled = state.tier === "free_key";
+          }
+        };
+        tick();
+        state.cooldownTimerId = setInterval(tick, 500);
+      }
+
+      /* ========================
+         9. 本機 Web Audio API 解析與 16 kHz 單聲道 WAV 裁切
+      ======================== */
+      function estimateBpmFromMono(samples, sampleRate) {
+        const winSize = Math.floor(sampleRate * 0.05);
+        const maxSamples = Math.min(samples.length, sampleRate * 60);
+        const startOffset = samples.length > sampleRate * 75 ? sampleRate * 15 : 0;
+        const energies = [];
+
+        for (let i = startOffset; i + winSize < Math.min(samples.length, startOffset + maxSamples); i += winSize) {
+          let sum = 0;
+          for (let j = 0; j < winSize; j++) {
+            const v = samples[i + j];
+            sum += v * v;
+          }
+          energies.push(Math.sqrt(sum / winSize));
+        }
+        if (energies.length < 40) return null;
+
+        const mean = energies.reduce((a, b) => a + b, 0) / energies.length;
+        const std = Math.sqrt(energies.reduce((a, b) => a + (b - mean) ** 2, 0) / energies.length);
+        const threshold = mean + std * 0.75;
+
+        const peaks = [];
+        for (let i = 1; i < energies.length - 1; i++) {
+          if (energies[i] > threshold && energies[i] >= energies[i - 1] && energies[i] >= energies[i + 1]) {
+            const t = i * 0.05;
+            if (!peaks.length || t - peaks[peaks.length - 1] >= 0.25) {
+              peaks.push(t);
+            }
+          }
+        }
+        if (peaks.length < 6) return null;
+
+        const buckets = new Map();
+        for (let i = 0; i < peaks.length - 1; i++) {
+          for (let j = 1; j <= 3 && i + j < peaks.length; j++) {
+            const dt = peaks[i + j] - peaks[i];
+            if (dt < 0.28 || dt > 1.8) continue;
+            let bpm = 60 / dt;
+            while (bpm < 62) bpm *= 2;
+            while (bpm > 176) bpm /= 2;
+            const rounded = Math.round(bpm / 2) * 2;
+            buckets.set(rounded, (buckets.get(rounded) || 0) + 1);
+          }
+        }
+        let bestBpm = null;
+        let bestCnt = 0;
+        buckets.forEach((cnt, bpm) => {
+          if (cnt > bestCnt) {
+            bestCnt = cnt;
+            bestBpm = bpm;
+          }
+        });
+        return bestBpm;
+      }
+
+      async function inspectAudioLocally(file) {
+        state.localMeta = null;
+        els.localEnergyBars.classList.add("hidden");
+
+        if (file.size > 120 * 1024 * 1024) {
+          renderFileMeta(file, null, "檔案較大，略過本機解碼（直接走 Files API）");
+          return;
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          renderFileMeta(file, null, "此瀏覽器不支援 Web Audio 解碼");
+          return;
+        }
+
+        const ctx = new AudioCtx();
+        try {
+          const buf = await file.arrayBuffer();
+          const audioBuf = await ctx.decodeAudioData(buf.slice(0));
+          const ch0 = audioBuf.getChannelData(0);
+          const durationSec = Math.round(audioBuf.duration);
+          const estBpm = estimateBpmFromMono(ch0, audioBuf.sampleRate);
+
+          const barCount = 32;
+          const step = Math.max(1, Math.floor(ch0.length / barCount));
+          const bars = [];
+          let maxRms = 0.0001;
+          for (let b = 0; b < barCount; b++) {
+            let sum = 0;
+            const start = b * step;
+            const end = Math.min(ch0.length, start + step);
+            const stride = Math.max(1, Math.floor((end - start) / 400));
+            let cnt = 0;
+            for (let k = start; k < end; k += stride) {
+              sum += ch0[k] * ch0[k];
+              cnt++;
+            }
+            const rms = Math.sqrt(sum / Math.max(1, cnt));
+            bars.push(rms);
+            if (rms > maxRms) maxRms = rms;
+          }
+
+          state.localMeta = {
+            durationSec,
+            sampleRate: audioBuf.sampleRate,
+            channels: audioBuf.numberOfChannels,
+            estBpm,
+            bars: bars.map((v) => Math.max(6, Math.round((v / maxRms) * 100)))
+          };
+
+          if (state.tier === "free_key" && durationSec > API_TIER_OPTIONS.free_key.suggestSliceOverSec && state.scope === "full_track") {
+            showToast("歌曲超過 4 分鐘，建議免費層改選「重點段落／副歌切片」省額度");
+          }
+          if (state.sliceEnd > durationSec && durationSec > 10) {
+            state.sliceEnd = Math.min(durationSec, Math.max(15, state.sliceStart + 60));
+            if (state.sliceStart >= state.sliceEnd) state.sliceStart = 0;
+            els.sliceStartInput.value = state.sliceStart;
+            els.sliceEndInput.value = state.sliceEnd;
+          }
+
+          renderFileMeta(file, state.localMeta);
+          els.localEnergyBars.innerHTML = state.localMeta.bars
+            .map((h) => `<div class="energy-bar" style="height:${h}%"></div>`)
+            .join("");
+          els.localEnergyBars.classList.remove("hidden");
+        } catch {
+          renderFileMeta(file, null, "此音訊格式未能於本機解碼（仍可嘗試直接上傳給 API）");
+        } finally {
+          ctx.close().catch(() => {});
+          updateModelHint();
+          updateRouteBadge();
+        }
+      }
+
+      function renderFileMeta(file, meta, extraNote = "") {
+        els.fileMetaBox.classList.remove("hidden");
+        const parts = [
+          `<span class="meta-item">檔名：<strong>${escapeHtml(file.name)}</strong></span>`,
+          `<span class="meta-item">大小：<strong>${fmtMB(file.size)}</strong></span>`,
+          `<span class="meta-item">MIME：<strong>${escapeHtml(state.mimeType)}</strong></span>`
+        ];
+        if (meta) {
+          parts.push(`<span class="meta-item">長度：<strong>${fmtMMSS(meta.durationSec)}</strong>（${meta.durationSec}s）</span>`);
+          parts.push(`<span class="meta-item">取樣：<strong>${meta.sampleRate} Hz / ${meta.channels}ch</strong></span>`);
+          parts.push(`<span class="meta-item">粗估 BPM：<strong>${meta.estBpm ? `約 ${meta.estBpm}` : "不明顯"}</strong></span>`);
+        }
+        if (extraNote) {
+          parts.push(`<span class="meta-item" style="color:var(--warn)">${escapeHtml(extraNote)}</span>`);
+        }
+        els.fileMetaBox.innerHTML = parts.join("");
+      }
+
+      function encodeMono16BitWav(float32Samples, sampleRate) {
+        const buffer = new ArrayBuffer(44 + float32Samples.length * 2);
+        const view = new DataView(buffer);
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + float32Samples.length * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, float32Samples.length * 2, true);
+
+        let offset = 44;
+        for (let i = 0; i < float32Samples.length; i++, offset += 2) {
+          const s = Math.max(-1, Math.min(1, float32Samples[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        }
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      async function sliceAudioToWavBlob(file, startSec, endSec) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!AudioCtx || !OfflineCtx) return null;
+
+        const ctx = new AudioCtx();
+        try {
+          const rawBuf = await file.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(rawBuf);
+          const safeStart = Math.max(0, Math.min(decoded.duration - 1, startSec));
+          const safeEnd = Math.max(safeStart + 1, Math.min(decoded.duration, endSec));
+          const clipDur = safeEnd - safeStart;
+          const targetSr = 16000;
+          const offline = new OfflineCtx(1, Math.ceil(clipDur * targetSr), targetSr);
+          const src = offline.createBufferSource();
+          src.buffer = decoded;
+          src.connect(offline.destination);
+          src.start(0, safeStart, clipDur);
+          const rendered = await offline.startRendering();
+          return {
+            blob: encodeMono16BitWav(rendered.getChannelData(0), targetSr),
+            mimeType: "audio/wav",
+            name: `slice_${Math.round(safeStart)}s_${Math.round(safeEnd)}s.wav`,
+            startSec: safeStart,
+            endSec: safeEnd
+          };
+        } finally {
+          ctx.close().catch(() => {});
+        }
+      }
+
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const str = String(reader.result || "");
+            const idx = str.indexOf(",");
+            if (idx === -1) return reject(new Error("Base64 轉換失敗"));
+            resolve(str.slice(idx + 1));
+          };
+          reader.onerror = () => reject(new Error("讀取音檔失敗"));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      /* ========================
+         10. 動態 System Instruction & Prompt 組裝
+      ======================== */
+      function buildSystemInstruction(tierKey, modelId, scope) {
+        const tierRule = tierKey === "free_key"
+          ? `
+【分析依據：2. 有 Gemini API 免費 Key（free_key）】
+- 將 api_tier_context.user_api_tier 設為 "free_key"、tier_label_zh 設為 "有 Gemini API 免費 Key"、execution_mode 設為 "single_pass_throttled"、selected_model_id 設為 "${modelId}"、audio_scope_strategy 設為 "${scope}"、data_training_policy 設為 "unpaid_may_improve_products"、paid_features_unlocked 設為 false。
+- 節省 Token：各段描述保持精煉具體，lyric_blueprint.lines 聚焦代表性句型（每段約 2–4 句示範骨架即可），確保 JSON 在 6,144 output tokens 內完整收斂不截斷。
+- 在 billing_privacy_warning_zh 提醒免費層內容可能被用於改善 Google 產品，建議避免上傳未公開機密 Demo；不要建議額外的付費限定功能。`
+          : tierKey === "paid_key"
+          ? `
+【分析依據：3. 有 Gemini API 付費 Key（paid_key）】
+- 將 api_tier_context.user_api_tier 設為 "paid_key"、tier_label_zh 設為 "有 Gemini API 付費 Key"、execution_mode 設為 "full_multistage_api"、selected_model_id 設為 "${modelId}"、audio_scope_strategy 設為 "${scope}"、data_training_policy 設為 "paid_excluded_from_product_improvement"、paid_features_unlocked 設為 true。
+- 完整展開 sections、emotion_arc.curve_points、core_instruments 與 lyric_blueprint，並在 suno_export / deevid_export 提供細節豐富的英文製作詞彙。
+- 可在 tier_recommendation_zh 建議後續付費延伸步驟（例如以 gemini-transcribe-1 轉錄逐字字幕，或以純樂器音軌串接 lyria-4 進行多輪編曲延伸）。
+- 在 billing_privacy_warning_zh 說明一般付費層請求內容不會用於改善 Google 產品。`
+          : `
+【分析依據：1. 沒有 Gemini API Key（no_key／手動網頁版分析）】
+- 將 api_tier_context.user_api_tier 設為 "no_key"、tier_label_zh 設為 "沒有 Gemini API Key"、execution_mode 設為 "offline_or_manual_prompt"、selected_model_id 設為 "none_offline"、audio_scope_strategy 設為 "${scope}"、data_training_policy 設為 "local_only_no_api_upload"、paid_features_unlocked 設為 false。`;
+
+        return `你是專業音樂製作人與編曲分析師。請分析使用者提供的歌曲音檔並嚴格遵守指定的 JSON Schema 輸出繁體中文解說與英文 AI 音樂提示詞。
+
+必須遵守以下規則：
+1. 版權與名稱隔離：所有 suno_export 與 deevid_export 欄位皆禁止出現真實歌手、作詞作曲人、樂團名稱、唱片公司或原曲歌名，改以音色、年代感、演奏技法、混音質感等純音樂詞彙描述。
+2. 歌詞骨架規則：lyric_blueprint 禁止逐句抄寫原曲完整歌詞；僅記錄每句字數／音節數、韻母類別提示、停頓切分與敘事功能。
+3. Suno metatag_template 格式：每段以標準中括號標示動態變化（例如 [Verse 1 - intimate close-mic vocal, sparse piano chords]），內附原創填詞字數提示佔位符，結尾加上 [End]。
+4. DeeVid 純淨標籤規則：pure_style_tags、genre_mood_tags、instrument_vocal_tags 不要混入中括號或多餘符號，確保可直接單鍵複製。
+5. 若遇台語、華語或混語歌曲，請在 primary_language 與 delivery_feel 標明氣口、聲調與開放母音延音特性。
+6. 音訊通常會經單聲道壓縮，請勿武斷宣稱精準母帶 EQ 或立體聲擺位數值，並於 estimated_fields_note_zh 標明估算信心較低的項目。
+${tierRule}`;
+      }
+
+      function buildUserPromptText(clippedInfo) {
+        const lines = ["請分析這份音檔並嚴格依照 JSON Schema 回傳結果。"];
+        if (state.localMeta?.durationSec) {
+          lines.push(`本機 Web Audio 輔助數據：原始總長約 ${state.localMeta.durationSec} 秒（${fmtMMSS(state.localMeta.durationSec)}），取樣率 ${state.localMeta.sampleRate} Hz，粗估 BPM 約 ${state.localMeta.estBpm || "不明"}（僅供參考校準，請以實際聽感為主）。`);
+        }
+        if (clippedInfo?.trimmed) {
+          lines.push(`注意：此音檔是從原曲 ${fmtMMSS(clippedInfo.startSec)}–${fmtMMSS(clippedInfo.endSec)} 裁切出的重點段落，請聚焦分析此段，並可在 sections 時間軸標記對應相對時間。`);
+        } else if (state.scope === "sliced_highlight_segment") {
+          lines.push(`請重點分析 ${fmtMMSS(state.sliceStart)} 至 ${fmtMMSS(state.sliceEnd)} 區間的結構、情緒與編曲細節。`);
+        }
+        const notes = els.userNotesInput.value.trim();
+        if (notes) lines.push(`使用者補充備註：${notes}`);
+        return lines.join("\n");
+      }
+
+      /* ========================
+         11. Gemini Files API（Resumable Upload）與 generateContent
+      ======================== */
+      async function uploadToFilesApi(blob, mimeType, displayName, apiKey, signal) {
+        setStatus("啟動 Gemini Files API 上傳工作階段...", 15);
+        const startRes = await fetch(`${GEMINI_API_BASE}/upload/v1beta/files`, {
+          method: "POST",
+          signal,
+          headers: {
+            "x-goog-api-key": apiKey,
+            "X-Goog-Upload-Protocol": "resumable",
+            "X-Goog-Upload-Command": "start",
+            "X-Goog-Upload-Header-Content-Length": String(blob.size),
+            "X-Goog-Upload-Header-Content-Type": mimeType,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ file: { display_name: displayName.slice(0, 120) } })
+        });
+
+        if (!startRes.ok) {
+          const errTxt = await startRes.text().catch(() => "");
+          throw createApiError(startRes.status, `Files API 初始化失敗：${errTxt}`);
+        }
+
+        const uploadUrl = startRes.headers.get("x-goog-upload-url");
+        if (!uploadUrl) {
+          throw new Error("未能取得 X-Goog-Upload-URL（可能受 CORS 或瀏覽器限制，請嘗試縮小檔案至 14.5 MB 以下或切片後上傳）。");
+        }
+
+        setStatus(`正在透過 Files API 上傳音檔（${fmtMB(blob.size)}）...`, 32);
+        const uploadRes = await fetch(uploadUrl, {
+          method: "POST",
+          signal,
+          headers: {
+            "X-Goog-Upload-Offset": "0",
+            "X-Goog-Upload-Command": "upload, finalize"
+          },
+          body: blob
+        });
+
+        if (!uploadRes.ok) {
+          const errTxt = await uploadRes.text().catch(() => "");
+          throw createApiError(uploadRes.status, `Files API 傳送資料失敗：${errTxt}`);
+        }
+
+        const uploadData = await uploadRes.json();
+        let fileObj = uploadData.file;
+        if (!fileObj?.name || !fileObj?.uri) {
+          throw new Error("Files API 未回傳有效的 file.name 或 file.uri。");
+        }
+
+        let attempts = 0;
+        while (fileObj.state === "PROCESSING" && attempts < 36) {
+          attempts++;
+          setStatus(`Google 雲端處理音檔中（狀態：PROCESSING，第 ${attempts} 次檢查）...`, Math.min(62, 36 + attempts));
+          await sleep(2500, signal);
+          const checkRes = await fetch(`${GEMINI_API_BASE}/v1beta/${fileObj.name}`, {
+            method: "GET",
+            signal,
+            headers: { "x-goog-api-key": apiKey }
+          });
+          if (!checkRes.ok) {
+            const errTxt = await checkRes.text().catch(() => "");
+            throw createApiError(checkRes.status, `查詢檔案狀態失敗：${errTxt}`);
+          }
+          fileObj = await checkRes.json();
+        }
+
+        if (fileObj.state === "FAILED") {
+          throw new Error("Google Files API 音檔轉碼處理失敗（FAILED），建議改轉為標準 MP3 或 WAV 後再試。");
+        }
+        if (fileObj.state && fileObj.state !== "ACTIVE") {
+          throw new Error(`音檔等待超時（最後狀態：${fileObj.state}），請稍後再試。`);
+        }
+        return fileObj;
+      }
+
+      async function deleteFromFilesApi(fileName, apiKey) {
+        try {
+          await fetch(`${GEMINI_API_BASE}/v1beta/${fileName}`, {
+            method: "DELETE",
+            headers: { "x-goog-api-key": apiKey }
+          });
+        } catch {
+          // 非致命清理錯誤，靜默略過（檔案會在 48 小時後自動清除）
+        }
+      }
+
+      function sleep(ms, signal) {
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(resolve, ms);
+          if (signal) {
+            signal.addEventListener("abort", () => {
+              clearTimeout(timer);
+              reject(new DOMException("已取消請求", "AbortError"));
+            }, { once: true });
+          }
+        });
+      }
+
+      function createApiError(status, detail) {
+        const err = new Error(detail || `HTTP ${status}`);
+        err.status = status;
+        return err;
+      }
+
+      function formatFriendlyErrorHtml(err) {
+        const msg = escapeHtml(err.message || String(err));
+        const st = err.status;
+        if (err.name === "AbortError") {
+          return `<strong>已取消分析請求。</strong>`;
+        }
+        if (st === 429) {
+          return `<strong>配額或速率超限（HTTP 429）：</strong> ${msg}<br/>
+            免費層 RPD 一般於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。建議稍候重試、改用 <code>gemini-3.5-flash-lite</code> 或開啟「重點段落切片」。`;
+        }
+        if (st === 403 || st === 401) {
+          return `<strong>金鑰權限或網域限制錯誤（HTTP ${st}）：</strong> ${msg}<br/>
+            請檢查 API Key 是否拼寫正確、該專案是否啟用 Generative Language API，以及若設定了 HTTP 參照網址限制是否允許目前網頁來源。`;
+        }
+        if (st === 404) {
+          const switchTip = state.tier === "paid_key"
+            ? `若你其實使用的是免費專案，請切換為「2. 有 Gemini API 免費 Key」後改用 <code>gemini-4-hydrogen</code>。<br/><button type="button" class="sm" style="margin-top:8px" id="quickSwitchFreeBtn">一鍵切換為免費層</button>`
+            : `此模型可能尚未對你的區域或專案開放，建議改選 <code>gemini-4-hydrogen</code> 或 <code>gemini-3.5-flash-lite</code>。`;
+          return `<strong>找不到或無權呼叫模型（HTTP 404）：</strong> ${msg}<br/>${switchTip}`;
+        }
+        return `<strong>分析過程發生錯誤：</strong> ${msg}`;
+      }
+
+      function parseJsonResilient(rawText) {
+        const txt = String(rawText || "").trim();
+        if (!txt) throw new Error("未收到任何文字輸出");
+        try { return JSON.parse(txt); } catch {}
+        const fenceMatch = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fenceMatch) {
+          try { return JSON.parse(fenceMatch[1].trim()); } catch {}
+        }
+        const first = txt.indexOf("{");
+        const last = txt.lastIndexOf("}");
+        if (first !== -1 && last > first) {
+          try { return JSON.parse(txt.slice(first, last + 1)); } catch {}
+        }
+        throw new Error("回傳內容無法解析為有效 JSON（若使用免費層，可能是輸出過長遭截斷，建議開啟重點段落切片）。");
+      }
+
+      /* ========================
+         12. 主執行流程
+      ======================== */
+      function buildOfflineSkeletonResult() {
+        const dur = state.localMeta?.durationSec || 0;
+        const bpm = state.localMeta?.estBpm || 80;
+        const fileName = state.file ? state.file.name : "未選擇音檔";
+        return {
+          api_tier_context: {
+            user_api_tier: "no_key",
+            tier_label_zh: "沒有 Gemini API Key",
+            execution_mode: "offline_or_manual_prompt",
+            selected_model_id: "none_offline",
+            audio_scope_strategy: "local_metadata_only",
+            data_training_policy: "local_only_no_api_upload",
+            paid_features_unlocked: false,
+            tier_recommendation_zh: "目前為無 Key 本機模式。請複製上方「匯出分析 Prompt＋Schema」連同音檔貼至 Gemini 或 ChatGPT 網頁版，再將回傳的 JSON 貼回解析。"
+          },
+          track_overview: {
+            duration_mmss: dur ? fmtMMSS(dur) : "00:00",
+            duration_sec: dur,
+            estimated_bpm: bpm,
+            time_signature: "4/4（待確認）",
+            estimated_key: "未偵測（需 AI 聆聽）",
+            genre_primary: "Offline Local Scan",
+            genre_blend: [],
+            era_vibe: "待網頁版 AI 分析填入",
+            vocal_gender_and_style: "待網頁版 AI 分析填入",
+            overall_arrangement_summary_zh: `已完成檔案「${fileName}」的本機基本讀取（未上傳 API）。若要獲得段落時間軸、情緒曲線與雙平台提示詞，請使用匯出 Prompt 功能或填入 API Key。`
+          },
+          sections: [],
+          emotion_arc: {
+            overall_mood_en: "pending analysis",
+            overall_mood_zh: "待 AI 聽感解析",
+            valence_overall: 0,
+            arousal_overall: 5,
+            climax_mmss: "00:00",
+            emotional_turning_point_zh: "離線模式下僅提供基礎波形能量條；完整情緒曲線請經由網頁版 AI 或填入 API Key 產生。",
+            curve_points: []
+          },
+          instrumentation: {
+            core_instruments: [],
+            percussion_groove: "待分析",
+            bass_behavior: "待分析",
+            vocal_production_profile: "待分析",
+            mix_and_space_impression: "離線模式未讀取音色細節",
+            non_speech_sfx: []
+          },
+          lyric_blueprint: {
+            primary_language: "待分析",
+            secondary_languages: [],
+            code_switching_note_zh: "無",
+            theme_summary_zh: "無 Key 離線模式不會辨識歌詞語意。",
+            hook_concept_zh: "待分析",
+            rhyme_pattern_overall: "待分析",
+            sections_skeleton: []
+          },
+          suno_export: {
+            title_for_suno: "Untitled Draft",
+            title_zh: "離線草稿",
+            style_short: `${bpm} BPM, 4/4, 待補曲風與情緒標籤`,
+            style_long: `Tempo around ${bpm} BPM (local estimate). Export prompt above to Gemini web to fill instrumentation, genre, era vibe, and vocal texture.`,
+            exclude_styles: "unwanted distortion, clipping",
+            metatag_template: "[Intro]\n\n[Verse 1]\n（待填入原創詞句）\n\n[Chorus]\n（待填入副歌）\n\n[Outro]\n[End]",
+            extend_part_1_cue: "待分析",
+            extend_part_2_cue: "待分析"
+          },
+          deevid_export: {
+            pure_style_tags: [`${bpm} BPM`, "Offline Draft"],
+            genre_mood_tags: "pending analysis",
+            instrument_vocal_tags: "pending analysis",
+            bpm_key_tag: `${bpm} BPM, 4/4`,
+            structure_cue_blocks: [],
+            negative_tags: "distortion, clipping",
+            combined_prompt_en: `Draft at ~${bpm} BPM. Paste web AI analysis JSON to populate full tags.`
+          },
+          compliance_and_confidence: {
+            artist_names_excluded: true,
+            copyright_safe_skeleton_only: true,
+            estimated_fields_note_zh: "僅有檔案時長與粗估 BPM 由瀏覽器 Web Audio API 計算。",
+            audio_analysis_limitations_zh: "本機未呼叫雲端 AI 模型，無樂器、調性、情緒與歌詞骨架解析。",
+            billing_privacy_warning_zh: "目前為無 Key 本機模式，資料未經由 API 傳送至外部伺服器。",
+            quota_budget_note_zh: "無消耗任何 Gemini API 配額。"
+          }
+        };
+      }
+
+      function generateExportedPrompt() {
+        const systemTxt = buildSystemInstruction("no_key", "none_offline", state.scope);
+        const userTxt = buildUserPromptText(null);
+        const full = `${systemTxt}\n\n${userTxt}\n\n請嚴格依照下列 JSON Schema 輸出純 JSON（勿包含真實藝人名或原曲完整歌詞）：\n${JSON.stringify(RESPONSE_SCHEMA, null, 2)}`;
+        els.exportedPromptArea.value = full;
+        return full;
+      }
+
+      async function handleAnalyzeClick() {
+        hideError();
+
+        if (state.tier === "no_key") {
+          els.offlineDetails.open = true;
+          const promptTxt = generateExportedPrompt();
+          await copyText(promptTxt, "已匯出分析 Prompt＋Schema 並複製");
+          renderResults(buildOfflineSkeletonResult());
+          return;
+        }
+
+        if (!state.file) {
+          showError("請先上傳一份音訊檔案再開始分析。");
+          return;
+        }
+        const apiKey = state.apiKey.trim();
+        if (!apiKey) {
+          showError("請先輸入你的 Gemini API Key，或切換為「1. 沒有 Gemini API Key」。");
+          els.apiKeyInput.focus();
+          return;
+        }
+
+        const tierObj = API_TIER_OPTIONS[state.tier];
+        if (state.tier === "free_key" && Date.now() < state.cooldownUntil) {
+          showToast("免費層節流冷卻中，請稍候再送出");
+          return;
+        }
+
+        state.abortCtrl = new AbortController();
+        const signal = state.abortCtrl.signal;
+        els.analyzeBtn.disabled = true;
+        els.abortBtn.classList.remove("hidden");
+
+        let uploadedRemoteFileName = null;
+        try {
+          let payloadBlob = state.file;
+          let payloadMime = state.mimeType;
+          let payloadName = state.file.name;
+          let clippedInfo = { trimmed: false };
+
+          if (state.scope === "sliced_highlight_segment" && state.localTrim) {
+            setStatus("正在於本機裁切重點段落為 16 kHz 單聲道 WAV...", 8);
+            try {
+              const sStart = Number(els.sliceStartInput.value) || 0;
+              const sEnd = Number(els.sliceEndInput.value) || sStart + 60;
+              const trimmed = await sliceAudioToWavBlob(state.file, sStart, sEnd);
+              if (trimmed && trimmed.blob.size > 1000) {
+                payloadBlob = trimmed.blob;
+                payloadMime = trimmed.mimeType;
+                payloadName = trimmed.name;
+                clippedInfo = { trimmed: true, startSec: trimmed.startSec, endSec: trimmed.endSec };
+              }
+            } catch {
+              setStatus("本機裁切不支援此格式，改用原始檔案並附註區間...", 10);
+            }
+          }
+
+          let audioPart = null;
+          if (payloadBlob.size > INLINE_SAFE_LIMIT_BYTES) {
+            const remoteFile = await uploadToFilesApi(payloadBlob, payloadMime, payloadName, apiKey, signal);
+            uploadedRemoteFileName = remoteFile.name;
+            audioPart = {
+              fileData: {
+                mimeType: remoteFile.mimeType || payloadMime,
+                fileUri: remoteFile.uri
+              }
+            };
+          } else {
+            setStatus(`檔案 ${fmtMB(payloadBlob.size)}，正在編碼為 inlineData (Base64)...`, 28);
+            const b64 = await blobToBase64(payloadBlob);
+            audioPart = {
+              inlineData: {
+                mimeType: payloadMime,
+                data: b64
+              }
+            };
+          }
+
+          setStatus(`呼叫 ${state.modelId} 進行結構化 JSON 分析中...`, 68);
+          const reqBody = {
+            systemInstruction: {
+              parts: [{ text: buildSystemInstruction(state.tier, state.modelId, state.scope) }]
+            },
+            contents: [
+              {
+                role: "user",
+                parts: [audioPart, { text: buildUserPromptText(clippedInfo) }]
+              }
+            ],
+            generationConfig: {
+              temperature: 0.4,
+              maxOutputTokens: tierObj.maxOutputTokens,
+              responseMimeType: "application/json",
+              responseSchema: RESPONSE_SCHEMA
+            }
+          };
+
+          const endpoint = `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(state.modelId)}:generateContent`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            signal,
+            headers: {
+              "x-goog-api-key": apiKey,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(reqBody)
+          });
+
+          if (!res.ok) {
+            const errBody = await res.text().catch(() => "");
+            let cleanDetail = errBody;
+            try {
+              const parsedErr = JSON.parse(errBody);
+              if (parsedErr.error?.message) cleanDetail = parsedErr.error.message;
+            } catch {}
+            throw createApiError(res.status, cleanDetail);
+          }
+
+          setStatus("正在解析與校驗回傳 JSON...", 90);
+          const data = await res.json();
+          const cand = data?.candidates?.[0];
+          if (!cand) {
+            const blockReason = data?.promptFeedback?.blockReason;
+            throw new Error(blockReason ? `請求被安全機制擋下（${blockReason}）。` : "API 未回傳 candidates。");
+          }
+
+          const parts = Array.isArray(cand.content?.parts) ? cand.content.parts : [];
+          const finalText = parts
+            .filter((p) => !p.thought && typeof p.text === "string")
+            .map((p) => p.text)
+            .join("\n");
+
+          if (cand.finishReason === "MAX_TOKENS") {
+            throw new Error(`輸出觸及上限被截斷（finishReason: MAX_TOKENS）。建議開啟「重點段落／副歌切片」或改用較精簡範圍後重試。`);
+          }
+
+          const parsedJson = parseJsonResilient(finalText);
+          setStatus("分析完成！", 100);
+          setTimeout(hideStatus, 1000);
+          renderResults(parsedJson);
+          showToast("分析完成，已更新下方儀表板");
+        } catch (err) {
+          hideStatus();
+          showError(formatFriendlyErrorHtml(err));
+          const quickBtn = $("quickSwitchFreeBtn");
+          if (quickBtn) {
+            quickBtn.addEventListener("click", () => {
+              state.tier = "free_key";
+              state.modelId = "gemini-4-hydrogen";
+              saveState();
+              syncTierUI();
+              hideError();
+              showToast("已切換為免費層並重設為 gemini-4-hydrogen");
+            });
+          }
+        } finally {
+          if (uploadedRemoteFileName && state.autoDeleteRemoteFile) {
+            await deleteFromFilesApi(uploadedRemoteFileName, apiKey);
+          }
+          els.abortBtn.classList.add("hidden");
+          state.abortCtrl = null;
+          if (state.tier === "free_key") {
+            startCooldown(tierObj.minCooldownMs);
+          } else {
+            els.analyzeBtn.disabled = false;
+          }
+        }
+      }
+
+      /* ========================
+         13. 結果渲染（SVG 情緒曲線 + 5 個分頁）
+      ======================== */
+      function buildEmotionSvg(points) {
+        if (!Array.isArray(points) || points.length === 0) {
+          return `<div class="hint">尚無情緒曲線資料點。</div>`;
+        }
+        const W = 720, H = 220, padL = 42, padR = 26, padT = 22, padB = 42;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+        const xAt = (i) => points.length === 1 ? padL + innerW / 2 : padL + (i / (points.length - 1)) * innerW;
+        const yIntensity = (v) => padT + innerH - ((Math.max(1, Math.min(10, Number(v) || 1)) - 1) / 9) * innerH;
+        const yValence = (v) => padT + innerH - ((Math.max(-5, Math.min(5, Number(v) || 0)) + 5) / 10) * innerH;
+
+        const pathI = points.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yIntensity(p.intensity).toFixed(1)}`).join(" ");
+        const pathV = points.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yValence(p.valence).toFixed(1)}`).join(" ");
+        const midY = yValence(0).toFixed(1);
+
+        const gridLines = [
+          `<line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#23304a" stroke-dasharray="3,4" />`,
+          `<line x1="${padL}" y1="${midY}" x2="${W - padR}" y2="${midY}" stroke="#35476b" stroke-dasharray="4,4" />`,
+          `<line x1="${padL}" y1="${padT + innerH}" x2="${W - padR}" y2="${padT + innerH}" stroke="#23304a" />`,
+          `<text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="#9aa7c0" font-size="10">高</text>`,
+          `<text x="${padL - 8}" y="${Number(midY) + 3}" text-anchor="end" fill="#9aa7c0" font-size="10">0</text>`,
+          `<text x="${padL - 8}" y="${padT + innerH + 3}" text-anchor="end" fill="#9aa7c0" font-size="10">低</text>`
+        ].join("");
+
+        const dots = points.map((p, i) => {
+          const x = xAt(i).toFixed(1);
+          const yi = yIntensity(p.intensity).toFixed(1);
+          const yv = yValence(p.valence).toFixed(1);
+          const tip = escapeHtml(`${p.mmss} ${p.section_label}｜${p.emotion_tag_zh}｜強度 ${p.intensity}/10｜效價 ${p.valence}`);
+          return `
+            <circle cx="${x}" cy="${yi}" r="4.5" fill="#fbbf24"><title>${tip}</title></circle>
+            <circle cx="${x}" cy="${yv}" r="4" fill="#2dd4bf"><title>${tip}</title></circle>
+            <text x="${x}" y="${H - 22}" text-anchor="middle" fill="#cbd5e1" font-size="10">${escapeHtml(p.mmss)}</text>
+            <text x="${x}" y="${H - 8}" text-anchor="middle" fill="#7d8da9" font-size="9.5">${escapeHtml(String(p.section_label || "").slice(0, 10))}</text>
+          `;
+        }).join("");
+
+        return `
+          <div class="chart-legend">
+            <span><span class="dot" style="background:#fbbf24"></span>強度 Intensity (1–10)</span>
+            <span><span class="dot" style="background:#2dd4bf"></span>效價 Valence (-5 至 +5)</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:480px;display:block" role="img" aria-label="歌曲情緒起伏曲線">
+            ${gridLines}
+            <path d="${pathI}" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="${pathV}" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-dasharray="5,3" stroke-linejoin="round" />
+            ${dots}
+          </svg>`;
+      }
+
+      function registerCopy(text) {
+        const idx = copyStore.length;
+        copyStore.push(String(text ?? ""));
+        return idx;
+      }
+
+      function renderCopyBlock(title, text, opts = {}) {
+        const str = String(text ?? "");
+        const idx = registerCopy(str);
+        const countBadge = opts.showLen
+          ? `<span class="char-count">${str.length}${opts.limit ? ` / 建議 ${opts.limit}` : ""} 字元</span>`
+          : "";
+        return `
+          <div class="copy-block">
+            <div class="copy-head">
+              <div><strong>${escapeHtml(title)}</strong> ${countBadge}</div>
+              <button type="button" class="sm copy-trigger" data-copy-idx="${idx}">複製</button>
+            </div>
+            <pre class="code-out">${escapeHtml(str)}</pre>
+          </div>`;
+      }
+
+      function renderResults(data) {
+        state.lastResult = data;
+        copyStore = [];
+        els.resultsSection.classList.remove("hidden");
+
+        const ov = data.track_overview || {};
+        const ea = data.emotion_arc || {};
+        const secs = Array.isArray(data.sections) ? data.sections : [];
+        const inst = data.instrumentation || {};
+        const lb = data.lyric_blueprint || {};
+        const suno = data.suno_export || {};
+        const dv = data.deevid_export || {};
+        const tc = data.api_tier_context || {};
+        const cc = data.compliance_and_confidence || {};
+
+        $("tab-overview").innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi"><div class="k-label">總長 / 拍號</div><div class="k-val">${escapeHtml(ov.duration_mmss)} · ${escapeHtml(ov.time_signature)}</div></div>
+            <div class="kpi"><div class="k-label">估算 BPM / 調性</div><div class="k-val">${escapeHtml(ov.estimated_bpm)} BPM · ${escapeHtml(ov.estimated_key)}</div></div>
+            <div class="kpi"><div class="k-label">主曲風</div><div class="k-val">${escapeHtml(ov.genre_primary)}</div></div>
+            <div class="kpi"><div class="k-label">情緒高潮點</div><div class="k-val">${escapeHtml(ea.climax_mmss)}（張力 ${escapeHtml(ea.arousal_overall)}/10）</div></div>
+          </div>
+          <div class="alert neutral" style="margin-bottom:12px;">
+            <div><strong>編曲概覽：</strong>${escapeHtml(ov.overall_arrangement_summary_zh)}</div>
+            <div><strong>人聲特色：</strong>${escapeHtml(ov.vocal_gender_and_style)}</div>
+            <div><strong>年代感與混合曲風：</strong>${escapeHtml(ov.era_vibe)}｜${escapeHtml((ov.genre_blend || []).join(", "))}</div>
+            <div><strong>情緒轉折：</strong>${escapeHtml(ea.overall_mood_zh)} — ${escapeHtml(ea.emotional_turning_point_zh)}</div>
+          </div>
+          <div class="chart-box">${buildEmotionSvg(ea.curve_points)}</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>時間</th><th>段落</th><th>能量</th><th>人聲配置</th><th>動態角色與織度變化</th></tr>
+              </thead>
+              <tbody>
+                ${secs.length ? secs.map((s) => `
+                  <tr>
+                    <td style="white-space:nowrap;font-family:var(--mono)">${escapeHtml(s.start_mmss)}–${escapeHtml(s.end_mmss)}</td>
+                    <td><strong>${escapeHtml(s.label)}</strong></td>
+                    <td style="white-space:nowrap"><span class="e-bar-inline"><span style="width:${Math.max(5, Math.min(100, (Number(s.energy_level) || 0) * 10))}%"></span></span>${escapeHtml(s.energy_level)}/10</td>
+                    <td>${escapeHtml(s.vocal_presence)}</td>
+                    <td>${escapeHtml(s.dynamic_role)}<div class="hint">${escapeHtml(s.arrangement_shift)}${s.transition_sfx && s.transition_sfx !== "none" ? ` · SFX: ${escapeHtml(s.transition_sfx)}` : ""}</div></td>
+                  </tr>`).join("") : `<tr><td colspan="5" class="hint">尚無段落時間軸資料</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        const coreInst = Array.isArray(inst.core_instruments) ? inst.core_instruments : [];
+        const skelSecs = Array.isArray(lb.sections_skeleton) ? lb.sections_skeleton : [];
+        $("tab-music").innerHTML = `
+          <h3 style="margin:0 0 8px;font-size:0.96rem;">樂器編制與混音印象</h3>
+          <div class="inst-grid">
+            ${coreInst.length ? coreInst.map((i) => `
+              <div class="inst-card">
+                <div><strong>${escapeHtml(i.name_zh)}</strong> <span class="hint">(${escapeHtml(i.name_en)})</span></div>
+                <div class="hint" style="margin-top:3px;">角色：${escapeHtml(i.role)}｜手法：${escapeHtml(i.playing_style)}</div>
+                <div class="hint">音色：${escapeHtml(i.timbre_note)}</div>
+                <div class="hint">段落：${escapeHtml((i.active_sections || []).join(", "))}</div>
+              </div>`).join("") : `<div class="hint">尚無樂器資料</div>`}
+          </div>
+          <div class="alert neutral" style="margin-bottom:14px;">
+            <div><strong>鼓組律動：</strong>${escapeHtml(inst.percussion_groove)}</div>
+            <div><strong>低音線條：</strong>${escapeHtml(inst.bass_behavior)}</div>
+            <div><strong>人聲製作：</strong>${escapeHtml(inst.vocal_production_profile)}</div>
+            <div><strong>空間與音效：</strong>${escapeHtml(inst.mix_and_space_impression)}${inst.non_speech_sfx?.length ? `｜SFX：${escapeHtml(inst.non_speech_sfx.join(", "))}` : ""}</div>
+          </div>
+
+          <h3 style="margin:0 0 8px;font-size:0.96rem;">版權安全歌詞骨架（不照抄原詞）</h3>
+          <div class="alert neutral" style="margin-bottom:10px;">
+            <div><strong>語系：</strong>${escapeHtml(lb.primary_language)} ${lb.secondary_languages?.length ? `（次要：${escapeHtml(lb.secondary_languages.join(", "))}）` : ""}｜${escapeHtml(lb.code_switching_note_zh)}</div>
+            <div><strong>主題與 Hook 概念：</strong>${escapeHtml(lb.theme_summary_zh)}；${escapeHtml(lb.hook_concept_zh)}</div>
+            <div><strong>整體押韻策略：</strong>${escapeHtml(lb.rhyme_pattern_overall)}</div>
+          </div>
+          ${skelSecs.map((ss) => `
+            <div class="copy-block">
+              <div class="copy-head"><strong>${escapeHtml(ss.section_label)}（韻腳：${escapeHtml(ss.rhyme_scheme)}｜密度：${escapeHtml(ss.syllable_density)}）</strong></div>
+              <div class="hint" style="margin-bottom:6px;">氣口咬字：${escapeHtml(ss.delivery_feel)}</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>句</th><th>字／音節</th><th>韻母提示</th><th>切分</th><th>敘事功能</th></tr></thead>
+                  <tbody>
+                    ${(ss.lines || []).map((ln) => `
+                      <tr>
+                        <td>${escapeHtml(ln.line_no)}</td>
+                        <td>${escapeHtml(ln.char_or_syllable_count)}</td>
+                        <td style="font-family:var(--mono)">${escapeHtml(ln.end_rhyme_vowel_hint)}</td>
+                        <td>${escapeHtml(ln.phrasing_note)}</td>
+                        <td>${escapeHtml(ln.imagery_function_zh)}</td>
+                      </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>`).join("") || `<div class="hint">尚無逐段骨架資料</div>`}
+        `;
+
+        $("tab-suno").innerHTML = `
+          ${renderCopyBlock("原創參考歌名（Suno Title / 中文對照）", `${suno.title_for_suno || ""} / ${suno.title_zh || ""}`)}
+          ${renderCopyBlock("Style 短版（精簡標籤）", suno.style_short, { showLen: true, limit: 200 })}
+          ${renderCopyBlock("Style 長版（完整編曲製作描述）", suno.style_long, { showLen: true, limit: 900 })}
+          ${renderCopyBlock("Exclude Styles（負面排除標籤）", suno.exclude_styles)}
+          ${renderCopyBlock("Suno Lyrics 結構標籤模板（含 [End]）", suno.metatag_template, { showLen: true })}
+          <div class="form-grid">
+            ${renderCopyBlock("Extend Part 1 建議切點", suno.extend_part_1_cue)}
+            ${renderCopyBlock("Extend Part 2 建議銜接", suno.extend_part_2_cue)}
+          </div>
+        `;
+
+        const cueBlocks = Array.isArray(dv.structure_cue_blocks) ? dv.structure_cue_blocks : [];
+        const pureTagIdx = registerCopy((dv.pure_style_tags || []).join(", "));
+        $("tab-deevid").innerHTML = `
+          <div class="copy-block">
+            <div class="copy-head">
+              <strong>純淨風格標籤（Pure Style Tags）</strong>
+              <button type="button" class="sm copy-trigger" data-copy-idx="${pureTagIdx}">複製逗號串</button>
+            </div>
+            <div class="chip-list">
+              ${(dv.pure_style_tags || []).map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("") || `<span class="hint">無</span>`}
+            </div>
+          </div>
+          ${renderCopyBlock("曲風與情緒純淨標籤（Genre & Mood）", dv.genre_mood_tags)}
+          ${renderCopyBlock("樂器與人聲純淨標籤（Instrument & Vocal）", dv.instrument_vocal_tags)}
+          ${renderCopyBlock("速度 / 拍號 / 調性", dv.bpm_key_tag)}
+          ${renderCopyBlock("單框整合英文提示詞（Combined Prompt）", dv.combined_prompt_en, { showLen: true })}
+          ${renderCopyBlock("負面排除標籤（Negative Tags）", dv.negative_tags)}
+          <h3 style="margin:12px 0 8px;font-size:0.94rem;">分欄段落指令塊</h3>
+          ${cueBlocks.map((b) => renderCopyBlock(b.section_tag, `${b.section_tag} ${b.copy_cue}`)).join("") || `<div class="hint">無</div>`}
+        `;
+
+        const excludedOk = (tc.artist_names_excluded ?? cc.artist_names_excluded) ? "是" : "否";
+        $("tab-raw").innerHTML = `
+          <div class="alert neutral" style="margin-bottom:12px;">
+            <div><strong>分析依據層級：</strong>${escapeHtml(tc.tier_label_zh)}（<code>${escapeHtml(tc.user_api_tier)}</code>）｜模型：<code>${escapeHtml(tc.selected_model_id)}</code>｜範圍：<code>${escapeHtml(tc.audio_scope_strategy)}</code></div>
+            <div><strong>操作建議：</strong>${escapeHtml(tc.tier_recommendation_zh)}</div>
+            <div><strong>隱私與帳單提醒：</strong>${escapeHtml(cc.billing_privacy_warning_zh)}</div>
+            <div><strong>配額與估量：</strong>${escapeHtml(cc.quota_budget_note_zh)}</div>
+            <div><strong>估算信心與限制：</strong>${escapeHtml(cc.estimated_fields_note_zh)}｜${escapeHtml(cc.audio_analysis_limitations_zh)}</div>
+            <div><strong>合規檢查：</strong>排除藝人名=${excludedOk}｜僅保留歌詞骨架=${cc.copyright_safe_skeleton_only ? "是" : "否"}</div>
+          </div>
+          ${renderCopyBlock("完整 JSON 輸出", JSON.stringify(data, null, 2))}
+        `;
+
+        els.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ========================
+         14. 事件綁定
+      ======================== */
+      function bindEvents() {
+        els.tierOptions.forEach((lbl) => {
+          const radio = lbl.querySelector('input[type="radio"]');
+          radio.addEventListener("change", () => {
+            if (radio.checked) {
+              state.tier = lbl.dataset.tier;
+              saveState();
+              syncTierUI();
+            }
+          });
+        });
+
+        els.apiKeyInput.addEventListener("input", () => {
+          state.apiKey = els.apiKeyInput.value.trim();
+          saveState();
+        });
+
+        els.toggleKeyBtn.addEventListener("click", () => {
+          const isPwd = els.apiKeyInput.type === "password";
+          els.apiKeyInput.type = isPwd ? "text" : "password";
+          els.toggleKeyBtn.textContent = isPwd ? "隱藏" : "顯示";
+        });
+
+        els.clearKeyBtn.addEventListener("click", () => {
+          state.apiKey = "";
+          els.apiKeyInput.value = "";
+          saveState();
+          showToast("已清除本機儲存的 API Key");
+        });
+
+        els.rememberKeyChk.addEventListener("change", () => {
+          state.rememberKey = els.rememberKeyChk.checked;
+          saveState();
+        });
+
+        els.autoDeleteChk.addEventListener("change", () => {
+          state.autoDeleteRemoteFile = els.autoDeleteChk.checked;
+          saveState();
+        });
+
+        els.modelSelect.addEventListener("change", () => {
+          state.modelId = els.modelSelect.value;
+          saveState();
+          updateModelHint();
+        });
+
+        els.scopeSelect.addEventListener("change", () => {
+          state.scope = els.scopeSelect.value;
+          saveState();
+          els.sliceRangeField.classList.toggle("hidden", state.scope !== "sliced_highlight_segment");
+          updateModelHint();
+          updateRouteBadge();
+        });
+
+        ["sliceStartInput", "sliceEndInput"].forEach((id) => {
+          els[id].addEventListener("change", () => {
+            state.sliceStart = Math.max(0, Number(els.sliceStartInput.value) || 0);
+            state.sliceEnd = Math.max(state.sliceStart + 5, Number(els.sliceEndInput.value) || state.sliceStart + 30);
+            els.sliceStartInput.value = state.sliceStart;
+            els.sliceEndInput.value = state.sliceEnd;
+            saveState();
+            updateModelHint();
+            updateRouteBadge();
+          });
+        });
+
+        els.localTrimChk.addEventListener("change", () => {
+          state.localTrim = els.localTrimChk.checked;
+          saveState();
+          updateRouteBadge();
+        });
+
+        const handleFileChosen = (file) => {
+          if (!file) return;
+          hideError();
+          state.file = file;
+          state.mimeType = normalizeAudioMime(file);
+          renderFileMeta(file, null, "正在執行本機音訊掃描...");
+          updateRouteBadge();
+          inspectAudioLocally(file);
+        };
+
+        els.audioFileInput.addEventListener("change", (e) => handleFileChosen(e.target.files?.[0]));
+
+        ["dragenter", "dragover"].forEach((ev) => {
+          els.dropZone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            els.dropZone.classList.add("dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach((ev) => {
+          els.dropZone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            els.dropZone.classList.remove("dragover");
+          });
+        });
+        els.dropZone.addEventListener("drop", (e) => {
+          const f = e.dataTransfer?.files?.[0];
+          if (f) handleFileChosen(f);
+        });
+
+        els.analyzeBtn.addEventListener("click", handleAnalyzeClick);
+        els.abortBtn.addEventListener("click", () => {
+          if (state.abortCtrl) state.abortCtrl.abort();
+        });
+
+        els.exportPromptBtn.addEventListener("click", () => {
+          const txt = generateExportedPrompt();
+          copyText(txt, "已產生並複製完整 Prompt＋Schema");
+        });
+        els.copyExportedBtn.addEventListener("click", () => {
+          if (!els.exportedPromptArea.value) generateExportedPrompt();
+          copyText(els.exportedPromptArea.value, "已複製匯出內容");
+        });
+
+        els.applyPastedJsonBtn.addEventListener("click", () => {
+          hideError();
+          try {
+            const parsed = parseJsonResilient(els.pasteJsonInput.value);
+            renderResults(parsed);
+            showToast("JSON 解析成功，已套用至儀表板");
+          } catch (err) {
+            showError(`<strong>貼回 JSON 解析失敗：</strong>${escapeHtml(err.message)}`);
+          }
+        });
+
+        els.loadDemoBtn.addEventListener("click", () => {
+          renderResults(DEMO_RESULT);
+          showToast("已載入範例分析結果");
+        });
+
+        els.copyAllJsonBtn.addEventListener("click", () => {
+          if (state.lastResult) copyText(JSON.stringify(state.lastResult, null, 2), "已複製完整 JSON");
+        });
+
+        els.downloadJsonBtn.addEventListener("click", () => {
+          if (!state.lastResult) return;
+          const blob = new Blob([JSON.stringify(state.lastResult, null, 2)], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `song-analysis-${Date.now()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        els.tabButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.tab;
+            els.tabButtons.forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-pane").forEach((pane) => {
+              pane.classList.toggle("active", pane.id === `tab-${target}`);
+            });
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest(".copy-trigger");
+          if (btn) {
+            const idx = Number(btn.getAttribute("data-copy-idx"));
+            if (Number.isInteger(idx) && idx >= 0 && idx < copyStore.length) {
+              copyText(copyStore[idx], "已複製");
+            }
+          }
+        });
+      }
+
+      loadState();
+      syncTierUI();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
