@@ -879,6 +879,20 @@
     .suno-pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
     .suno-pack-preview-wrap { margin-top: 10px; }
     .suno-pack-preview-wrap textarea { min-height: 220px; font-size: 0.8rem; }
+    .suno-field-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .suno-mini-btn { min-height: 28px; padding: 2px 9px; font-size: 0.74rem; }
+    .suno-cliche-area { min-height: 64px !important; font-family: var(--sans) !important; font-size: 0.84rem !important; line-height: 1.48 !important; }
+    .suno-model-tip {
+      margin: 0 0 12px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px dashed var(--tab-suno-border);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+    .suno-model-tip strong { color: var(--tab-suno); }
 
     .json-upload-label {
       display: inline-flex;
@@ -1009,6 +1023,9 @@
       .band-chart { gap: 4px; padding: 10px 6px 8px; }
       .card { padding: 14px 13px 14px 12px; }
       .action-row button { flex: 1 1 auto; }
+    }
+    @media (max-width: 440px) {
+      #copySunoPackBtn { white-space: normal; text-align: center; line-height: 1.35; }
     }
   </style>
 </head>
@@ -1286,7 +1303,7 @@
             <h3>一鍵打包：交給 ChatGPT / Gemini 生成 Suno v6 指令包</h3>
             <span id="sunoPackSourceBadge" class="badge info">來源：待載入 JSON</span>
           </div>
-          <p class="hint" style="margin:0 0 10px;">自動將目前載入的分析 JSON、Suno v6 欄位字元上限規則（<code>Styles</code> / <code>Exclude Styles</code> / <code>Lyrics</code> 分離）、滑桿建議與下方自訂主題組裝成完整指令，複製貼給 ChatGPT 或 Gemini 即可生成原創音樂風格與歌詞。</p>
+          <p class="hint" style="margin:0 0 10px;">已升級詞曲創作規則：支援<strong>改編幅度／敘事視角／情緒轉折／反套詞禁用表</strong>，並自動附上 <strong>Styles 動態走向句</strong>、<strong>Suno v6 模型建議</strong>、可唱性氣口、禁用詞檢查與 <code>[Section | 局部變化]</code> 分離格式。</p>
 
           <div class="suno-pack-grid">
             <div class="field">
@@ -1302,7 +1319,7 @@
               <select id="sunoPackLangSelect">
                 <option value="auto">自動對齊目前 JSON 語系</option>
                 <option value="zh-TW">繁體華語（sung in Mandarin）</option>
-                <option value="nan-TW">台語（含倒字／韻尾覆核提醒）</option>
+                <option value="nan-TW">台語（地道口語＋入聲／倒字覆核）</option>
                 <option value="en">英語（sung in English）</option>
                 <option value="ko">韓語（K-Pop / sung in Korean）</option>
                 <option value="ja">日語（J-Pop / sung in Japanese）</option>
@@ -1319,25 +1336,76 @@
             </div>
           </div>
 
+          <div class="suno-pack-grid">
+            <div class="field">
+              <label for="sunoPackAdaptSelect">改編幅度（保留 vs 翻新）</label>
+              <select id="sunoPackAdaptSelect">
+                <option value="faithful">忠實致敬（鎖 BPM／律動／編制比例）</option>
+                <option value="crossover">跨界換皮（留情緒弧線，換曲風／樂器）</option>
+                <option value="spirit">靈魂借用（只借速度感或反差結構）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sunoPackPovSelect">敘事視角（POV）</label>
+              <select id="sunoPackPovSelect">
+                <option value="auto">自動（依主題決定視角）</option>
+                <option value="first">第一人稱自白（我）</option>
+                <option value="second">對特定對象傾訴（你）</option>
+                <option value="duet">男女對唱／雙聲對話</option>
+                <option value="third">第三人稱旁觀（他／她）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sunoPackModelSelect">Suno v6 模型建議</label>
+              <select id="sunoPackModelSelect">
+                <option value="auto">自動推薦（依模式與改編幅度）</option>
+                <option value="v6">v6（精準定稿，忠實執行標籤）</option>
+                <option value="v6-wild">v6-wild（探索靈感與變化感）</option>
+                <option value="v6-mini">v6-mini（快速試稿／省額度）</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="sunoPackModelTip" class="suno-model-tip">模型建議讀取中…</div>
+
           <div class="form-grid">
             <div class="field full">
               <label for="sunoPackThemeInput">新歌主題／故事構想（可留白，留白時請 AI 自行發想 1 個原創方向）</label>
-              <input id="sunoPackThemeInput" type="text" placeholder="例：深夜下班搭車回家，從疲憊轉為對明天微弱期待" />
+              <input id="sunoPackThemeInput" type="text" placeholder="例：深夜下班搭車回家，手上拿著沒撕掉的車票，疲憊卻還留一點盼望" />
+            </div>
+            <div class="field">
+              <label for="sunoPackArcInput">情緒轉折（從 A → B，選填）</label>
+              <input id="sunoPackArcInput" type="text" placeholder="例：嘴硬逞強 → 深夜鬆動與釋然" />
+            </div>
+            <div class="field">
+              <label for="sunoPackStyleNoteInput">風格微調補充（選填）</label>
+              <input id="sunoPackStyleNoteInput" type="text" placeholder="例：副歌加明亮三度和聲，木吉他改鋼弦刷奏" />
             </div>
             <div class="field full">
-              <label for="sunoPackStyleNoteInput">風格微調補充（選填）</label>
-              <input id="sunoPackStyleNoteInput" type="text" placeholder="例：保留原 BPM 與情緒曲線，副歌加明亮女聲三度和聲，樂器偏木吉他與大提琴" />
+              <div class="suno-field-head">
+                <label for="sunoPackProgressionInput">Styles 尾端動態走向句（選填；留白則請 AI 依 JSON 自動撰寫 1 句）</label>
+                <button id="fillProgressionBtn" type="button" class="suno-mini-btn soft-accent">依 JSON 帶入建議</button>
+              </div>
+              <input id="sunoPackProgressionInput" type="text" placeholder="例：Starts stripped-back on felt piano, builds through brushed drums into a wide belted final chorus." />
+            </div>
+            <div class="field full">
+              <div class="suno-field-head">
+                <label for="sunoPackClicheInput">反陳腔濫調禁用詞表（可編輯；清空則不設禁用清單）</label>
+                <button id="resetClicheBtn" type="button" class="suno-mini-btn">帶入語言預設禁用詞</button>
+              </div>
+              <textarea id="sunoPackClicheInput" class="suno-cliche-area" rows="2" placeholder="以逗號分隔不想出現的套詞"></textarea>
             </div>
           </div>
 
           <div class="check-row" style="margin-top:10px;">
+            <label><input id="sunoPackIncludeProgChk" type="checkbox" checked /><code>Styles</code> 尾端加一句動態走向句</label>
             <label><input id="sunoPackVisualChk" type="checkbox" checked />附加 1:1 專輯封面＋16:9 縮圖構圖 Prompt</label>
             <label><input id="sunoPackMvChk" type="checkbox" />附加 4–8 秒逐鏡 MV 分鏡＋9:16 短影音高潮建議</label>
             <label><input id="sunoPackCompactChk" type="checkbox" checked />緊湊壓縮 JSON（省 Tokens／減短貼上長度）</label>
           </div>
 
           <div class="action-row" style="margin-top:12px;">
-            <button id="copySunoPackBtn" type="button" class="primary sm">一鍵複製 Suno v6 指令包</button>
+            <button id="copySunoPackBtn" type="button" class="primary sm">交給ChatGPT / Gemini 生成 Suno v6 指令包</button>
             <button id="toggleSunoPackPreviewBtn" type="button" class="sm">預覽／收合指令內容</button>
             <button id="downloadSunoPackBtn" type="button" class="sm">下載指令包 .txt</button>
             <span id="sunoPackStats" class="hint">預估長度：0 字元</span>
@@ -1988,8 +2056,18 @@
         sunoPackTargetSelect: $("sunoPackTargetSelect"),
         sunoPackLangSelect: $("sunoPackLangSelect"),
         sunoPackModeSelect: $("sunoPackModeSelect"),
+        sunoPackAdaptSelect: $("sunoPackAdaptSelect"),
+        sunoPackPovSelect: $("sunoPackPovSelect"),
+        sunoPackModelSelect: $("sunoPackModelSelect"),
+        sunoPackModelTip: $("sunoPackModelTip"),
         sunoPackThemeInput: $("sunoPackThemeInput"),
+        sunoPackArcInput: $("sunoPackArcInput"),
         sunoPackStyleNoteInput: $("sunoPackStyleNoteInput"),
+        sunoPackProgressionInput: $("sunoPackProgressionInput"),
+        fillProgressionBtn: $("fillProgressionBtn"),
+        sunoPackClicheInput: $("sunoPackClicheInput"),
+        resetClicheBtn: $("resetClicheBtn"),
+        sunoPackIncludeProgChk: $("sunoPackIncludeProgChk"),
         sunoPackVisualChk: $("sunoPackVisualChk"),
         sunoPackMvChk: $("sunoPackMvChk"),
         sunoPackCompactChk: $("sunoPackCompactChk"),
@@ -2030,8 +2108,15 @@
         sunoPackTarget: "both",
         sunoPackLang: "auto",
         sunoPackMode: "single",
+        sunoPackAdapt: "faithful",
+        sunoPackPov: "auto",
+        sunoPackModel: "auto",
         sunoPackTheme: "",
+        sunoPackArc: "",
         sunoPackStyleNote: "",
+        sunoPackProgression: "",
+        sunoPackCliche: "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜",
+        sunoPackIncludeProg: true,
         sunoPackVisual: true,
         sunoPackMv: false,
         sunoPackCompact: true,
@@ -2169,8 +2254,15 @@
           if (["both", "chatgpt", "gemini"].includes(saved.sunoPackTarget)) state.sunoPackTarget = saved.sunoPackTarget;
           if (["auto", "zh-TW", "nan-TW", "en", "ko", "ja", "instrumental"].includes(saved.sunoPackLang)) state.sunoPackLang = saved.sunoPackLang;
           if (["single", "extend", "abc"].includes(saved.sunoPackMode)) state.sunoPackMode = saved.sunoPackMode;
+          if (["faithful", "crossover", "spirit"].includes(saved.sunoPackAdapt)) state.sunoPackAdapt = saved.sunoPackAdapt;
+          if (["auto", "first", "second", "duet", "third"].includes(saved.sunoPackPov)) state.sunoPackPov = saved.sunoPackPov;
+          if (["auto", "v6", "v6-wild", "v6-mini"].includes(saved.sunoPackModel)) state.sunoPackModel = saved.sunoPackModel;
           if (typeof saved.sunoPackTheme === "string") state.sunoPackTheme = saved.sunoPackTheme;
+          if (typeof saved.sunoPackArc === "string") state.sunoPackArc = saved.sunoPackArc;
           if (typeof saved.sunoPackStyleNote === "string") state.sunoPackStyleNote = saved.sunoPackStyleNote;
+          if (typeof saved.sunoPackProgression === "string") state.sunoPackProgression = saved.sunoPackProgression;
+          if (typeof saved.sunoPackCliche === "string") state.sunoPackCliche = saved.sunoPackCliche;
+          if (typeof saved.sunoPackIncludeProg === "boolean") state.sunoPackIncludeProg = saved.sunoPackIncludeProg;
           if (typeof saved.sunoPackVisual === "boolean") state.sunoPackVisual = saved.sunoPackVisual;
           if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
           if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
@@ -2198,8 +2290,15 @@
             sunoPackTarget: state.sunoPackTarget,
             sunoPackLang: state.sunoPackLang,
             sunoPackMode: state.sunoPackMode,
+            sunoPackAdapt: state.sunoPackAdapt,
+            sunoPackPov: state.sunoPackPov,
+            sunoPackModel: state.sunoPackModel,
             sunoPackTheme: state.sunoPackTheme,
+            sunoPackArc: state.sunoPackArc,
             sunoPackStyleNote: state.sunoPackStyleNote,
+            sunoPackProgression: state.sunoPackProgression,
+            sunoPackCliche: state.sunoPackCliche,
+            sunoPackIncludeProg: state.sunoPackIncludeProg,
             sunoPackVisual: state.sunoPackVisual,
             sunoPackMv: state.sunoPackMv,
             sunoPackCompact: state.sunoPackCompact
@@ -2369,11 +2468,20 @@
         if (els.offVocalSelect) els.offVocalSelect.value = state.offVocal;
         if (els.offGenreSelect) els.offGenreSelect.value = state.offGenre;
         if (els.sunoPackTargetSelect) els.sunoPackTargetSelect.value = state.sunoPackTarget;
+        updateSunoPackButtonLabel();
         if (els.sunoPackLangSelect) els.sunoPackLangSelect.value = state.sunoPackLang;
         if (els.sunoPackModeSelect) els.sunoPackModeSelect.value = state.sunoPackMode;
+        if (els.sunoPackAdaptSelect) els.sunoPackAdaptSelect.value = state.sunoPackAdapt;
+        if (els.sunoPackPovSelect) els.sunoPackPovSelect.value = state.sunoPackPov;
+        if (els.sunoPackModelSelect) els.sunoPackModelSelect.value = state.sunoPackModel;
         if (els.sunoPackThemeInput) els.sunoPackThemeInput.value = state.sunoPackTheme;
+        if (els.sunoPackArcInput) els.sunoPackArcInput.value = state.sunoPackArc;
         if (els.sunoPackStyleNoteInput) els.sunoPackStyleNoteInput.value = state.sunoPackStyleNote;
+        if (els.sunoPackProgressionInput) els.sunoPackProgressionInput.value = state.sunoPackProgression;
+        if (els.sunoPackClicheInput) els.sunoPackClicheInput.value = state.sunoPackCliche;
+        if (els.sunoPackIncludeProgChk) els.sunoPackIncludeProgChk.checked = state.sunoPackIncludeProg;
         if (els.sunoPackVisualChk) els.sunoPackVisualChk.checked = state.sunoPackVisual;
+        if (typeof updateSunoPackModelTip === "function") updateSunoPackModelTip();
         if (els.sunoPackMvChk) els.sunoPackMvChk.checked = state.sunoPackMv;
         if (els.sunoPackCompactChk) els.sunoPackCompactChk.checked = state.sunoPackCompact;
         els.sliceRangeField.classList.toggle("hidden", state.scope !== "sliced_highlight_segment");
@@ -3998,8 +4106,40 @@ ${tierRule}`;
       }
 
       /* ========================
-         12B. Suno v6（ChatGPT / Gemini 轉譯）指令包產生器
+         12B. Suno v6（ChatGPT / Gemini 轉譯）指令包產生器（v9 創作規則強化版）
       ======================== */
+      const SUNO_CLICHE_DEFAULTS = {
+        "zh-TW": "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜",
+        "nan-TW": "星辰大海, 心中的光, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 治癒, 奔赴, 迷茫的夜",
+        "en": "neon lights, shadows dancing, chasing echoes, broken pieces, hearts ignite, whispers in the night, electric skies",
+        "ko": "neon lights, shadows dancing, chasing echoes, broken pieces, 星辰大海, 破碎的心",
+        "ja": "neon lights, shadows dancing, chasing echoes, 時光流逝, 勇敢追夢",
+        "auto": "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜"
+      };
+
+      const SUNO_ADAPT_DEFS = {
+        faithful: {
+          label: "忠實致敬（保留 BPM、律動、段落能量與主要編制比例）",
+          rule: "保留參考 JSON 的速度感（BPM 區間）、拍號律動、段落能量起伏與核心樂器定位，只重寫全新旋律意象、演奏細節與原創歌詞。"
+        },
+        crossover: {
+          label: "跨界換皮（保留情緒弧線，強制切換曲風／年代／主導樂器）",
+          rule: "保留參考 JSON 的段落能量推進與情緒起伏，但**主動切換曲風、年代氛圍或主導樂器組**（例如抒情鋼琴改復古 City Pop、民謠吉他改搖滾樂團，或依「風格微調補充」指定），做出耳目一新的再創作。"
+        },
+        spirit: {
+          label: "靈魂借用（只借速度感或單一反差結構，其餘全面重寫）",
+          rule: "只汲取參考 JSON 中最迷人的 1–2 個音樂基因（例如半拍／倍拍速度體感，或橋段抽鼓後的反差留白），其餘和聲色彩、律動切分、樂器編制與副歌張力全面原創重寫。"
+        }
+      };
+
+      const SUNO_POV_DEFS = {
+        auto: { label: "自動（依主題與情緒選擇最自然的視角）", rule: "依新歌主題決定最容易產生代入感的視角，全曲主副歌視角須一致（除非 Bridge 有意切換）。" },
+        first: { label: "第一人稱自白（我）", rule: "採「我」的內心獨白與生活細節，語氣克制真實、像深夜說給自己聽。" },
+        second: { label: "對特定對象傾訴（你）", rule: "採「我對你」的對話距離感，營造畫面臨場感，讓副歌成為最想對對方說的一句話。" },
+        duet: { label: "男女對唱／雙聲對話", rule: "明確拆分兩位演唱者的段落與語氣差異（可用 `[Verse 1 | vocal A]`、`[Verse 2 | vocal B]`、`[Chorus | duet harmonies]` 標記），副歌自然交會。" },
+        third: { label: "第三人稱旁觀（他／她）", rule: "像電影鏡頭從旁描繪主角的動作、環境與微表情，保留敘事餘韻與留白。" }
+      };
+
       function resolveSunoPackLanguage(data) {
         const picked = state.sunoPackLang;
         const jsonLang = String(data?.lyric_blueprint?.primary_language || "");
@@ -4023,28 +4163,154 @@ ${tierRule}`;
         return { code: "auto", label: jsonLang || "繁體華語（未明確偵測，預設中文）", stylesPrefix: "sung in Mandarin (or match JSON primary_language)", isHokkien: false, isInstrumental: false };
       }
 
+      function resolveRecommendedSunoModel() {
+        const picked = state.sunoPackModel;
+        const mode = state.sunoPackMode;
+        const adapt = state.sunoPackAdapt;
+
+        if (picked === "v6") {
+          return {
+            id: "v6",
+            isAuto: false,
+            shortNote: "使用者指定：精準定稿，較忠實保留 Styles 標籤、結構與人聲細節；建議先設 Variety = 0。"
+          };
+        }
+        if (picked === "v6-wild") {
+          return {
+            id: "v6-wild",
+            isAuto: false,
+            shortNote: "使用者指定：探索靈感與意外變化感，適合找旋律鉤子或大膽翻新方向；定稿時可回切 v6。"
+          };
+        }
+        if (picked === "v6-mini") {
+          return {
+            id: "v6-mini",
+            isAuto: false,
+            shortNote: "使用者指定：快速低成本試稿，適合先聽速度、氣口與副歌輪廓是否順口，再換 v6 出定稿。"
+          };
+        }
+
+        if (mode === "abc" || adapt === "spirit") {
+          return {
+            id: "v6-wild",
+            isAuto: true,
+            shortNote: "A/B/C 變奏或靈魂借用適合先用 v6-wild 探索驚喜與旋律張力（想省試錯額度可改 v6-mini），挑中方向後再切 v6 定稿。"
+          };
+        }
+        if (adapt === "crossover") {
+          return {
+            id: "v6",
+            isAuto: true,
+            shortNote: "跨界換皮建議主用 v6 鎖定新曲風標籤並設 Variety = 0（初期想快速聽跨界感也可先試 v6-mini 或 v6-wild）。"
+          };
+        }
+        return {
+          id: "v6",
+          isAuto: true,
+          shortNote: "忠實致敬／完整單曲／Extend 建議主用 v6 精準定稿；鎖定同一份歌詞與 Variety = 0，聽完 2 個 take 再一次只改一個變因。"
+        };
+      }
+
+      function updateSunoPackModelTip() {
+        if (!els.sunoPackModelTip) return;
+        const m = resolveRecommendedSunoModel();
+        const tag = m.isAuto ? "自動推薦" : "手動指定";
+        els.sunoPackModelTip.innerHTML = `<strong>${tag}模型：${escapeHtml(m.id)}</strong> — ${escapeHtml(m.shortNote)}`;
+      }
+
+      function getKeyColorHint(data) {
+        const keyRaw = String(data?.track_overview?.estimated_key || "").toLowerCase();
+        const bpm = Number(data?.track_overview?.estimated_bpm) || 85;
+        if (keyRaw.includes("minor")) {
+          return bpm >= 112 ? "driving minor-key tension" : "bittersweet minor-key tension";
+        }
+        if (keyRaw.includes("major")) {
+          return bpm >= 112 ? "bright energetic major lift" : "warm hopeful major lift";
+        }
+        return "cohesive tonal center matching the emotional arc";
+      }
+
+      function suggestProgressionSentence(data) {
+        const ov = data?.track_overview || {};
+        const secs = Array.isArray(data?.sections) ? data.sections : [];
+        const insts = Array.isArray(data?.instrumentation?.core_instruments) ? data.instrumentation.core_instruments : [];
+        const modelTag = String(data?.api_tier_context?.selected_model_id || "");
+        const isOffline = modelTag === "local_web_audio_dsp_v3" || modelTag === "none_offline";
+        const adapt = state.sunoPackAdapt;
+
+        const hasPre = secs.some((s) => /pre-chorus/i.test(String(s.label || "")));
+        const hasBridge = secs.some((s) => /bridge|breakdown/i.test(String(s.label || "")));
+        const peakSec = secs.reduce((best, cur) => ((Number(cur?.energy_level) || 0) > (Number(best?.energy_level) || 0) ? cur : best), secs[0] || null);
+        const lowEnergyPeak = peakSec && (Number(peakSec.energy_level) || 0) <= 6;
+
+        const leadInst = (!isOffline && adapt === "faithful" && insts[0]?.name_en)
+          ? String(insts[0].name_en).toLowerCase()
+          : "";
+        const secondInst = (!isOffline && adapt === "faithful" && insts[1]?.name_en)
+          ? String(insts[1].name_en).toLowerCase()
+          : "";
+
+        const openPhrase = leadInst
+          ? `Starts stripped-back on ${leadInst}`
+          : (Number(ov.estimated_bpm) || 85) >= 115
+            ? "Starts with a tight rhythmic pulse"
+            : "Starts stripped-back and intimate";
+
+        const buildPhrase = hasPre
+          ? (secondInst ? `builds tension with ${secondInst} through the pre-chorus` : "builds rhythmic tension through the pre-chorus")
+          : "gradually layers rhythm and warmth into the chorus";
+
+        const bridgePhrase = hasBridge ? ", pulls back briefly at the bridge," : "";
+        const peakPhrase = lowEnergyPeak
+          ? "opens into a warm fuller final chorus"
+          : (adapt === "crossover" || adapt === "spirit")
+            ? "lifts into a wide dynamic final chorus"
+            : "soars into a wide emotionally charged final chorus";
+
+        return `${openPhrase}, ${buildPhrase}${bridgePhrase} and ${peakPhrase} before a clean, resolved ending.`;
+      }
+
       function buildSunoV6InstructionPack(data) {
         if (!data) return "";
         const tc = data.api_tier_context || {};
         const modelTag = String(tc.selected_model_id || "");
         const isOfflineDsp = modelTag === "local_web_audio_dsp_v3" || modelTag === "none_offline";
         const lang = resolveSunoPackLanguage(data);
+        const adaptInfo = SUNO_ADAPT_DEFS[state.sunoPackAdapt] || SUNO_ADAPT_DEFS.faithful;
+        const povInfo = SUNO_POV_DEFS[state.sunoPackPov] || SUNO_POV_DEFS.auto;
+        const modelInfo = resolveRecommendedSunoModel();
+        const keyColor = getKeyColorHint(data);
 
-        const themeTxt = state.sunoPackTheme.trim() || "（未指定；請依原 JSON 的情緒曲線與風格氛圍，自行發想 1 個鮮明且富故事感的原創主題）";
+        const themeTxt = state.sunoPackTheme.trim() || "（未指定；請依參考 JSON 的情緒曲線與風格氛圍，自行發想 1 個鮮明、有具體場景的原創主題）";
+        const arcTxt = state.sunoPackArc.trim() || "（未指定；請依 JSON `emotion_arc` 從開場到高潮與收尾的變化，明確設計「從 A 狀態 → B 狀態」的情緒轉折）";
         const styleNoteTxt = state.sunoPackStyleNote.trim() || (isOfflineDsp
-          ? "保留實測 BPM、拍號、調性候選與段落能量起伏；因屬離線 DSP JSON，請依頻譜與情緒幫我補齊 3–4 種具體樂器與人聲質感。"
-          : "保留原 JSON 的 BPM、調性與情緒起伏，樂器編制與唱腔質感維持相近氛圍。");
+          ? "因屬離線 DSP JSON，請尊重實測速度、拍號與段落能量輪廓，並依頻譜比例主動補足 2–4 種具體樂器、演奏動作與人聲質感。"
+          : "請依上述改編幅度決定保留或替換編制，避免空泛樂器詞，並強調演奏動作與張力反差。");
+
+        const rawProg = state.sunoPackProgression.trim();
+        const progLine = state.sunoPackIncludeProg
+          ? (rawProg
+              ? `啟用，請於 \`Styles\` 尾端附上這句動態走向句（可依最終編曲微調用詞）：\`${rawProg}\``
+              : `啟用，請於 \`Styles\` 尾端自行補上 **1 句簡短英文動態走向句**（交代起點 → 蓄力 → 爆發 → 乾脆收尾；參考方向：\`${suggestProgressionSentence(data)}\`）`)
+          : "停用（不強制附加英文走向句，保留純標籤即可）";
+
+        const clicheRaw = state.sunoPackCliche.trim();
+        const clicheRuleLine = lang.isInstrumental
+          ? "純樂器模式不適用"
+          : (clicheRaw
+              ? `嚴禁出現以下陳腔濫調套詞（改以動詞＋具體物件／場景取代）：${clicheRaw}`
+              : "未設額外禁用詞表（仍建議避開空泛喊話與過度常見的 AI 套詞）。");
 
         const roleBlock = state.sunoPackTarget === "chatgpt"
-          ? "你是精準重視格律與規則校驗的華語／跨界音樂製作人與 Suno v6 提示詞工程師。請嚴格執行每句字數／音節統計、押韻標記檢查（AABB／ABAB）、實算 Styles 與 Lyrics 的總字元數，並確保 Styles 中沒有任何否定排除詞。"
+          ? "你是精準掌握格律與音樂動態的華語／跨界製作人與 Suno v6 提示詞工程師。請嚴格執行 Styles／Lyrics 字元實算、檢查禁用詞零命中、() 無誤放非演唱指示、段落 [Section | ...] 無重複全域設定，同時以**自然可唱性（±1–2 字彈性、重音與氣口）**為最高優先，避免寫出死板等長的機器句。"
           : state.sunoPackTarget === "gemini"
-          ? "你是擅長情感描寫、畫面意象與人聲氣口的資深音樂製作人與 Suno v6 提示詞工程師。請在嚴守字數骨架與段落標籤的前提下，把歌詞打磨出自然口語、具電影畫面感與副歌記憶點（Hook）的層次。"
-          : "你是資深華語／跨界音樂製作人與 Suno v6 提示詞工程師。請同時兼顧「字數格律／字元上限校驗」與「自然口語、富畫面感且好唱的詞意表現」。";
+          ? "你是擅長情感弧線、電影畫面與人聲氣口的資深作曲／作詞人與 Suno v6 提示詞工程師。請在守住節奏密度、開放母音尾韻與段落標籤分離原則下，把詞寫出具體感官細節、口語溫度與副歌 Hook 記憶點。"
+          : "你是資深作曲／作詞人與 Suno v6 提示詞工程師。請同時兼顧「音樂動態反差、Suno v6 三欄格式與字元檢查」以及「自然口語、具畫面感且好唱的詞作表現」。";
 
         const modeRule = state.sunoPackMode === "extend"
           ? "強制拆分為分段延伸版：**Part 1**（前半段至 JSON 建議切點 `extend_part_1_cue`，自然收束）與 **Part 2**（依 `extend_part_2_cue` 接續 Bridge / Final Chorus 至 `[End]`），並附上各自可獨立複製的 Lyrics 區塊與銜接語氣說明。"
           : state.sunoPackMode === "abc"
-          ? "一曲多風 A/B/C 平行變奏：鎖定同一組 BPM、拍號與 `emotion_arc` 起伏，一次設計 **3 套不同編曲路線（A 原味忠實版／B 都會流行或復古跨界版／C 戲劇張力或原聲極簡版）**，各自輸出獨立的 `Styles`、`Exclude Styles` 與滑桿建議，搭配 1 份主歌詞草稿（若某版節奏密度需微調請標出修改句）。"
+          ? "一曲多風 A/B/C 平行變奏：鎖定同一組情緒弧線，一次設計 **3 套不同編曲路線（A 忠實原味／B 都會流行或復古跨界／C 戲劇張力或原聲極簡）**，各自輸出獨立的 `Styles`（含各自走向句）、`Exclude Styles`、模型與滑桿建議，搭配 1 份主歌詞草稿（若某版節奏密度需微調請標出修改句）。"
           : "完整單曲（若歌詞預估超過約 3,000 字元或屬於高密度 RAP，請自動改拆為 Extend Part 1 與 Part 2，避免單次生成搶拍壓縮）。";
 
         const extraItems = [];
@@ -4054,18 +4320,36 @@ ${tierRule}`;
         if (state.sunoPackMv) {
           extraItems.push("額外依 `sections` 時間軸、`energy_level`、`transition_sfx` 與 `emotion_arc.climax_mmss`，規劃 **4–8 秒一鏡的 MV 分鏡表**（含景別、運鏡、首幀靜態生圖英文 Prompt、圖生影片動態英文 Prompt）與 **1 組 9:16 短影音高潮精華（20–30 秒）切片建議**。");
         }
-
-        const offlineNotice = isOfflineDsp
-          ? "\n2. 【離線 DSP 資料補充規則】本 JSON 來自無 API Key 本機聲學引擎（`local_web_audio_dsp_v3`），內含實測 BPM、拍號、Top 3 調性候選、動態 Crest Factor、6 頻段比例與段落時間軸，但不含原曲歌詞語意與具體樂器品牌名稱。請尊重這些實測聲學座標作為骨架，並主動補足具體樂器配置、演奏手法與原創歌詞意象。"
-          : "\n2. 【雲端／AI JSON 繼承規則】請直接沿用 `lyric_blueprint.sections_skeleton` 的每句字數／音節、停頓切分與敘事功能，以及 `sections` 的能量推進與轉場音效線索；禁止照抄或拼貼任何受版權保護的原詞句子。";
-
-        const hokkienRule = lang.isHokkien
-          ? "\n- 台語特別檢查：請兼顧台語自然口語、尾韻開口度與七聲八調（含連續變調）唱感，並在自檢摘要中**另外列出容易出現「倒字」或建議人工覆核發音的詞句**。"
+        const extraBlock = extraItems.length
+          ? "\n" + extraItems.map((x) => "- 附加產出：" + x).join("\n")
           : "";
 
+        const offlineNotice = isOfflineDsp
+          ? "\n2. 【離線 DSP 資料補充規則】本 JSON 來自無 API Key 本機聲學引擎（`local_web_audio_dsp_v3`），內含實測 BPM、拍號、Top 3 調性候選、動態 Crest Factor、6 頻段比例與段落時間軸，但不含原曲歌詞語意與具體樂器名稱。請尊重這些聲學座標作為出發點（再依「改編幅度」保留或翻新），主動補上具體樂器演奏動作與原創詞意，**不要**把原本範本裡的 `energy x/10` 評分照抄進 `[Section | ...]`。"
+          : "\n2. 【雲端／AI JSON 繼承規則】請把 `lyric_blueprint.sections_skeleton` 的字數與切分視為「節奏密度參考區間（允許 ±1–2 字彈性）」而非死板公式；同時參考 `sections` 的反差轉場線索重新設計動態，**禁止照抄或拼貼任何受版權保護的原詞句子**。";
+
+        const langProsodyRule = lang.isHokkien
+          ? "\n   - **台語專屬格律**：必須使用地道台語口語與自然句型，**禁止將國語句子逐字硬翻**；**副歌高潮與長拍句尾避開入聲短韻（`-p/-t/-k/-h`）**，優先挑舒聲開放韻母；白話字／臺羅拼音與聲調註解**只能放在 (F) 自檢摘要，嚴禁寫入 (E) Lyrics** 以免 Suno 誤唱。"
+          : lang.code === "zh-TW" || lang.code === "auto"
+          ? "\n   - **華語專屬格律**：唸起來須像台灣人自然會說的話，少用文言倒裝與連續難念的捲舌／塞擦音連撞；允許自然的近韻／通押以換取口氣順暢。"
+          : lang.isInstrumental
+          ? ""
+          : "\n   - **外語／K-Pop／J-Pop 格律**：留意重音節（Stressed syllables）落在強拍，避免副歌塞入多音節拗口詞；若有雙語混唱，外語約佔 Hook 或情緒爆點 10–25%，保持語氣一致。";
+
         const lyricFormatRule = lang.isInstrumental
-          ? "   (E) Structure Arrangement Cue（純樂器模式，不填歌詞）：依 JSON `sections` 輸出完整中括號段落與演奏動態指示（例如 `[Intro: felt piano arpeggios, sparse ambience]` → `[Chorus: soaring strings, wide dynamics]` → `[End]`）。"
-          : "   (E) Lyrics（含中括號段落演出提示，如 `[Verse 1: intimate close-mic vocal, sparse piano]`，背景和聲／氣音用圓括號 `()` 標註，結尾加上 `[End]`；Suno 網頁版硬上限 5,000 字元，單次實用甜區約 1,500–3,000 字元，並標出實際字元數）";
+          ? "   (E) Structure Arrangement Cue（純樂器模式，不填歌詞）：每段方括號獨立一行、段落間空一行，格式 `[Section | 1–2 個相較上一段的可聽見變化]`（如 `[Intro | felt piano arpeggios, sparse room]`、`[Bridge | drums drop out, soft cello swell]`、`[Outro | single sustained piano chord]`），**不要重複全域設定或寫 `energy 8/10`**，結尾加上 `[End]`。"
+          : "   (E) Lyrics（可唱性優先、全域與段落徹底分離）：\n"
+            + "       - **段落標籤格式**：每個中括號獨立一行、段落之間空一行，只寫 `[Section | 1–2 個相較上一段的可聽見變化]`（例：`[Verse 2 | add light shaker, tighter vocal]`、`[Bridge | drums drop out, whispered]`）；**嚴禁重複全域曲風或寫 `energy 8/10` 等評分文字**，結尾明確設計 `[Outro | ...]` 收法（如乾脆單音、清唱留白或鼓點硬切）並加上 `[End]`。\n"
+            + "       - **圓括號 `()` 禁區**：`()` 裡**只能放真的要唱出來的和聲／回聲／襯詞**（如 `(還記得嗎)`、`(ooh)`），嚴禁寫入演奏或舞台指示以免 Suno 直接唱出來。\n"
+            + "       - **可唱性與密度反差**：原 JSON 字數骨架採 **±1–2 字彈性**，允許長短句交替；主歌口語留白 → 導歌（Pre-Chorus）收短加速蓄力（可安排 `stop-time` 半拍靜音再進副歌）→ 副歌精煉好記、**歌名核心句落於首句或末句並重複 2–3 次** → 高音與長拍句尾優先選**開放母音**。\n"
+            + "       - **推進與翻轉**：**`Verse 2` 必須推動時間、空間或關係狀態往前一步**（不可換句話重講 `Verse 1`）；**`Bridge` 必須打破既有視角**（提問、承認真心或拉回當下）。\n"
+            + "       - **Show, Don't Tell（畫面感）**：全曲至少置入 **2–3 個具體物件或感官細節**（如「沒撕掉的車票」、「便利商店發白的燈」），優先用「動詞＋具體名詞」推進情緒，不要空喊抽象口號。"
+            + langProsodyRule + "\n"
+            + "       - 長度控制：Suno 網頁版上限 5,000 字元，單次實用甜區約 **1,500–3,000 字元**，並標出實際字元數。";
+
+        const stylesProgRule = state.sunoPackIncludeProg
+          ? "並於逗號標籤尾端加上 **1 句簡短英文動態走向句**（交代起點 → 蓄力 → 爆發 → 收尾）"
+          : "保持精純正面逗號標籤（不加額外長句）";
 
         const jsonStr = state.sunoPackCompact
           ? JSON.stringify(data)
@@ -4073,23 +4357,32 @@ ${tierRule}`;
 
         return `${roleBlock}
 
-請讀取下方附帶的歌曲分析 JSON，在「不抄襲原曲歌詞、不出現真實歌手／樂團／作曲人／唱片公司／原曲歌名」的前提下，產出可直接複製貼入 Suno v6 Custom 模式的完整創作方案。
+請讀取下方附帶的歌曲分析 JSON，在「不抄襲原曲歌詞、不出現真實歌手／樂團／作曲人／唱片公司／原曲歌名」的前提下，產出可直接複製貼入 Suno v6 Custom 模式的原創創作方案。
 
-【本次創作目標】
+【本次創作座標】
 - 目標語言：${lang.label}（\`Styles\` 開頭請加上 \`${lang.stylesPrefix}\`）
-- 新歌主題：${themeTxt}
-- 風格微調：${styleNoteTxt}
-- 輸出模式：${modeRule}
-${extraItems.length ? extraItems.map((x) => `- 附加產出：${x}`).join("\n") : ""}
+- 改編幅度：${adaptInfo.label} — ${adaptInfo.rule}
+- 敘事視角：${povInfo.label} — ${povInfo.rule}
+- 情緒轉折（A → B）：${arcTxt}
+- 新歌主題／場景：${themeTxt}
+- 風格微調補充：${styleNoteTxt}
+- 動態走向句：${progLine}
+- 反陳腔濫調禁用詞表：${clicheRuleLine}
+- 目標 Suno 模型建議：\`${modelInfo.id}\`（${modelInfo.shortNote}）
+- 輸出模式：${modeRule}${extraBlock}
 
-【Suno v6 格式與硬規則】
+【Suno v6 創作與格式硬規則】
 1. 輸出順序固定如下：
-   (A) 原創歌名：英文 Title + 繁體中文歌名（網頁版 Title 上限 100 字元，跨工具建議控制在 80 字元內）
-   (B) Styles：單行英文逗號分隔，**純正面標籤**。嚴禁寫 \`"no ..."\` 否定句，也嚴禁寫入滑桿數值（例如 \`"weirdness 30%"\`）。權重由前至後排序：**語言 → 曲風／年代感 → 情緒 → BPM → 調性感 → 3–4 種具體樂器 → 人聲質感 → 製作氛圍**。硬上限 1,000 字元，實用甜區建議控制在 **250–450 字元**，並標出實際字元數。
-   (C) Exclude Styles：單行英文逗號分隔，只填**純名詞排除詞**（不加 \`"no"\`），精選 **4–6 個**關鍵項（硬上限 1,000 字元）。
-   (D) 建議滑桿設定：提供 \`Variety\` / \`Weirdness\` / \`Style Influence\` 建議區間（提醒：想忠實保留自訂標籤不被自動改寫，可將 \`Variety\` 設為 \`0\`；流行結構常見 \`Weirdness\` 約 30–50%、\`Style Influence\` 約 75–85%）。
+   (A) 原創歌名：英文 Title + 繁體中文歌名（網頁版上限 100 字元，跨工具建議 80 字元內）；若為有詞歌曲，指定歌名核心 Hook 句在副歌的位置。
+   (B) Styles：單行英文，**純正面描述，聚焦 5–10 個具體聲音概念**，**避免互相矛盾的情緒詞**（如同時寫 dark 與 cheerful），嚴禁出現 \`"no ..."\` 否定句與滑桿數字。權重由前至後排序：**語言 → 曲風／年代感 → 情緒 → BPM → 調性色彩詞（建議如 \`${keyColor}\`，不要只寫原始調名）→ 2–4 種具體樂器＋演奏動作（如 \`felt upright piano arpeggios\`）→ 人聲質感 → 製作氛圍**，${stylesProgRule}。硬上限 1,000 字元，實用甜區建議 **250–450 字元**，並標出實際字元數。
+   (C) Exclude Styles：單行英文逗號分隔，只填**純名詞排除詞**（不加 \`"no"\`），精選 **4–6 個**關鍵項（若想乾脆收尾不拖拍，可加入 \`fade out\`；硬上限 1,000 字元）。
+   (D) 模型、人聲性別與滑桿建議：明確列出建議使用的 Suno 模型（\`${modelInfo.id}\` / \`v6\` / \`v6-wild\` / \`v6-mini\`）、進階選項 **\`Vocal Gender\`**、**結尾收法（Ending）**，以及 \`Variety\` / \`Weirdness\` / \`Style Influence\` 建議區間（實測備註：想忠實保留標籤不被自動改寫，可將 \`Variety\` 設為 \`0\`；流行結構常見 \`Weirdness\` 約 30–50%、\`Style Influence\` 約 75–85%，實際效果仍會隨曲風與版本差異波動）。
 ${lyricFormatRule}
-   (F) 自檢摘要：逐段核對是否貼合 JSON 的 \`energy_level\`、情緒轉折與每句字數密度；列出需留意估計信心較低之欄位（例如 BPM 半拍／倍拍或關係大小調）。${hokkienRule}${offlineNotice}
+   (F) 自檢摘要與迭代建議：
+       - \`Styles\` 檢查：概念數是否落在 5–10 個、有無矛盾詞、有無否定詞／滑桿數字、是否已把調名轉為色彩詞並（若啟用）附上走向句。
+       - 結構與標籤檢查：\`[Section | ...]\` 是否無 \`energy x/10\` 與重複全域詞、\`()\` 是否僅含要唱的字。
+       - 詞作檢查：核對 Hook 出現次數、\`Verse 2\` 時間／空間推進、\`Bridge\` 視角翻轉、具體物件細節數、高音開放母音尾韻，以及**禁用詞表零命中**（若有誤用請先改掉再輸出）；台語請另外列出容易「倒字」或需人工覆核發音的詞句。
+       - 試聽迭代建議：標出 JSON 中信心較低的估算欄位（如 BPM 半拍／倍拍或關係大小調），並提醒使用者**先鎖定同一份歌詞與 \`Variety = 0\`，聽完 2 個 take 後一次只改一個變因**。${offlineNotice}
 
 【附帶的歌曲分析 JSON】
 \`\`\`json
@@ -4097,7 +4390,20 @@ ${jsonStr}
 \`\`\``;
       }
 
+      const SUNO_PACK_COPY_LABELS = {
+        both: "交給ChatGPT / Gemini 生成 Suno v6 指令包",
+        chatgpt: "交給ChatGPT 生成 Suno v6 指令包",
+        gemini: "交給Gemini 生成 Suno v6 指令包"
+      };
+
+      function updateSunoPackButtonLabel() {
+        if (!els.copySunoPackBtn) return;
+        els.copySunoPackBtn.textContent = SUNO_PACK_COPY_LABELS[state.sunoPackTarget] || SUNO_PACK_COPY_LABELS.both;
+      }
+
       function updateSunoPackPreview() {
+        updateSunoPackButtonLabel();
+        updateSunoPackModelTip();
         if (!els.sunoPackSourceBadge || !els.sunoPackStats) return;
         const data = state.lastResult;
         if (!data) {
@@ -4753,9 +5059,45 @@ ${jsonStr}
         bindSunoPackField(els.sunoPackTargetSelect, "sunoPackTarget");
         bindSunoPackField(els.sunoPackLangSelect, "sunoPackLang");
         bindSunoPackField(els.sunoPackModeSelect, "sunoPackMode");
+        bindSunoPackField(els.sunoPackAdaptSelect, "sunoPackAdapt");
+        bindSunoPackField(els.sunoPackPovSelect, "sunoPackPov");
+        bindSunoPackField(els.sunoPackModelSelect, "sunoPackModel");
         bindSunoPackField(els.sunoPackThemeInput, "sunoPackTheme", false, "input");
+        bindSunoPackField(els.sunoPackArcInput, "sunoPackArc", false, "input");
         bindSunoPackField(els.sunoPackStyleNoteInput, "sunoPackStyleNote", false, "input");
+        bindSunoPackField(els.sunoPackProgressionInput, "sunoPackProgression", false, "input");
+        bindSunoPackField(els.sunoPackClicheInput, "sunoPackCliche", false, "input");
+        bindSunoPackField(els.sunoPackIncludeProgChk, "sunoPackIncludeProg", true);
         bindSunoPackField(els.sunoPackVisualChk, "sunoPackVisual", true);
+
+        if (els.fillProgressionBtn) {
+          els.fillProgressionBtn.addEventListener("click", () => {
+            if (!state.lastResult) {
+              showToast("請先分析音檔、匯入 JSON 或點「載入範例結果預覽」");
+              return;
+            }
+            const sent = suggestProgressionSentence(state.lastResult);
+            state.sunoPackProgression = sent;
+            state.sunoPackIncludeProg = true;
+            if (els.sunoPackProgressionInput) els.sunoPackProgressionInput.value = sent;
+            if (els.sunoPackIncludeProgChk) els.sunoPackIncludeProgChk.checked = true;
+            saveState();
+            updateSunoPackPreview();
+            showToast("已依 JSON 段落能量帶入動態走向句");
+          });
+        }
+
+        if (els.resetClicheBtn) {
+          els.resetClicheBtn.addEventListener("click", () => {
+            const lang = resolveSunoPackLanguage(state.lastResult);
+            const preset = SUNO_CLICHE_DEFAULTS[lang.code] || SUNO_CLICHE_DEFAULTS["zh-TW"];
+            state.sunoPackCliche = preset;
+            if (els.sunoPackClicheInput) els.sunoPackClicheInput.value = preset;
+            saveState();
+            updateSunoPackPreview();
+            showToast(`已帶入「${lang.label}」預設禁用套詞表`);
+          });
+        }
         bindSunoPackField(els.sunoPackMvChk, "sunoPackMv", true);
         bindSunoPackField(els.sunoPackCompactChk, "sunoPackCompact", true);
 
