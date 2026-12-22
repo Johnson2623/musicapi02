@@ -894,6 +894,163 @@
     }
     .suno-model-tip strong { color: var(--tab-suno); }
 
+    /* ============ NotebookLM-Style Lyric Source Notebook & Alchemy ============ */
+    details.nb-panel {
+      margin: 0 0 12px;
+      border: 1.5px solid var(--tab-suno-border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      padding: 10px 12px;
+    }
+    details.nb-panel summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--tab-suno);
+    }
+    details.nb-panel summary::-webkit-details-marker { display: none; }
+    .nb-summary-left { display: inline-flex; align-items: center; gap: 6px; }
+    .nb-summary-left::before { content: "▸"; font-size: 0.92rem; display: inline-block; }
+    details.nb-panel[open] .nb-summary-left::before { content: "▾"; }
+    details.nb-panel[open] summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--tab-suno-border); }
+    .nb-summary-meta { font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); }
+    .nb-add-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .nb-textarea { min-height: 82px !important; font-family: var(--sans) !important; font-size: 0.85rem !important; line-height: 1.5 !important; }
+    .nb-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+    .nb-file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--tab-suno-border);
+      background: var(--tab-suno-bg);
+      color: var(--tab-suno);
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nb-file-label:hover { border-color: var(--tab-suno); background: var(--bg-soft-hover); }
+    .nb-file-label input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .nb-budget-bar {
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .nb-budget-warn { color: var(--warn-text); font-weight: 700; }
+    .nb-source-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .nb-empty {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-chart);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .nb-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tab-suno);
+      border-radius: var(--radius-sm);
+      background: var(--bg-chart);
+      padding: 9px 11px;
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+    .nb-item.disabled { opacity: 0.62; border-left-color: var(--border-strong); }
+    .nb-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .nb-item-title-wrap { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 700; color: var(--text-primary); }
+    .nb-item-title-wrap input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--tab-suno); cursor: pointer; margin: 0; }
+    .nb-ref-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--tab-suno);
+      color: var(--tab-suno-cta-text);
+    }
+    .nb-item.disabled .nb-ref-tag { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
+    .nb-role-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+    }
+    .nb-role-pill[data-role="story"] { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .nb-role-pill[data-role="hook"] { background: var(--tab-suno-bg); border-color: var(--tab-suno-border); color: var(--tab-suno); }
+    .nb-role-pill[data-role="vocab"] { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .nb-role-pill[data-role="contrast"] { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .nb-item-meta { font-size: 0.73rem; color: var(--text-muted); }
+    .nb-item-actions { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .nb-item-preview {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 4px 0 0;
+      line-height: 1.45;
+      max-height: 4.5em;
+      overflow: hidden;
+    }
+    .nb-item-preview.expanded { max-height: 260px; overflow-y: auto; }
+    .nb-alchemy-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1.5px solid var(--tab-suno-border);
+    }
+    .nb-alchemy-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .nb-alchemy-head strong { font-size: 0.87rem; color: var(--tab-suno); }
+    .nb-alchemy-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.82rem;
+    }
+    .nb-alchemy-sec-title { font-size: 0.79rem; font-weight: 700; color: var(--tab-suno); margin-bottom: 4px; }
+    .nb-alchemy-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--text-primary); }
+    .nb-alchemy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nb-alchemy-chip {
+      font-size: 0.77rem;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-chart);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+    .nb-alchemy-chip code { font-size: 0.72rem; margin-right: 4px; color: var(--tab-suno); }
+    .nb-alchemy-status { font-size: 0.78rem; color: var(--info-text); font-weight: 600; margin-top: 6px; }
+    .nb-paste-alchemy { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+
     /* ============ High-Fidelity Original Recreation Prompt Field ============ */
     .fidelity-prompt-card {
       background: var(--bg-card);
@@ -1119,6 +1276,7 @@
       .form-grid { grid-template-columns: 1fr; }
       .offline-tune-grid { grid-template-columns: 1fr; }
       .suno-pack-grid { grid-template-columns: 1fr; }
+      .nb-add-grid { grid-template-columns: 1fr; }
       .band-chart { gap: 4px; padding: 10px 6px 8px; }
       .card { padding: 14px 13px 14px 12px; }
       .action-row button { flex: 1 1 auto; }
@@ -1467,6 +1625,93 @@
 
           <div id="sunoPackModelTip" class="suno-model-tip">模型建議讀取中…</div>
 
+          <!-- 作詞靈感素材本（NotebookLM 錨定模式＋一鍵素材煉金） -->
+          <details id="notebookDetails" class="nb-panel">
+            <summary>
+              <span class="nb-summary-left">作詞靈感素材本（NotebookLM 模式：支援文字／.txt／.md／.docx／.pdf ＋ 一鍵素材煉金）</span>
+              <span id="nbSummaryBadge" class="nb-summary-meta">尚無素材（0 份）</span>
+            </summary>
+
+            <p class="hint" style="margin:0 0 8px;">將你的日記、文章、金句或台語詞彙加入素材本並勾選，打包時會自動以 <code>[S1]</code>、<code>[S2]</code> 錨定融入指令包，並防止 AI 憑空亂編或把編號塞進歌詞。</p>
+
+            <div class="nb-add-grid">
+              <div class="field">
+                <label for="nbTitleInput">素材標題（選填，留白自動命名）</label>
+                <input id="nbTitleInput" type="text" placeholder="例：雨夜搭車日記、副歌金句筆記、台語口語詞彙" />
+              </div>
+              <div class="field">
+                <label for="nbRoleSelect">作詞角色定位</label>
+                <select id="nbRoleSelect">
+                  <option value="story">故事與場景（主歌具體畫面）</option>
+                  <option value="hook">核心金句／觀點（副歌 Hook）</option>
+                  <option value="vocab">語氣與詞彙庫（統一口氣／台語詞彙）</option>
+                  <option value="contrast">反差／轉折線索（Bridge 翻轉）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="nbContentInput">素材內容（可直接貼上文字，或透過下方按鈕匯入檔案）</label>
+              <textarea id="nbContentInput" class="nb-textarea" rows="3" placeholder="貼上你的真實故事片段、文章筆記、金句或台語／外語想用的詞彙..."></textarea>
+            </div>
+
+            <div class="nb-toolbar">
+              <button id="nbAddBtn" type="button" class="primary sm">新增至素材本</button>
+              <button id="nbCancelEditBtn" type="button" class="sm hidden">取消編輯</button>
+              <label class="nb-file-label" title="可一次多選 .txt / .md / .docx / .pdf 檔案匯入為素材卡片">
+                匯入檔案（.txt/.md/.docx/.pdf）
+                <input id="nbFileInput" type="file" multiple accept=".txt,.md,.markdown,.docx,.pdf,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" />
+              </label>
+              <button id="nbExportJsonBtn" type="button" class="sm">匯出素材本 .json</button>
+              <label class="json-upload-label" title="匯入先前備份的素材本 .json 檔案">
+                匯入素材本 .json
+                <input id="nbImportJsonInput" type="file" accept=".json,application/json" />
+              </label>
+              <button id="nbToggleAllBtn" type="button" class="sm">全選／全取消</button>
+              <button id="nbClearAllBtn" type="button" class="sm danger">清空</button>
+            </div>
+
+            <div id="nbFileStatus" class="nb-alchemy-status hidden"></div>
+
+            <div id="nbBudgetBar" class="nb-budget-bar">
+              <span id="nbBudgetText">已勾選 0 / 0 份素材 · 0 字（約 0 tokens）</span>
+              <span id="nbBudgetWarn" class="nb-budget-warn hidden"></span>
+            </div>
+
+            <div id="nbSourceList" class="nb-source-list">
+              <div class="nb-empty">目前素材本是空的。貼上文字或匯入 .txt / .md / .docx / .pdf 即可啟用 NotebookLM 溯源作詞。</div>
+            </div>
+
+            <div class="check-row" style="margin-top:9px;">
+              <label><input id="nbGroundedChk" type="checkbox" checked />嚴格溯源模式（70%+ 具體物件與觀點取自勾選素材，<code>[S1]</code> 對照表只放 (F) 自檢區、禁入 Lyrics）</label>
+            </div>
+
+            <!-- 一鍵素材煉金工坊 -->
+            <div class="nb-alchemy-box">
+              <div class="nb-alchemy-head">
+                <strong>一鍵素材煉金（先抽感官畫面、副歌 Hook 與情緒轉折）</strong>
+                <span id="nbAlchemyModeBadge" class="badge info">模式：無 Key 本機＋Prompt</span>
+              </div>
+              <p class="hint" style="margin:0 0 8px;">先從已勾選素材提煉出「具體感官物件（Show, Don't Tell）」、「副歌 Hook 候選」與「主題／情緒轉折」，可一鍵帶入下方欄位，或釘選成精煉素材卡省 Tokens。</p>
+              <div class="action-row" style="margin-top:0;">
+                <button id="nbAlchemyRunBtn" type="button" class="primary sm">離線快速煉金＋複製 AI 煉金 Prompt</button>
+                <button id="nbAlchemyCopyPromptBtn" type="button" class="sm">複製煉金 Prompt（交給網頁版 AI）</button>
+                <button id="nbAlchemyTogglePasteBtn" type="button" class="sm">貼回網頁版煉金 JSON</button>
+              </div>
+              <div id="nbAlchemyStatus" class="nb-alchemy-status hidden"></div>
+
+              <div id="nbAlchemyPasteWrap" class="nb-paste-alchemy hidden">
+                <label for="nbAlchemyPasteInput">若剛才貼給 ChatGPT / Gemini 網頁版執行煉金，可將回傳的 JSON 貼到下方套用：</label>
+                <textarea id="nbAlchemyPasteInput" class="nb-textarea" rows="3" placeholder='貼上 { "theme_suggestion": "...", "imagery_items": [...], "hook_candidates": [...] }'></textarea>
+                <div class="action-row" style="margin-top:6px;">
+                  <button id="nbAlchemyApplyPasteBtn" type="button" class="primary sm">解析並顯示煉金結果</button>
+                </div>
+              </div>
+
+              <div id="nbAlchemyResultBox" class="nb-alchemy-result hidden"></div>
+            </div>
+          </details>
+
           <div class="form-grid">
             <div class="field full">
               <label for="sunoPackThemeInput">新歌主題／故事構想（可留白，留白時請 AI 自行發想 1 個原創方向）</label>
@@ -1536,6 +1781,7 @@
          1. 核心常數與三層分流設定
       ======================== */
       const STORAGE_KEY = "ai_song_analyzer_state_v1";
+      const NOTEBOOK_STORAGE_KEY = "ai_song_analyzer_notebook_v1";
       // 原始檔 ~14.5 MB 經 Base64 (+33%) 約達 ~19.3 MB，保留安全餘裕給 JSON Schema / Prompt
       const INLINE_SAFE_LIMIT_BYTES = Math.floor(14.5 * 1024 * 1024);
       const GEMINI_API_BASE = "https://generativelanguage.googleapis.com";
@@ -2159,6 +2405,33 @@
         sunoPackPovSelect: $("sunoPackPovSelect"),
         sunoPackModelSelect: $("sunoPackModelSelect"),
         sunoPackModelTip: $("sunoPackModelTip"),
+        notebookDetails: $("notebookDetails"),
+        nbSummaryBadge: $("nbSummaryBadge"),
+        nbTitleInput: $("nbTitleInput"),
+        nbRoleSelect: $("nbRoleSelect"),
+        nbContentInput: $("nbContentInput"),
+        nbAddBtn: $("nbAddBtn"),
+        nbCancelEditBtn: $("nbCancelEditBtn"),
+        nbFileInput: $("nbFileInput"),
+        nbExportJsonBtn: $("nbExportJsonBtn"),
+        nbImportJsonInput: $("nbImportJsonInput"),
+        nbToggleAllBtn: $("nbToggleAllBtn"),
+        nbClearAllBtn: $("nbClearAllBtn"),
+        nbFileStatus: $("nbFileStatus"),
+        nbBudgetBar: $("nbBudgetBar"),
+        nbBudgetText: $("nbBudgetText"),
+        nbBudgetWarn: $("nbBudgetWarn"),
+        nbSourceList: $("nbSourceList"),
+        nbGroundedChk: $("nbGroundedChk"),
+        nbAlchemyModeBadge: $("nbAlchemyModeBadge"),
+        nbAlchemyRunBtn: $("nbAlchemyRunBtn"),
+        nbAlchemyCopyPromptBtn: $("nbAlchemyCopyPromptBtn"),
+        nbAlchemyTogglePasteBtn: $("nbAlchemyTogglePasteBtn"),
+        nbAlchemyStatus: $("nbAlchemyStatus"),
+        nbAlchemyPasteWrap: $("nbAlchemyPasteWrap"),
+        nbAlchemyPasteInput: $("nbAlchemyPasteInput"),
+        nbAlchemyApplyPasteBtn: $("nbAlchemyApplyPasteBtn"),
+        nbAlchemyResultBox: $("nbAlchemyResultBox"),
         sunoPackThemeInput: $("sunoPackThemeInput"),
         sunoPackArcInput: $("sunoPackArcInput"),
         sunoPackStyleNoteInput: $("sunoPackStyleNoteInput"),
@@ -2220,6 +2493,13 @@
         sunoPackMv: false,
         sunoPackCompact: true,
         fidelityPromptTarget: "both",
+        nbSources: [],
+        nbGrounded: true,
+        nbEditingId: null,
+        nbExpandedIds: {},
+        nbLastAlchemy: null,
+        nbAlchemyBusy: false,
+        nbLastFailedPdfFile: null,
         lastResult: null,
         cooldownUntil: 0,
         cooldownTimerId: null,
@@ -2367,8 +2647,30 @@
           if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
           if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
           if (["both", "chatgpt", "gemini"].includes(saved.fidelityPromptTarget)) state.fidelityPromptTarget = saved.fidelityPromptTarget;
+          if (typeof saved.nbGrounded === "boolean") state.nbGrounded = saved.nbGrounded;
         } catch {
           // 忽略損壞的 localStorage 資料
+        }
+        try {
+          const nbRaw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+          if (nbRaw) {
+            const nbSaved = JSON.parse(nbRaw);
+            if (Array.isArray(nbSaved)) {
+              state.nbSources = nbSaved
+                .filter((s) => s && typeof s.content === "string" && s.content.trim())
+                .map((s, idx) => ({
+                  id: String(s.id || `nb_${Date.now()}_${idx}`),
+                  title: String(s.title || `靈感素材 #${idx + 1}`).slice(0, 80),
+                  role: ["story", "hook", "vocab", "contrast"].includes(s.role) ? s.role : "story",
+                  content: String(s.content).slice(0, 40000),
+                  enabled: s.enabled !== false,
+                  origin: String(s.origin || "手動").slice(0, 24),
+                  createdAt: Number(s.createdAt) || Date.now()
+                }));
+            }
+          }
+        } catch {
+          // 忽略損壞的素材本 localStorage 資料
         }
       }
 
@@ -2403,11 +2705,22 @@
             sunoPackVisual: state.sunoPackVisual,
             sunoPackMv: state.sunoPackMv,
             sunoPackCompact: state.sunoPackCompact,
-            fidelityPromptTarget: state.fidelityPromptTarget
+            fidelityPromptTarget: state.fidelityPromptTarget,
+            nbGrounded: state.nbGrounded
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch {
           // 無痕模式或配額限制時靜默略過
+        }
+      }
+
+      function saveNotebookSources() {
+        try {
+          localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(state.nbSources));
+          return true;
+        } catch {
+          showToast("瀏覽器儲存空間已滿，建議點「匯出素材本 .json」備份並精簡長素材");
+          return false;
         }
       }
 
@@ -2586,6 +2899,9 @@
         if (typeof updateSunoPackModelTip === "function") updateSunoPackModelTip();
         if (els.sunoPackMvChk) els.sunoPackMvChk.checked = state.sunoPackMv;
         if (els.sunoPackCompactChk) els.sunoPackCompactChk.checked = state.sunoPackCompact;
+        if (els.nbGroundedChk) els.nbGroundedChk.checked = state.nbGrounded;
+        if (typeof renderNotebookSources === "function") renderNotebookSources();
+        if (typeof updateNotebookAlchemyModeUI === "function") updateNotebookAlchemyModeUI();
         els.sliceRangeField.classList.toggle("hidden", state.scope !== "sliced_highlight_segment");
 
         updateModelHint();
@@ -4453,6 +4769,28 @@ ${tierRule}`;
           ? "並於逗號標籤尾端加上 **1 句簡短英文動態走向句**（交代起點 → 蓄力 → 爆發 → 收尾）"
           : "保持精純正面逗號標籤（不加額外長句）";
 
+        const activeNbSources = typeof getEnabledNotebookSources === "function" ? getEnabledNotebookSources() : [];
+        const hasNbSources = activeNbSources.length > 0 && !lang.isInstrumental;
+        const nbTotalChars = activeNbSources.reduce((acc, s) => acc + s.content.length, 0);
+        const nbCoordLine = hasNbSources
+          ? (state.nbGrounded
+              ? "\n- 作詞靈感素材本（NotebookLM 嚴格溯源模式）：已勾選 " + activeNbSources.length + " 份素材（共 " + nbTotalChars.toLocaleString() + " 字）。全曲至少 **70% 以上的具體物件、場景動作、關鍵詞彙與核心觀點**必須取自下方 `[S1]`–`[S" + activeNbSources.length + "]` 素材，禁止憑空編造無關情節或照抄散文原句。"
+              : "\n- 作詞靈感素材本（NotebookLM 參考模式）：已勾選 " + activeNbSources.length + " 份素材（共 " + nbTotalChars.toLocaleString() + " 字），請自由融合下方 `[S1]`–`[S" + activeNbSources.length + "]` 的畫面細節、金句觀點與口氣詞彙。")
+          : "";
+        const nbLyricNoRefRule = hasNbSources
+          ? "\n       - **素材引用禁區**：嚴禁將 `[S1]`、`[S2]` 等素材編號寫入 `(E) Lyrics`（避免 Suno 誤唱標記）；請轉化為自然唱詞，並把溯源對照表集中在 `(F)` 自檢區。"
+          : "";
+        const nbAuditLine = hasNbSources
+          ? "\n       - **素材溯源對照表（NotebookLM 檢核）**：逐條列出主要主歌畫面、副歌 Hook 與橋段轉折分別對應哪份素材（例如 `Chorus 第 1 句 ← [S2] 關鍵意象`），並確認「無照抄散文原句、`(E) Lyrics` 未出現任何 `[S1]` 標記」。"
+          : "";
+        const nbSourceSection = hasNbSources
+          ? "\n\n【作詞靈感素材本（已勾選 " + activeNbSources.length + " 份，請依角色定位錨定入詞）】\n"
+            + activeNbSources.map((s, idx) => {
+                const roleLabel = (NB_ROLE_DEFS[s.role] && NB_ROLE_DEFS[s.role].label) || "參考素材";
+                return "[S" + (idx + 1) + "] " + s.title + "（定位：" + roleLabel + "）\n" + s.content.trim();
+              }).join("\n\n---\n\n")
+          : "";
+
         const jsonStr = state.sunoPackCompact
           ? JSON.stringify(data)
           : JSON.stringify(data, null, 2);
@@ -4471,7 +4809,7 @@ ${tierRule}`;
 - 動態走向句：${progLine}
 - 反陳腔濫調禁用詞表：${clicheRuleLine}
 - 目標 Suno 模型建議：\`${modelInfo.id}\`（${modelInfo.shortNote}）
-- 輸出模式：${modeRule}${extraBlock}
+- 輸出模式：${modeRule}${nbCoordLine}${extraBlock}
 
 【Suno v6 創作與格式硬規則】
 1. 輸出順序固定如下：
@@ -4479,12 +4817,12 @@ ${tierRule}`;
    (B) Styles：單行英文，**純正面描述，聚焦 5–10 個具體聲音概念**，**避免互相矛盾的情緒詞**（如同時寫 dark 與 cheerful），嚴禁出現 \`"no ..."\` 否定句與滑桿數字。權重由前至後排序：**語言 → 曲風／年代感 → 情緒 → BPM → 調性色彩詞（建議如 \`${keyColor}\`，不要只寫原始調名）→ 2–4 種具體樂器＋演奏動作（如 \`felt upright piano arpeggios\`）→ 人聲質感 → 製作氛圍**，${stylesProgRule}。硬上限 1,000 字元，實用甜區建議 **250–450 字元**，並標出實際字元數。
    (C) Exclude Styles：單行英文逗號分隔，只填**純名詞排除詞**（不加 \`"no"\`），精選 **4–6 個**關鍵項（若想乾脆收尾不拖拍，可加入 \`fade out\`；硬上限 1,000 字元）。
    (D) 模型、人聲性別與滑桿建議：明確列出建議使用的 Suno 模型（\`${modelInfo.id}\` / \`v6\` / \`v6-wild\` / \`v6-mini\`）、進階選項 **\`Vocal Gender\`**、**結尾收法（Ending）**，以及 \`Variety\` / \`Weirdness\` / \`Style Influence\` 建議區間（實測備註：想忠實保留標籤不被自動改寫，可將 \`Variety\` 設為 \`0\`；流行結構常見 \`Weirdness\` 約 30–50%、\`Style Influence\` 約 75–85%，實際效果仍會隨曲風與版本差異波動）。
-${lyricFormatRule}
+${lyricFormatRule}${nbLyricNoRefRule}
    (F) 自檢摘要與迭代建議：
        - \`Styles\` 檢查：概念數是否落在 5–10 個、有無矛盾詞、有無否定詞／滑桿數字、是否已把調名轉為色彩詞並（若啟用）附上走向句。
        - 結構與標籤檢查：\`[Section | ...]\` 是否無 \`energy x/10\` 與重複全域詞、\`()\` 是否僅含要唱的字。
-       - 詞作檢查：核對 Hook 出現次數、\`Verse 2\` 時間／空間推進、\`Bridge\` 視角翻轉、具體物件細節數、高音開放母音尾韻，以及**禁用詞表零命中**（若有誤用請先改掉再輸出）；台語請另外列出容易「倒字」或需人工覆核發音的詞句。
-       - 試聽迭代建議：標出 JSON 中信心較低的估算欄位（如 BPM 半拍／倍拍或關係大小調），並提醒使用者**先鎖定同一份歌詞與 \`Variety = 0\`，聽完 2 個 take 後一次只改一個變因**。${offlineNotice}
+       - 詞作檢查：核對 Hook 出現次數、\`Verse 2\` 時間／空間推進、\`Bridge\` 視角翻轉、具體物件細節數、高音開放母音尾韻，以及**禁用詞表零命中**（若有誤用請先改掉再輸出）；台語請另外列出容易「倒字」或需人工覆核發音的詞句。${nbAuditLine}
+       - 試聽迭代建議：標出 JSON 中信心較低的估算欄位（如 BPM 半拍／倍拍或關係大小調），並提醒使用者**先鎖定同一份歌詞與 \`Variety = 0\`，聽完 2 個 take 後一次只改一個變因**。${offlineNotice}${nbSourceSection}
 
 【附帶的歌曲分析 JSON】
 \`\`\`json
@@ -4729,6 +5067,703 @@ ${lyricTaskBlock}
         if (els.sunoPackPreviewArea) els.sunoPackPreviewArea.value = txt;
         updateSunoPackPreview();
         return txt;
+      }
+
+      /* ========================
+         12C. NotebookLM 風格作詞素材本（純文字/.txt/.md/.docx/.pdf＋一鍵素材煉金）
+      ======================== */
+      const NB_ROLE_DEFS = {
+        story: { label: "故事與場景", short: "故事場景" },
+        hook: { label: "核心金句／觀點", short: "核心金句" },
+        vocab: { label: "語氣與詞彙庫", short: "語氣詞彙" },
+        contrast: { label: "反差／轉折線索", short: "轉折線索" }
+      };
+
+      const NB_ALCHEMY_SCHEMA = {
+        type: "OBJECT",
+        required: [
+          "theme_suggestion",
+          "emotion_arc_suggestion",
+          "imagery_items",
+          "hook_candidates",
+          "vocab_highlights",
+          "alchemy_note_zh"
+        ],
+        properties: {
+          theme_suggestion: { type: "STRING" },
+          emotion_arc_suggestion: { type: "STRING" },
+          imagery_items: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              required: ["source_ref", "detail", "usage_hint"],
+              properties: {
+                source_ref: { type: "STRING" },
+                detail: { type: "STRING" },
+                usage_hint: { type: "STRING" }
+              }
+            }
+          },
+          hook_candidates: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              required: ["source_ref", "line", "singability_note"],
+              properties: {
+                source_ref: { type: "STRING" },
+                line: { type: "STRING" },
+                singability_note: { type: "STRING" }
+              }
+            }
+          },
+          vocab_highlights: { type: "ARRAY", items: { type: "STRING" } },
+          alchemy_note_zh: { type: "STRING" }
+        }
+      };
+
+      function getEnabledNotebookSources() {
+        return (state.nbSources || []).filter((s) => s && s.enabled && s.content && s.content.trim());
+      }
+
+      function estimateTextTokens(str) {
+        const s = String(str || "");
+        if (!s) return 0;
+        let cjk = 0, other = 0;
+        for (let i = 0; i < s.length; i++) {
+          const code = s.charCodeAt(i);
+          if (code >= 0x2e80 && code <= 0x9fff) cjk++;
+          else other++;
+        }
+        return Math.max(1, Math.round(cjk * 0.72 + other * 0.30));
+      }
+
+      function setNbFileStatus(msg, show = true) {
+        if (!els.nbFileStatus) return;
+        els.nbFileStatus.textContent = msg || "";
+        els.nbFileStatus.classList.toggle("hidden", !show || !msg);
+      }
+
+      function setNbAlchemyStatus(msg, show = true) {
+        if (!els.nbAlchemyStatus) return;
+        els.nbAlchemyStatus.textContent = msg || "";
+        els.nbAlchemyStatus.classList.toggle("hidden", !show || !msg);
+      }
+
+      // ---- 100% 零依賴原生瀏覽器 .docx 解析（ZIP Central Directory + DecompressionStream('deflate-raw') + XML） ----
+      async function inflateRawBytes(compressedBytes) {
+        if (typeof DecompressionStream !== "function") {
+          throw new Error("此瀏覽器不支援原生 DecompressionStream，無法離線解壓 .docx");
+        }
+        const ds = new DecompressionStream("deflate-raw");
+        const writer = ds.writable.getWriter();
+        writer.write(compressedBytes);
+        writer.close();
+        const ab = await new Response(ds.readable).arrayBuffer();
+        return new Uint8Array(ab);
+      }
+
+      async function extractDocxTextNative(file) {
+        const buf = await file.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const view = new DataView(buf);
+        const len = bytes.length;
+        if (len < 22) throw new Error("檔案過小，非有效 .docx 檔案");
+
+        // 尋找 ZIP EOCD (0x06054b50)
+        const minOff = Math.max(0, len - 65557);
+        let eocdOff = -1;
+        for (let i = len - 22; i >= minOff; i--) {
+          if (view.getUint32(i, true) === 0x06054b50) {
+            eocdOff = i;
+            break;
+          }
+        }
+        if (eocdOff === -1) throw new Error("找不到 .docx ZIP 結構（請確認是否為標準 .docx，非舊版 .doc）");
+
+        const cdSize = view.getUint32(eocdOff + 12, true);
+        const cdOff = view.getUint32(eocdOff + 16, true);
+        const decUtf8 = new TextDecoder("utf-8");
+
+        let targetEntry = null;
+        let ptr = cdOff;
+        const cdEnd = Math.min(len, cdOff + cdSize);
+        while (ptr + 46 <= cdEnd) {
+          if (view.getUint32(ptr, true) !== 0x02014b50) break;
+          const compMethod = view.getUint16(ptr + 10, true);
+          const compSize = view.getUint32(ptr + 20, true);
+          const nameLen = view.getUint16(ptr + 28, true);
+          const extraLen = view.getUint16(ptr + 30, true);
+          const commentLen = view.getUint16(ptr + 32, true);
+          const localOff = view.getUint32(ptr + 42, true);
+          const name = decUtf8.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+          if (name === "word/document.xml") {
+            targetEntry = { compMethod, compSize, localOff };
+            break;
+          }
+          ptr += 46 + nameLen + extraLen + commentLen;
+        }
+        if (!targetEntry) throw new Error("此 .docx 內找不到 word/document.xml");
+
+        const lh = targetEntry.localOff;
+        if (lh + 30 > len || view.getUint32(lh, true) !== 0x04034b50) {
+          throw new Error("讀取 .docx 區域標頭失敗");
+        }
+        const lNameLen = view.getUint16(lh + 26, true);
+        const lExtraLen = view.getUint16(lh + 28, true);
+        const dataStart = lh + 30 + lNameLen + lExtraLen;
+        const rawSlice = bytes.subarray(dataStart, dataStart + targetEntry.compSize);
+
+        let xmlBytes = null;
+        if (targetEntry.compMethod === 0) {
+          xmlBytes = rawSlice;
+        } else if (targetEntry.compMethod === 8) {
+          xmlBytes = await inflateRawBytes(rawSlice);
+        } else {
+          throw new Error(`不支援的 .docx 壓縮方式（method ${targetEntry.compMethod}）`);
+        }
+
+        const xmlText = decUtf8.decode(xmlBytes);
+        const xmlDoc = new DOMParser().parseFromString(xmlText, "application/xml");
+        const paras = xmlDoc.getElementsByTagName("*");
+        const outLines = [];
+        let curLine = "";
+        for (let i = 0; i < paras.length; i++) {
+          const el = paras[i];
+          const ln = el.localName;
+          if (ln === "p") {
+            if (curLine.trim()) outLines.push(curLine.trim());
+            curLine = "";
+          } else if (ln === "t") {
+            curLine += el.textContent || "";
+          } else if (ln === "tab") {
+            curLine += " ";
+          } else if (ln === "br" || ln === "cr") {
+            curLine += "\n";
+          }
+        }
+        if (curLine.trim()) outLines.push(curLine.trim());
+        const finalText = outLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+        if (!finalText) throw new Error("此 .docx 未擷取到純文字內容（可能為純圖片文件）");
+        return finalText;
+      }
+
+      // ---- 動態延遲載入 pdf.js（僅在使用者上傳 .pdf 時載入，平常維持 100% 零外部請求） ----
+      let pdfJsLoadPromise = null;
+      function loadPdfJsLazily() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsLoadPromise) return pdfJsLoadPromise;
+        const cdns = [
+          {
+            script: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",
+            worker: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"
+          },
+          {
+            script: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+            worker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
+          }
+        ];
+        pdfJsLoadPromise = new Promise((resolve, reject) => {
+          const tryIdx = (idx) => {
+            if (idx >= cdns.length) {
+              pdfJsLoadPromise = null;
+              reject(new Error("無法連線載入 PDF 解析引擎（目前可能為離線狀態或網路擋下 CDN）"));
+              return;
+            }
+            const s = document.createElement("script");
+            s.src = cdns[idx].script;
+            s.async = true;
+            s.onload = () => {
+              if (window.pdfjsLib) {
+                try {
+                  window.pdfjsLib.GlobalWorkerOptions.workerSrc = cdns[idx].worker;
+                } catch {}
+                resolve(window.pdfjsLib);
+              } else {
+                tryIdx(idx + 1);
+              }
+            };
+            s.onerror = () => {
+              s.remove();
+              tryIdx(idx + 1);
+            };
+            document.head.appendChild(s);
+          };
+          tryIdx(0);
+        });
+        return pdfJsLoadPromise;
+      }
+
+      async function extractPdfTextLocal(file) {
+        setNbFileStatus(`正在載入本機 PDF 解析器並讀取「${file.name}」...`, true);
+        const pdfjsLib = await loadPdfJsLazily();
+        const ab = await file.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(ab) });
+        const pdf = await loadingTask.promise;
+        const maxPages = Math.min(pdf.numPages, 60);
+        const pageTexts = [];
+        for (let p = 1; p <= maxPages; p++) {
+          setNbFileStatus(`正在解析 PDF 文字（第 ${p} / ${maxPages} 頁）...`, true);
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          let line = "";
+          let lastY = null;
+          for (const item of (tc.items || [])) {
+            const str = String(item.str || "");
+            const y = Array.isArray(item.transform) ? Math.round(item.transform[5]) : null;
+            if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
+              line += "\n";
+            } else if (line && !line.endsWith("\n") && !line.endsWith(" ") && str && !str.startsWith(" ")) {
+              line += " ";
+            }
+            line += str;
+            if (y !== null) lastY = y;
+          }
+          if (line.trim()) pageTexts.push(line.trim());
+        }
+        const combined = pageTexts.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
+        if (!combined) {
+          const scanErr = new Error("此 PDF 未偵測到可選取文字（可能是純圖片掃描檔）");
+          scanErr.isScannedPdf = true;
+          throw scanErr;
+        }
+        const suffix = pdf.numPages > maxPages ? `\n（註：僅擷取前 ${maxPages} 頁，共 ${pdf.numPages} 頁）` : "";
+        return combined + suffix;
+      }
+
+      async function extractPdfViaGeminiApi(file) {
+        const apiKey = state.apiKey.trim();
+        if (state.tier === "no_key" || !apiKey) {
+          throw new Error("需要有效的免費或付費 Gemini API Key 才能進行雲端 PDF OCR 文字辨識");
+        }
+        if (file.size > INLINE_SAFE_LIMIT_BYTES) {
+          throw new Error("PDF 檔案超過 14.5 MB，請縮減頁數後再辨識");
+        }
+        setNbFileStatus(`正在透過 ${state.modelId} 辨識掃描型 PDF「${file.name}」文字...`, true);
+        const b64 = await blobToBase64(file);
+        const endpoint = `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(state.modelId)}:generateContent`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              role: "user",
+              parts: [
+                { inlineData: { mimeType: "application/pdf", data: b64 } },
+                { text: "請完整擷取這份 PDF 中的純文字內容，保留合理段落換行，不要額外評論或加入 Markdown 程式碼框。" }
+              ]
+            }],
+            generationConfig: { temperature: 0.1, maxOutputTokens: 4096 }
+          })
+        });
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => "");
+          throw createApiError(res.status, errTxt);
+        }
+        const data = await res.json();
+        const parts = Array.isArray(data?.candidates?.[0]?.content?.parts) ? data.candidates[0].content.parts : [];
+        const txt = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("\n").trim();
+        if (!txt) throw new Error("Gemini 未能從此 PDF 擷取到文字");
+        if (state.tier === "free_key") startCooldown(API_TIER_OPTIONS.free_key.minCooldownMs);
+        return txt;
+      }
+
+      async function handleNotebookFilesImport(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        let addedCount = 0;
+        let lastErr = "";
+        state.nbLastFailedPdfFile = null;
+        const pickedRole = els.nbRoleSelect ? els.nbRoleSelect.value : "story";
+
+        for (const f of files) {
+          const ext = (f.name.split(".").pop() || "").toLowerCase();
+          const baseTitle = f.name.replace(/\.[^.]+$/, "").slice(0, 60) || "匯入素材";
+          try {
+            let text = "";
+            let origin = "TXT";
+            if (ext === "docx") {
+              setNbFileStatus(`正在本機離線解析 .docx：「${f.name}」...`, true);
+              text = await extractDocxTextNative(f);
+              origin = "DOCX";
+            } else if (ext === "pdf") {
+              text = await extractPdfTextLocal(f);
+              origin = "PDF";
+            } else if (ext === "doc") {
+              throw new Error("不支援舊版二進位 .doc，請先另存為 .docx 或 .txt 後匯入");
+            } else {
+              setNbFileStatus(`正在讀取純文字檔：「${f.name}」...`, true);
+              text = (await f.text()).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
+              origin = ext === "md" || ext === "markdown" ? "MD" : "TXT";
+            }
+
+            if (!text) throw new Error("檔案內容為空");
+            const capped = text.length > 40000 ? text.slice(0, 40000) + "\n（已依本機空間上限截斷至 40,000 字）" : text;
+            state.nbSources.push({
+              id: `nb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              title: baseTitle,
+              role: pickedRole,
+              content: capped,
+              enabled: true,
+              origin,
+              createdAt: Date.now()
+            });
+            addedCount++;
+          } catch (err) {
+            lastErr = `${f.name}：${err.message || err}`;
+            if (ext === "pdf" && (err.isScannedPdf || state.tier !== "no_key")) {
+              state.nbLastFailedPdfFile = f;
+            }
+          }
+        }
+
+        if (addedCount > 0) {
+          saveNotebookSources();
+          renderNotebookSources();
+          updateSunoPackPreview();
+        }
+
+        if (lastErr) {
+          const canOcr = state.nbLastFailedPdfFile && state.tier !== "no_key" && state.apiKey.trim();
+          if (els.nbFileStatus) {
+            els.nbFileStatus.innerHTML = `${escapeHtml(lastErr)}${canOcr ? ' <button type="button" class="suno-mini-btn soft-accent" data-action="nb-ocr-pdf">改用 Gemini API 辨識此 PDF</button>' : ""}`;
+            els.nbFileStatus.classList.remove("hidden");
+          }
+          showToast(addedCount > 0 ? `已匯入 ${addedCount} 份，部分檔案有提醒` : "檔案匯入未完成，請查看提示");
+        } else {
+          setNbFileStatus("", false);
+          showToast(`已成功匯入 ${addedCount} 份素材至作詞素材本`);
+        }
+      }
+
+      function renderNotebookSources() {
+        if (!els.nbSourceList || !els.nbSummaryBadge || !els.nbBudgetText) return;
+        const all = state.nbSources || [];
+        const enabled = getEnabledNotebookSources();
+        const totalChars = enabled.reduce((acc, s) => acc + s.content.length, 0);
+        const estTok = estimateTextTokens(enabled.map((s) => s.content).join("\n"));
+
+        els.nbSummaryBadge.textContent = all.length
+          ? `已勾選 ${enabled.length} / ${all.length} 份 · ${totalChars.toLocaleString()} 字（~${estTok.toLocaleString()} tokens）`
+          : "尚無素材（0 份）";
+
+        els.nbBudgetText.textContent = `已勾選 ${enabled.length} / ${all.length} 份素材 · ${totalChars.toLocaleString()} 字（約 ${estTok.toLocaleString()} tokens）`;
+
+        if (els.nbBudgetWarn) {
+          if (state.tier === "free_key" && totalChars > 6000) {
+            els.nbBudgetWarn.textContent = "免費層建議精簡至 6,000 字內（或先點下方「一鍵煉金」釘選濃縮版）";
+            els.nbBudgetWarn.classList.remove("hidden");
+          } else if (totalChars > 24000) {
+            els.nbBudgetWarn.textContent = "素材偏長，貼給網頁版 AI 時建議先用「素材煉金」濃縮精華";
+            els.nbBudgetWarn.classList.remove("hidden");
+          } else {
+            els.nbBudgetWarn.textContent = "";
+            els.nbBudgetWarn.classList.add("hidden");
+          }
+        }
+
+        if (!all.length) {
+          els.nbSourceList.innerHTML = `<div class="nb-empty">目前素材本是空的。貼上文字或匯入 .txt / .md / .docx / .pdf 即可啟用 NotebookLM 溯源作詞。</div>`;
+          return;
+        }
+
+        let enabledIdx = 0;
+        els.nbSourceList.innerHTML = all.map((s) => {
+          const refLabel = s.enabled ? `S${++enabledIdx}` : "停用";
+          const roleInfo = NB_ROLE_DEFS[s.role] || NB_ROLE_DEFS.story;
+          const isExp = Boolean(state.nbExpandedIds[s.id]);
+          const chars = s.content.length;
+          const tok = estimateTextTokens(s.content);
+          return `
+            <div class="nb-item${s.enabled ? "" : " disabled"}" data-nb-id="${escapeHtml(s.id)}">
+              <div class="nb-item-head">
+                <label class="nb-item-title-wrap">
+                  <input type="checkbox" data-nb-toggle="${escapeHtml(s.id)}"${s.enabled ? " checked" : ""} />
+                  <span class="nb-ref-tag">${escapeHtml(refLabel)}</span>
+                  <span class="nb-role-pill" data-role="${escapeHtml(s.role)}">${escapeHtml(roleInfo.short)}</span>
+                  <span>${escapeHtml(s.title)}</span>
+                  <span class="nb-item-meta">${escapeHtml(s.origin || "手動")} · ${chars.toLocaleString()} 字（~${tok} tok）</span>
+                </label>
+                <div class="nb-item-actions">
+                  <button type="button" class="suno-mini-btn" data-nb-expand="${escapeHtml(s.id)}">${isExp ? "收合" : "展開"}</button>
+                  <button type="button" class="suno-mini-btn" data-nb-edit="${escapeHtml(s.id)}">編輯</button>
+                  <button type="button" class="suno-mini-btn danger" data-nb-del="${escapeHtml(s.id)}">刪除</button>
+                </div>
+              </div>
+              <div class="nb-item-preview${isExp ? " expanded" : ""}">${escapeHtml(s.content)}</div>
+            </div>`;
+        }).join("");
+      }
+
+      function updateNotebookAlchemyModeUI() {
+        if (!els.nbAlchemyModeBadge || !els.nbAlchemyRunBtn) return;
+        const hasKey = state.tier !== "no_key" && Boolean(state.apiKey.trim());
+        if (hasKey) {
+          els.nbAlchemyModeBadge.textContent = `模式：Gemini API 直出（${state.modelId}）`;
+          els.nbAlchemyModeBadge.className = `badge ${state.tier === "paid_key" ? "ok" : "warn"}`;
+          els.nbAlchemyRunBtn.textContent = state.nbAlchemyBusy ? "Gemini 素材煉金中..." : "以 Gemini 一鍵素材煉金（抽畫面＋Hook＋轉折）";
+        } else {
+          els.nbAlchemyModeBadge.textContent = "模式：無 Key 本機快抽＋複製 Prompt";
+          els.nbAlchemyModeBadge.className = "badge nokey";
+          els.nbAlchemyRunBtn.textContent = "離線快速煉金＋複製 AI 煉金 Prompt";
+        }
+      }
+
+      // ---- 一鍵素材煉金：建構外部網頁版 AI Prompt ----
+      function buildNotebookAlchemyPrompt(sources) {
+        const lang = resolveSunoPackLanguage(state.lastResult);
+        const moodHint = state.lastResult?.emotion_arc?.overall_mood_zh
+          ? `參考原曲氛圍：${state.lastResult.emotion_arc.overall_mood_zh}（BPM ~${state.lastResult?.track_overview?.estimated_bpm || "-"}）`
+          : "（尚未載入歌曲 JSON，請直接依素材本身的情緒與節奏提煉）";
+        const clicheTxt = state.sunoPackCliche.trim() || "星辰大海, 心中的光, 破碎的心, 眼淚滑落";
+
+        const srcBlock = sources.map((s, idx) => {
+          const roleLabel = (NB_ROLE_DEFS[s.role] && NB_ROLE_DEFS[s.role].label) || "參考素材";
+          return `[S${idx + 1}] ${s.title}（定位：${roleLabel}）\n${s.content.trim()}`;
+        }).join("\n\n---\n\n");
+
+        return `你是資深華語／台語／跨界作詞人與 NotebookLM 素材提煉專家。請嚴格根據下方已勾選的靈感素材（[S1]–[S${sources.length}]），執行「作詞前素材煉金」，幫我提煉真正能入詞、具體有畫面感且好唱的核心原料。
+
+【煉金條件】
+- 目標語言：${lang.label}
+- 音樂背景：${moodHint}
+- 反陳腔濫調禁用詞（嚴禁出現在結果中）：${clicheTxt}
+- 嚴格溯源原則：所有感官畫面與副歌 Hook 候選都必須明確標註來源編號（如 [S1]），禁止憑空編造素材裡完全沒提到的無關情節，也不要直接照搬冗長散文原句。
+${lang.isHokkien ? "- 台語注意：Hook 候選請使用地道台語口語，句尾避開入聲短韻（-p/-t/-k/-h），優先挑選舒聲開放韻母。" : ""}
+
+【請嚴格輸出以下純 JSON（方便直接貼回本工具一鍵帶入）】
+\`\`\`json
+{
+  "theme_suggestion": "一句 25–45 字的新歌主題與具體場景構想",
+  "emotion_arc_suggestion": "從 A 狀態 → B 狀態的情緒轉折（15–25 字）",
+  "imagery_items": [
+    { "source_ref": "[S1]", "detail": "具體看得見/摸得到/聽得見的物件或動作畫面", "usage_hint": "適合放 Verse 1 開場" }
+  ],
+  "hook_candidates": [
+    { "source_ref": "[S1]", "line": "精煉好記、適合重複 2–3 次的副歌 Hook 句（5–12 字）", "singability_note": "尾音開放母音／氣口簡評" }
+  ],
+  "vocab_highlights": ["從素材提煉的 6–10 個高辨識度動詞、名詞或地道詞彙"],
+  "alchemy_note_zh": "1–2 句作詞結構建議（如何安排 Verse 2 推進與 Bridge 轉折）"
+}
+\`\`\`
+（請產出 8–10 個 imagery_items 與 5 句 hook_candidates）
+
+【已勾選素材內容】
+${srcBlock}`;
+      }
+
+      // ---- 無 Key 本機零依賴啟發式素材煉金 ----
+      function runLocalHeuristicAlchemy(sources) {
+        const sensoryRe = /(雨|風|燈|車票|月台|車站|窗|咖啡|茶|杯|酒|手機|訊息|鍵盤|耳機|鑰匙|外套|鞋|路燈|巷口|便利商店|海|山|雲|影|手|肩|眼|聲|味|香|冷|熱|暖|暗|亮|白|紅|藍|黃|清晨|深夜|凌晨|黃昏|傍晚|秋天|冬天|夏天|春天|rain|window|train|coffee|street|light|night|morning|hand|door|ticket|shadow|warm|cold)/i;
+        const contrastRe = /(但是|可是|卻|其實|原來|直到|後來|終於|如果|或許|反而|不再|還是|已經|只是|偏偏|煞來|毋過|but|yet|still|until|finally|instead|however)/i;
+        const hookRe = /(記得|忘記|留下|等待|回家|離開|相信|明白|原來|曾經|明天|現在|如果|不要|別再|願意|一直|再見|毋甘|思念|remember|home|stay|tomorrow|never|always|hold|still)/i;
+
+        const imageryItems = [];
+        const hookCandidates = [];
+        const contrastLines = [];
+        const allPhrases = [];
+
+        sources.forEach((s, idx) => {
+          const ref = `[S${idx + 1}]`;
+          const chunks = s.content
+            .replace(/\r\n/g, "\n")
+            .split(/[\n。！？!?；;]+/)
+            .map((x) => x.replace(/^[•\-\*\d\.\)\s]+/, "").trim())
+            .filter((x) => x.length >= 4);
+
+          for (const ch of chunks) {
+            allPhrases.push({ ref, text: ch, role: s.role });
+            const subClauses = ch.split(/[，,、]+/).map((x) => x.trim()).filter((x) => x.length >= 4);
+
+            if (s.role === "contrast" || contrastRe.test(ch)) {
+              contrastLines.push({ ref, text: ch.slice(0, 42) });
+            }
+
+            if (sensoryRe.test(ch) || s.role === "story") {
+              const snippet = ch.length > 34 ? (subClauses.find((sc) => sensoryRe.test(sc)) || subClauses[0] || ch.slice(0, 34)) : ch;
+              if (snippet.length >= 4 && !imageryItems.some((it) => it.detail === snippet)) {
+                imageryItems.push({
+                  source_ref: ref,
+                  detail: snippet.slice(0, 36),
+                  usage_hint: s.role === "story" ? "適合放主歌鋪陳場景（本機擷取）" : "具象感官畫面（本機擷取）"
+                });
+              }
+            }
+
+            for (const sc of (subClauses.length ? subClauses : [ch])) {
+              if (sc.length >= 5 && sc.length <= 18 && (s.role === "hook" || hookRe.test(sc) || subClauses.length === 1)) {
+                if (!hookCandidates.some((h) => h.line === sc)) {
+                  hookCandidates.push({
+                    source_ref: ref,
+                    line: sc,
+                    singability_note: `${sc.length} 字｜${s.role === "hook" ? "來自核心金句素材" : "短句結構適合副歌重複"}`
+                  });
+                }
+              }
+            }
+          }
+        });
+
+        // 補足最少數量，確保畫面與 Hook 不為空
+        for (const p of allPhrases) {
+          if (imageryItems.length >= 8) break;
+          const snip = p.text.slice(0, 34);
+          if (!imageryItems.some((it) => it.detail === snip)) {
+            imageryItems.push({ source_ref: p.ref, detail: snip, usage_hint: "素材原句片段（建議轉為具體動作）" });
+          }
+        }
+        for (const p of allPhrases) {
+          if (hookCandidates.length >= 5) break;
+          const shortLine = p.text.split(/[，,、]/)[0].trim().slice(0, 14);
+          if (shortLine.length >= 4 && !hookCandidates.some((h) => h.line === shortLine)) {
+            hookCandidates.push({ source_ref: p.ref, line: shortLine, singability_note: `${shortLine.length} 字｜可進一步潤飾尾韻` });
+          }
+        }
+
+        // 擷取代表詞彙
+        const vocabSet = new Set();
+        const vocabSources = sources.filter((s) => s.role === "vocab");
+        (vocabSources.length ? vocabSources : sources).forEach((s) => {
+          const toks = s.content.split(/[\s，,。、；;！!？?\n（）()「」""'']+/).map((x) => x.trim()).filter((x) => x.length >= 2 && x.length <= 8);
+          for (const t of toks) {
+            if (vocabSet.size >= 10) break;
+            vocabSet.add(t);
+          }
+        });
+
+        const topTitle = sources.map((s) => s.title).slice(0, 2).join(" × ");
+        const firstDetail = imageryItems[0]?.detail || topTitle;
+        const themeSuggestion = `以「${topTitle}」為基底，從「${firstDetail.slice(0, 22)}」切入的真實生活情感故事`;
+        const arcSuggestion = contrastLines.length
+          ? `從壓抑鋪陳 → 轉折點「${contrastLines[0].text.slice(0, 18)}」後的釋懷`
+          : "從克制回望與細節凝視 → 副歌坦白釋放與前行";
+
+        return {
+          _mode: "offline_local",
+          theme_suggestion: themeSuggestion,
+          emotion_arc_suggestion: arcSuggestion,
+          imagery_items: imageryItems.slice(0, 10),
+          hook_candidates: hookCandidates.slice(0, 5),
+          vocab_highlights: Array.from(vocabSet).slice(0, 10),
+          alchemy_note_zh: "以上為本機零依賴快速擷取結果，並已同步複製「AI 深度煉金 Prompt」到剪貼簿；若想獲得更詩意精準的改寫，可直接貼給 ChatGPT／Gemini 網頁版，再把回傳 JSON 貼回上方套用。"
+        };
+      }
+
+      // ---- 有 Key：呼叫 Gemini API 執行結構化素材煉金 ----
+      async function runGeminiNotebookAlchemy(sources) {
+        const apiKey = state.apiKey.trim();
+        if (!apiKey) throw new Error("請先在步驟 1 輸入 Gemini API Key");
+        if (state.tier === "free_key" && Date.now() < state.cooldownUntil) {
+          throw new Error("免費層節流冷卻中，請稍候再點素材煉金");
+        }
+        state.nbAlchemyBusy = true;
+        updateNotebookAlchemyModeUI();
+        setNbAlchemyStatus(`正在呼叫 ${state.modelId} 提煉感官畫面、副歌 Hook 與情緒轉折...`, true);
+
+        try {
+          const prompt = buildNotebookAlchemyPrompt(sources);
+          const endpoint = `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(state.modelId)}:generateContent`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.6,
+                maxOutputTokens: 2048,
+                responseMimeType: "application/json",
+                responseSchema: NB_ALCHEMY_SCHEMA
+              }
+            })
+          });
+          if (!res.ok) {
+            const errBody = await res.text().catch(() => "");
+            let cleanMsg = errBody;
+            try {
+              const pe = JSON.parse(errBody);
+              if (pe.error?.message) cleanMsg = pe.error.message;
+            } catch {}
+            throw createApiError(res.status, cleanMsg);
+          }
+          const data = await res.json();
+          const parts = Array.isArray(data?.candidates?.[0]?.content?.parts) ? data.candidates[0].content.parts : [];
+          const rawTxt = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("\n");
+          const parsed = parseJsonResilient(rawTxt);
+          parsed._mode = `gemini_api (${state.modelId})`;
+          if (state.tier === "free_key") startCooldown(API_TIER_OPTIONS.free_key.minCooldownMs);
+          return parsed;
+        } finally {
+          state.nbAlchemyBusy = false;
+          updateNotebookAlchemyModeUI();
+        }
+      }
+
+      function formatAlchemyAsMarkdown(res) {
+        if (!res) return "";
+        const imgs = Array.isArray(res.imagery_items) ? res.imagery_items : [];
+        const hooks = Array.isArray(res.hook_candidates) ? res.hook_candidates : [];
+        const vocabs = Array.isArray(res.vocab_highlights) ? res.vocab_highlights : [];
+        return [
+          `【主題方向】${res.theme_suggestion || ""}`,
+          `【情緒轉折】${res.emotion_arc_suggestion || ""}`,
+          "",
+          "【感官畫面與物件】",
+          ...imgs.map((x, i) => `${i + 1}. ${x.source_ref || ""} ${x.detail || ""}${x.usage_hint ? `（${x.usage_hint}）` : ""}`),
+          "",
+          "【副歌 Hook 候選】",
+          ...hooks.map((h, i) => `${i + 1}. ${h.source_ref || ""} 「${h.line || ""}」${h.singability_note ? ` — ${h.singability_note}` : ""}`),
+          "",
+          vocabs.length ? `【核心詞彙】${vocabs.join("、")}` : "",
+          res.alchemy_note_zh ? `【結構建議】${res.alchemy_note_zh}` : ""
+        ].filter((x) => x !== null && x !== undefined).join("\n").trim();
+      }
+
+      function renderNotebookAlchemyResult(res) {
+        state.nbLastAlchemy = res;
+        if (!els.nbAlchemyResultBox) return;
+        if (!res) {
+          els.nbAlchemyResultBox.classList.add("hidden");
+          els.nbAlchemyResultBox.innerHTML = "";
+          return;
+        }
+        const imgs = Array.isArray(res.imagery_items) ? res.imagery_items : [];
+        const hooks = Array.isArray(res.hook_candidates) ? res.hook_candidates : [];
+        const vocabs = Array.isArray(res.vocab_highlights) ? res.vocab_highlights : [];
+        const modeTag = res._mode === "offline_local"
+          ? "本機快速煉金（已同步複製 AI 煉金 Prompt）"
+          : res._mode === "pasted_json"
+          ? "網頁版 AI 煉金結果"
+          : `Gemini API 煉金（${res._mode || state.modelId}）`;
+
+        els.nbAlchemyResultBox.innerHTML = `
+          <div class="suno-field-head">
+            <span class="badge ok">${escapeHtml(modeTag)}</span>
+            <div class="nb-item-actions">
+              <button type="button" class="suno-mini-btn soft-accent" data-action="nb-apply-alchemy-fields">帶入主題與情緒轉折</button>
+              <button type="button" class="suno-mini-btn" data-action="nb-pin-alchemy">釘選為新素材卡</button>
+              <button type="button" class="suno-mini-btn" data-action="nb-copy-alchemy">複製煉金摘要</button>
+            </div>
+          </div>
+          <div>
+            <div class="nb-alchemy-sec-title">建議新歌主題與情緒轉折（A → B）</div>
+            <div><strong>主題：</strong>${escapeHtml(res.theme_suggestion || "—")}</div>
+            <div><strong>轉折：</strong>${escapeHtml(res.emotion_arc_suggestion || "—")}</div>
+          </div>
+          <div>
+            <div class="nb-alchemy-sec-title">具體感官畫面／物件（Show, Don't Tell）</div>
+            <div class="nb-alchemy-chips">
+              ${imgs.length ? imgs.map((it) => `<span class="nb-alchemy-chip" title="${escapeHtml(it.usage_hint || "")}"><code>${escapeHtml(it.source_ref || "")}</code>${escapeHtml(it.detail || "")}</span>`).join("") : `<span class="hint">無</span>`}
+            </div>
+          </div>
+          <div>
+            <div class="nb-alchemy-sec-title">副歌 Hook 候選</div>
+            <ol class="nb-alchemy-list">
+              ${hooks.length ? hooks.map((h) => `<li><code>${escapeHtml(h.source_ref || "")}</code> <strong>${escapeHtml(h.line || "")}</strong>${h.singability_note ? ` <span class="hint">（${escapeHtml(h.singability_note)}）</span>` : ""}</li>`).join("") : `<li class="hint">無</li>`}
+            </ol>
+          </div>
+          ${vocabs.length ? `<div><div class="nb-alchemy-sec-title">高辨識度詞彙精華</div><div class="chip-list">${vocabs.map((v) => `<span class="chip">${escapeHtml(v)}</span>`).join("")}</div></div>` : ""}
+          ${res.alchemy_note_zh ? `<div class="hint">${escapeHtml(res.alchemy_note_zh)}</div>` : ""}
+        `;
+        els.nbAlchemyResultBox.classList.remove("hidden");
       }
 
       function generateExportedPrompt() {
@@ -5111,7 +6146,7 @@ ${lyricTaskBlock}
           <div class="fidelity-prompt-card">
             <div class="fidelity-prompt-head">
               <div class="fidelity-prompt-title">
-                <span>原曲樂曲元素＋歌詞風格訴求「最高程度還原」Prompt（ChatGPT / Gemini → Suno ,本單元目的在測試 Gemini/本機電腦 + Gemini/ChatGPT + SUNO 對上傳樂曲的還原能力）</span>
+                <span>原曲樂曲元素＋歌詞風格訴求「最高程度還原」Prompt（ChatGPT / Gemini → Suno ,本單元目的在測試 Gemini/本機電腦 + Gemini/ChatGPT + SUNO 對上傳樂曲的分析與還原能力）</span>
                 <span id="fidelityPromptLen" class="char-count">${fidelityPromptText.length.toLocaleString()} 字元</span>
               </div>
               <div class="fidelity-prompt-actions">
@@ -5141,7 +6176,7 @@ ${lyricTaskBlock}
         const cueBlocks = Array.isArray(dv.structure_cue_blocks) ? dv.structure_cue_blocks : [];
         const pureTagIdx = registerCopy((dv.pure_style_tags || []).join(", "));
         $("tab-deevid").innerHTML = `
-          <div class="deevid-usage-note" role="note"><strong>使用說明：</strong>複製純淨標籤或分段指令，貼入影音配樂工具即可生成。</div>
+          <div class="deevid-usage-note" role="note"><strong>使用說明：</strong>請複製純淨風格標籤、整合提示詞與負面排除詞，並依畫面節奏搭配分欄段落指令，貼入影音配樂工具即可生成。</div>
           <div class="copy-block">
             <div class="copy-head">
               <strong>純淨風格標籤（Pure Style Tags）</strong>
@@ -5221,6 +6256,7 @@ ${lyricTaskBlock}
         els.apiKeyInput.addEventListener("input", () => {
           state.apiKey = els.apiKeyInput.value.trim();
           saveState();
+          updateNotebookAlchemyModeUI();
         });
 
         els.toggleKeyBtn.addEventListener("click", () => {
@@ -5250,6 +6286,7 @@ ${lyricTaskBlock}
           state.modelId = els.modelSelect.value;
           saveState();
           updateModelHint();
+          updateNotebookAlchemyModeUI();
         });
 
         els.scopeSelect.addEventListener("change", () => {
@@ -5353,6 +6390,279 @@ ${lyricTaskBlock}
               showError(`<strong>匯入 JSON 檔案失敗：</strong>${escapeHtml(err.message)}`);
             } finally {
               e.target.value = "";
+            }
+          });
+        }
+
+        // NotebookLM 作詞靈感素材本與一鍵煉金事件綁定
+        const resetNbEditor = () => {
+          state.nbEditingId = null;
+          if (els.nbTitleInput) els.nbTitleInput.value = "";
+          if (els.nbContentInput) els.nbContentInput.value = "";
+          if (els.nbAddBtn) els.nbAddBtn.textContent = "新增至素材本";
+          if (els.nbCancelEditBtn) els.nbCancelEditBtn.classList.add("hidden");
+        };
+
+        if (els.nbAddBtn) {
+          els.nbAddBtn.addEventListener("click", () => {
+            const content = (els.nbContentInput?.value || "").replace(/
+/g, "
+").trim();
+            if (!content) {
+              showToast("請先輸入或貼上素材內容");
+              if (els.nbContentInput) els.nbContentInput.focus();
+              return;
+            }
+            const role = els.nbRoleSelect ? els.nbRoleSelect.value : "story";
+            const rawTitle = (els.nbTitleInput?.value || "").trim();
+            const capped = content.length > 40000 ? content.slice(0, 40000) : content;
+
+            if (state.nbEditingId) {
+              const target = state.nbSources.find((s) => s.id === state.nbEditingId);
+              if (target) {
+                target.title = rawTitle || target.title;
+                target.role = role;
+                target.content = capped;
+              }
+              resetNbEditor();
+              saveNotebookSources();
+              renderNotebookSources();
+              updateSunoPackPreview();
+              showToast("已更新素材卡片");
+              return;
+            }
+
+            state.nbSources.push({
+              id: `nb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              title: rawTitle || `靈感素材 #${state.nbSources.length + 1}`,
+              role,
+              content: capped,
+              enabled: true,
+              origin: "手動",
+              createdAt: Date.now()
+            });
+            resetNbEditor();
+            saveNotebookSources();
+            renderNotebookSources();
+            updateSunoPackPreview();
+            showToast("已加入作詞靈感素材本並同步更新指令包");
+          });
+        }
+
+        if (els.nbCancelEditBtn) {
+          els.nbCancelEditBtn.addEventListener("click", resetNbEditor);
+        }
+
+        if (els.nbFileInput) {
+          els.nbFileInput.addEventListener("change", async (e) => {
+            try {
+              await handleNotebookFilesImport(e.target.files);
+            } finally {
+              e.target.value = "";
+            }
+          });
+        }
+
+        if (els.nbExportJsonBtn) {
+          els.nbExportJsonBtn.addEventListener("click", () => {
+            if (!state.nbSources.length) {
+              showToast("目前素材本是空的，無資料可匯出");
+              return;
+            }
+            const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), sources: state.nbSources }, null, 2)], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `lyric-notebook-sources-${Date.now()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`已匯出 ${state.nbSources.length} 份素材備份 .json`);
+          });
+        }
+
+        if (els.nbImportJsonInput) {
+          els.nbImportJsonInput.addEventListener("change", async (e) => {
+            const jf = e.target.files?.[0];
+            if (!jf) return;
+            try {
+              const raw = await jf.text();
+              const parsed = parseJsonResilient(raw);
+              const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.sources) ? parsed.sources : null);
+              if (!arr || !arr.length) throw new Error("JSON 內找不到有效的 sources 陣列");
+              let imported = 0;
+              arr.forEach((s, idx) => {
+                if (s && typeof s.content === "string" && s.content.trim()) {
+                  state.nbSources.push({
+                    id: `nb_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+                    title: String(s.title || `匯入素材 #${idx + 1}`).slice(0, 80),
+                    role: ["story", "hook", "vocab", "contrast"].includes(s.role) ? s.role : "story",
+                    content: String(s.content).slice(0, 40000),
+                    enabled: s.enabled !== false,
+                    origin: String(s.origin || "JSON").slice(0, 24),
+                    createdAt: Number(s.createdAt) || Date.now()
+                  });
+                  imported++;
+                }
+              });
+              saveNotebookSources();
+              renderNotebookSources();
+              updateSunoPackPreview();
+              showToast(`已匯入 ${imported} 份素材至素材本`);
+            } catch (err) {
+              showToast(`匯入素材本失敗：${err.message || err}`);
+            } finally {
+              e.target.value = "";
+            }
+          });
+        }
+
+        if (els.nbToggleAllBtn) {
+          els.nbToggleAllBtn.addEventListener("click", () => {
+            if (!state.nbSources.length) return;
+            const anyUnchecked = state.nbSources.some((s) => !s.enabled);
+            state.nbSources.forEach((s) => { s.enabled = anyUnchecked; });
+            saveNotebookSources();
+            renderNotebookSources();
+            updateSunoPackPreview();
+            showToast(anyUnchecked ? "已全選所有素材" : "已取消勾選所有素材");
+          });
+        }
+
+        if (els.nbClearAllBtn) {
+          els.nbClearAllBtn.addEventListener("click", () => {
+            if (!state.nbSources.length) return;
+            state.nbSources = [];
+            state.nbExpandedIds = {};
+            resetNbEditor();
+            saveNotebookSources();
+            renderNotebookSources();
+            renderNotebookAlchemyResult(null);
+            updateSunoPackPreview();
+            showToast("已清空作詞靈感素材本");
+          });
+        }
+
+        if (els.nbGroundedChk) {
+          els.nbGroundedChk.addEventListener("change", () => {
+            state.nbGrounded = els.nbGroundedChk.checked;
+            saveState();
+            updateSunoPackPreview();
+          });
+        }
+
+        if (els.nbSourceList) {
+          els.nbSourceList.addEventListener("change", (e) => {
+            const chk = e.target.closest("[data-nb-toggle]");
+            if (!chk) return;
+            const id = chk.getAttribute("data-nb-toggle");
+            const item = state.nbSources.find((s) => s.id === id);
+            if (!item) return;
+            item.enabled = chk.checked;
+            saveNotebookSources();
+            renderNotebookSources();
+            updateSunoPackPreview();
+          });
+
+          els.nbSourceList.addEventListener("click", (e) => {
+            const expBtn = e.target.closest("[data-nb-expand]");
+            if (expBtn) {
+              const id = expBtn.getAttribute("data-nb-expand");
+              state.nbExpandedIds[id] = !state.nbExpandedIds[id];
+              renderNotebookSources();
+              return;
+            }
+            const editBtn = e.target.closest("[data-nb-edit]");
+            if (editBtn) {
+              const id = editBtn.getAttribute("data-nb-edit");
+              const item = state.nbSources.find((s) => s.id === id);
+              if (!item) return;
+              state.nbEditingId = item.id;
+              if (els.nbTitleInput) els.nbTitleInput.value = item.title;
+              if (els.nbRoleSelect) els.nbRoleSelect.value = item.role;
+              if (els.nbContentInput) {
+                els.nbContentInput.value = item.content;
+                els.nbContentInput.focus();
+              }
+              if (els.nbAddBtn) els.nbAddBtn.textContent = "儲存修改";
+              if (els.nbCancelEditBtn) els.nbCancelEditBtn.classList.remove("hidden");
+              return;
+            }
+            const delBtn = e.target.closest("[data-nb-del]");
+            if (delBtn) {
+              const id = delBtn.getAttribute("data-nb-del");
+              state.nbSources = state.nbSources.filter((s) => s.id !== id);
+              if (state.nbEditingId === id) resetNbEditor();
+              delete state.nbExpandedIds[id];
+              saveNotebookSources();
+              renderNotebookSources();
+              updateSunoPackPreview();
+              showToast("已刪除素材卡片");
+            }
+          });
+        }
+
+        if (els.nbAlchemyRunBtn) {
+          els.nbAlchemyRunBtn.addEventListener("click", async () => {
+            const sources = getEnabledNotebookSources();
+            if (!sources.length) {
+              showToast("請先新增並勾選至少 1 份素材再進行煉金");
+              return;
+            }
+            const hasKey = state.tier !== "no_key" && Boolean(state.apiKey.trim());
+            if (!hasKey) {
+              const localRes = runLocalHeuristicAlchemy(sources);
+              renderNotebookAlchemyResult(localRes);
+              const promptTxt = buildNotebookAlchemyPrompt(sources);
+              await copyText(promptTxt, "已完成本機快抽，並已複製 AI 深度煉金 Prompt");
+              setNbAlchemyStatus("本機快抽已完成；若需更細緻提煉，可直接把剪貼簿的 Prompt 貼給 ChatGPT／Gemini 網頁版。", true);
+              return;
+            }
+            if (state.nbAlchemyBusy) return;
+            try {
+              const apiRes = await runGeminiNotebookAlchemy(sources);
+              renderNotebookAlchemyResult(apiRes);
+              setNbAlchemyStatus("Gemini 素材煉金完成！可點「帶入主題與情緒轉折」或「釘選為新素材卡」。", true);
+              showToast("Gemini 一鍵素材煉金完成");
+            } catch (err) {
+              setNbAlchemyStatus(`Gemini 煉金失敗：${err.message || err}（已改跑本機快抽備援）`, true);
+              const fallback = runLocalHeuristicAlchemy(sources);
+              renderNotebookAlchemyResult(fallback);
+              showToast("API 煉金受阻，已改顯示本機快抽結果");
+            }
+          });
+        }
+
+        if (els.nbAlchemyCopyPromptBtn) {
+          els.nbAlchemyCopyPromptBtn.addEventListener("click", async () => {
+            const sources = getEnabledNotebookSources();
+            if (!sources.length) {
+              showToast("請先新增並勾選至少 1 份素材");
+              return;
+            }
+            const promptTxt = buildNotebookAlchemyPrompt(sources);
+            await copyText(promptTxt, `已複製素材煉金 Prompt（${promptTxt.length.toLocaleString()} 字元）`);
+          });
+        }
+
+        if (els.nbAlchemyTogglePasteBtn && els.nbAlchemyPasteWrap) {
+          els.nbAlchemyTogglePasteBtn.addEventListener("click", () => {
+            els.nbAlchemyPasteWrap.classList.toggle("hidden");
+          });
+        }
+
+        if (els.nbAlchemyApplyPasteBtn && els.nbAlchemyPasteInput) {
+          els.nbAlchemyApplyPasteBtn.addEventListener("click", () => {
+            try {
+              const parsed = parseJsonResilient(els.nbAlchemyPasteInput.value);
+              parsed._mode = "pasted_json";
+              renderNotebookAlchemyResult(parsed);
+              if (els.nbAlchemyPasteWrap) els.nbAlchemyPasteWrap.classList.add("hidden");
+              setNbAlchemyStatus("已套用網頁版 AI 煉金結果！", true);
+              showToast("已解析並套用煉金結果");
+            } catch (err) {
+              showToast(`煉金 JSON 解析失敗：${err.message || err}`);
             }
           });
         }
@@ -5535,6 +6845,82 @@ ${lyricTaskBlock}
         }
 
         document.addEventListener("click", (e) => {
+          const nbOcrBtn = e.target.closest('[data-action="nb-ocr-pdf"]');
+          if (nbOcrBtn) {
+            const pdfFile = state.nbLastFailedPdfFile;
+            if (!pdfFile) return;
+            nbOcrBtn.disabled = true;
+            extractPdfViaGeminiApi(pdfFile).then((txt) => {
+              const baseTitle = pdfFile.name.replace(/\.[^.]+$/, "").slice(0, 60) || "PDF 辨識素材";
+              state.nbSources.push({
+                id: `nb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                title: `${baseTitle}（OCR）`,
+                role: els.nbRoleSelect ? els.nbRoleSelect.value : "story",
+                content: txt.slice(0, 40000),
+                enabled: true,
+                origin: "PDF-OCR",
+                createdAt: Date.now()
+              });
+              state.nbLastFailedPdfFile = null;
+              saveNotebookSources();
+              renderNotebookSources();
+              updateSunoPackPreview();
+              setNbFileStatus("", false);
+              showToast("已完成 Gemini PDF OCR 並加入素材本");
+            }).catch((err) => {
+              setNbFileStatus(`Gemini PDF 辨識失敗：${err.message || err}`, true);
+              showToast("Gemini PDF 辨識失敗");
+            });
+            return;
+          }
+
+          const nbApplyBtn = e.target.closest('[data-action="nb-apply-alchemy-fields"]');
+          if (nbApplyBtn) {
+            const res = state.nbLastAlchemy;
+            if (!res) return;
+            if (res.theme_suggestion) {
+              state.sunoPackTheme = String(res.theme_suggestion);
+              if (els.sunoPackThemeInput) els.sunoPackThemeInput.value = state.sunoPackTheme;
+            }
+            if (res.emotion_arc_suggestion) {
+              state.sunoPackArc = String(res.emotion_arc_suggestion);
+              if (els.sunoPackArcInput) els.sunoPackArcInput.value = state.sunoPackArc;
+            }
+            saveState();
+            updateSunoPackPreview();
+            showToast("已將煉金主題與情緒轉折帶入指令包欄位");
+            return;
+          }
+
+          const nbPinBtn = e.target.closest('[data-action="nb-pin-alchemy"]');
+          if (nbPinBtn) {
+            const res = state.nbLastAlchemy;
+            if (!res) return;
+            const md = formatAlchemyAsMarkdown(res);
+            state.nbSources.push({
+              id: `nb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              title: `煉金精華（${(res.theme_suggestion || "畫面＋Hook").slice(0, 16)}）`,
+              role: "hook",
+              content: md,
+              enabled: true,
+              origin: "煉金釘選",
+              createdAt: Date.now()
+            });
+            saveNotebookSources();
+            renderNotebookSources();
+            updateSunoPackPreview();
+            showToast("已釘選為新素材卡（可取消勾選冗長原文以省 Tokens）");
+            return;
+          }
+
+          const nbCopyAlcBtn = e.target.closest('[data-action="nb-copy-alchemy"]');
+          if (nbCopyAlcBtn) {
+            const res = state.nbLastAlchemy;
+            if (!res) return;
+            copyText(formatAlchemyAsMarkdown(res), "已複製素材煉金摘要");
+            return;
+          }
+
           const fidSegBtn = e.target.closest("[data-fidelity-target]");
           if (fidSegBtn) {
             const tgt = fidSegBtn.getAttribute("data-fidelity-target");
