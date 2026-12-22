@@ -1072,6 +1072,19 @@
     .section-subtitle { margin: 0 0 8px; font-size: 0.96rem; font-weight: 700; color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px; }
     .section-subtitle::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--tab-music); }
     #tab-deevid .section-subtitle::before { background: var(--tab-deevid); }
+    .deevid-usage-note {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--tab-deevid-bg);
+      border: 1px solid var(--tab-deevid);
+      border-left-width: 4px;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .deevid-usage-note strong { color: var(--tab-deevid); font-weight: 700; }
 
     .hidden { display: none !important; }
 
@@ -5128,6 +5141,7 @@ ${lyricTaskBlock}
         const cueBlocks = Array.isArray(dv.structure_cue_blocks) ? dv.structure_cue_blocks : [];
         const pureTagIdx = registerCopy((dv.pure_style_tags || []).join(", "));
         $("tab-deevid").innerHTML = `
+          <div class="deevid-usage-note" role="note"><strong>使用說明：</strong>複製純淨標籤或分段指令，貼入影音配樂工具即可生成。</div>
           <div class="copy-block">
             <div class="copy-head">
               <strong>純淨風格標籤（Pure Style Tags）</strong>
