@@ -1003,6 +1003,7 @@
     .nb-role-pill[data-role="hook"] { background: var(--tab-suno-bg); border-color: var(--tab-suno-border); color: var(--tab-suno); }
     .nb-role-pill[data-role="vocab"] { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
     .nb-role-pill[data-role="contrast"] { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .nb-role-pill[data-role="draft"] { background: var(--role-helper-bg); border-color: var(--role-helper-border); color: var(--role-helper); }
     .nb-item-meta { font-size: 0.73rem; color: var(--text-muted); }
     .nb-item-actions { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
     .nb-item-preview {
@@ -1058,25 +1059,56 @@
       border: 1px solid var(--tab-suno-border);
     }
     .nb-query-box textarea { min-height: 66px !important; margin-top: 5px; }
-    .nb-query-presets {
+    .nb-dir-row {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 5px;
-      margin-top: 7px;
+      margin-bottom: 9px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .nb-dir-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 6px;
       align-items: center;
     }
-    .nb-preset-btn {
-      min-height: 26px;
-      padding: 2px 9px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      border-radius: 999px;
-      border: 1px solid var(--tab-suno-border);
-      background: var(--tab-suno-bg);
-      color: var(--tab-suno);
-      cursor: pointer;
+    .nb-dir-controls select {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
     }
-    .nb-preset-btn:hover { background: var(--tab-suno); color: var(--tab-suno-cta-text); border-color: var(--tab-suno); }
+    .nb-dir-controls button {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 0.77rem;
+    }
+    .nb-dir-hint {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--bg-soft);
+      border-left: 3px solid var(--tab-suno);
+      border-radius: 6px;
+      padding: 5px 8px;
+      line-height: 1.45;
+    }
+    .nb-stage2-box {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--tab-suno-bg);
+      border: 1px solid var(--tab-suno-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nb-stage2-box label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--tab-suno);
+    }
+    .nb-stage2-box .nb-dir-hint {
+      background: var(--bg-card);
+    }
     .nb-alchemy-reply {
       padding: 8px 10px;
       border-radius: var(--radius-sm);
@@ -1326,6 +1358,8 @@
       .offline-tune-grid { grid-template-columns: 1fr; }
       .suno-pack-grid { grid-template-columns: 1fr; }
       .nb-add-grid { grid-template-columns: 1fr; }
+      .nb-dir-controls { grid-template-columns: 1fr 1fr; }
+      .nb-dir-controls select { grid-column: 1 / -1; }
       .band-chart { gap: 4px; padding: 10px 6px 8px; }
       .card { padding: 14px 13px 14px 12px; }
       .action-row button { flex: 1 1 auto; }
@@ -1695,6 +1729,7 @@
                   <option value="hook">核心金句／觀點（副歌 Hook）</option>
                   <option value="vocab">語氣與詞彙庫（統一口氣／台語詞彙）</option>
                   <option value="contrast">反差／轉折線索（Bridge 翻轉）</option>
+                  <option value="draft">既有歌詞初稿（待體檢與修改）</option>
                 </select>
               </div>
             </div>
@@ -1743,22 +1778,43 @@
               </div>
               <p class="hint" style="margin:0 0 8px;">先從已勾選素材提煉出「具體感官物件（Show, Don't Tell）」、「副歌 Hook 候選」與「主題／情緒轉折」，可一鍵帶入下方欄位，或釘選成精煉素材卡省 Tokens。</p>
 
-              <!-- NotebookLM 風格：提問或創作內容輸入欄位 -->
+              <!-- NotebookLM 風格：階段一修改方向下拉選單 ＋ 提問或創作內容輸入欄位 -->
               <div class="nb-query-box">
+                <div class="nb-dir-row">
+                  <label for="nbStage1DirSelect">上傳歌詞／素材後的創作修改方向與建議（選取即自動追加至下方指令欄，可多項疊加）</label>
+                  <div class="nb-dir-controls">
+                    <select id="nbStage1DirSelect">
+                      <option value="">— 選擇修改方向或體檢建議（階段一：針對上傳歌詞／素材）—</option>
+                      <optgroup label="曲詞對齊與可唱性">
+                        <option value="align_skeleton">對齊原曲骨架字數與氣口（±1–2 字彈性＋留白）</option>
+                        <option value="vowel_highnote">高音與副歌長音母音健檢（改開放母音、去拗口連撞）</option>
+                        <option value="density_contrast">強化段落節奏密度反差（主歌留白→導歌緊湊→副歌記憶點）</option>
+                      </optgroup>
+                      <optgroup label="畫面感與去套詞">
+                        <option value="anti_cliche_show">去說教與反陳腔濫調改造（改具體物件與動作畫面）</option>
+                        <option value="verse2_progression">修正主歌原地打轉（推動 Verse 2 時間／空間／關係進展）</option>
+                        <option value="bridge_twist">強化 Bridge 視角翻轉與反差張力</option>
+                      </optgroup>
+                      <optgroup label="語系與唱腔改編">
+                        <option value="hokkien_check">台語地道口語化＋倒字／入聲健檢（副歌長音避短促入聲）</option>
+                        <option value="bilingual_mix">雙語混唱改編（華英／台華／韓英，外語集中 Hook 10–25%）</option>
+                        <option value="colloquial_tone">書面詩意 → 深夜口語對話感（像真人在身邊說話）</option>
+                      </optgroup>
+                      <optgroup label="結構拆解（長文／靈感）">
+                        <option value="prose_to_parts">散文／筆記拆解成主副歌與橋段原料</option>
+                      </optgroup>
+                    </select>
+                    <button id="nbStage1ApplyBtn" type="button" class="suno-mini-btn">追加帶入</button>
+                    <button id="nbStage1RunBtn" type="button" class="suno-mini-btn soft-accent">套用並煉金</button>
+                  </div>
+                  <div id="nbStage1Hint" class="nb-dir-hint hidden"></div>
+                </div>
+
                 <div class="suno-field-head">
-                  <label for="nbAlchemyQueryInput">提問或創作內容（可引導「一鍵素材煉金」方向，或直接下指令修改目前煉金結果）</label>
+                  <label for="nbAlchemyQueryInput">提問或創作內容（可自由微調上方帶入的方向，或直接下指令修改煉金結果）</label>
                   <button id="nbAlchemyClearQueryBtn" type="button" class="suno-mini-btn">清空指令</button>
                 </div>
                 <textarea id="nbAlchemyQueryInput" class="nb-textarea" rows="2" placeholder="例：聚焦「深夜搭車」的畫面、副歌 Hook 改短成 7 字更口語、改用台語地道說法；或針對下方已產出的煉金結果下修改指令（如：保留第 1 句 Hook，把其餘改成溫柔釋然）..."></textarea>
-                <div class="nb-query-presets" aria-label="快捷提問與修改指令">
-                  <span class="hint">快捷填入：</span>
-                  <button type="button" class="nb-preset-btn" data-nb-preset="聚焦具體看得見、聽得到的物件與動作畫面，減少抽象情緒詞。">聚焦具體畫面</button>
-                  <button type="button" class="nb-preset-btn" data-nb-preset="把副歌 Hook 候選改短為 6–9 字、更口語好唱且適合重複 2–3 次。">副歌精簡好唱</button>
-                  <button type="button" class="nb-preset-btn" data-nb-preset="強化 Bridge 的反差與情緒轉折，對比主歌與副歌的視角變化。">強化橋段轉折</button>
-                  <button type="button" class="nb-preset-btn" data-nb-preset="改用道地台語口語與自然句型，副歌長音句尾避開入聲短韻。">台語口語化</button>
-                  <button type="button" class="nb-preset-btn" data-nb-preset="診斷這些素材哪些地方容易流於說教或套詞，並改寫成有畫面感的歌詞原料。">診斷說教套詞</button>
-                  <button type="button" class="nb-preset-btn" data-nb-preset="保留目前煉金結果中表現最好的句子，僅依我補充的方向微調其餘項目。">保留佳句微調</button>
-                </div>
                 <div class="check-row" style="margin-top:6px;">
                   <label><input id="nbAlchemyRefineChk" type="checkbox" checked />已有煉金結果時，將上方內容視為「修改指令」迭代修訂目前結果（不勾則從素材重新煉金）</label>
                 </div>
@@ -2495,6 +2551,10 @@
         nbSourceList: $("nbSourceList"),
         nbGroundedChk: $("nbGroundedChk"),
         nbAlchemyModeBadge: $("nbAlchemyModeBadge"),
+        nbStage1DirSelect: $("nbStage1DirSelect"),
+        nbStage1ApplyBtn: $("nbStage1ApplyBtn"),
+        nbStage1RunBtn: $("nbStage1RunBtn"),
+        nbStage1Hint: $("nbStage1Hint"),
         nbAlchemyQueryInput: $("nbAlchemyQueryInput"),
         nbAlchemyClearQueryBtn: $("nbAlchemyClearQueryBtn"),
         nbAlchemyRefineChk: $("nbAlchemyRefineChk"),
@@ -2569,6 +2629,8 @@
         fidelityPromptTarget: "both",
         nbSources: [],
         nbGrounded: true,
+        nbStage1Dir: "",
+        nbStage2Dir: "",
         nbAlchemyQuery: "",
         nbAlchemyRefine: true,
         nbEditingId: null,
@@ -2724,6 +2786,8 @@
           if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
           if (["both", "chatgpt", "gemini"].includes(saved.fidelityPromptTarget)) state.fidelityPromptTarget = saved.fidelityPromptTarget;
           if (typeof saved.nbGrounded === "boolean") state.nbGrounded = saved.nbGrounded;
+          if (typeof saved.nbStage1Dir === "string") state.nbStage1Dir = saved.nbStage1Dir;
+          if (typeof saved.nbStage2Dir === "string") state.nbStage2Dir = saved.nbStage2Dir;
           if (typeof saved.nbAlchemyQuery === "string") state.nbAlchemyQuery = saved.nbAlchemyQuery;
           if (typeof saved.nbAlchemyRefine === "boolean") state.nbAlchemyRefine = saved.nbAlchemyRefine;
         } catch {
@@ -2739,7 +2803,7 @@
                 .map((s, idx) => ({
                   id: String(s.id || `nb_${Date.now()}_${idx}`),
                   title: String(s.title || `靈感素材 #${idx + 1}`).slice(0, 80),
-                  role: ["story", "hook", "vocab", "contrast"].includes(s.role) ? s.role : "story",
+                  role: ["story", "hook", "vocab", "contrast", "draft"].includes(s.role) ? s.role : "story",
                   content: String(s.content).slice(0, 40000),
                   enabled: s.enabled !== false,
                   origin: String(s.origin || "手動").slice(0, 24),
@@ -2785,6 +2849,8 @@
             sunoPackCompact: state.sunoPackCompact,
             fidelityPromptTarget: state.fidelityPromptTarget,
             nbGrounded: state.nbGrounded,
+            nbStage1Dir: state.nbStage1Dir,
+            nbStage2Dir: state.nbStage2Dir,
             nbAlchemyQuery: state.nbAlchemyQuery,
             nbAlchemyRefine: state.nbAlchemyRefine
           };
@@ -2980,8 +3046,10 @@
         if (els.sunoPackMvChk) els.sunoPackMvChk.checked = state.sunoPackMv;
         if (els.sunoPackCompactChk) els.sunoPackCompactChk.checked = state.sunoPackCompact;
         if (els.nbGroundedChk) els.nbGroundedChk.checked = state.nbGrounded;
+        if (els.nbStage1DirSelect) els.nbStage1DirSelect.value = state.nbStage1Dir;
         if (els.nbAlchemyQueryInput) els.nbAlchemyQueryInput.value = state.nbAlchemyQuery;
         if (els.nbAlchemyRefineChk) els.nbAlchemyRefineChk.checked = state.nbAlchemyRefine;
+        if (typeof updateNbStage1Hint === "function") updateNbStage1Hint();
         if (typeof renderNotebookSources === "function") renderNotebookSources();
         if (typeof updateNotebookAlchemyModeUI === "function") updateNotebookAlchemyModeUI();
         els.sliceRangeField.classList.toggle("hidden", state.scope !== "sliced_highlight_segment");
@@ -4854,10 +4922,14 @@ ${tierRule}`;
         const activeNbSources = typeof getEnabledNotebookSources === "function" ? getEnabledNotebookSources() : [];
         const hasNbSources = activeNbSources.length > 0 && !lang.isInstrumental;
         const nbTotalChars = activeNbSources.reduce((acc, s) => acc + s.content.length, 0);
+        const hasDraftSource = activeNbSources.some((s) => s.role === "draft");
+        const nbDraftLine = (hasNbSources && hasDraftSource)
+          ? "\n- 既有歌詞初稿定位：已勾選素材內含「既有歌詞初稿（待體檢與修改）」，請將該份初稿視為改寫與潤飾本體（保留原創情感核心與佳句，依本次座標與下方指示修正字數、氣口、套詞與段落推進）。"
+          : "";
         const nbQueryTrim = (state.nbAlchemyQuery || "").trim();
         const nbQueryPackLine = (hasNbSources && nbQueryTrim)
-          ? "\n- 素材本提問／創作重點指示：" + nbQueryTrim
-          : "";
+          ? nbDraftLine + "\n- 素材本提問／創作重點指示：" + nbQueryTrim
+          : nbDraftLine;
         const nbCoordLine = hasNbSources
           ? (state.nbGrounded
               ? "\n- 作詞靈感素材本（NotebookLM 嚴格溯源模式）：已勾選 " + activeNbSources.length + " 份素材（共 " + nbTotalChars.toLocaleString() + " 字）。全曲至少 **70% 以上的具體物件、場景動作、關鍵詞彙與核心觀點**必須取自下方 `[S1]`–`[S" + activeNbSources.length + "]` 素材，禁止憑空編造無關情節或照抄散文原句。" + nbQueryPackLine
@@ -5162,8 +5234,170 @@ ${lyricTaskBlock}
         story: { label: "故事與場景", short: "故事場景" },
         hook: { label: "核心金句／觀點", short: "核心金句" },
         vocab: { label: "語氣與詞彙庫", short: "語氣詞彙" },
-        contrast: { label: "反差／轉折線索", short: "轉折線索" }
+        contrast: { label: "反差／轉折線索", short: "轉折線索" },
+        draft: { label: "既有歌詞初稿（待體檢與修改）", short: "歌詞初稿" }
       };
+
+      // 階段一：上傳歌詞／素材後的創作修改方向與建議
+      const NB_STAGE1_DIRECTIONS = {
+        align_skeleton: {
+          label: "對齊原曲骨架字數與氣口",
+          hint: "依歌曲分析 JSON 的段落節奏密度與拍點，微調初稿每句字數（±1–2 字彈性）並補足換氣留白。",
+          prompt: "【曲詞對齊與可唱性】請對照目前歌曲分析的節奏密度與拍點骨架，檢查上傳歌詞／素材的每句長度與斷句氣口，提出微調至自然可唱（±1–2 字彈性、留出換氣空白）的副歌 Hook 與關鍵句型建議。"
+        },
+        vowel_highnote: {
+          label: "高音與副歌長音母音健檢",
+          hint: "抓出副歌與高潮句尾不好拉長音的閉口字或捲舌連撞，換成更適合延音的開放母音。",
+          prompt: "【高音母音健檢】請找出上傳歌詞／素材中，放在副歌或高潮長拍時不好唱、容易卡舌或閉口收死（含塞擦／捲舌連撞）的字詞，改寫成尾音偏開放母音（-a/-o/-an/-ang 等）且利於拖拍的副歌 Hook 候選。"
+        },
+        density_contrast: {
+          label: "強化段落節奏密度反差",
+          hint: "拉開「主歌口語留白 → Pre-Chorus 收短蓄力 → 副歌記憶點」三層節奏層次。",
+          prompt: "【段落密度反差】請依「主歌精簡留白 → Pre-Chorus 收短加速蓄力 → 副歌精煉重複記憶點」的層次，重新整理上傳素材與歌詞原料，標註各感官畫面與 Hook 的建議落點。"
+        },
+        anti_cliche_show: {
+          label: "去說教與反陳腔濫調改造",
+          hint: "揪出空泛口號、說教感與常見 AI 套詞，改寫為「動詞＋具體物件／感官畫面」（Show, Don't Tell）。",
+          prompt: "【去套詞與畫面感】請先診斷上傳歌詞／素材中哪些表達過於抽象、說教或接近陳腔濫調套詞，並將它們全部改換成具體看得見、摸得到、聽得到的物件、光線或動作畫面（Show, Don't Tell）。"
+        },
+        verse2_progression: {
+          label: "修正主歌原地打轉（Verse 2 推進）",
+          hint: "保留 Verse 1 場景，規劃讓 Verse 2 在時間、空間或關係狀態上明確往前推一步的原料。",
+          prompt: "【Verse 2 推進修正】請避免主歌前後段原地打轉重複同一情緒；將感官畫面明確分為「Verse 1 起點場景」與「Verse 2 時間／空間／關係往前推進一步」兩階段，並於結構建議中交代推進邏輯。"
+        },
+        bridge_twist: {
+          label: "強化 Bridge 視角翻轉與反差",
+          hint: "從素材挖掘能打破前段敘事慣性的反差線索，為橋段設計提問、坦白或抽離轉折。",
+          prompt: "【Bridge 視角翻轉】請從上傳歌詞／素材中特別挖掘能打破前段敘事慣性的對比線索（例如嘴硬後的鬆動、反問或拉回當下現實），強化情緒轉折（A → B）與 Bridge 專屬反差畫面。"
+        },
+        hokkien_check: {
+          label: "台語地道口語化＋倒字／入聲健檢",
+          hint: "避免國語逐字硬翻，副歌長拍句尾避開入聲短韻（-p/-t/-k/-h），並點出需覆核倒字處。",
+          prompt: "【台語口語與倒字健檢】請將上傳素材／初稿轉化為自然道地的台語口語與句型（禁止國語逐字硬翻）；副歌長音與高潮句尾避開入聲短促韻（-p/-t/-k/-h），優先使用舒聲開放韻母，並在回應摘要指出容易倒字或需人工覆核發音的詞句。"
+        },
+        bilingual_mix: {
+          label: "雙語混唱改編（華英／台華／韓英）",
+          hint: "自然融入第二語言於副歌 Hook 或情緒爆點（約 10–25%），保持語氣一致不生硬。",
+          prompt: "【雙語混唱改編】請保留主要語言敘事溫度，將第二語言自然點綴於副歌 Hook 或情緒爆點（約佔 10–25%），提供語氣流暢不生硬的雙語 Hook 候選與高辨識度詞彙。"
+        },
+        colloquial_tone: {
+          label: "書面詩意 → 深夜口語對話感",
+          hint: "降低文言倒裝與過度書面修飾詞，改寫為「像真人在身邊說出來的話」。",
+          prompt: "【口語化潤飾】請把上傳歌詞／素材中偏書面、文言或過於工整的修辭，轉化為自然有溫度的生活口語與深夜對話感，像真人在身邊輕聲說出的句子，提升聽眾代入感。"
+        },
+        prose_to_parts: {
+          label: "散文／筆記拆解成主副歌原料",
+          hint: "將長篇日記、文章或語錄自動分流為主歌場景、副歌核心 Hook 與橋段轉折三區。",
+          prompt: "【散文拆解入詞】請將上傳的文章、日記或筆記拆解為可直接作詞的三區原料：① 主歌具體場景物件 ② 副歌濃縮金句 Hook ③ 橋段轉折線索，不要照抄冗長散文原句，並逐項標註建議段落落點。"
+        }
+      };
+
+      // 階段二：「一鍵素材煉金」結果回傳載入後的創作修改方向與建議
+      const NB_STAGE2_DIRECTIONS = {
+        lock_theme_rewrite_hooks: {
+          label: "鎖定主題與轉折，只重寫 5 句副歌 Hook",
+          hint: "保持目前滿意的主題與情緒轉折不動，針對 5 句副歌 Hook 重新發想更有記憶點的新版本。",
+          prompt: "【局部鎖定：只重寫 Hook】請完全鎖定並保留目前煉金結果的 theme_suggestion 與 emotion_arc_suggestion 原意，僅針對 hook_candidates 重新發想 5 句更有記憶點、旋律畫面更強的新副歌 Hook（嚴格溯源已勾選素材）。"
+        },
+        lock_hooks_new_imagery: {
+          label: "鎖定目前 Hook，重抽更具體的感官物件",
+          hint: "保留目前滿意的副歌 Hook，將感官畫面換成更冷門、具象可拍成畫面的生活物件。",
+          prompt: "【局部鎖定：重抽感官畫面】請保留目前煉金結果中既有的 hook_candidates 不做大幅更動，但全面重抽 imagery_items，替換掉偏籠統的描述，改從素材挖掘更細膩、具象可拍成電影鏡頭的物件與動作細節。"
+        },
+        keep_best_flip_ending: {
+          label: "保留佳句，只反轉情緒收尾方向",
+          hint: "保留目前最具記憶點的畫面與詞彙，將情緒轉折與尾韻收束改向另一種結局（釋然／揪心留白）。",
+          prompt: "【反轉收尾方向】請保留目前煉金結果中最具代表性的感官物件與詞彙，但改寫 emotion_arc_suggestion 與後段 Hook 語氣，讓整體情緒收尾從目前走向翻轉出更有餘韻的新結局（並於回應說明前後差異）。"
+        },
+        trim_hooks_short: {
+          label: "副歌 Hook 全面瘦身（6–9 字好唱短句）",
+          hint: "壓縮過長的副歌候選句，統一改為 6–9 字口語短句，方便副歌重複 2–3 次。",
+          prompt: "【Hook 全面瘦身】請把目前煉金結果的 5 句 hook_candidates 全面壓縮精煉至 6–9 字以內的好唱口語短句，確保節奏俐落、適合副歌重複 2–3 次，且句尾優先落在開放母音。"
+        },
+        question_hooks: {
+          label: "改為「問句／對話式」副歌 Hook",
+          hint: "將陳述句改為向「你」拋出的核心提問或反問，大幅拉近與聽眾的對話張力。",
+          prompt: "【問句／對話式改寫】請將目前煉金結果的副歌 hook_candidates 改寫為對特定對象拋出的「關鍵提問或真心反問」句型，保留原本素材的核心意象，強化對話臨場感與副歌抓耳度。"
+        },
+        unify_rhyme_flow: {
+          label: "統一押韻與強化聽覺節奏",
+          hint: "調整目前 Hook 與核心詞彙的尾韻一致度，避開拗口聲母連撞，提升唸唱流暢度。",
+          prompt: "【押韻與節奏打磨】請檢視目前煉金結果的 hook_candidates 與 vocab_highlights，統一副歌候選句的開放母音尾韻方向並移除拗口字詞，在 singability_note 清楚標註每句的韻母與建議換氣拍點。"
+        },
+        restrained_cinematic: {
+          label: "降低煽情：改為克制留白電影感",
+          hint: "拿掉過於直白煽情的情緒字眼，用冷色調細節與留白讓聽眾自己感受重量。",
+          prompt: "【克制電影感微調】目前煉金結果略偏直白或煽情；請全面降溫為「克制、留白、冷靜凝視」的電影感語氣，把外放情緒詞換成微動作、環境光影與未說出口的留白。"
+        },
+        boost_tension_verbs: {
+          label: "拉高張力：強化動詞與戲劇衝突",
+          hint: "配合高能量副歌，把偏平淡的形容詞換成更有力量的動作動詞與前後對比張力。",
+          prompt: "【拉高戲劇張力】請加強目前煉金結果的能量與推進力：把靜態形容詞改換成具動態衝擊力的動詞，拉大主歌壓抑與副歌爆發之間的情緒落差，讓副歌 Hook 更具宣洩感。"
+        },
+        duet_dual_pov: {
+          label: "改編為男女對唱／雙視角對話原料",
+          hint: "將現有畫面與 Hook 拆分出 A／B 兩位演唱者的立場差異與副歌交會點。",
+          prompt: "【雙視角對唱改編】請在目前煉金結果的基礎上，重新整理為「男女對唱／雙聲對話」架構：在 imagery_items 與 hook_candidates 的說明中明確標註（聲部 A 立場／聲部 B 回應／雙聲合唱交會句）。"
+        },
+        distill_compact: {
+          label: "去蕪存菁濃縮版（精選 4 畫面＋2 Hook）",
+          hint: "只留下最強的 4 個具體畫面與 2 句副歌 Hook，最適合按「釘選為新素材卡」以節省 Tokens。",
+          prompt: "【去蕪存菁濃縮版】請從目前煉金結果中嚴格篩選最強核心：只保留最具畫面感的 4 個 imagery_items、最抓耳的 2 句 hook_candidates 與 5 個 vocab_highlights，剔除次要點子，方便我釘選成精煉素材卡送進 Suno 指令包。"
+        },
+        hokkien_second_pass: {
+          label: "台語口語與倒字二輪覆核",
+          hint: "針對目前煉金結果逐句覆核台語用字是否地道、尾音是否踩入聲，並提出更自然的替換詞。",
+          prompt: "【台語二輪覆核】請專針對目前煉金結果做台語語感二輪健檢：修正帶有國語思維的表達、避開副歌長音句尾入聲字（-p/-t/-k/-h），在 custom_response_zh 明確列出「原句 → 修正後地道說法」與需人工確認的倒字提醒。"
+        },
+        section_allocation: {
+          label: "補上「逐段分配建議」（V1 / V2 / C / B）",
+          hint: "將現有每個感官物件與 Hook 精準標註落於 Verse 1、Verse 2、Chorus 或 Bridge，直接銜接一鍵打包。",
+          prompt: "【逐段分配規劃】請保留目前煉金結果的核心畫面與 Hook，在每個 imagery_items 的 usage_hint 與 alchemy_note_zh 中，明確分配哪些畫面放 Verse 1、哪些推演進 Verse 2、哪句當 Chorus 主旨、哪個反差留給 Bridge 轉折，方便直接銜接 Suno v6 一鍵打包。"
+        }
+      };
+
+      function buildStage2SelectOptionsHtml(selectedVal = "") {
+        const groups = [
+          { label: "局部鎖定（不洗掉佳句）", keys: ["lock_theme_rewrite_hooks", "lock_hooks_new_imagery", "keep_best_flip_ending"] },
+          { label: "Hook 記憶點打磨", keys: ["trim_hooks_short", "question_hooks", "unify_rhyme_flow"] },
+          { label: "情緒與視角微調", keys: ["restrained_cinematic", "boost_tension_verbs", "duet_dual_pov"] },
+          { label: "收斂與銜接 Suno", keys: ["distill_compact", "hokkien_second_pass", "section_allocation"] }
+        ];
+        return `<option value="">— 選擇對目前煉金結果的局部修改方向（階段二：回傳後精修）—</option>` + groups.map((g) =>
+          `<optgroup label="${escapeHtml(g.label)}">` + g.keys.map((k) => {
+            const item = NB_STAGE2_DIRECTIONS[k];
+            return `<option value="${k}"${selectedVal === k ? " selected" : ""}>${escapeHtml(item.label)}</option>`;
+          }).join("") + `</optgroup>`
+        ).join("");
+      }
+
+      function updateNbStage1Hint() {
+        if (!els.nbStage1Hint) return;
+        const item = NB_STAGE1_DIRECTIONS[state.nbStage1Dir];
+        if (!item) {
+          els.nbStage1Hint.textContent = "";
+          els.nbStage1Hint.classList.add("hidden");
+          return;
+        }
+        els.nbStage1Hint.textContent = `方向說明：${item.hint}`;
+        els.nbStage1Hint.classList.remove("hidden");
+      }
+
+      function appendDirectionToQuery(promptText, replaceMode = false) {
+        const snippet = String(promptText || "").trim();
+        if (!snippet || !els.nbAlchemyQueryInput) return;
+        const cur = els.nbAlchemyQueryInput.value.trim();
+        let nextVal = snippet;
+        if (!replaceMode && cur) {
+          nextVal = cur.includes(snippet) ? cur : `${cur}
+${snippet}`;
+        }
+        els.nbAlchemyQueryInput.value = nextVal;
+        state.nbAlchemyQuery = nextVal;
+        saveState();
+        updateNotebookAlchemyModeUI();
+        updateSunoPackPreview();
+      }
 
       const NB_ALCHEMY_SCHEMA = {
         type: "OBJECT",
@@ -5696,6 +5930,7 @@ ${queryBlock}
 - 音樂背景：${moodHint}
 - 反陳腔濫調禁用詞（嚴禁出現在結果中）：${clicheTxt}
 - 嚴格溯源原則：所有感官畫面與副歌 Hook 候選都必須明確標註來源編號（如 [S1]），禁止憑空編造素材裡完全沒提到的無關情節，也不要直接照搬冗長散文原句。
+${sources.some((s) => s.role === "draft") ? "- 既有歌詞初稿體檢模式：已勾選素材包含「既有歌詞初稿（待體檢與修改）」，請優先針對該初稿診斷可唱性、字數氣口、說教套詞與段落推進，保留原創情感核心與佳句再提出具體改寫方向。" : ""}
 ${lang.isHokkien ? "- 台語注意：Hook 候選請使用地道台語口語，句尾避開入聲短韻（-p/-t/-k/-h），優先挑選舒聲開放韻母。" : ""}
 
 【請嚴格輸出以下純 JSON（方便直接貼回本工具一鍵帶入）】
@@ -5725,9 +5960,14 @@ ${srcBlock}`;
         const userQuery = (state.nbAlchemyQuery || "").trim();
         const refining = Boolean(userQuery && state.nbAlchemyRefine && state.nbLastAlchemy);
         const queryKws = extractQueryKeywords(userQuery);
-        const wantsShortHook = /(短|精簡|精煉|6字|7字|8字|9字|口語|洗腦|好唱)/i.test(userQuery);
+        const wantsShortHook = /(短|精簡|精煉|瘦身|6字|7字|8字|9字|6–9|口語|洗腦|好唱)/i.test(userQuery);
         const wantsContrast = /(反差|轉折|橋段|bridge|對比|翻轉)/i.test(userQuery);
         const wantsImagery = /(畫面|物件|場景|具體|感官|細節)/i.test(userQuery);
+        const wantsDistill = /(濃縮版|去蕪存菁|4\s*個?\s*imagery|4\s*畫面|2\s*句?\s*Hook)/i.test(userQuery);
+        const wantsQuestionHook = /(問句|反問|提問|對話式)/i.test(userQuery);
+        const wantsLockTheme = /(鎖定.*主題|只重寫.*Hook|只重寫 5 句)/i.test(userQuery);
+        const wantsLockHooks = /(鎖定.*Hook|重抽.*感官)/i.test(userQuery);
+        const wantsSectionAlloc = /(逐段分配|Verse 1.*Verse 2|落點)/i.test(userQuery);
 
         const sensoryRe = /(雨|風|燈|車票|月台|車站|窗|咖啡|茶|杯|酒|手機|訊息|鍵盤|耳機|鑰匙|外套|鞋|路燈|巷口|便利商店|海|山|雲|影|手|肩|眼|聲|味|香|冷|熱|暖|暗|亮|白|紅|藍|黃|清晨|深夜|凌晨|黃昏|傍晚|秋天|冬天|夏天|春天|rain|window|train|coffee|street|light|night|morning|hand|door|ticket|shadow|warm|cold)/i;
         const contrastRe = /(但是|可是|卻|其實|原來|直到|後來|終於|如果|或許|反而|不再|還是|已經|只是|偏偏|煞來|毋過|but|yet|still|until|finally|instead|however)/i;
@@ -5780,16 +6020,18 @@ ${srcBlock}`;
               }
             }
 
-            const maxHookLen = wantsShortHook ? 12 : 18;
+            const maxHookLen = wantsShortHook ? 10 : 18;
+            const qMarkRe = /[？?]|(嗎|呢|什麼|哪裡|為什麼|怎麼|敢講|敢會|why|how|where|what)/i;
             for (const sc of (subClauses.length ? subClauses : [ch])) {
               const scHit = scoreQueryMatch(sc);
-              if (sc.length >= 4 && sc.length <= maxHookLen && (s.role === "hook" || hookRe.test(sc) || scHit > 0 || subClauses.length === 1)) {
+              const isQ = qMarkRe.test(sc);
+              if (sc.length >= 4 && sc.length <= maxHookLen && (s.role === "hook" || s.role === "draft" || hookRe.test(sc) || scHit > 0 || (wantsQuestionHook && isQ) || subClauses.length === 1)) {
                 if (!hookPool.some((h) => h.line === sc)) {
-                  const score = scHit * 5 + (s.role === "hook" ? 3 : 0) + (hookRe.test(sc) ? 2 : 0) + (wantsShortHook && sc.length <= 10 ? 3 : 0);
+                  const score = scHit * 5 + (s.role === "hook" ? 3 : s.role === "draft" ? 2 : 0) + (hookRe.test(sc) ? 2 : 0) + (wantsShortHook && sc.length <= 9 ? 4 : 0) + (wantsQuestionHook && isQ ? 5 : 0);
                   hookPool.push({
                     source_ref: ref,
                     line: sc,
-                    singability_note: `${sc.length} 字｜${scHit > 0 ? "符合提問方向" : (s.role === "hook" ? "來自核心金句素材" : "短句結構適合副歌重複")}`,
+                    singability_note: `${sc.length} 字｜${wantsQuestionHook && isQ ? "問句對話張力" : scHit > 0 ? "符合提問方向" : (s.role === "hook" ? "來自核心金句素材" : s.role === "draft" ? "擷自歌詞初稿" : "短句結構適合副歌重複")}`,
                     _score: score
                   });
                 }
@@ -5853,20 +6095,50 @@ ${srcBlock}`;
           }
         });
 
+        // 若要求鎖定目前 Hook，沿用前一次 Hook 列表不動
+        if (refining && wantsLockHooks && Array.isArray(state.nbLastAlchemy?.hook_candidates) && state.nbLastAlchemy.hook_candidates.length) {
+          hookCandidates = state.nbLastAlchemy.hook_candidates.slice();
+        }
+
+        // 若要求逐段分配，為本機畫面補上建議落點標註
+        if (wantsSectionAlloc) {
+          const slotLabels = ["建議放 Verse 1 開場", "建議放 Verse 1 鋪陳", "建議放 Verse 2 推進", "建議放 Verse 2 轉場", "建議放 Pre-Chorus 蓄力", "建議放 Chorus 主畫面", "建議放 Bridge 反差轉折", "建議放 Outro 餘韻"];
+          imageryItems = imageryItems.map((it, i) => ({
+            ...it,
+            usage_hint: slotLabels[i % slotLabels.length]
+          }));
+        }
+
         const topTitle = sources.map((s) => s.title).slice(0, 2).join(" × ");
         const firstDetail = imageryItems[0]?.detail || topTitle;
-        const themeSuggestion = userQuery
+        const themeSuggestion = (refining && wantsLockTheme && state.nbLastAlchemy?.theme_suggestion)
+          ? state.nbLastAlchemy.theme_suggestion
+          : userQuery
           ? `以「${topTitle}」為基底，依指示「${userQuery.slice(0, 28)}」聚焦「${firstDetail.slice(0, 18)}」展開創作`
           : `以「${topTitle}」為基底，從「${firstDetail.slice(0, 22)}」切入的真實生活情感故事`;
-        const arcSuggestion = contrastLines.length
+        const arcSuggestion = (refining && wantsLockTheme && state.nbLastAlchemy?.emotion_arc_suggestion)
+          ? state.nbLastAlchemy.emotion_arc_suggestion
+          : contrastLines.length
           ? `從壓抑鋪陳 → 轉折點「${contrastLines[0].text.slice(0, 18)}」後的釋懷`
           : "從克制回望與細節凝視 → 副歌坦白釋放與前行";
 
+        const maxImgs = wantsDistill ? 4 : 10;
+        const maxHooks = wantsDistill ? 2 : 5;
+        const maxVocab = wantsDistill ? 5 : 10;
+
         const matchedKws = queryKws.filter((kw) => sources.some((s) => s.content.toLowerCase().includes(kw.toLowerCase())));
+        const extraTags = [
+          wantsLockTheme ? "已鎖定原主題與情緒轉折" : "",
+          wantsLockHooks ? "已鎖定原副歌 Hook" : "",
+          wantsDistill ? "已濃縮為 4 畫面＋2 Hook" : "",
+          wantsShortHook ? "優先篩選精簡短句 Hook" : "",
+          wantsSectionAlloc ? "已標註逐段分配落點" : ""
+        ].filter(Boolean).join("、");
+
         const customReply = userQuery
           ? (refining
-              ? `已依你的修改指示在本機重排並篩選目前煉金結果${matchedKws.length ? `（命中素材關鍵詞：${matchedKws.slice(0, 6).join("、")}）` : ""}${wantsShortHook ? "，並優先保留精簡短句 Hook" : ""}。完整「AI 修改煉金 Prompt」已同步複製到剪貼簿，貼給 ChatGPT／Gemini 即可進行深度重寫。`
-              : `已依你的提問／創作內容進行本機加權擷取${matchedKws.length ? `（命中素材關鍵詞：${matchedKws.slice(0, 6).join("、")}）` : ""}${wantsShortHook ? "，並優先篩選短句 Hook" : ""}。完整「AI 深度煉金 Prompt」已同步複製到剪貼簿。`)
+              ? `已依你的修改指示在本機重整目前煉金結果${matchedKws.length ? `（命中素材關鍵詞：${matchedKws.slice(0, 6).join("、")}）` : ""}${extraTags ? `；${extraTags}` : ""}。完整「AI 修改煉金 Prompt」已同步複製到剪貼簿，貼給 ChatGPT／Gemini 即可進行深度重寫。`
+              : `已依你的提問／創作內容進行本機加權擷取${matchedKws.length ? `（命中素材關鍵詞：${matchedKws.slice(0, 6).join("、")}）` : ""}${extraTags ? `；${extraTags}` : ""}。完整「AI 深度煉金 Prompt」已同步複製到剪貼簿。`)
           : "";
 
         return {
@@ -5876,11 +6148,11 @@ ${srcBlock}`;
           custom_response_zh: customReply,
           theme_suggestion: themeSuggestion,
           emotion_arc_suggestion: arcSuggestion,
-          imagery_items: imageryItems.slice(0, 10),
-          hook_candidates: hookCandidates.slice(0, 5),
-          vocab_highlights: Array.from(vocabSet).slice(0, 10),
+          imagery_items: imageryItems.slice(0, maxImgs),
+          hook_candidates: hookCandidates.slice(0, maxHooks),
+          vocab_highlights: Array.from(vocabSet).slice(0, maxVocab),
           alchemy_note_zh: refining
-            ? "離線模式已完成關鍵詞加權重整；若需語意改寫、押韻調整或台語潤飾，請將剪貼簿的修改 Prompt 貼至 ChatGPT／Gemini 後，再點「貼回網頁版煉金 JSON」。"
+            ? "離線模式已完成條件篩選與重整；若需語意重寫、押韻調整或台語潤飾，請將剪貼簿的修改 Prompt 貼至 ChatGPT／Gemini 後，再點「貼回網頁版煉金 JSON」。"
             : "以上為本機零依賴快速擷取結果，並已同步複製「AI 深度煉金 Prompt」到剪貼簿；若想獲得更詩意精準的改寫，可直接貼給 ChatGPT／Gemini 網頁版，再把回傳 JSON 貼回上方套用。"
         };
       }
@@ -5991,6 +6263,9 @@ ${srcBlock}`;
             </div>`
           : "";
 
+        const curStage2 = NB_STAGE2_DIRECTIONS[state.nbStage2Dir] ? state.nbStage2Dir : "";
+        const curStage2Hint = curStage2 ? `修改重點：${NB_STAGE2_DIRECTIONS[curStage2].hint}` : "";
+
         els.nbAlchemyResultBox.innerHTML = `
           <div class="suno-field-head">
             <span class="badge ok">${escapeHtml(modeTag)}</span>
@@ -6000,6 +6275,15 @@ ${srcBlock}`;
               <button type="button" class="suno-mini-btn" data-action="nb-copy-alchemy">複製煉金摘要</button>
               <button type="button" class="suno-mini-btn" data-action="nb-clear-alchemy-result">清空結果</button>
             </div>
+          </div>
+          <div class="nb-stage2-box">
+            <label for="nbStage2DirSelect">煉金結果回傳後的創作修改方向與建議（階段二：自動啟用「迭代修訂目前結果」）</label>
+            <div class="nb-dir-controls">
+              <select id="nbStage2DirSelect">${buildStage2SelectOptionsHtml(curStage2)}</select>
+              <button type="button" class="suno-mini-btn" data-action="nb-stage2-fill">帶入指令欄微調</button>
+              <button type="button" class="suno-mini-btn soft-accent" data-action="nb-stage2-run">立即迭代修改</button>
+            </div>
+            <div id="nbStage2Hint" class="nb-dir-hint${curStage2Hint ? "" : " hidden"}">${escapeHtml(curStage2Hint)}</div>
           </div>
           ${replyHtml}
           <div>
@@ -6755,7 +7039,7 @@ ${srcBlock}`;
                   state.nbSources.push({
                     id: `nb_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
                     title: String(s.title || `匯入素材 #${idx + 1}`).slice(0, 80),
-                    role: ["story", "hook", "vocab", "contrast"].includes(s.role) ? s.role : "story",
+                    role: ["story", "hook", "vocab", "contrast", "draft"].includes(s.role) ? s.role : "story",
                     content: String(s.content).slice(0, 40000),
                     enabled: s.enabled !== false,
                     origin: String(s.origin || "JSON").slice(0, 24),
@@ -6889,35 +7173,155 @@ ${srcBlock}`;
           });
         }
 
-        if (els.nbAlchemyRunBtn) {
-          els.nbAlchemyRunBtn.addEventListener("click", async () => {
-            const sources = getEnabledNotebookSources();
-            if (!sources.length) {
-              showToast("請先新增並勾選至少 1 份素材再進行煉金");
-              return;
-            }
-            const hasKey = state.tier !== "no_key" && Boolean(state.apiKey.trim());
-            if (!hasKey) {
-              const localRes = runLocalHeuristicAlchemy(sources);
-              renderNotebookAlchemyResult(localRes);
-              const promptTxt = buildNotebookAlchemyPrompt(sources);
-              await copyText(promptTxt, "已完成本機快抽，並已複製 AI 深度煉金 Prompt");
-              setNbAlchemyStatus("本機快抽已完成；若需更細緻提煉，可直接把剪貼簿的 Prompt 貼給 ChatGPT／Gemini 網頁版。", true);
-              return;
-            }
-            if (state.nbAlchemyBusy) return;
-            try {
-              const apiRes = await runGeminiNotebookAlchemy(sources);
-              renderNotebookAlchemyResult(apiRes);
-              setNbAlchemyStatus("Gemini 素材煉金完成！可點「帶入主題與情緒轉折」或「釘選為新素材卡」。", true);
-              showToast("Gemini 一鍵素材煉金完成");
-            } catch (err) {
-              setNbAlchemyStatus(`Gemini 煉金失敗：${err.message || err}（已改跑本機快抽備援）`, true);
-              const fallback = runLocalHeuristicAlchemy(sources);
-              renderNotebookAlchemyResult(fallback);
-              showToast("API 煉金受阻，已改顯示本機快抽結果");
+        const executeNotebookAlchemyRun = async () => {
+          const sources = getEnabledNotebookSources();
+          if (!sources.length) {
+            showToast("請先新增並勾選至少 1 份素材再進行煉金");
+            return;
+          }
+          const refining = isNotebookAlchemyRefining();
+          const hasKey = state.tier !== "no_key" && Boolean(state.apiKey.trim());
+          if (!hasKey) {
+            const promptTxt = buildNotebookAlchemyPrompt(sources);
+            const localRes = runLocalHeuristicAlchemy(sources);
+            renderNotebookAlchemyResult(localRes);
+            await copyText(
+              promptTxt,
+              refining ? "已更新離線結果，並複製「AI 修改煉金 Prompt」" : "已完成本機快抽，並已複製 AI 深度煉金 Prompt"
+            );
+            setNbAlchemyStatus(
+              refining
+                ? "已依修改方向完成離線重整；若需深度語意改寫，請把剪貼簿的修改 Prompt 貼給 ChatGPT／Gemini 網頁版後貼回 JSON。"
+                : "本機快抽已完成；若需更細緻提煉，可直接把剪貼簿的 Prompt 貼給 ChatGPT／Gemini 網頁版。",
+              true
+            );
+            return;
+          }
+          if (state.nbAlchemyBusy) return;
+          try {
+            const apiRes = await runGeminiNotebookAlchemy(sources);
+            renderNotebookAlchemyResult(apiRes);
+            setNbAlchemyStatus(
+              refining
+                ? "Gemini 迭代修改完成！可從結果區的階段二選單繼續精修，或點「釘選為新素材卡」。"
+                : "Gemini 素材煉金完成！可使用結果區的階段二選單精修，或點「帶入主題與情緒轉折」。",
+              true
+            );
+            showToast(refining ? "Gemini 煉金結果迭代修改完成" : "Gemini 一鍵素材煉金完成");
+          } catch (err) {
+            setNbAlchemyStatus(`Gemini 煉金失敗：${err.message || err}（已改跑本機快抽備援）`, true);
+            const fallback = runLocalHeuristicAlchemy(sources);
+            renderNotebookAlchemyResult(fallback);
+            showToast("API 煉金受阻，已改顯示本機快抽結果");
+          }
+        };
+
+        if (els.nbStage1DirSelect) {
+          els.nbStage1DirSelect.addEventListener("change", () => {
+            const key = els.nbStage1DirSelect.value;
+            state.nbStage1Dir = key;
+            saveState();
+            updateNbStage1Hint();
+            const item = NB_STAGE1_DIRECTIONS[key];
+            if (item) {
+              appendDirectionToQuery(item.prompt, false);
+              showToast(`已帶入「${item.label}」至指令欄（可繼續疊加或點「套用並煉金」）`);
             }
           });
+        }
+
+        if (els.nbStage1ApplyBtn) {
+          els.nbStage1ApplyBtn.addEventListener("click", () => {
+            const key = els.nbStage1DirSelect ? els.nbStage1DirSelect.value : "";
+            const item = NB_STAGE1_DIRECTIONS[key];
+            if (!item) {
+              showToast("請先從階段一下拉選單挑選一個修改方向");
+              if (els.nbStage1DirSelect) els.nbStage1DirSelect.focus();
+              return;
+            }
+            appendDirectionToQuery(item.prompt, false);
+            if (els.nbAlchemyQueryInput) els.nbAlchemyQueryInput.focus();
+            showToast(`已追加「${item.label}」至提問／創作內容欄`);
+          });
+        }
+
+        if (els.nbStage1RunBtn) {
+          els.nbStage1RunBtn.addEventListener("click", async () => {
+            const key = els.nbStage1DirSelect ? els.nbStage1DirSelect.value : "";
+            const item = NB_STAGE1_DIRECTIONS[key];
+            if (item) {
+              appendDirectionToQuery(item.prompt, false);
+            }
+            await executeNotebookAlchemyRun();
+          });
+        }
+
+        if (els.nbAlchemyResultBox) {
+          els.nbAlchemyResultBox.addEventListener("change", (e) => {
+            const sel = e.target.closest("#nbStage2DirSelect");
+            if (!sel) return;
+            const key = sel.value;
+            state.nbStage2Dir = key;
+            const item = NB_STAGE2_DIRECTIONS[key];
+            const hintEl = $("nbStage2Hint");
+            if (hintEl) {
+              hintEl.textContent = item ? `修改重點：${item.hint}` : "";
+              hintEl.classList.toggle("hidden", !item);
+            }
+            if (item) {
+              state.nbAlchemyRefine = true;
+              if (els.nbAlchemyRefineChk) els.nbAlchemyRefineChk.checked = true;
+              appendDirectionToQuery(item.prompt, false);
+              showToast(`已帶入階段二修改方向「${item.label}」，可點「立即迭代修改」`);
+            } else {
+              saveState();
+            }
+          });
+
+          els.nbAlchemyResultBox.addEventListener("click", async (e) => {
+            const fillBtn = e.target.closest('[data-action="nb-stage2-fill"]');
+            if (fillBtn) {
+              const sel = $("nbStage2DirSelect");
+              const item = sel ? NB_STAGE2_DIRECTIONS[sel.value] : null;
+              if (!item) {
+                showToast("請先從階段二下拉選單挑選一個精修方向");
+                if (sel) sel.focus();
+                return;
+              }
+              state.nbAlchemyRefine = true;
+              if (els.nbAlchemyRefineChk) els.nbAlchemyRefineChk.checked = true;
+              appendDirectionToQuery(item.prompt, false);
+              if (els.nbAlchemyQueryInput) {
+                els.nbAlchemyQueryInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                els.nbAlchemyQueryInput.focus();
+              }
+              showToast("已帶入指令欄並啟用迭代修改，可補充局部要求後執行");
+              return;
+            }
+            const runBtn = e.target.closest('[data-action="nb-stage2-run"]');
+            if (runBtn) {
+              const sel = $("nbStage2DirSelect");
+              const item = sel ? NB_STAGE2_DIRECTIONS[sel.value] : null;
+              if (!item && !(state.nbAlchemyQuery || "").trim()) {
+                showToast("請先從階段二下拉選單選擇修改方向，或於指令欄輸入修改內容");
+                if (sel) sel.focus();
+                return;
+              }
+              state.nbAlchemyRefine = true;
+              if (els.nbAlchemyRefineChk) els.nbAlchemyRefineChk.checked = true;
+              if (item) {
+                appendDirectionToQuery(item.prompt, false);
+              } else {
+                saveState();
+                updateNotebookAlchemyModeUI();
+              }
+              await executeNotebookAlchemyRun();
+            }
+          });
+        }
+
+        if (els.nbAlchemyRunBtn) {
+          els.nbAlchemyRunBtn.addEventListener("click", executeNotebookAlchemyRun);
         }
 
         if (els.nbAlchemyCopyPromptBtn) {
@@ -7198,23 +7602,6 @@ ${srcBlock}`;
             renderNotebookSources();
             updateSunoPackPreview();
             showToast("已釘選為新素材卡（可取消勾選冗長原文以省 Tokens）");
-            return;
-          }
-
-          const nbPresetBtn = e.target.closest("[data-nb-preset]");
-          if (nbPresetBtn) {
-            const snippet = nbPresetBtn.getAttribute("data-nb-preset") || "";
-            if (snippet && els.nbAlchemyQueryInput) {
-              const cur = els.nbAlchemyQueryInput.value.trim();
-              const nextVal = cur ? (cur.includes(snippet) ? cur : `${cur}\n${snippet}`) : snippet;
-              els.nbAlchemyQueryInput.value = nextVal;
-              state.nbAlchemyQuery = nextVal;
-              saveState();
-              updateNotebookAlchemyModeUI();
-              updateSunoPackPreview();
-              els.nbAlchemyQueryInput.focus();
-              showToast("已填入提問／創作指令，點擊下方按鈕即可執行");
-            }
             return;
           }
 
