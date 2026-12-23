@@ -894,6 +894,109 @@
     }
     .suno-model-tip strong { color: var(--tab-suno); }
 
+    /* ============ Ready-Made Lyrics Scoring Mode (v27) ============ */
+    .lyric-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin: 0 0 12px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1.5px solid var(--tab-suno-border);
+    }
+    .lyric-mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 48px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      text-align: left;
+      white-space: normal;
+      line-height: 1.32;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .lyric-mode-btn:hover:not(.active) {
+      background: var(--bg-soft-hover);
+      border-color: var(--tab-suno-border);
+      color: var(--text-primary);
+    }
+    .lyric-mode-btn.active {
+      background: var(--tab-suno);
+      border-color: var(--tab-suno);
+      color: var(--tab-suno-cta-text);
+    }
+    .lyric-mode-btn .lm-title { font-size: 0.84rem; font-weight: 800; }
+    .lyric-mode-btn .lm-sub { font-size: 0.72rem; opacity: 0.9; font-weight: 500; }
+
+    .user-lyrics-panel {
+      margin: 0 0 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1.5px solid var(--tab-suno-border);
+      border-left: 4px solid var(--ok);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .user-lyrics-panel.mode-polish { border-left-color: var(--warn); }
+    .user-lyrics-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .user-lyrics-head strong { font-size: 0.9rem; color: var(--tab-suno); }
+    .user-lyrics-textarea {
+      min-height: 168px !important;
+      font-family: var(--sans) !important;
+      font-size: 0.9rem !important;
+      line-height: 1.62 !important;
+    }
+    .user-lyrics-meta-bar {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+    .local-autotag-box {
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px dashed var(--tab-suno-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .local-autotag-result {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .local-autotag-block {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-chart);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ok);
+    }
+    .local-autotag-block pre.code-out { max-height: 260px; }
+
     /* ============ NotebookLM-Style Lyric Source Notebook & Alchemy ============ */
     details.nb-panel {
       margin: 0 0 12px;
@@ -1500,6 +1603,7 @@
       .form-grid { grid-template-columns: 1fr; }
       .offline-tune-grid { grid-template-columns: 1fr; }
       .suno-pack-grid { grid-template-columns: 1fr; }
+      .lyric-mode-bar { grid-template-columns: 1fr; }
       .nb-add-grid { grid-template-columns: 1fr; }
       .nb-dir-controls { grid-template-columns: 1fr 1fr; }
       .nb-dir-controls select { grid-column: 1 / -1; }
@@ -1788,7 +1892,88 @@
             <h3>一鍵打包：交給 ChatGPT / Gemini 生成 Suno v6 指令包</h3>
             <span id="sunoPackSourceBadge" class="badge info">來源：待載入 JSON</span>
           </div>
-          <p class="hint" style="margin:0 0 10px;">支援<strong>改編幅度／敘事視角／情緒轉折／反套詞禁用表</strong>，並自動附上 <strong>Styles 動態走向句</strong>、<strong>Suno v6 模型建議</strong>、可唱性氣口、禁用詞檢查與 <code>[Section | 局部變化]</code> 分離格式。</p>
+          <p class="hint" style="margin:0 0 10px;">支援<strong>「AI 原創寫詞」</strong>與<strong>「現成歌詞配樂（逐字鎖定／輕修對拍 ＋ 本機一鍵自動套標）」</strong>，依上傳歌曲分析結果產生 Suno v6 曲風、動態標籤與指令包。</p>
+
+          <!-- 歌詞來源模式切換（v27） -->
+          <div class="lyric-mode-bar" id="lyricModeBar" role="radiogroup" aria-label="歌詞來源與處理模式">
+            <button type="button" class="lyric-mode-btn active" data-lyric-mode="ai_write">
+              <span class="lm-title">1. AI 原創寫詞</span>
+              <span class="lm-sub">依分析骨架與素材本全新作詞</span>
+            </button>
+            <button type="button" class="lyric-mode-btn" data-lyric-mode="user_locked">
+              <span class="lm-title">2. 鎖定現成歌詞（逐字不改）</span>
+              <span class="lm-sub">100% 保留你的原詞，只配曲風與動態標籤</span>
+            </button>
+            <button type="button" class="lyric-mode-btn" data-lyric-mode="user_polish">
+              <span class="lm-title">3. 現成歌詞輕修對拍</span>
+              <span class="lm-sub">保留 85%+ 原詞，僅微調搶拍與唱腔母音</span>
+            </button>
+          </div>
+
+          <!-- 現成歌詞配樂專屬面板（模式 2 / 3 顯示） -->
+          <div id="userLyricsPanel" class="user-lyrics-panel hidden">
+            <div class="user-lyrics-head">
+              <strong id="userLyricsPanelTitle">現成歌詞配樂區（逐字鎖定模式：嚴禁改動任何一字）</strong>
+              <span id="userLyricsModeBadge" class="badge ok">100% 原詞鎖定</span>
+            </div>
+            <div id="userLyricsModeHint" class="hint">請貼上或匯入你寫好的完整歌詞。程式會沿用上傳歌曲的音樂分析結果（曲風、BPM、調性、樂器編制、動態弧線），為你的歌詞自動配樂；支援「本機秒套標直進 Suno」或「交給 ChatGPT／Gemini 精細配標」。</div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="userLyricsTitleInput">這首歌的歌名（選填，留白請 AI 依詞意命名）</label>
+                <input id="userLyricsTitleInput" type="text" placeholder="例：雨夜的末班車 / Midnight Last Train" />
+              </div>
+              <div class="field">
+                <label for="userLyricsVocalSelect">演唱人聲覆寫（原曲若是純樂器或想換聲線時指定）</label>
+                <select id="userLyricsVocalSelect">
+                  <option value="auto">沿用原曲分析之人聲設定（純樂器則自動補人聲）</option>
+                  <option value="female_warm">溫暖女中低音（breathy warm female alto）</option>
+                  <option value="female_clear">清亮女高音（clear expressive female soprano）</option>
+                  <option value="male_warm">沉穩男中低音（warm grounded male baritone/tenor）</option>
+                  <option value="male_bright">明亮搖滾／流行男聲（bright expressive male tenor）</option>
+                  <option value="duet">男女對唱／雙聲和聲（male and female duet）</option>
+                  <option value="rap">說唱／節奏饒舌（rhythmic rap flow）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="suno-field-head">
+                <label for="userLyricsInput">貼上你的現成歌詞（建議用空行分段，或自行保留 <code>[Verse]</code> / <code>[Chorus]</code> 等標記）</label>
+                <div class="nb-item-actions">
+                  <label class="nb-file-label" title="匯入 .txt / .md / .docx 歌詞檔">
+                    匯入歌詞檔（.txt/.md/.docx）
+                    <input id="userLyricsFileInput" type="file" accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                  </label>
+                  <button id="clearUserLyricsBtn" type="button" class="suno-mini-btn danger">清空歌詞</button>
+                </div>
+              </div>
+              <textarea id="userLyricsInput" class="user-lyrics-textarea" rows="8" placeholder="在此貼上你寫好的完整歌詞...&#10;&#10;（範例格式）&#10;[Verse 1]&#10;第一段歌詞...&#10;&#10;[Chorus]&#10;副歌歌詞..."></textarea>
+            </div>
+
+            <div class="user-lyrics-meta-bar">
+              <span id="userLyricsStatsText">尚未輸入歌詞 · 0 字元 · 0 段</span>
+              <span id="userLyricsWarnText" class="nb-budget-warn hidden"></span>
+            </div>
+
+            <!-- 本機一鍵自動套標（免開 ChatGPT / Gemini，直接進 Suno） -->
+            <div class="local-autotag-box">
+              <div class="suno-field-head">
+                <strong style="font-size:0.84rem;color:var(--tab-suno);">本機一鍵自動套標（0 API 費用 · 100% 逐字不改 · 秒進 Suno Custom）</strong>
+                <span class="badge nokey">免開外部 AI</span>
+              </div>
+              <div class="check-row" style="margin-top:0;">
+                <label><input id="userLyricsKeepTagsChk" type="checkbox" checked />保留歌詞原本的 <code>[Verse]</code>/<code>[Chorus]</code> 名稱（僅補入原曲動態編曲描述）</label>
+                <label><input id="userLyricsAddIntroOutroChk" type="checkbox" checked />自動補齊開場 <code>[Intro | ...]</code> 與收尾 <code>[Outro | ...]</code>＋<code>[End]</code></label>
+              </div>
+              <div class="action-row" style="margin-top:2px;">
+                <button id="localAutoTagBtn" type="button" class="primary sm">本機一鍵自動套標並預覽</button>
+                <button id="copyLocalTaggedLyricsBtn" type="button" class="sm soft-accent">複製已套標 Lyrics</button>
+                <button id="copyLocalBundleBtn" type="button" class="sm">複製 Suno 三欄（Styles＋Exclude＋Lyrics）</button>
+              </div>
+              <div id="localAutoTagResultWrap" class="local-autotag-result hidden"></div>
+            </div>
+          </div>
 
           <div class="suno-pack-grid">
             <div class="field">
@@ -1830,7 +2015,7 @@
                 <option value="spirit">靈魂借用（只借速度感或反差結構）</option>
               </select>
             </div>
-            <div class="field">
+            <div class="field" id="sunoPackPovField">
               <label for="sunoPackPovSelect">敘事視角（POV）</label>
               <select id="sunoPackPovSelect">
                 <option value="auto">自動（依主題決定視角）</option>
@@ -1985,7 +2170,7 @@
           </details>
 
           <div class="form-grid">
-            <div class="field full">
+            <div class="field full" id="sunoPackThemeField">
               <label for="sunoPackThemeInput">新歌主題／故事構想（可留白，留白時請 AI 自行發想 1 個原創方向）</label>
               <input id="sunoPackThemeInput" type="text" placeholder="例：深夜下班搭車回家，手上拿著沒撕掉的車票，疲憊卻還留一點盼望" />
             </div>
@@ -2004,7 +2189,7 @@
               </div>
               <input id="sunoPackProgressionInput" type="text" placeholder="例：Starts stripped-back on felt piano, builds through brushed drums into a wide belted final chorus." />
             </div>
-            <div class="field full">
+            <div class="field full" id="sunoPackClicheField">
               <div class="suno-field-head">
                 <label for="sunoPackClicheInput">反陳腔濫調禁用詞表（可編輯；清空則不設禁用清單）</label>
                 <button id="resetClicheBtn" type="button" class="suno-mini-btn">帶入語言預設禁用詞</button>
@@ -2038,7 +2223,7 @@
     </section>
 
     <footer>
-      API 金鑰僅儲存於本機瀏覽器並直連 Google <code>generativelanguage.googleapis.com</code>；請勿將個人付費 Key 寫死在公開儲存庫。<br />
+      Gemini API Key 金鑰僅儲存於你的本機瀏覽器並直連 Google <code>generativelanguage.googleapis.com</code><br />
       免費層每日請求額度（RPD）一般於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。實際配額與單價請以 Google AI Studio 帳戶頁面為準；另留意 <code>gemini-3.8-flash</code> 目前優惠至 2026/12/31，2027/01/01 起預期調為 $1.50 / $7.50（每百萬 tokens）。
     </footer>
   </div>
@@ -2691,6 +2876,27 @@
         sunoPackPovSelect: $("sunoPackPovSelect"),
         sunoPackModelSelect: $("sunoPackModelSelect"),
         sunoPackModelTip: $("sunoPackModelTip"),
+        lyricModeBtns: Array.from(document.querySelectorAll("[data-lyric-mode]")),
+        userLyricsPanel: $("userLyricsPanel"),
+        userLyricsPanelTitle: $("userLyricsPanelTitle"),
+        userLyricsModeBadge: $("userLyricsModeBadge"),
+        userLyricsModeHint: $("userLyricsModeHint"),
+        userLyricsTitleInput: $("userLyricsTitleInput"),
+        userLyricsVocalSelect: $("userLyricsVocalSelect"),
+        userLyricsInput: $("userLyricsInput"),
+        userLyricsFileInput: $("userLyricsFileInput"),
+        clearUserLyricsBtn: $("clearUserLyricsBtn"),
+        userLyricsStatsText: $("userLyricsStatsText"),
+        userLyricsWarnText: $("userLyricsWarnText"),
+        userLyricsKeepTagsChk: $("userLyricsKeepTagsChk"),
+        userLyricsAddIntroOutroChk: $("userLyricsAddIntroOutroChk"),
+        localAutoTagBtn: $("localAutoTagBtn"),
+        copyLocalTaggedLyricsBtn: $("copyLocalTaggedLyricsBtn"),
+        copyLocalBundleBtn: $("copyLocalBundleBtn"),
+        localAutoTagResultWrap: $("localAutoTagResultWrap"),
+        sunoPackPovField: $("sunoPackPovField"),
+        sunoPackThemeField: $("sunoPackThemeField"),
+        sunoPackClicheField: $("sunoPackClicheField"),
         notebookDetails: $("notebookDetails"),
         nbSummaryBadge: $("nbSummaryBadge"),
         nbTitleInput: $("nbTitleInput"),
@@ -2785,6 +2991,13 @@
         sunoPackVisual: true,
         sunoPackMv: false,
         sunoPackCompact: true,
+        sunoPackLyricMode: "ai_write",
+        userLyricsTitle: "",
+        userLyricsVocal: "auto",
+        userLyricsText: "",
+        userLyricsKeepTags: true,
+        userLyricsAddIntroOutro: true,
+        lastLocalAutoTag: null,
         fidelityPromptTarget: "both",
         sunoEvalFile: null,
         sunoEvalMeta: null,
@@ -2950,6 +3163,12 @@
           if (typeof saved.sunoPackVisual === "boolean") state.sunoPackVisual = saved.sunoPackVisual;
           if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
           if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
+          if (["ai_write", "user_locked", "user_polish"].includes(saved.sunoPackLyricMode)) state.sunoPackLyricMode = saved.sunoPackLyricMode;
+          if (typeof saved.userLyricsTitle === "string") state.userLyricsTitle = saved.userLyricsTitle;
+          if (typeof saved.userLyricsVocal === "string") state.userLyricsVocal = saved.userLyricsVocal;
+          if (typeof saved.userLyricsText === "string") state.userLyricsText = saved.userLyricsText.slice(0, 15000);
+          if (typeof saved.userLyricsKeepTags === "boolean") state.userLyricsKeepTags = saved.userLyricsKeepTags;
+          if (typeof saved.userLyricsAddIntroOutro === "boolean") state.userLyricsAddIntroOutro = saved.userLyricsAddIntroOutro;
           if (["both", "chatgpt", "gemini"].includes(saved.fidelityPromptTarget)) state.fidelityPromptTarget = saved.fidelityPromptTarget;
           if (typeof saved.nbGrounded === "boolean") state.nbGrounded = saved.nbGrounded;
           if (typeof saved.nbStage1Dir === "string") state.nbStage1Dir = saved.nbStage1Dir;
@@ -3013,6 +3232,12 @@
             sunoPackVisual: state.sunoPackVisual,
             sunoPackMv: state.sunoPackMv,
             sunoPackCompact: state.sunoPackCompact,
+            sunoPackLyricMode: state.sunoPackLyricMode,
+            userLyricsTitle: state.userLyricsTitle,
+            userLyricsVocal: state.userLyricsVocal,
+            userLyricsText: (state.userLyricsText || "").slice(0, 15000),
+            userLyricsKeepTags: state.userLyricsKeepTags,
+            userLyricsAddIntroOutro: state.userLyricsAddIntroOutro,
             fidelityPromptTarget: state.fidelityPromptTarget,
             nbGrounded: state.nbGrounded,
             nbStage1Dir: state.nbStage1Dir,
@@ -3211,6 +3436,12 @@
         if (typeof updateSunoPackModelTip === "function") updateSunoPackModelTip();
         if (els.sunoPackMvChk) els.sunoPackMvChk.checked = state.sunoPackMv;
         if (els.sunoPackCompactChk) els.sunoPackCompactChk.checked = state.sunoPackCompact;
+        if (els.userLyricsTitleInput) els.userLyricsTitleInput.value = state.userLyricsTitle;
+        if (els.userLyricsVocalSelect) els.userLyricsVocalSelect.value = state.userLyricsVocal;
+        if (els.userLyricsInput) els.userLyricsInput.value = state.userLyricsText;
+        if (els.userLyricsKeepTagsChk) els.userLyricsKeepTagsChk.checked = state.userLyricsKeepTags;
+        if (els.userLyricsAddIntroOutroChk) els.userLyricsAddIntroOutroChk.checked = state.userLyricsAddIntroOutro;
+        if (typeof syncLyricModeUI === "function") syncLyricModeUI();
         if (els.nbGroundedChk) els.nbGroundedChk.checked = state.nbGrounded;
         if (els.nbStage1DirSelect) els.nbStage1DirSelect.value = state.nbStage1Dir;
         if (els.nbAlchemyQueryInput) els.nbAlchemyQueryInput.value = state.nbAlchemyQuery;
@@ -5016,6 +5247,392 @@ ${tierRule}`;
         third: { label: "第三人稱旁觀（他／她）", rule: "像電影鏡頭從旁描繪主角的動作、環境與微表情，保留敘事餘韻與留白。" }
       };
 
+      const USER_LYRICS_VOCAL_TAGS = {
+        auto: "",
+        female_warm: "warm breathy close-mic female alto vocal, tender expressive phrasing",
+        female_clear: "clear airy female soprano vocal, soaring sustained chorus tones",
+        male_warm: "warm grounded male baritone-tenor vocal, natural intimate delivery",
+        male_bright: "bright expressive male tenor vocal, energetic emotional phrasing",
+        duet: "expressive male and female duet with layered chorus harmonies",
+        rap: "tight rhythmic spoken-cadence rap vocal with crisp diction"
+      };
+
+      const USER_LYRICS_VOCAL_GENDER = {
+        auto: "依原曲分析之人聲性別決定（若原曲純樂器請依歌曲氣質選定 Male / Female）",
+        female_warm: "Female（溫暖女中低音）",
+        female_clear: "Female（清亮女高音）",
+        male_warm: "Male（沉穩男中低音）",
+        male_bright: "Male（明亮男高音）",
+        duet: "Duet（男女對唱，Suno 可不鎖單一性別）",
+        rap: "依說唱聲線指定（Male / Female）"
+      };
+
+      function detectUserLyricsLanguage(rawText) {
+        const clean = String(rawText || "").replace(/\[[^\]]*\]/g, " ").trim();
+        if (!clean) return null;
+        const hangul = (clean.match(/[\uac00-\ud7af]/g) || []).length;
+        const kana = (clean.match(/[\u3040-\u30ff]/g) || []).length;
+        const cjk = (clean.match(/[\u4e00-\u9fff]/g) || []).length;
+        const latin = (clean.match(/[A-Za-z]/g) || []).length;
+
+        if (hangul >= 6 && hangul >= cjk * 0.4) {
+          return { code: "ko", label: "韓語（依現成歌詞自動偵測）", stylesPrefix: "sung in Korean", isHokkien: false, isInstrumental: false };
+        }
+        if (kana >= 5) {
+          return { code: "ja", label: "日語（依現成歌詞自動偵測）", stylesPrefix: "sung in Japanese", isHokkien: false, isInstrumental: false };
+        }
+        if (cjk >= 4) {
+          const hokkienHits = (clean.match(/([毋佇啥攏咱阮伊煞袂祙媠予閣遐遮]|按怎|毋甘|毋通|袂記|敢講|敢會|惦惦|煞來|毋過|甘願|心肝|目屎|行過|講袂出)/g) || []).length;
+          if (hokkienHits >= 2) {
+            return { code: "nan-TW", label: "台語（依現成歌詞自動偵測）", stylesPrefix: "sung in Taiwanese Hokkien", isHokkien: true, isInstrumental: false };
+          }
+          return { code: "zh-TW", label: "繁體華語（依現成歌詞自動偵測）", stylesPrefix: "sung in Mandarin", isHokkien: false, isInstrumental: false };
+        }
+        if (latin >= 12) {
+          return { code: "en", label: "英語（依現成歌詞自動偵測）", stylesPrefix: "sung in English", isHokkien: false, isInstrumental: false };
+        }
+        return { code: "zh-TW", label: "繁體華語（預設）", stylesPrefix: "sung in Mandarin", isHokkien: false, isInstrumental: false };
+      }
+
+      function normalizeChineseSectionTag(rawTag) {
+        const inner = String(rawTag || "").replace(/^\[|\]$/g, "").trim();
+        const low = inner.toLowerCase();
+        if (/^(intro|前奏|序奏)/.test(low)) return { base: "Intro", display: inner };
+        if (/^(pre-?chorus|導歌|預副歌|副歌前)/.test(low)) return { base: "Pre-Chorus", display: inner };
+        if (/^(final\s*chorus|最後副歌|終極副歌)/.test(low)) return { base: "Final Chorus", display: inner };
+        if (/^(post-?chorus|後副歌)/.test(low)) return { base: "Post-Chorus", display: inner };
+        if (/^(chorus|副歌|主副歌|hook)/.test(low)) return { base: "Chorus", display: inner };
+        if (/^(bridge|橋段|轉折)/.test(low)) return { base: "Bridge", display: inner };
+        if (/^(rap|饒舌|說唱)/.test(low)) return { base: "Rap", display: inner };
+        if (/^(interlude|間奏|過門)/.test(low)) return { base: "Interlude", display: inner };
+        if (/^(outro|尾奏|結尾|尾聲)/.test(low)) return { base: "Outro", display: inner };
+        if (/^(verse|主歌)/.test(low)) return { base: "Verse", display: inner };
+        if (/^(end|結束)/.test(low)) return { base: "End", display: "End" };
+        return { base: "Verse", display: inner };
+      }
+
+      function parseUserLyricsBlocks(rawText) {
+        const normalized = String(rawText || "").replace(/\r\n/g, "\n").trim();
+        if (!normalized) return { blocks: [], hasExplicitTags: false, lineCount: 0, charCount: 0 };
+
+        const lines = normalized.split("\n");
+        const headerRe = /^\s*\[([^\]]+)\]\s*$/;
+        const hasExplicitTags = lines.some((l) => headerRe.test(l));
+        const blocks = [];
+
+        if (hasExplicitTags) {
+          let cur = null;
+          for (const ln of lines) {
+            const m = ln.match(headerRe);
+            if (m) {
+              if (cur && (cur.lines.length || cur.tagInfo.base === "Intro" || cur.tagInfo.base === "Interlude" || cur.tagInfo.base === "Outro" || cur.tagInfo.base === "End")) {
+                blocks.push(cur);
+              }
+              const tagInfo = normalizeChineseSectionTag(m[1]);
+              cur = { tagInfo, explicitHeader: m[1].trim(), lines: [] };
+            } else if (ln.trim()) {
+              if (!cur) cur = { tagInfo: { base: "Verse", display: "Verse 1" }, explicitHeader: "", lines: [] };
+              cur.lines.push(ln.trimEnd());
+            }
+          }
+          if (cur && (cur.lines.length || cur.tagInfo.base === "Intro" || cur.tagInfo.base === "Interlude" || cur.tagInfo.base === "Outro" || cur.tagInfo.base === "End")) {
+            blocks.push(cur);
+          }
+        } else {
+          const stanzas = normalized.split(/\n\s*\n+/).map((st) => st.split("\n").map((x) => x.trimEnd()).filter((x) => x.trim())).filter((arr) => arr.length > 0);
+          const normKey = (arr) => arr.join("").replace(/[\s，,。、！？!?~～\-]/g, "").slice(0, 36);
+          const freq = new Map();
+          stanzas.forEach((arr) => {
+            const k = normKey(arr);
+            freq.set(k, (freq.get(k) || 0) + 1);
+          });
+          const repeatedKeys = new Set(Array.from(freq.entries()).filter(([, c]) => c >= 2).map(([k]) => k));
+          const total = stanzas.length;
+          let vCnt = 0, cCnt = 0;
+
+          stanzas.forEach((arr, idx) => {
+            const k = normKey(arr);
+            let base = "Verse";
+            let display = "";
+            if (repeatedKeys.has(k)) {
+              cCnt++;
+              const isLastRep = idx === total - 1 || (idx === total - 2 && stanzas[total - 1].length <= 2);
+              base = (cCnt >= 2 && isLastRep) ? "Final Chorus" : "Chorus";
+              display = base;
+            } else if (total === 1) {
+              base = "Verse"; display = "Verse 1";
+            } else if (total === 2) {
+              base = idx === 0 ? "Verse" : "Chorus";
+              display = idx === 0 ? "Verse 1" : "Chorus";
+            } else if (total === 3) {
+              const map3 = [["Verse", "Verse 1"], ["Chorus", "Chorus"], ["Outro", "Outro"]];
+              [base, display] = map3[idx];
+            } else if (total === 4) {
+              const map4 = [["Verse", "Verse 1"], ["Pre-Chorus", "Pre-Chorus"], ["Chorus", "Chorus"], ["Final Chorus", "Final Chorus"]];
+              [base, display] = map4[idx];
+            } else {
+              if (idx === 0) { vCnt++; base = "Verse"; display = `Verse ${vCnt}`; }
+              else if (idx === 1 && total >= 6 && arr.length <= 3) { base = "Pre-Chorus"; display = "Pre-Chorus"; }
+              else if (idx === 1 || (idx === 2 && cCnt === 0)) { cCnt++; base = "Chorus"; display = "Chorus"; }
+              else if (idx === total - 1 && arr.length <= 2) { base = "Outro"; display = "Outro"; }
+              else if (idx === total - 1) { cCnt++; base = "Final Chorus"; display = "Final Chorus"; }
+              else if (idx === total - 2 && total >= 5) { base = "Bridge"; display = "Bridge"; }
+              else { vCnt++; base = "Verse"; display = `Verse ${vCnt}`; }
+            }
+            blocks.push({ tagInfo: { base, display }, explicitHeader: "", lines: arr });
+          });
+        }
+
+        const lineCount = blocks.reduce((acc, b) => acc + b.lines.length, 0);
+        return { blocks, hasExplicitTags, lineCount, charCount: normalized.length };
+      }
+
+      function sanitizeDeltaCue(rawCue) {
+        return String(rawCue || "")
+          .replace(/,?\s*energy\s*\d+\s*\/\s*10/gi, "")
+          .replace(/,?\s*transition\s*none/gi, "")
+          .replace(/\s{2,}/g, " ")
+          .replace(/^[,;\s-]+|[,;\s-]+$/g, "")
+          .trim();
+      }
+
+      function buildLocalAutoTaggedSunoResult(data) {
+        const rawLyrics = (state.userLyricsText || "").trim();
+        if (!rawLyrics || !data) return null;
+
+        const parsed = parseUserLyricsBlocks(rawLyrics);
+        const ov = data.track_overview || {};
+        const suno = data.suno_export || {};
+        const secs = Array.isArray(data.sections) ? data.sections : [];
+        const lang = resolveSunoPackLanguage(data);
+        const vocalOverrideTag = USER_LYRICS_VOCAL_TAGS[state.userLyricsVocal] || "";
+        const keepTags = Boolean(state.userLyricsKeepTags);
+        const addIO = Boolean(state.userLyricsAddIntroOutro);
+
+        const defaultCueByBase = {
+          Intro: "atmospheric opening instrumentals, establishing mood",
+          Verse: "intimate close-mic vocal, restrained accompaniment",
+          "Pre-Chorus": "rising rhythmic pulse, building tension",
+          Chorus: "fuller dynamic lift, soaring vocal with harmonies",
+          "Post-Chorus": "echoing melodic hook, steady groove",
+          Interlude: "instrumental breathing passage",
+          Bridge: "drums pull back briefly, contrasting emotional shift",
+          Rap: "tight percussive groove, forward crisp rhythmic vocal",
+          Breakdown: "stripped-back sparse texture before climax",
+          "Final Chorus": "wide emotional peak, full arrangement and harmonies",
+          Outro: "gradual release into clean resolved ending"
+        };
+
+        const usedSecIds = new Set();
+        const findSectionCue = (base, blockIdx, totalBlocks) => {
+          const exactMatches = secs.filter((s) => String(s.label || "").toLowerCase() === base.toLowerCase());
+          let match = exactMatches.find((s) => !usedSecIds.has(s.id)) || exactMatches[0];
+          if (!match && secs.length) {
+            const propIdx = clamp(Math.round((blockIdx / Math.max(1, totalBlocks - 1)) * (secs.length - 1)), 0, secs.length - 1);
+            match = secs[propIdx];
+          }
+          if (match) usedSecIds.add(match.id);
+          const shift = sanitizeDeltaCue(match?.arrangement_shift || "");
+          const sfx = match?.transition_sfx && match.transition_sfx !== "none" ? sanitizeDeltaCue(match.transition_sfx) : "";
+          const combined = [shift, sfx].filter(Boolean).join(", ");
+          return combined || defaultCueByBase[base] || "dynamic arrangement shift";
+        };
+
+        const workBlocks = parsed.blocks.filter((b) => b.tagInfo.base !== "End");
+        const hasIntro = workBlocks.some((b) => b.tagInfo.base === "Intro");
+        const hasOutro = workBlocks.some((b) => b.tagInfo.base === "Outro");
+
+        const outChunks = [];
+        if (addIO && !hasIntro) {
+          outChunks.push(`[Intro | ${findSectionCue("Intro", 0, Math.max(1, workBlocks.length))}]`);
+        }
+
+        let vSeq = 0;
+        workBlocks.forEach((b, idx) => {
+          const base = b.tagInfo.base;
+          let labelName = b.tagInfo.display;
+          if (!keepTags || !b.explicitHeader) {
+            if (base === "Verse") { vSeq++; labelName = `Verse ${vSeq}`; }
+            else labelName = base;
+          } else {
+            if (/[|｜]/.test(b.explicitHeader)) {
+              outChunks.push(`[${b.explicitHeader}]\n${b.lines.join("\n")}`.trim());
+              return;
+            }
+            if (/[\u4e00-\u9fff]/.test(labelName)) {
+              const numM = labelName.match(/\d+/);
+              labelName = numM ? `${base} ${numM[0]}` : base;
+            }
+          }
+          const cue = findSectionCue(base, idx, workBlocks.length);
+          const headerLine = `[${labelName} | ${cue}]`;
+          outChunks.push(b.lines.length ? `${headerLine}\n${b.lines.join("\n")}` : headerLine);
+        });
+
+        if (addIO && !hasOutro) {
+          outChunks.push(`[Outro | ${findSectionCue("Outro", workBlocks.length - 1, Math.max(1, workBlocks.length))}]\n[End]`);
+        } else {
+          outChunks.push("[End]");
+        }
+
+        const taggedLyrics = outChunks.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
+
+        let baseStyle = String(suno.style_long || suno.style_short || `${ov.genre_primary || "Pop"}, ${ov.estimated_bpm || 90} BPM`).trim();
+        baseStyle = baseStyle
+          .replace(/\b(purely\s+)?instrumental\b,?\s*/gi, "")
+          .replace(/\bno\s+(lead\s+)?vocals?\b,?\s*/gi, "")
+          .replace(/\bno\s+singing\b,?\s*/gi, "")
+          .replace(/\bsung\s+in\s+[a-z\s-]+,?\s*/gi, "")
+          .replace(/\s{2,}/g, " ")
+          .replace(/^[,;\s]+|[,;\s]+$/g, "");
+
+        const extraStyleNote = (state.sunoPackStyleNote || "").trim();
+        const progSentence = state.sunoPackIncludeProg
+          ? ((state.sunoPackProgression || "").trim() || suggestProgressionSentence(data))
+          : "";
+        const fallbackVocal = (!vocalOverrideTag && !/(vocal|singer|alto|soprano|tenor|baritone|duet|rap|voice)/i.test(baseStyle))
+          ? "expressive natural lead vocal"
+          : "";
+
+        const styleParts = [
+          lang.stylesPrefix,
+          baseStyle,
+          vocalOverrideTag || fallbackVocal,
+          extraStyleNote
+        ].filter(Boolean);
+        let readyStyles = styleParts.join(", ").replace(/,\s*,/g, ", ").trim();
+        if (progSentence && !readyStyles.toLowerCase().includes(progSentence.slice(0, 20).toLowerCase())) {
+          readyStyles = `${readyStyles.replace(/[.,;\s]+$/, "")}. ${progSentence}`;
+        }
+        if (readyStyles.length > 980) readyStyles = readyStyles.slice(0, 980).trim();
+
+        const rawExcl = String(suno.exclude_styles || "").split(",").map((x) => x.trim()).filter(Boolean);
+        const cleanedExcl = rawExcl.filter((x) => !/^(vocals?|singing|voice|choir|spoken\s*word|speech)$/i.test(x));
+        const readyExclude = cleanedExcl.join(", ") || "harsh distortion, clipping, robotic auto-tune";
+
+        const titleOut = (state.userLyricsTitle || "").trim() || `${suno.title_for_suno || "Original Song"} / ${suno.title_zh || "自訂原創歌詞"}`;
+        const needsExtend = taggedLyrics.length > 2800;
+        let extendHint = "";
+        if (needsExtend) {
+          const midBlock = Math.max(1, Math.floor(workBlocks.length / 2));
+          extendHint = `已套標歌詞共 ${taggedLyrics.length.toLocaleString()} 字元（超過 Suno 單次甜區 2,800 字元），建議於第 ${midBlock} 段結束後改用 Suno Extend 接續後半段，避免搶拍壓縮。`;
+        }
+
+        return {
+          title: titleOut,
+          styles: readyStyles,
+          exclude: readyExclude,
+          lyrics: taggedLyrics,
+          langLabel: lang.label,
+          charCount: taggedLyrics.length,
+          blockCount: workBlocks.length,
+          needsExtend,
+          extendHint
+        };
+      }
+
+      function syncLyricModeUI() {
+        const mode = state.sunoPackLyricMode || "ai_write";
+        const isUserMode = mode !== "ai_write";
+        const isLocked = mode === "user_locked";
+
+        if (els.lyricModeBtns) {
+          els.lyricModeBtns.forEach((btn) => {
+            btn.classList.toggle("active", btn.getAttribute("data-lyric-mode") === mode);
+          });
+        }
+        if (els.userLyricsPanel) {
+          els.userLyricsPanel.classList.toggle("hidden", !isUserMode);
+          els.userLyricsPanel.classList.toggle("mode-polish", mode === "user_polish");
+        }
+        if (els.userLyricsPanelTitle) {
+          els.userLyricsPanelTitle.textContent = isLocked
+            ? "現成歌詞配樂區（逐字鎖定模式：100% 保留你的原詞，嚴禁改動一字）"
+            : "現成歌詞配樂區（輕修對拍模式：保留 85%+ 原詞，僅微調搶拍與母音氣口）";
+        }
+        if (els.userLyricsModeBadge) {
+          els.userLyricsModeBadge.textContent = isLocked ? "100% 原詞鎖定" : "保原意輕修對拍";
+          els.userLyricsModeBadge.className = `badge ${isLocked ? "ok" : "warn"}`;
+        }
+        if (els.userLyricsModeHint) {
+          els.userLyricsModeHint.textContent = isLocked
+            ? "貼上或匯入定稿歌詞後，可直接點下方「本機一鍵自動套標」零成本秒進 Suno，或按底部按鈕交給 ChatGPT／Gemini 精細配標並對齊曲風（AI 嚴禁改動任何一字）。"
+            : "貼上或匯入現成歌詞後，交給 ChatGPT／Gemini 產出 Suno v6 指令包時會保留 85%+ 原詞與金句，只對嚴重搶拍或拗口句提出「原句 → 建議對拍句」對照。";
+        }
+
+        if (els.notebookDetails) els.notebookDetails.classList.toggle("hidden", isUserMode);
+        if (els.sunoPackThemeField) els.sunoPackThemeField.classList.toggle("hidden", isUserMode);
+        if (els.sunoPackClicheField) els.sunoPackClicheField.classList.toggle("hidden", isLocked);
+        if (els.sunoPackPovField) els.sunoPackPovField.classList.toggle("hidden", isLocked);
+
+        updateUserLyricsStatsUI();
+      }
+
+      function updateUserLyricsStatsUI() {
+        if (!els.userLyricsStatsText) return;
+        const txt = (state.userLyricsText || "").trim();
+        if (!txt) {
+          els.userLyricsStatsText.textContent = "尚未輸入歌詞 · 0 字元 · 0 段";
+          if (els.userLyricsWarnText) {
+            els.userLyricsWarnText.textContent = "";
+            els.userLyricsWarnText.classList.add("hidden");
+          }
+          return;
+        }
+        const parsed = parseUserLyricsBlocks(txt);
+        const detLang = detectUserLyricsLanguage(txt);
+        const tagNote = parsed.hasExplicitTags ? "已含 [段落] 標記" : "未含標記（將依空行自動分段）";
+        els.userLyricsStatsText.textContent = `${parsed.charCount.toLocaleString()} 字元 · ${parsed.lineCount} 行 · ${parsed.blocks.length} 段 · ${tagNote}${detLang ? ` · 偵測語系：${detLang.label}` : ""}`;
+
+        if (els.userLyricsWarnText) {
+          if (parsed.charCount > 4500) {
+            els.userLyricsWarnText.textContent = "⚠️ 接近 Suno 5,000 字元上限，請務必拆成 Extend Part 1 / Part 2";
+            els.userLyricsWarnText.classList.remove("hidden");
+          } else if (parsed.charCount > 2800) {
+            els.userLyricsWarnText.textContent = "提示：超過 2,800 字元甜區，建議輸出模式選「Extend Part 1 / Part 2」";
+            els.userLyricsWarnText.classList.remove("hidden");
+          } else {
+            els.userLyricsWarnText.textContent = "";
+            els.userLyricsWarnText.classList.add("hidden");
+          }
+        }
+      }
+
+      function renderLocalAutoTagPreview(res) {
+        state.lastLocalAutoTag = res;
+        if (!els.localAutoTagResultWrap) return;
+        if (!res) {
+          els.localAutoTagResultWrap.classList.add("hidden");
+          els.localAutoTagResultWrap.innerHTML = "";
+          return;
+        }
+        els.localAutoTagResultWrap.innerHTML = `
+          ${res.needsExtend ? `<div class="alert warn" style="margin:0;">${escapeHtml(res.extendHint)}</div>` : ""}
+          <div class="local-autotag-block">
+            <div class="copy-head">
+              <div><strong>Suno Styles（已對齊 ${escapeHtml(res.langLabel)}）</strong> <span class="char-count">${res.styles.length} 字元</span></div>
+              <button type="button" class="suno-mini-btn" data-action="copy-local-style">複製 Styles</button>
+            </div>
+            <pre class="code-out">${escapeHtml(res.styles)}</pre>
+          </div>
+          <div class="local-autotag-block">
+            <div class="copy-head">
+              <div><strong>Suno Exclude Styles（已確保不擋人聲）</strong></div>
+              <button type="button" class="suno-mini-btn" data-action="copy-local-exclude">複製 Exclude</button>
+            </div>
+            <pre class="code-out">${escapeHtml(res.exclude)}</pre>
+          </div>
+          <div class="local-autotag-block">
+            <div class="copy-head">
+              <div><strong>已自動套標 Suno Lyrics（100% 保留原詞 · ${res.blockCount} 段）</strong> <span class="char-count">${res.charCount.toLocaleString()} 字元</span></div>
+              <button type="button" class="suno-mini-btn soft-accent" data-action="copy-local-lyrics">複製 Lyrics</button>
+            </div>
+            <pre class="code-out">${escapeHtml(res.lyrics)}</pre>
+          </div>
+        `;
+        els.localAutoTagResultWrap.classList.remove("hidden");
+      }
+
       function resolveSunoPackLanguage(data) {
         const picked = state.sunoPackLang;
         const jsonLang = String(data?.lyric_blueprint?.primary_language || "");
@@ -5027,6 +5644,14 @@ ${tierRule}`;
           "ja": { code: "ja", label: "日語（J-Pop）", stylesPrefix: "sung in Japanese", isHokkien: false, isInstrumental: false },
           "instrumental": { code: "instrumental", label: "純樂器（無人聲）", stylesPrefix: "Instrumental, no vocals", isHokkien: false, isInstrumental: true }
         };
+
+        const isUserLyricsMode = state.sunoPackLyricMode && state.sunoPackLyricMode !== "ai_write";
+        if (isUserLyricsMode) {
+          if (picked !== "auto" && picked !== "instrumental" && langDefs[picked]) return langDefs[picked];
+          const detected = detectUserLyricsLanguage(state.userLyricsText);
+          if (detected) return detected;
+          return langDefs["zh-TW"];
+        }
 
         if (picked !== "auto" && langDefs[picked]) return langDefs[picked];
         const low = jsonLang.toLowerCase();
@@ -5156,6 +5781,111 @@ ${tierRule}`;
         const povInfo = SUNO_POV_DEFS[state.sunoPackPov] || SUNO_POV_DEFS.auto;
         const modelInfo = resolveRecommendedSunoModel();
         const keyColor = getKeyColorHint(data);
+        const lyricMode = state.sunoPackLyricMode || "ai_write";
+
+        // ---- 現成歌詞配樂模式專屬指令包（user_locked / user_polish） ----
+        if (lyricMode === "user_locked" || lyricMode === "user_polish") {
+          const isLocked = lyricMode === "user_locked";
+          const rawUserLyrics = (state.userLyricsText || "").trim();
+          const parsedLyrics = parseUserLyricsBlocks(rawUserLyrics);
+          const customTitle = (state.userLyricsTitle || "").trim();
+          const vocalOverrideTag = USER_LYRICS_VOCAL_TAGS[state.userLyricsVocal] || "";
+          const vocalGenderHint = USER_LYRICS_VOCAL_GENDER[state.userLyricsVocal] || USER_LYRICS_VOCAL_GENDER.auto;
+          const arcTxt = state.sunoPackArc.trim() || "（未指定；請依現成歌詞本身的情感推進，融合參考 JSON 的動態能量起伏規劃編曲層次）";
+          const styleNoteTxt = state.sunoPackStyleNote.trim() || (isOfflineDsp
+            ? "因屬離線 DSP JSON，請依實測 BPM、拍號、6 頻段與動態比例補足 2–4 種具體樂器與演奏動作，讓編曲完全貼合使用者現成歌詞的情緒溫度。"
+            : "請依上述改編幅度沿用或微調原曲編制，確保所有樂器進出與混音空間完全服務於這份現成歌詞。");
+          const rawProg = state.sunoPackProgression.trim();
+          const progLine = state.sunoPackIncludeProg
+            ? (rawProg
+                ? `啟用，請於 \`Styles\` 尾端附上：\`${rawProg}\``
+                : `啟用，請於 \`Styles\` 尾端補上 **1 句簡短英文動態走向句**（配合現成歌詞的實際段落順序；參考方向：\`${suggestProgressionSentence(data)}\`）`)
+            : "停用（保留純正面標籤即可）";
+          const modeRule = state.sunoPackMode === "extend"
+            ? "強制拆分為分段延伸版：**Part 1** 與 **Part 2**（請依現成歌詞自然情緒斷點切分，各自附上獨立可複製的 Lyrics 區塊與 Extend 銜接建議）。"
+            : state.sunoPackMode === "abc"
+            ? "一詞多曲 A/B/C 平行編曲：鎖定同一份現成歌詞，一次設計 **3 套不同編曲風格路線（A 忠實原曲分析／B 跨界都會或復古／C 電影戲劇張力或原聲極簡）**，各自輸出獨立 `Styles`、`Exclude Styles` 與滑桿建議。"
+            : (parsedLyrics.charCount > 2800
+                ? `現成歌詞長度達 ${parsedLyrics.charCount.toLocaleString()} 字元（已超過 Suno 單次甜區 2,800 字元），請主動拆分為 **Extend Part 1 與 Part 2**，避免單次生成搶拍壓縮。`
+                : "完整單曲一次生成（若套標後超過 ~3,000 字元再自動改拆為 Extend Part 1 / Part 2）。");
+
+          const extraItems = [];
+          if (state.sunoPackVisual) {
+            extraItems.push("額外提供 **1 組 1:1 專輯封面英文 Prompt** 與 **1 組 16:9 YouTube 縮圖構圖 Prompt＋標題字文案提案**（風格須呼應這份現成歌詞意境與音樂氛圍，不含浮水印與真實藝人）。");
+          }
+          if (state.sunoPackMv) {
+            extraItems.push("額外依現成歌詞段落與原曲能量曲線，規劃 **4–8 秒一鏡的 MV 分鏡表**（含景別、運鏡、首幀生圖與圖生影片英文 Prompt）與 **1 組 9:16 短影音高潮精華（20–30 秒）切片建議**。");
+          }
+          const extraBlock = extraItems.length ? "\n" + extraItems.map((x) => "- 附加產出：" + x).join("\n") : "";
+
+          const roleHeader = state.sunoPackTarget === "chatgpt"
+            ? `【ChatGPT 現成歌詞配樂模式 — ${isLocked ? "逐字鎖定（100% 不改一字）" : "輕修對拍（保留 85%+ 原詞）"}】你是精準掌控編曲工程與 Suno v6 語法的音樂製作人兼提示詞架構師。`
+            : state.sunoPackTarget === "gemini"
+            ? `【Gemini 現成歌詞配樂模式 — ${isLocked ? "逐字鎖定（100% 不改一字）" : "輕修對拍（保留 85%+ 原詞）"}】你是擅長以編曲情緒、樂器動態與人聲氣口烘托詞意的資深音樂製作人兼 Suno v6 提示詞架構師。`
+            : `【ChatGPT / Gemini 現成歌詞配樂模式 — ${isLocked ? "逐字鎖定（100% 不改一字）" : "輕修對拍（保留 85%+ 原詞）"}】你是資深音樂製作人與 Suno v6 提示詞工程師。`;
+
+          const lockIronRule = isLocked
+            ? `【最高鐵律：100% 逐字鎖定使用者原詞（以曲就詞）】
+- **絕對禁止修改、刪減、增補、替換、潤飾或重排下方「使用者現成歌詞」中的任何一個字、標點或換行句意**（即使是長短句不齊或口語用詞，也必須原封不動照放進 \`(E) Lyrics\`）。
+- 你的任務是完全沿用下方附帶 JSON 的**音樂分析結果**（曲風、年代感、BPM、拍號、調性色彩、樂器編制、和聲與動態弧線），專注完成：① 調整 \`Styles\` 與 \`Exclude Styles\` 使其完全貼合這份歌詞的語言與情感；② 在現成歌詞的各段上方精準套嵌 \`[Section | 局部編曲動態變化]\`、開場 \`[Intro | ...]\`、收尾 \`[Outro | ...]\` 與 \`[End]\`；③ 若原曲分析原本是純樂器，請**自動轉為人聲演唱編曲**並從 \`Exclude Styles\` 移除會擋掉人聲的排除詞。
+- 若發現部分句子過長、節奏偏密、或台語可能有倒字風險，**請將提醒集中寫在 \`(F) 演唱氣口與檢核備註\` 供作者參考，嚴禁代為改寫 \`(E) Lyrics\`！**`
+            : `【核心規則：現成歌詞輕修對拍（保留 85%+ 原詞與核心金句）】
+- 必須**保留下方使用者現成歌詞 85% 以上的原字原句、核心故事、視角與招牌金句**，嚴禁大篇幅重寫或洗掉原詞風格。
+- 僅針對少數與原曲 BPM 嚴重搶拍（字數過長塞不進拍點）、副歌高音閉口母音不好拉長音、或台語入聲短韻／倒字問題的句子，進行極小幅度對拍微調。
+- 必須在 \`(F)\` 附上**「逐句輕修對照表（原句 → 建議對拍句｜調整原因）」**，讓作者能逐句決定採用或維持原詞。`;
+
+          const langNote = lang.isHokkien
+            ? "\n       - **台語配樂備註**：務必於 `Styles` 最開頭寫明 `sung in Taiwanese Hokkien`；白話字／臺羅拼音與易「倒字」提醒只能放在 `(F)`，嚴禁塞入 `(E) Lyrics`。"
+            : "";
+
+          const jsonStr = state.sunoPackCompact ? JSON.stringify(data) : JSON.stringify(data, null, 2);
+          const stylesProgRule = state.sunoPackIncludeProg
+            ? "並於尾端加上 **1 句簡短英文動態走向句**（呼應現成歌詞的實際段落結構）"
+            : "保持精純正面逗號標籤";
+
+          return `${roleHeader}
+
+使用者已寫好完整歌詞，希望**沿用下方歌曲分析 JSON 的音樂風格、BPM、調性色彩、樂器編制與動態弧線，為這份現成歌詞譜曲生成 Suno v6 Custom 指令**（全篇禁止出現真實歌手、樂團、唱片公司或原曲歌名）。
+
+${lockIronRule}
+
+【本次配樂創作座標】
+- 歌詞模式：${isLocked ? "逐字鎖定（100% 原詞不改一字）" : "輕修對拍（保留 85%+ 原詞，附逐句對照表）"}
+- 現成歌詞語系：${lang.label}（\`Styles\` 最前段請鎖定 \`${lang.stylesPrefix}\`；**切勿輸出 \`Instrumental\`**）
+- 歌名設定：${customTitle || "（未指定；請依現成歌詞核心意象命名 1 組英文 Title ＋ 繁體中文歌名）"}
+- 人聲聲線設定：${vocalOverrideTag ? `使用者指定：\`${vocalOverrideTag}\`` : "沿用參考 JSON 的人聲聲線與混音空間（若原曲為純樂器，請依歌詞情緒補上最合適的自然人聲描述）"}
+- 音樂改編幅度：${adaptInfo.label} — ${adaptInfo.rule}
+- 情緒推進參考：${arcTxt}
+- 編曲微調補充：${styleNoteTxt}
+- 動態走向句：${progLine}
+- 目標 Suno 模型建議：\`${modelInfo.id}\`（${modelInfo.shortNote}）
+- 輸出模式：${modeRule}${extraBlock}
+
+【Suno v6 輸出格式硬規則（請依 A–F 順序輸出）】
+   (A) 歌名（Title）：${customTitle ? `沿用「${customTitle}」（若未含英文名可補 1 個英文對照 Title，80 字元內）` : "英文 Title ＋ 繁體中文歌名（80 字元內，貼合現成歌詞主旨）"}。
+   (B) Suno v6 \`Styles\`：單行英文**純正面描述**（嚴禁 \`"no ..."\`、\`"Instrumental"\`、真實藝人名或滑桿數字）。權重由前至後：**語言（\`${lang.stylesPrefix}\`）→ 主曲風／年代美學 → 貼合詞意的核心情緒 → BPM 與拍號律動 → 調性色彩詞（\`${keyColor}\`）→ 2–4 種具體樂器＋演奏動作 → 人聲聲線與唱腔動態 → 混音空間與氛圍**，${stylesProgRule}。甜區 **280–480 字元**（硬上限 1,000 字元），標明實際字元數。
+   (C) Suno v6 \`Exclude Styles\`：單行英文純名詞排除詞（不加 \`"no"\`），精選 **4–7 項**（注意：**絕對不可包含 \`vocals / singing / voice\`**）。
+   (D) 模型、人聲性別與滑桿建議：列出建議模型（\`${modelInfo.id}\`）、**\`Instrumental = OFF\`**、\`Vocal Gender\`（參考：${vocalGenderHint}）、結尾收法，以及 \`Variety = 0\` / \`Style Influence\`（78–88%）/ \`Weirdness\`（22–38%）建議區間。
+   (E) Suno v6 \`Lyrics\`（${isLocked ? "100% 逐字保留原詞 ＋ 套嵌動態標籤" : "保留 85%+ 原詞輕修對拍 ＋ 套嵌動態標籤"}）：
+       - 每個段落標籤獨立一行、段落之間空一行，採 Delta 語法 \`[Section | 1–2 個相較上一段的可聽見樂器／鼓組／唱腔變化]\`（嚴禁寫 \`energy 8/10\` 或重複全域曲風）。
+       - 若現成歌詞本身沒有開場／尾奏，自動在最前面補上 \`[Intro | ...]\`，在最後補上 \`[Outro | ...]\` 與 \`[End]\`；段落順序與數量須配合現成歌詞，不要硬塞多餘空白段。
+       - 圓括號 \`()\` 內只能放真的要唱出來的和聲／襯詞（如原詞已有括號則保持原樣），嚴禁塞入舞台指示。${langNote}
+       - 標明套標後的**實際字元數**（Suno 上限 5,000 字元，超 ~2,800 字元請自動提供 Extend Part 1 / Part 2 切法）。
+   (F) 自檢摘要與配樂檢核：
+       - ${isLocked ? "**原詞完整性確認**：明確確認「`(E) Lyrics` 與使用者提供原詞 100% 逐字一致，零刪字、零改字」；另將任何節奏偏密、換氣氣口或台語倒字風險整理為「供作者參考之演唱提醒（未代改）」。" : "**逐句輕修對照表**：條列本次微調的少數句子（`原句 → 建議對拍句｜修改原因`），並確認其餘 85%+ 原詞完整保留。"}
+       - \`Styles\` 與人聲檢核：確認已鎖定正確語系、\`Exclude Styles\` 無誤擋人聲、零否定詞、零真實藝人名。
+       - 試聽迭代建議：提醒使用者先設 \`Variety = 0\` 聽完 2 個 take，若副歌旋律張力或速度不合預期，一次只改 1 個標籤或滑桿。
+
+【使用者提供的現成歌詞（${isLocked ? "請 100% 逐字鎖定，嚴禁改動任何一字" : "請保留 85%+ 原詞，僅針對嚴重對拍／唱腔問題微調"}）】
+\`\`\`text
+${rawUserLyrics || "（尚未於工具內貼上歌詞；請先向我索取現成歌詞再進行配樂編排）"}
+\`\`\`
+
+【附帶的參考音樂分析 JSON（請沿用其音樂元素為上方歌詞譜曲）】
+\`\`\`json
+${jsonStr}
+\`\`\``;
+        }
 
         const themeTxt = state.sunoPackTheme.trim() || "（未指定；請依參考 JSON 的情緒曲線與風格氛圍，自行發想 1 個鮮明、有具體場景的原創主題）";
         const arcTxt = state.sunoPackArc.trim() || "（未指定；請依 JSON `emotion_arc` 從開場到高潮與收尾的變化，明確設計「從 A 狀態 → B 狀態」的情緒轉折）";
@@ -5304,7 +6034,18 @@ ${jsonStr}
 
       function updateSunoPackButtonLabel() {
         if (!els.copySunoPackBtn) return;
-        els.copySunoPackBtn.textContent = SUNO_PACK_COPY_LABELS[state.sunoPackTarget] || SUNO_PACK_COPY_LABELS.both;
+        const aiName = state.sunoPackTarget === "chatgpt"
+          ? "ChatGPT"
+          : state.sunoPackTarget === "gemini"
+          ? "Gemini"
+          : "ChatGPT / Gemini";
+        if (state.sunoPackLyricMode === "user_locked") {
+          els.copySunoPackBtn.textContent = `交給 ${aiName} 生成「原詞鎖定配樂」指令包`;
+        } else if (state.sunoPackLyricMode === "user_polish") {
+          els.copySunoPackBtn.textContent = `交給 ${aiName} 生成「原詞輕修對拍」指令包`;
+        } else {
+          els.copySunoPackBtn.textContent = SUNO_PACK_COPY_LABELS[state.sunoPackTarget] || SUNO_PACK_COPY_LABELS.both;
+        }
       }
 
       function updateSunoPackPreview() {
@@ -5334,8 +6075,16 @@ ${jsonStr}
 
         const packText = buildSunoV6InstructionPack(data);
         const charLen = packText.length;
-        els.sunoPackStats.textContent = `指令包長度：${charLen.toLocaleString()} 字元（含 JSON 與 Suno v6 規則）`;
+        const modeSuffix = state.sunoPackLyricMode === "user_locked"
+          ? "原詞鎖定配樂"
+          : state.sunoPackLyricMode === "user_polish"
+          ? "原詞輕修對拍"
+          : "AI 原創寫詞";
+        els.sunoPackStats.textContent = `指令包長度：${charLen.toLocaleString()} 字元（${modeSuffix}）`;
         if (els.sunoPackPreviewArea) els.sunoPackPreviewArea.value = packText;
+        if (els.localAutoTagResultWrap && !els.localAutoTagResultWrap.classList.contains("hidden") && state.sunoPackLyricMode !== "ai_write") {
+          renderLocalAutoTagPreview(buildLocalAutoTaggedSunoResult(data));
+        }
       }
 
       // ---- Pillar 2 Helper: 物理聲學數據 → Suno v6 高權重製作詞轉譯字典 ----
@@ -8479,7 +9228,149 @@ ${srcBlock}`;
         bindSunoPackField(els.sunoPackMvChk, "sunoPackMv", true);
         bindSunoPackField(els.sunoPackCompactChk, "sunoPackCompact", true);
 
+        // 現成歌詞配樂模式（v27）事件綁定
+        if (els.lyricModeBtns) {
+          els.lyricModeBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const m = btn.getAttribute("data-lyric-mode");
+              if (!["ai_write", "user_locked", "user_polish"].includes(m)) return;
+              state.sunoPackLyricMode = m;
+              saveState();
+              syncLyricModeUI();
+              updateSunoPackPreview();
+              const msg = m === "user_locked"
+                ? "已切換：鎖定現成歌詞模式（100% 逐字不改）"
+                : m === "user_polish"
+                ? "已切換：現成歌詞輕修對拍模式（保留 85%+ 原詞）"
+                : "已切換：AI 原創寫詞模式";
+              showToast(msg);
+            });
+          });
+        }
+
+        const bindUserLyricField = (el, key, isCheckbox = false, evt = "change") => {
+          if (!el) return;
+          el.addEventListener(evt, () => {
+            state[key] = isCheckbox ? el.checked : el.value;
+            saveState();
+            updateUserLyricsStatsUI();
+            updateSunoPackPreview();
+          });
+        };
+        bindUserLyricField(els.userLyricsTitleInput, "userLyricsTitle", false, "input");
+        bindUserLyricField(els.userLyricsVocalSelect, "userLyricsVocal", false, "change");
+        bindUserLyricField(els.userLyricsInput, "userLyricsText", false, "input");
+        bindUserLyricField(els.userLyricsKeepTagsChk, "userLyricsKeepTags", true, "change");
+        bindUserLyricField(els.userLyricsAddIntroOutroChk, "userLyricsAddIntroOutro", true, "change");
+
+        if (els.clearUserLyricsBtn) {
+          els.clearUserLyricsBtn.addEventListener("click", () => {
+            state.userLyricsText = "";
+            if (els.userLyricsInput) els.userLyricsInput.value = "";
+            saveState();
+            updateUserLyricsStatsUI();
+            renderLocalAutoTagPreview(null);
+            updateSunoPackPreview();
+            showToast("已清空現成歌詞");
+          });
+        }
+
+        if (els.userLyricsFileInput) {
+          els.userLyricsFileInput.addEventListener("change", async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            try {
+              const ext = (f.name.split(".").pop() || "").toLowerCase();
+              let text = "";
+              if (ext === "docx") {
+                text = await extractDocxTextNative(f);
+              } else {
+                text = (await f.text()).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
+              }
+              if (!text) throw new Error("檔案內沒有文字內容");
+              state.userLyricsText = text.slice(0, 15000);
+              if (els.userLyricsInput) els.userLyricsInput.value = state.userLyricsText;
+              if (!state.userLyricsTitle) {
+                const autoT = f.name.replace(/\.[^.]+$/, "").slice(0, 50);
+                state.userLyricsTitle = autoT;
+                if (els.userLyricsTitleInput) els.userLyricsTitleInput.value = autoT;
+              }
+              saveState();
+              updateUserLyricsStatsUI();
+              updateSunoPackPreview();
+              showToast(`已匯入歌詞檔「${f.name}」（${state.userLyricsText.length.toLocaleString()} 字元）`);
+            } catch (err) {
+              showToast(`匯入歌詞檔失敗：${err?.message || err}`);
+            } finally {
+              e.target.value = "";
+            }
+          });
+        }
+
+        const ensureLocalAutoTagReady = () => {
+          if (!state.lastResult) {
+            showToast("請先分析音檔、匯入 JSON 或點「載入範例結果預覽」");
+            return null;
+          }
+          if (!(state.userLyricsText || "").trim()) {
+            showToast("請先在上方貼上或匯入你的現成歌詞");
+            if (els.userLyricsInput) els.userLyricsInput.focus();
+            return null;
+          }
+          const res = buildLocalAutoTaggedSunoResult(state.lastResult);
+          renderLocalAutoTagPreview(res);
+          return res;
+        };
+
+        if (els.localAutoTagBtn) {
+          els.localAutoTagBtn.addEventListener("click", () => {
+            const res = ensureLocalAutoTagReady();
+            if (res) showToast(`本機自動套標完成（${res.blockCount} 段 · ${res.charCount.toLocaleString()} 字元）`);
+          });
+        }
+
+        if (els.copyLocalTaggedLyricsBtn) {
+          els.copyLocalTaggedLyricsBtn.addEventListener("click", async () => {
+            const res = ensureLocalAutoTagReady();
+            if (!res) return;
+            await copyText(res.lyrics, `已複製已套標 Suno Lyrics（${res.charCount.toLocaleString()} 字元，100% 保留原詞）`);
+          });
+        }
+
+        if (els.copyLocalBundleBtn) {
+          els.copyLocalBundleBtn.addEventListener("click", async () => {
+            const res = ensureLocalAutoTagReady();
+            if (!res) return;
+            const bundle = [
+              `=== Title ===\n${res.title}`,
+              `=== Styles (${res.styles.length} chars) ===\n${res.styles}`,
+              `=== Exclude Styles ===\n${res.exclude}`,
+              `=== Lyrics (${res.charCount} chars, 100% verbatim) ===\n${res.lyrics}`
+            ].join("\n\n");
+            await copyText(bundle, "已複製完整 Suno 三欄（Styles＋Exclude＋已套標 Lyrics）");
+          });
+        }
+
+        if (els.localAutoTagResultWrap) {
+          els.localAutoTagResultWrap.addEventListener("click", async (e) => {
+            const res = state.lastLocalAutoTag;
+            if (!res) return;
+            if (e.target.closest('[data-action="copy-local-style"]')) {
+              await copyText(res.styles, `已複製 Suno Styles（${res.styles.length} 字元）`);
+            } else if (e.target.closest('[data-action="copy-local-exclude"]')) {
+              await copyText(res.exclude, "已複製 Suno Exclude Styles");
+            } else if (e.target.closest('[data-action="copy-local-lyrics"]')) {
+              await copyText(res.lyrics, `已複製已套標 Suno Lyrics（${res.charCount.toLocaleString()} 字元）`);
+            }
+          });
+        }
+
         const handleCopySunoPack = async () => {
+          if (state.sunoPackLyricMode !== "ai_write" && !(state.userLyricsText || "").trim()) {
+            showToast("請先貼上或匯入你的現成歌詞，再複製指令包");
+            if (els.userLyricsInput) els.userLyricsInput.focus();
+            return;
+          }
           const txt = ensureSunoPackText();
           if (!txt) return;
           await copyText(txt, `已複製 Suno v6 指令包（${txt.length.toLocaleString()} 字元）`);
