@@ -1244,7 +1244,44 @@
       color: var(--text-primary);
     }
     .nb-alchemy-chip code { font-size: 0.72rem; margin-right: 4px; color: var(--tab-suno); }
-    .nb-alchemy-status { font-size: 0.78rem; color: var(--info-text); font-weight: 600; margin-top: 6px; }
+    .nb-alchemy-status {
+      font-size: 0.79rem;
+      color: var(--info-text);
+      font-weight: 600;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .nb-alchemy-status.is-ok,
+    .nb-alchemy-status.is-warn,
+    .nb-alchemy-status.is-err {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      font-weight: 500;
+    }
+    .nb-alchemy-status.is-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      border-left-color: var(--ok);
+      color: var(--ok-text);
+    }
+    .nb-alchemy-status.is-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left-color: var(--warn);
+      color: var(--warn-text);
+    }
+    .nb-alchemy-status.is-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      border-left-color: var(--err);
+      color: var(--err-text);
+    }
+    .nb-alchemy-status.is-err code,
+    .nb-alchemy-status.is-warn code {
+      font-size: 0.76rem;
+    }
     .nb-paste-alchemy { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
     .nb-query-box {
       margin: 0 0 10px;
@@ -1404,6 +1441,54 @@
       background: var(--ok-bg) !important;
       border-color: var(--ok) !important;
       color: var(--ok-text) !important;
+    }
+    .fidelity-lyrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1.5px dashed var(--tab-suno-border);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .fidelity-lyrics-bar.is-active {
+      background: var(--ok-bg);
+      border-style: solid;
+      border-color: var(--ok-border);
+      border-left: 4px solid var(--ok);
+    }
+    .fidelity-lyrics-bar.is-warn {
+      background: var(--warn-bg);
+      border-style: solid;
+      border-color: var(--warn-border);
+      border-left: 4px solid var(--warn);
+    }
+    .fidelity-lyrics-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .fidelity-lyrics-toggle input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--tab-suno);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .fidelity-lyrics-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
     .fidelity-prompt-card pre.code-out {
       background: var(--bg-chart);
@@ -2605,7 +2690,7 @@
           <ul>
             <li><strong>多格式素材管理</strong>：於模式 1 展開素材本，可手動貼字或一次多選匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> / <code>.pdf</code>（純圖片掃描 PDF 在有 Key 時支援點選 Gemini OCR 辨識），支援勾選啟用、角色定位（故事場景／核心金句／語氣詞彙／轉折線索／既有歌詞初稿）與 <code>.json</code> 備份匯出／匯入。</li>
             <li><strong>嚴格溯源防編造</strong>：勾選後全曲 70% 以上具體物件與觀點將錨定於 <code>[S1]</code>、<code>[S2]</code> 素材，且強制對照表只列於 (F) 檢核區，嚴禁把編號塞進 Lyrics 讓 Suno 誤唱。</li>
-            <li><strong>兩階段互動煉金</strong>：先從「階段一下拉選單」選擇體檢或改編方向（如對齊骨架、去套詞、台語倒字健檢、散文拆解）並執行一鍵煉金（有 Key 直呼 Gemini，無 Key 本機快抽＋複製 Prompt）；取得結果後可透過「階段二下拉選單」局部鎖定精修，並點「<strong>帶入主題與情緒轉折</strong>」或「<strong>釘選為新素材卡</strong>」節省 Tokens。</li>
+            <li><strong>兩階段互動煉金</strong>：先從「階段一下拉選單」選擇體檢或改編方向（如對齊骨架、去套詞、台語倒字健檢、散文拆解）並執行一鍵煉金（有 Key 直呼 Gemini，內建 8,192 輸出上限、低延遲思考模式、自動容錯重試與詳細錯誤診斷；無 Key 本機快抽＋複製 Prompt）；取得結果後可透過「階段二下拉選單」局部鎖定精修，並點「<strong>帶入主題與情緒轉折</strong>」或「<strong>釘選為新素材卡</strong>」節省 Tokens。</li>
           </ul>
         </section>
 
@@ -2617,7 +2702,7 @@
             <strong>完整端對端測試 4 步驟</strong>
             <ol>
               <li><strong>取得雙引擎全維度藍圖</strong>：上傳原曲完成分析後，系統自動融合 Gemini 深層 DNA（和聲進行感、微律動、旋律輪廓、前中後景音場分層、唱腔音區轉換）與本機電腦 DSP 物理指紋（6 頻段、Crest 動態、立體聲寬度、逐段局部變速／轉調與小節數）。</li>
-              <li><strong>切換目標 AI 並複製最高程度還原 Prompt</strong>：可切換「雙平台通用／ChatGPT 版／Gemini 版」，內建<strong>雙引擎衝突仲裁（自動抓 BPM 倍半拍與關係大小調分歧）</strong>與 <strong>A／B 雙軌 Styles（Track A 高權重濃縮版 vs Track B 全景細節版）</strong>，貼給 AI 產出 Suno v6 指令。</li>
+              <li><strong>切換目標 AI 並複製最高程度還原 Prompt（可選帶入現成歌詞）</strong>：可切換「雙平台通用／ChatGPT 版／Gemini 版」，內建<strong>雙引擎衝突仲裁（自動抓 BPM 倍半拍與關係大小調分歧）</strong>與 <strong>A／B 雙軌 Styles（Track A 高權重濃縮版 vs Track B 全景細節版）</strong>；若想用高保真原曲編曲直接為自己寫好的歌詞譜曲，可手動勾選卡片內的「<strong>帶入上方『現成歌詞配樂區』的歌詞</strong>」（預設不勾選，勾選後自動鎖定現成歌詞語系、解除純樂器限制，並沿用模式 2 逐字鎖定或模式 3 輕修對拍規則）。</li>
               <li><strong>進入 Suno 兩步歸因測試</strong>：建議鎖定 <code>v6</code> 與 <code>Variety = 0</code>；含詞歌曲可先開 <code>Instrumental ON</code> 測純編曲音色，確認後再關 <code>Instrumental</code> 放入 Lyrics 跑 Track A／B。</li>
               <li><strong>上傳 Suno 成品回測並產出二輪 Diff Patch</strong>：將 Suno 下載的 MP3／WAV 上傳至「<strong>Suno 成品回測實驗室</strong>」（純本機運算、0 費用），可直接原曲 (A) vs Suno (B) 試聽並取得 <strong>5 維度 0–100 客觀評分與 6 頻段差值</strong>；勾選主觀聽感落差後按「<strong>複製二輪偏差修補 Prompt（Diff Patch）</strong>」，鎖定 ≥80 分達標維度、只精準修補跑偏項目。</li>
             </ol>
@@ -3438,6 +3523,7 @@
         userLyricsAddIntroOutro: true,
         lastLocalAutoTag: null,
         fidelityPromptTarget: "both",
+        fidelityIncludeUserLyrics: false,
         sunoEvalFile: null,
         sunoEvalMeta: null,
         sunoEvalUrl: "",
@@ -6524,6 +6610,7 @@ ${jsonStr}
         if (els.localAutoTagResultWrap && !els.localAutoTagResultWrap.classList.contains("hidden") && state.sunoPackLyricMode !== "ai_write") {
           renderLocalAutoTagPreview(buildLocalAutoTaggedSunoResult(data));
         }
+        if (typeof updateFidelityPromptUI === "function") updateFidelityPromptUI();
       }
 
       // ---- Pillar 2 Helper: 物理聲學數據 → Suno v6 高權重製作詞轉譯字典 ----
@@ -6612,6 +6699,77 @@ ${jsonStr}
         return `\n- **【雙引擎衝突仲裁清單（轉譯前必先裁決，確保 Styles 零矛盾）】**\n${notes.join("\n")}`;
       }
 
+      function getFidelityUserLyricsContext() {
+        const raw = (state.userLyricsText || "").trim();
+        const checked = Boolean(state.fidelityIncludeUserLyrics);
+        const hasLyrics = Boolean(raw);
+        const active = checked && hasLyrics;
+        const isPolish = state.sunoPackLyricMode === "user_polish";
+        const parsed = hasLyrics ? parseUserLyricsBlocks(raw) : { blocks: [], hasExplicitTags: false, lineCount: 0, charCount: 0 };
+        return {
+          checked,
+          hasLyrics,
+          active,
+          isPolish,
+          modeLabel: isPolish ? "輕修對拍（保留 85%+ 原詞）" : "逐字鎖定（100% 不改一字）",
+          raw,
+          parsed,
+          customTitle: (state.userLyricsTitle || "").trim(),
+          vocalKey: state.userLyricsVocal || "auto",
+          vocalTag: USER_LYRICS_VOCAL_TAGS[state.userLyricsVocal] || "",
+          vocalGenderHint: USER_LYRICS_VOCAL_GENDER[state.userLyricsVocal] || USER_LYRICS_VOCAL_GENDER.auto
+        };
+      }
+
+      function renderFidelityLyricsStatusBadgeInfo(ctx) {
+        if (!ctx.checked) {
+          return {
+            barCls: "",
+            badgeCls: "badge",
+            badgeText: ctx.hasLyrics
+              ? `未勾選（配樂區已有 ${ctx.parsed.charCount.toLocaleString()} 字歌詞，打勾即帶入）`
+              : "未勾選（依原曲骨架重寫原創詞）"
+          };
+        }
+        if (!ctx.hasLyrics) {
+          return {
+            barCls: " is-warn",
+            badgeCls: "badge warn",
+            badgeText: "⚠️ 配樂區尚無歌詞（目前仍沿用原曲骨架）"
+          };
+        }
+        return {
+          barCls: " is-active",
+          badgeCls: `badge ${ctx.isPolish ? "warn" : "ok"}`,
+          badgeText: `已帶入現成歌詞：${ctx.isPolish ? "輕修對拍 85%+" : "100% 逐字鎖定"} · ${ctx.parsed.charCount.toLocaleString()} 字元 · ${ctx.parsed.blocks.length} 段`
+        };
+      }
+
+      function updateFidelityPromptUI() {
+        const barEl = $("fidelityLyricsBar");
+        const chkEl = $("fidelityIncludeUserLyricsChk");
+        const badgeEl = $("fidelityLyricsStatusBadge");
+        const outEl = $("fidelityPromptOut");
+        const lenEl = $("fidelityPromptLen");
+        const ctx = getFidelityUserLyricsContext();
+        const ui = renderFidelityLyricsStatusBadgeInfo(ctx);
+
+        if (chkEl) chkEl.checked = ctx.checked;
+        if (barEl) {
+          barEl.classList.remove("is-active", "is-warn");
+          if (ui.barCls.trim()) barEl.classList.add(ui.barCls.trim());
+        }
+        if (badgeEl) {
+          badgeEl.className = ui.badgeCls;
+          badgeEl.textContent = ui.badgeText;
+        }
+        if (state.lastResult && outEl) {
+          const txt = buildMaxFidelityRecreationPrompt(state.lastResult, state.fidelityPromptTarget);
+          outEl.textContent = txt;
+          if (lenEl) lenEl.textContent = `${txt.length.toLocaleString()} 字元`;
+        }
+      }
+
       function buildMaxFidelityRecreationPrompt(data, variant) {
         if (!data) return "";
         const target = ["both", "chatgpt", "gemini"].includes(variant) ? variant : (state.fidelityPromptTarget || "both");
@@ -6634,7 +6792,13 @@ ${jsonStr}
         const keyColor = getKeyColorHint(data);
         const progHint = suggestProgressionSentence(data);
 
-        // 語言與純樂器判別（優先以原曲 JSON primary_language 與人聲配置為準）
+        // 檢查是否手動勾選帶入「現成歌詞配樂區」歌詞（預設不勾選）
+        const ulCtx = getFidelityUserLyricsContext();
+        const useUserLyrics = ulCtx.active;
+        const ulIsPolish = ulCtx.isPolish;
+        const ulIsLocked = useUserLyrics && !ulIsPolish;
+
+        // 語言與純樂器判別（若帶入現成歌詞則強制轉為人聲並以現成歌詞語系優先）
         const rawLang = String(lb.primary_language || "");
         const lowLang = rawLang.toLowerCase();
         const lowGenre = `${ov.genre_primary || ""} ${(ov.genre_blend || []).join(" ")} ${ov.era_vibe || ""}`.toLowerCase();
@@ -6644,7 +6808,26 @@ ${jsonStr}
         let isInstrumental = false;
         let isHokkien = false;
         let isMandarin = false;
-        if (
+        let resolvedUserLangLabel = "";
+
+        if (useUserLyrics) {
+          const pickedLang = state.sunoPackLang;
+          const vocalLangDefs = {
+            "zh-TW": { code: "zh-TW", label: "繁體華語（使用者指定）", stylesPrefix: "sung in Mandarin", isHokkien: false },
+            "nan-TW": { code: "nan-TW", label: "台語（使用者指定）", stylesPrefix: "sung in Taiwanese Hokkien", isHokkien: true },
+            "en": { code: "en", label: "英語（使用者指定）", stylesPrefix: "sung in English", isHokkien: false },
+            "ko": { code: "ko", label: "韓語（使用者指定）", stylesPrefix: "sung in Korean", isHokkien: false },
+            "ja": { code: "ja", label: "日語（使用者指定）", stylesPrefix: "sung in Japanese", isHokkien: false }
+          };
+          const chosen = (pickedLang !== "auto" && pickedLang !== "instrumental" && vocalLangDefs[pickedLang])
+            ? vocalLangDefs[pickedLang]
+            : (detectUserLyricsLanguage(ulCtx.raw) || vocalLangDefs["zh-TW"]);
+          stylesLangTag = chosen.stylesPrefix;
+          isInstrumental = false;
+          isHokkien = Boolean(chosen.isHokkien);
+          isMandarin = chosen.code === "zh-TW";
+          resolvedUserLangLabel = chosen.label;
+        } else if (
           lowLang.includes("instrumental") ||
           lowLang.includes("純樂器") ||
           lowVocal.includes("no lead vocal") ||
@@ -6674,13 +6857,14 @@ ${jsonStr}
           isMandarin = resolved.code === "zh-TW" || resolved.code === "auto";
         }
 
+        const origWasInstrumental = lowLang.includes("instrumental") || lowLang.includes("純樂器") || lowVocal.includes("no lead vocal") || lowVocal.includes("purely instrumental") || lowVocal.includes("無人聲") || allSecsInstrumental;
         const isClassicalOrAcoustic = /(classical|baroque|concerto|orchestra|symphon|chamber|string quartet|violin|cello|folk|acoustic|ballad|unplugged)/i.test(lowGenre);
         const bpmNum = Number(ov.estimated_bpm) || Number(state.localMeta?.estBpm) || 90;
         const durSec = Number(ov.duration_sec) || Number(state.localMeta?.durationSec) || 0;
         const meterRaw = String(ov.time_signature || state.localMeta?.meter || "4/4");
         const beatsPerBar = meterRaw.includes("3/4") ? 3 : meterRaw.includes("6/8") ? 6 : 4;
         const estTotalBars = durSec > 0 ? Math.max(4, Math.round((durSec * bpmNum) / (60 * beatsPerBar))) : 0;
-        const needsExtendCheck = durSec >= 215 || secs.length >= 9 || skelSecs.some((ss) => ss.syllable_density === "rapid_rap");
+        const needsExtendCheck = durSec >= 215 || secs.length >= 9 || skelSecs.some((ss) => ss.syllable_density === "rapid_rap") || (useUserLyrics && ulCtx.parsed.charCount > 2800);
 
         const stage1SourceLabel = isDemo
           ? "內建範例 JSON（預覽測試模式）"
@@ -6696,11 +6880,15 @@ ${jsonStr}
           ? "Gemini（強化：音場前後景分層轉譯、和聲進行與唱腔動態轉換、情感張力與微節奏氣口）"
           : "ChatGPT / Gemini 雙平台通用（兼顧衝突仲裁、工程字元精準度、音場分層與藝術氣口）";
 
+        const userLyricsTagSuffix = useUserLyrics
+          ? ` × 帶入現成歌詞（${ulIsLocked ? "100% 逐字鎖定" : "輕修對拍 85%+"}）`
+          : "";
+
         const roleIntro = target === "chatgpt"
-          ? "【ChatGPT 端對端高保真還原套件（v25）】你是頂級母帶製作人、編曲逆向工程師、格律作詞人兼 Suno v6 提示詞架構師。請把下方【第一階段全維度分析報告】視為精密工程藍圖：先完成雙引擎衝突仲裁，再同時產出 **A／B 雙軌 Styles（高權重濃縮版 vs 全景細節版）** 與精準對齊微節奏氣口的 Suno v6 Custom 指令包。"
+          ? `【ChatGPT 端對端高保真還原套件（v32${userLyricsTagSuffix}）】你是頂級母帶製作人、編曲逆向工程師、格律作詞人兼 Suno v6 提示詞架構師。請把下方【第一階段全維度分析報告】視為精密工程藍圖：先完成雙引擎衝突仲裁，再同時產出 **A／B 雙軌 Styles（高權重濃縮版 vs 全景細節版）** 與${useUserLyrics ? `精準配樂於使用者現成歌詞（${ulCtx.modeLabel}）` : "精準對齊微節奏氣口"}的 Suno v6 Custom 指令包。`
           : target === "gemini"
-          ? "【Gemini 端對端高保真還原套件（v25）】你是頂級音樂製作人、聲學編曲師、作詞人兼 Suno v6 提示詞架構師。請深度消化下方【第一階段全維度分析報告】的物理聲學指紋、前中後景音場分層、和聲進行感、唱腔轉換與情緒曲線，先仲裁潛在衝突，再轉譯成 Suno v6 最能忠實聽懂的 **A／B 雙軌 Styles** 與自然好唱的詞曲結構。"
-          : "【ChatGPT / Gemini 端對端高保真還原套件（v25）】你是頂級音樂製作人、編曲逆向工程師、作詞人兼 Suno v6 提示詞架構師。請以「零矛盾衝突仲裁＋前中後景音場分層＋A／B 雙軌 Styles 對照＋微節奏氣口控制」最高標準完成轉譯。";
+          ? `【Gemini 端對端高保真還原套件（v32${userLyricsTagSuffix}）】你是頂級音樂製作人、聲學編曲師、作詞人兼 Suno v6 提示詞架構師。請深度消化下方【第一階段全維度分析報告】的物理聲學指紋、前中後景音場分層、和聲進行感、唱腔轉換與情緒曲線，先仲裁潛在衝突，再轉譯成 Suno v6 最能忠實聽懂的 **A／B 雙軌 Styles** 並${useUserLyrics ? `精準為使用者提供的現成歌詞（${ulCtx.modeLabel}）譜曲配標` : "產出自然好唱的詞曲結構"}。`
+          : `【ChatGPT / Gemini 端對端高保真還原套件（v32${userLyricsTagSuffix}）】你是頂級音樂製作人、編曲逆向工程師、作詞人兼 Suno v6 提示詞架構師。請以「零矛盾衝突仲裁＋前中後景音場分層＋A／B 雙軌 Styles 對照${useUserLyrics ? `＋現成歌詞${ulIsLocked ? "100% 逐字鎖定配樂" : "輕修對拍配樂"}` : "＋微節奏氣口控制"}」最高標準完成轉譯。`;
 
         // 1. 核心樂器矩陣
         const instLines = coreInst.length
@@ -6726,7 +6914,6 @@ ${jsonStr}
               const deltaStr = idx === 0 ? "起點" : (delta > 0 ? `▲+${delta}` : delta < 0 ? `▼${delta}` : "持平");
               const sfx = s.transition_sfx && s.transition_sfx !== "none" ? `｜轉場 SFX：${s.transition_sfx}` : "";
               const barStr = segDur > 0 ? `（${segDur}s / 約 ${segBars} 小節）` : "";
-              // 對照本機 DSP 局部速度與調性
               const midT = (sStart + sEnd) * 0.5;
               const dspMatch = dspSecs.find((ds) => midT >= ds.start_sec && midT <= ds.end_sec);
               const shiftNotes = [];
@@ -6784,7 +6971,7 @@ ${jsonStr}
           inst.vocal_register_shift ? `- ${isInstrumental ? "器樂獨奏／合奏表情動態轉換" : "人聲唱腔音區動態轉換（Register Shift）"}：${inst.vocal_register_shift}` : ""
         ].filter(Boolean).join("\n");
 
-        // 6. 歌詞骨架
+        // 6. 歌詞骨架（僅在未帶入現成歌詞時為主規格；帶入現成歌詞時改為節奏參考）
         const skeletonLines = isInstrumental
           ? "  （本曲為純樂器作品，無人聲歌詞；請將重心完全放在動機發展、樂器聲部交錯、演奏表情與張力落差）"
           : skelSecs.length
@@ -6797,12 +6984,18 @@ ${jsonStr}
           : "  （尚無逐句骨架；請依上方各段落時長、小節數、BPM 與語系精準推算每句字數，主歌留白、導歌收短蓄力、副歌精煉重複）";
 
         const langFidelityNote = isHokkien
-          ? "\n       - **台語高保真格律**：必須使用地道台語口語與自然句型（嚴禁國語逐字硬翻）；**副歌長音與高音句尾避開入聲短韻（`-p/-t/-k/-h`）**，優先挑舒聲開放母音；白話字／臺羅拼音與易「倒字」覆核提醒只能放 `(F)/(G)`，嚴禁寫入 `(E) Lyrics`。"
+          ? (ulIsLocked
+              ? "\n       - **台語配樂備註**：務必於 `Styles` 最前段鎖定 `sung in Taiwanese Hokkien`；白話字／臺羅拼音與易「倒字」提醒只能寫在 `(F)` 供作者參考，嚴禁修改 `(E) Lyrics` 或將拼音塞入歌詞。"
+              : "\n       - **台語高保真格律**：必須使用地道台語口語與自然句型（嚴禁國語逐字硬翻）；**副歌長音與高音句尾避開入聲短韻（`-p/-t/-k/-h`）**，優先挑舒聲開放母音；白話字／臺羅拼音與易「倒字」覆核提醒只能放 `(F)/(G)`，嚴禁寫入 `(E) Lyrics`。")
           : isMandarin
-          ? "\n       - **華語高保真格律**：唸起來須貼合原曲年代語氣與自然口語，避免生硬翻譯腔與文言倒裝；高音與拖拍句尾優先選開放母音（`-a/-o/-an/-ang/-ao`），允許自然近韻以換取最順耳氣口。"
+          ? (ulIsLocked
+              ? "\n       - **華語配樂備註**：務必於 `Styles` 最前段鎖定 `sung in Mandarin`；嚴禁改動原詞字句，若有咬字或換氣提醒請集中列於 `(F)`。"
+              : "\n       - **華語高保真格律**：唸起來須貼合原曲年代語氣與自然口語，避免生硬翻譯腔與文言倒裝；高音與拖拍句尾優先選開放母音（`-a/-o/-an/-ang/-ao`），允許自然近韻以換取最順耳氣口。")
           : isInstrumental
           ? ""
-          : "\n       - **外語／混語高保真格律**：確保重音節（Stressed syllables）精準落在強拍，避免副歌塞入多音節拗口詞；若原曲有語系切換（Code-switching），請按原曲比例與功能位置（如 Hook 或情緒爆點）重現。";
+          : (ulIsLocked
+              ? `\n       - **外語配樂備註**：務必於 \`Styles\` 最前段鎖定 \`${stylesLangTag}\`；嚴禁改動原詞字句，若有強拍重音提醒請集中列於 \`(F)\`。`
+              : "\n       - **外語／混語高保真格律**：確保重音節（Stressed syllables）精準落在強拍，避免副歌塞入多音節拗口詞；若原曲有語系切換（Code-switching），請按原曲比例與功能位置（如 Hook 或情緒爆點）重現。");
 
         const sfxList = Array.isArray(inst.non_speech_sfx) && inst.non_speech_sfx.length
           ? inst.non_speech_sfx.join(", ")
@@ -6817,41 +7010,115 @@ ${jsonStr}
           ? dv.pure_style_tags.join(", ")
           : "";
 
-        const antiDriftHint = isInstrumental && isClassicalOrAcoustic
-          ? "特別防漂移（古典／原聲純樂器）：務必排除 `vocals, singing, speech, modern pop drums, drum machine, 808 sub bass, synth pad, electric guitar, edm, auto-tune` 等容易污染器樂純正度的現代元素；若非鋼琴曲，請把 `piano` 也列入排除。"
-          : isInstrumental
-          ? "特別防漂移（純樂器）：務必將 `vocals, singing, choir, spoken word, rap` 列入排除，避免 Suno 自行加唱人聲。"
-          : isClassicalOrAcoustic
-          ? "特別防漂移（原聲／抒情／室內樂）：務必排除會破壞空間呼吸感的 `trap hi-hats, 808 drop, edm riser, heavy metal distortion, robotic auto-tune`。"
-          : "特別防漂移：精準排除與原曲年代、律動、音色質感或收尾方式相反的 6–10 個純名詞（若原曲屬明確收尾非淡出，請加入 `fade out`）。";
+        const antiDriftHint = useUserLyrics
+          ? (isClassicalOrAcoustic
+              ? "特別防漂移（帶入現成歌詞 × 原聲／抒情／室內樂）：排除會破壞空間呼吸感的 `trap hi-hats, 808 drop, edm riser, heavy metal distortion, robotic auto-tune`；**絕對不可包含 `vocals, singing, voice, choir` 等會擋掉歌聲的排除詞**。"
+              : "特別防漂移（帶入現成歌詞）：精準排除與原曲年代、律動、音色質感或收尾方式相反的 6–10 個純名詞（若非淡出可加 `fade out`），**絕對不可包含 `vocals, singing, voice, choir` 等會擋掉歌聲的排除詞**。")
+          : (isInstrumental && isClassicalOrAcoustic
+              ? "特別防漂移（古典／原聲純樂器）：務必排除 `vocals, singing, speech, modern pop drums, drum machine, 808 sub bass, synth pad, electric guitar, edm, auto-tune` 等容易污染器樂純正度的現代元素；若非鋼琴曲，請把 `piano` 也列入排除。"
+              : isInstrumental
+              ? "特別防漂移（純樂器）：務必將 `vocals, singing, choir, spoken word, rap` 列入排除，避免 Suno 自行加唱人聲。"
+              : isClassicalOrAcoustic
+              ? "特別防漂移（原聲／抒情／室內樂）：務必排除會破壞空間呼吸感的 `trap hi-hats, 808 drop, edm riser, heavy metal distortion, robotic auto-tune`。"
+              : "特別防漂移：精準排除與原曲年代、律動、音色質感或收尾方式相反的 6–10 個純名詞（若原曲屬明確收尾非淡出，請加入 `fade out`）。");
 
         const offlineInferNote = isOfflineDsp
-          ? "\n※ **本機 DSP 補完指令**：因第一階段來自無 API Key 的本機電腦 DSP 引擎（不含歌詞語意與具體樂器辨識），請嚴格鎖定實測 BPM、拍號、調性色彩、6 頻段比例、動態 Crest、局部變速／轉調與段落能量時間軸，據此反推出最合理、最具體的樂器編制、前中後景音場分層、演奏技法、人聲質感與原創詞意，**嚴禁把範本中的 `energy x/10` 直接照抄進 `[Section | ...]`**。"
+          ? "\n※ **本機 DSP 補完指令**：因第一階段來自無 API Key 的本機電腦 DSP 引擎（不含歌詞語意與具體樂器辨識），請嚴格鎖定實測 BPM、拍號、調性色彩、6 頻段比例、動態 Crest、局部變速／轉調與段落能量時間軸，據此反推出最合理、最具體的樂器編制、前中後景音場分層、演奏技法、人聲質感" + (useUserLyrics ? "以完美烘托使用者現成歌詞" : "與原創詞意") + "，**嚴禁把範本中的 `energy x/10` 直接照抄進 `[Section | ...]`**。"
           : "";
 
-        const extendRuleLine = needsExtendCheck
+        const extendRuleLine = useUserLyrics && ulCtx.parsed.charCount > 2800
+          ? `使用者現成歌詞已達 ${ulCtx.parsed.charCount.toLocaleString()} 字元（超過 Suno 單次甜區 2,800 字元）：請依現成歌詞的自然情緒斷點主動拆分為 **Extend Part 1** 與 **Extend Part 2**，避免單次生成搶拍壓縮。`
+          : needsExtendCheck
           ? `本曲總長 ${ov.duration_mmss || "-"}（共 ${secs.length} 段）偏長或詞句密集：若預估 Lyrics 超逾 2,800 字元或結構跨越 3 分 30 秒，請主動拆分輸出 **Extend Part 1**（至建議切點 \`${suno.extend_part_1_cue || "前半段收尾"}\`）與 **Extend Part 2**（自 \`${suno.extend_part_2_cue || "切點續接至 [End]"}\`），避免 Suno 壓縮搶拍。`
           : `單曲一次生成（Sweet Spot：Lyrics 1,500–2,800 字元）；另備註若試聽發現尾段搶拍時的 Extend 切點參考（Part 1: \`${suno.extend_part_1_cue || "-"}\` / Part 2: \`${suno.extend_part_2_cue || "-"}\`）。`;
 
-        const lyricTaskBlock = isInstrumental
-          ? "   (E) Suno v6 `Structure Arrangement Cue`（純樂器最高還原編排，不填歌詞）：\n"
-            + "       - 完整對應上方原曲所有段落順序，每個中括號獨立一行、段落之間空一行。\n"
-            + "       - 嚴格採 **Delta 局部變化語法**：`[Section | 2–3 個相較上一段的可聽見樂器進出、獨奏／合奏織度、演奏技法與轉場 SFX]`；若上方偵測到局部變速或轉調，務必在該段標籤寫明（如 `[Bridge | Adagio tempo drop, solo cello]`）；**嚴禁重複全域曲風或寫 `energy 8/10`**。\n"
-            + "       - 結尾明確設計 `[Outro | ...]` 的自然殘響或終止式收法，最後一行加上 `[End]`。"
-          : "   (E) Suno v6 `Lyrics`（微節奏氣口控制 × 原曲訴求還原 × Delta 動態標籤）：\n"
-            + "       - **段落標籤（Delta-Only ＋ 唱腔音區轉換鐵律）**：完全對應上方原曲段落順序，每個中括號獨立一行、段落之間空一行，格式 `[Section | 樂器／鼓組進出變化, 唱腔音區轉換, 轉場或轉調指示]`（例：`[Verse 1 | sparse felt piano, breathy chest voice]`、`[Pre-Chorus | brushed snare enters, stop-time pause]`、`[Final Chorus | half-step key lift, open belted vocal, soaring strings]`）；**嚴禁重複全域曲風或寫 `energy 8/10`**，結尾寫明 `[Outro | ...]` 收法並加上 `[End]`。\n"
-            + "       - **微節奏與呼吸控制語法**：善用逗號製造半拍短頓、用換行與空行控制換氣留白；必要時以 `(ooh)`／`(回聲詞)` 疊出和聲襯詞；`()` 內**只能放真的要唱出來的字**，嚴禁放任何樂器或舞台指示。\n"
-            + "       - **歌詞風格與情感訴求還原**：100% 保留原曲的「主題訴求核心、敘事距離感、意象溫度、副歌 Hook 記憶點結構與情緒轉折節點」，但用 **100% 全新原創事件與具體物件細節（Show, Don't Tell）**重寫（`Verse 2` 須推動時間／空間／關係進展，`Bridge` 須完成視角或張力翻轉）。\n"
-            + "       - **格律與氣口貼齊**：逐句貼齊上方骨架的字數／音節（允許 ±1 字彈性換取最佳可唱性）、拍點切分、每段句數、尾韻母音與換氣留白。"
-            + langFidelityNote + "\n"
-            + "       - **長度與字元實算**：Suno 網頁版上限 5,000 字元，實用甜區 **1,500–2,800 字元**；請於區塊末尾標明**實際字元數**（若超長請按 `(D)` 規則拆為 Extend Part 1 / Part 2）。";
+        const lyricTaskBlock = useUserLyrics
+          ? (ulIsLocked
+              ? "   (E) Suno v6 `Lyrics`（**最高鐵律：100% 逐字鎖定使用者現成歌詞** ＋ 高保真 Delta 動態標籤）：\n"
+                + "       - **逐字鎖定鐵律（以曲就詞）**：**絕對禁止修改、刪減、增補、替換、潤飾或重排【二、使用者提供的現成歌詞】中的任何一個字、標點或換行句意**！所有詞句必須原封不動放進本區塊。\n"
+                + "       - **段落標籤（Delta-Only ＋ 唱腔音區轉換鐵律）**：依現成歌詞的實際段落順序，在每段上方套嵌獨立一行的 `[Section | 樂器／鼓組進出變化, 唱腔音區轉換, 轉場或轉調指示]`（對映上方原曲分析的動態弧線與編曲進出；**嚴禁重複全域曲風或寫 `energy 8/10`**）。\n"
+                + "       - **開場與尾奏補完**：若現成歌詞本身沒有開場／尾奏，自動在最前面補上 `[Intro | ...]`，在最後補上 `[Outro | ...]` 與 `[End]`；不要硬塞多餘空白詞段。\n"
+                + "       - **圓括號 `()` 禁區**：保留原詞已有的括號唱詞，嚴禁自行在 `()` 塞入演奏或舞台指示。"
+                + langFidelityNote + "\n"
+                + "       - **長度與字元實算**：標明套標後的**實際字元數**（Suno 上限 5,000 字元；若超過 2,800 字元請依 `(D)` 拆為 Extend Part 1 / Part 2）。"
+              : "   (E) Suno v6 `Lyrics`（**現成歌詞輕修對拍：保留 85%+ 原詞與金句** ＋ 高保真 Delta 動態標籤）：\n"
+                + "       - **保原意輕修規則**：必須保留【二、使用者提供的現成歌詞】**85% 以上原字原句、故事視角與核心金句**，嚴禁大篇幅重寫洗掉原詞；僅針對少數與原曲 BPM 嚴重搶拍、副歌高音閉口母音或台語入聲倒字的句子進行極小幅對拍微調，並於 `(F)` 列出逐句對照表。\n"
+                + "       - **段落標籤（Delta-Only ＋ 唱腔音區轉換鐵律）**：對應歌詞段落套嵌 `[Section | 樂器／鼓組進出變化, 唱腔音區轉換, 轉場或轉調指示]`（嚴禁重複全域曲風或寫 `energy 8/10`），自動補齊 `[Intro | ...]`、`[Outro | ...]` 與 `[End]`。\n"
+                + "       - **微節奏與括號規則**：`()` 內只能放真的要唱出來的和聲／襯詞，嚴禁塞入舞台指示。"
+                + langFidelityNote + "\n"
+                + "       - **長度與字元實算**：標明套標後的**實際字元數**（Suno 上限 5,000 字元；若超過 2,800 字元請依 `(D)` 拆為 Extend Part 1 / Part 2）。")
+          : (isInstrumental
+              ? "   (E) Suno v6 `Structure Arrangement Cue`（純樂器最高還原編排，不填歌詞）：\n"
+                + "       - 完整對應上方原曲所有段落順序，每個中括號獨立一行、段落之間空一行。\n"
+                + "       - 嚴格採 **Delta 局部變化語法**：`[Section | 2–3 個相較上一段的可聽見樂器進出、獨奏／合奏織度、演奏技法與轉場 SFX]`；若上方偵測到局部變速或轉調，務必在該段標籤寫明（如 `[Bridge | Adagio tempo drop, solo cello]`）；**嚴禁重複全域曲風或寫 `energy 8/10`**。\n"
+                + "       - 結尾明確設計 `[Outro | ...]` 的自然殘響或終止式收法，最後一行加上 `[End]`。"
+              : "   (E) Suno v6 `Lyrics`（微節奏氣口控制 × 原曲訴求還原 × Delta 動態標籤）：\n"
+                + "       - **段落標籤（Delta-Only ＋ 唱腔音區轉換鐵律）**：完全對應上方原曲段落順序，每個中括號獨立一行、段落之間空一行，格式 `[Section | 樂器／鼓組進出變化, 唱腔音區轉換, 轉場或轉調指示]`（例：`[Verse 1 | sparse felt piano, breathy chest voice]`、`[Pre-Chorus | brushed snare enters, stop-time pause]`、`[Final Chorus | half-step key lift, open belted vocal, soaring strings]`）；**嚴禁重複全域曲風或寫 `energy 8/10`**，結尾寫明 `[Outro | ...]` 收法並加上 `[End]`。\n"
+                + "       - **微節奏與呼吸控制語法**：善用逗號製造半拍短頓、用換行與空行控制換氣留白；必要時以 `(ooh)`／`(回聲詞)` 疊出和聲襯詞；`()` 內**只能放真的要唱出來的字**，嚴禁放任何樂器或舞台指示。\n"
+                + "       - **歌詞風格與情感訴求還原**：100% 保留原曲的「主題訴求核心、敘事距離感、意象溫度、副歌 Hook 記憶點結構與情緒轉折節點」，但用 **100% 全新原創事件與具體物件細節（Show, Don't Tell）**重寫（`Verse 2` 須推動時間／空間／關係進展，`Bridge` 須完成視角或張力翻轉）。\n"
+                + "       - **格律與氣口貼齊**：逐句貼齊上方骨架的字數／音節（允許 ±1 字彈性換取最佳可唱性）、拍點切分、每段句數、尾韻母音與換氣留白。"
+                + langFidelityNote + "\n"
+                + "       - **長度與字元實算**：Suno 網頁版上限 5,000 字元，實用甜區 **1,500–2,800 字元**；請於區塊末尾標明**實際字元數**（若超長請按 `(D)` 規則拆為 Extend Part 1 / Part 2）。");
+
+        const sectionTwoBlock = useUserLyrics
+          ? `==============================
+【二、使用者提供的現成歌詞（已手動勾選帶入；取代原曲重新作詞，以高保真原曲編曲為本詞譜曲）】
+- 處理鐵律：${ulIsLocked ? "**100% 逐字鎖定（嚴禁改動、刪減、增補或替換任何一字，僅套嵌動態標籤與補 Intro/Outro/End）**" : "**輕修對拍（保留 85%+ 原詞與核心金句，僅極小幅微調搶拍／閉口母音／台語倒字，並於 (F) 附逐句對照表）**"}
+- 現成歌詞語系：${resolvedUserLangLabel}（\`Styles\` 最前段請鎖定 \`${stylesLangTag}\`；**切勿輸出 \`Instrumental\`**）
+- 歌名設定：${ulCtx.customTitle || "（未指定；請依現成歌詞核心意象命名 1 組英文 Title ＋ 繁體中文對照歌名）"}
+- 人聲聲線覆寫：${ulCtx.vocalTag ? `使用者指定：\`${ulCtx.vocalTag}\`` : (origWasInstrumental ? "原曲分析原為純樂器，請依現成歌詞情感主動補上最自然貼合的主唱聲線與空間配置" : "沿用上方原曲分析之人聲聲線、麥克風距離與唱腔動態轉換")}
+- 現成歌詞統計：共 ${ulCtx.parsed.charCount.toLocaleString()} 字元 · ${ulCtx.parsed.lineCount} 行 · ${ulCtx.parsed.blocks.length} 段（${ulCtx.parsed.hasExplicitTags ? "原詞已含 [段落] 標記" : "原詞未含標記，請依空行分段套標"}）
+
+\`\`\`text
+${ulCtx.raw}
+\`\`\``
+          : `==============================
+【二、原曲歌詞風格訴求、語言氣口與格律骨架】
+- 語系與混語特徵：${rawLang || "依原曲語系"}${secLangsTxt}｜${lb.code_switching_note_zh || "-"}（\`Styles\` 最前段請鎖定：\`${stylesLangTag}\`）
+- 原曲核心主題與情感訴求（保留相同情感內核、敘事溫度與代入視角，以全新原創故事重寫）：${lb.theme_summary_zh || "-"}
+- 原曲副歌 Hook 記憶點設計（重現相同重複幾何、節奏動機與長拍母音張力）：${lb.hook_concept_zh || "-"}
+- 整體押韻策略：${lb.rhyme_pattern_overall || "-"}
+- 逐段逐句格律、拍點切分與意象功能骨架：
+${skeletonLines}`;
+
+        const goalDescLine = useUserLyrics
+          ? `在**絕對版權安全（零真實藝人／樂團／作曲人／唱片公司／原曲歌名）**前提下，將上方原曲的**所有樂曲聲學元素、雙引擎衝突仲裁、音場前後景分層與微律動動態**以最高保真度重現於 Suno v6，並**直接為【二、使用者提供的現成歌詞】（${ulCtx.modeLabel}）譜曲演唱**。`
+          : `在**絕對版權安全（零真實藝人／樂團／作曲人／唱片公司／原曲歌名、零抄寫原詞）**前提下，把原曲的**所有樂曲聲學元素、音場前後景分層、微律動與唱腔轉換**以及**歌詞風格訴求**以最高保真度重現於 Suno v6，用來客觀實測整條管線的還原天花板。`;
+
+        const titleRuleLine = useUserLyrics
+          ? (ulCtx.customTitle
+              ? `沿用使用者指定歌名「${ulCtx.customTitle}」（若未含英文名請補 1 組英文對照 Title，80 字元內）。`
+              : "依【二、使用者提供的現成歌詞】主旨命名英文 Title ＋ 繁體中文對照歌名（80 字元內，不可沿用原曲歌名）。")
+          : `英文 Title ＋ 繁體中文對照歌名（80 字元內，不可沿用原曲歌名）；${isInstrumental ? "純樂器可註明樂章／情緒副標。" : "有詞歌曲請指明歌名核心 Hook 句在副歌的落點與重複次數。"}`;
+
+        const vocalOverrideLine = useUserLyrics && ulCtx.vocalTag
+          ? `\n- ★ 使用者指定演唱聲線（高優先覆寫）：\`${ulCtx.vocalTag}\``
+          : (useUserLyrics && origWasInstrumental ? "\n- ★ 純樂器轉人聲提醒：原曲分析為純樂器，請依現成歌詞情緒自動加入自然人聲主唱與合聲設定。" : "");
+
+        const step0RuleLine = useUserLyrics
+          ? "明確宣告最終鎖定的 **唯一 BPM、拍號、調性色彩、強制人聲演唱（`Instrumental = OFF`，對齊現成歌詞語系）、以及是否含局部變速或轉調**，確保後續所有標籤 100% 無內部矛盾。"
+          : "明確宣告最終鎖定的 **唯一 BPM、拍號、調性色彩、純樂器／人聲判定、以及是否含局部變速或轉調**，確保後續所有標籤 100% 無內部矛盾。";
+
+        const stepDRuleVocal = useUserLyrics
+          ? ulCtx.vocalGenderHint
+          : (isInstrumental ? "不適用（純樂器）" : "依原曲人聲性別與音域明確指定（Male / Female）");
+
+        const stepDTestAdvice = useUserLyrics
+          ? "正式生成務必將 **Instrumental 設為 OFF**、放入下方 `(E) Lyrics`（你的現成歌詞）依序跑 Track A 與 Track B 對照還原度（若想先單獨驗編曲音色，亦可先開 Instrumental ON 試聽 1 次再切回 OFF）。"
+          : (isInstrumental ? "開啟 **Instrumental ON**，依序用 Track A 與 Track B 各生成 1 組（2 個 take）對照還原度。" : "建議先開 **Instrumental ON** 用 Track A 抽 1 次驗證純編曲音色；確認編曲還原後再關 **Instrumental OFF**、放入下方 `(E) Lyrics` 跑 Track A 與 Track B 對照人聲與旋律還原度。");
+
+        const stepFCheck11And12 = useUserLyrics
+          ? (ulIsLocked
+              ? "⑪ 現成歌詞 100% 逐字完整鎖定確認（零刪字、零改字；若有氣口／節奏偏密／台語倒字風險請集中列於此供作者參考、不代改） ⑫ 語系與人聲鎖定＋合規檢查（Exclude 零擋人聲／零藝人名／Styles 零否定詞與 `Instrumental`／() 零舞台指示）。"
+              : "⑪ 現成歌詞 85%+ 原詞保留確認＋**逐句輕修對照表（`原句 → 建議對拍句｜調整原因`）** ⑫ 語系與人聲鎖定＋合規檢查（Exclude 零擋人聲／零藝人名／Styles 零否定詞與 `Instrumental`／() 零舞台指示）。")
+          : "⑪ 歌詞情感訴求與副歌 Hook ⑫ 微節奏氣口與合規檢查（零藝人名／零原詞／Styles 零否定詞／() 零舞台指示）。";
 
         return `${roleIntro}
 
 ==============================
 【零、端對端還原能力測試基準資訊】
 - 測試管線：\`[上傳原曲] → [${stage1SourceLabel}] → [${stage2TargetLabel}] → [Suno v6 Custom]\`
-- 測試目標：在**絕對版權安全（零真實藝人／樂團／作曲人／唱片公司／原曲歌名、零抄寫原詞）**前提下，把原曲的**所有樂曲聲學元素、音場前後景分層、微律動與唱腔轉換**以及**歌詞風格訴求**以最高保真度重現於 Suno v6，用來客觀實測整條管線的還原天花板。
+- 測試目標：${goalDescLine}
 - 第一階段已知估算邊界與盲點：
   • 估算信心備註：${cc.estimated_fields_note_zh || "無額外備註"}
   • 分析限制提醒：${cc.audio_analysis_limitations_zh || "雲端音訊理解通常會降採樣為單聲道，立體聲像與精細 EQ 須搭配本機 DSP 或聲學常識校正。"}${arbitrationBlock}${offlineInferNote}
@@ -6862,7 +7129,7 @@ ${jsonStr}
 - 主曲風與融合光譜：${ov.genre_primary || "-"}｜融合曲風：${blendTxt}
 - 年代感與製作美學：${ov.era_vibe || "-"}
 - 整體編曲與織度概覽：${ov.overall_arrangement_summary_zh || "-"}
-- 人聲聲線與演唱技法：${ov.vocal_gender_and_style || "-"}
+- 人聲聲線與演唱技法：${ov.vocal_gender_and_style || "-"}${vocalOverrideLine}
 - 人聲混音、空間與和聲配置：${inst.vocal_production_profile || "-"}
 - 鼓組與節奏律動（Groove）：${inst.percussion_groove || "-"}
 - 低音線條與低頻行為：${inst.bass_behavior || "-"}
@@ -6883,30 +7150,23 @@ ${curveLines}
   • 基準 Exclude Styles：${suno.exclude_styles || "-"}
   • 純淨風格關鍵標籤：${pureTagsRef || "-"}
 
-==============================
-【二、原曲歌詞風格訴求、語言氣口與格律骨架】
-- 語系與混語特徵：${rawLang || "依原曲語系"}${secLangsTxt}｜${lb.code_switching_note_zh || "-"}（\`Styles\` 最前段請鎖定：\`${stylesLangTag}\`）
-- 原曲核心主題與情感訴求（保留相同情感內核、敘事溫度與代入視角，以全新原創故事重寫）：${lb.theme_summary_zh || "-"}
-- 原曲副歌 Hook 記憶點設計（重現相同重複幾何、節奏動機與長拍母音張力）：${lb.hook_concept_zh || "-"}
-- 整體押韻策略：${lb.rhyme_pattern_overall || "-"}
-- 逐段逐句格律、拍點切分與意象功能骨架：
-${skeletonLines}
+${sectionTwoBlock}
 
 ==============================
 【三、Suno v6 Custom 最高還原轉譯硬規則（請嚴格按 0 + A–G 順序輸出）】
 請直接產出可單鍵複製進 Suno v6 Custom 模式的最終成品，不要省略任何欄位：
 
    (0) 雙引擎衝突仲裁結論（2–4 行）：
-       - 明確宣告最終鎖定的 **唯一 BPM、拍號、調性色彩、純樂器／人聲判定、以及是否含局部變速或轉調**，確保後續所有標籤 100% 無內部矛盾。
+       - ${step0RuleLine}
 
-   (A) 原創歌名（Title）：
-       - 英文 Title ＋ 繁體中文對照歌名（80 字元內，不可沿用原曲歌名）；${isInstrumental ? "純樂器可註明樂章／情緒副標。" : "有詞歌曲請指明歌名核心 Hook 句在副歌的落點與重複次數。"}
+   (A) 歌名（Title）：
+       - ${titleRuleLine}
 
    (B) Suno v6 \`Styles\` — **A／B 雙軌對照組**（兩條皆為單行英文純正面聲學指令、皆可直接整行複製）：
-       - **前段權重鎖定鐵律（前 160 字元決定 70% 聽感成敗）**：按順序排列 ① 語言／純樂器（\`${stylesLangTag}\`）→ ② 主曲風／年代美學 → ③ 核心情緒（零矛盾詞）→ ④ 仲裁後 BPM＋拍號微律動＋調性色彩詞（\`${keyColor}\`）→ ⑤ 核心樂器綁定演奏動作（禁空泛名詞）→ ⑥ 鼓組與低音行為 → ⑦ ${isInstrumental ? "獨奏與合奏動態分層" : "人聲聲線、麥克風距離與唱腔轉換"} → ⑧ 音場前後景深度、動態質感與氛圍 SFX → ⑨ 尾端 1 句簡短英文動態走向句（可參考：\`${progHint}\`）。
+       - **前段權重鎖定鐵律（前 160 字元決定 70% 聽感成敗）**：按順序排列 ① 語言${isInstrumental ? "／純樂器" : ""}（\`${stylesLangTag}\`）→ ② 主曲風／年代美學 → ③ 核心情緒（零矛盾詞）→ ④ 仲裁後 BPM＋拍號微律動＋調性色彩詞（\`${keyColor}\`）→ ⑤ 核心樂器綁定演奏動作（禁空泛名詞）→ ⑥ 鼓組與低音行為 → ⑦ ${isInstrumental ? "獨奏與合奏動態分層" : (ulCtx.vocalTag ? `指定人聲聲線（\`${ulCtx.vocalTag}\`）與唱腔動態轉換` : "人聲聲線、麥克風距離與唱腔轉換")} → ⑧ 音場前後景深度、動態質感與氛圍 SFX → ⑨ 尾端 1 句簡短英文動態走向句（可參考：\`${progHint}\`）。
        - **Track A（高權重濃縮版，目標 260–340 字元）**：只保留最關鍵 6–8 個高權重聲學概念＋1 句走向句，防標籤稀釋、測最高穩定度；標明**實際字元數**。
        - **Track B（全景細節版，目標 420–620 字元）**：完整融入和聲進行感、微律動型態、前中後景音場分層、全樂器演奏技法與混音空間詞彙＋1 句走向句；標明**實際字元數**。
-       - **硬性禁令**：100% 純正面描述（嚴禁 \`"no ..."\`、\`"without ..."\`）、零真實藝人／作曲家／原曲名、零滑桿數值、硬上限 1,000 字元。
+       - **硬性禁令**：100% 純正面描述（嚴禁 \`"no ..."\`、\`"without ..."\`${useUserLyrics ? "、\`\"Instrumental\"\`" : ""}）、零真實藝人／作曲家／原曲名、零滑桿數值、硬上限 1,000 字元。
 
    (C) Suno v6 \`Exclude Styles\`（精準防漂移負面護盾，單行英文逗號分隔，Track A/B 共用）：
        - 只填**純名詞排除詞**（嚴禁加 \`"no"\`），精選 **6–10 項**。
@@ -6914,15 +7174,15 @@ ${skeletonLines}
 
    (D) Suno v6 最高還原參數、歸因測試與篇幅策略：
        - **Model**：\`v6\`（精準忠實執行 Styles 與段落標籤）
-       - **分步歸因測試建議**：${isInstrumental ? "開啟 **Instrumental ON**，依序用 Track A 與 Track B 各生成 1 組（2 個 take）對照還原度。" : "建議先開 **Instrumental ON** 用 Track A 抽 1 次驗證純編曲音色；確認編曲還原後再關 **Instrumental OFF**、放入下方 `(E) Lyrics` 跑 Track A 與 Track B 對照人聲與旋律還原度。"}
-       - **Vocal Gender**：${isInstrumental ? "不適用（純樂器）" : "依原曲人聲性別與音域明確指定（Male / Female）"}
+       - **分步歸因測試建議**：${stepDTestAdvice}
+       - **Vocal Gender**：${stepDRuleVocal}
        - **高保真鎖定滑桿**：\`Variety = 0\`（避免自動改寫 Styles）、\`Style Influence = 82–92%\`（高權重鎖定音色編制）、\`Weirdness = 18–32%\`（穩固貼近原曲曲式）
        - **篇幅與 Extend 策略**：${extendRuleLine}
 
 ${lyricTaskBlock}
 
    (F) 12 維度還原度映射核對表（Markdown 表格：原曲規格 ｜ 本次 Suno 指令對應處 ｜ 還原把握度 高/中/低）：
-       - 逐列核對：① 曲風與年代 ② BPM 與微律動型態 ③ 調性與和聲進行感 ④ 核心樂器與演奏技法 ⑤ 鼓組與低音 ⑥ 人聲聲線／唱腔轉換／和聲 ⑦ 音場前後景分層／動態／SFX ⑧ 段落順序、能量差分與局部變速／轉調 ⑨ 高潮時間點與情緒轉折 ⑩ 結尾收束方式 ⑪ 歌詞情感訴求與副歌 Hook ⑫ 微節奏氣口與合規檢查（零藝人名／零原詞／Styles 零否定詞／() 零舞台指示）。
+       - 逐列核對：① 曲風與年代 ② BPM 與微律動型態 ③ 調性與和聲進行感 ④ 核心樂器與演奏技法 ⑤ 鼓組與低音 ⑥ 人聲聲線／唱腔轉換／和聲 ⑦ 音場前後景分層／動態／SFX ⑧ 段落順序、能量差分與局部變速／轉調 ⑨ 高潮時間點與情緒轉折 ⑩ 結尾收束方式 ${stepFCheck11And12}
 
    (G) 端對端測試盲點預警 ＆ 回測閉環說明：
        - **盲點預警**：點出最容易失真的 2–3 個風險點（區分「第一階段分析盲點」vs「Suno v6 模型偏向」）。
@@ -7647,6 +7907,15 @@ ${snippet}`;
 
       const NB_ALCHEMY_SCHEMA = {
         type: "OBJECT",
+        propertyOrdering: [
+          "custom_response_zh",
+          "theme_suggestion",
+          "emotion_arc_suggestion",
+          "imagery_items",
+          "hook_candidates",
+          "vocab_highlights",
+          "alchemy_note_zh"
+        ],
         required: [
           "custom_response_zh",
           "theme_suggestion",
@@ -7711,9 +7980,14 @@ ${snippet}`;
         els.nbFileStatus.classList.toggle("hidden", !show || !msg);
       }
 
-      function setNbAlchemyStatus(msg, show = true) {
+      function setNbAlchemyStatus(msg, show = true, tone = "info", asHtml = false) {
         if (!els.nbAlchemyStatus) return;
-        els.nbAlchemyStatus.textContent = msg || "";
+        if (asHtml) els.nbAlchemyStatus.innerHTML = msg || "";
+        else els.nbAlchemyStatus.textContent = msg || "";
+        els.nbAlchemyStatus.classList.remove("is-ok", "is-warn", "is-err");
+        if (tone === "ok") els.nbAlchemyStatus.classList.add("is-ok");
+        else if (tone === "warn") els.nbAlchemyStatus.classList.add("is-warn");
+        else if (tone === "err") els.nbAlchemyStatus.classList.add("is-err");
         els.nbAlchemyStatus.classList.toggle("hidden", !show || !msg);
       }
 
@@ -8403,54 +8677,242 @@ ${srcBlock}`;
         };
       }
 
-      // ---- 有 Key：呼叫 Gemini API 執行結構化素材煉金（支援提問引導與迭代修改） ----
+      function normalizeAlchemyPayload(raw) {
+        const obj = raw && typeof raw === "object" ? raw : {};
+        const imgs = Array.isArray(obj.imagery_items)
+          ? obj.imagery_items
+              .filter((x) => x && (x.detail || x.text || typeof x === "string"))
+              .map((x) => typeof x === "string"
+                ? { source_ref: "[S1]", detail: x, usage_hint: "可安排於主歌畫面" }
+                : {
+                    source_ref: String(x.source_ref || "[S1]"),
+                    detail: String(x.detail || x.text || "").trim(),
+                    usage_hint: String(x.usage_hint || "").trim()
+                  })
+          : [];
+        const hooks = Array.isArray(obj.hook_candidates)
+          ? obj.hook_candidates
+              .filter((h) => h && (h.line || h.text || typeof h === "string"))
+              .map((h) => typeof h === "string"
+                ? { source_ref: "[S1]", line: h, singability_note: "" }
+                : {
+                    source_ref: String(h.source_ref || "[S1]"),
+                    line: String(h.line || h.text || "").trim(),
+                    singability_note: String(h.singability_note || "").trim()
+                  })
+          : [];
+        const vocabs = Array.isArray(obj.vocab_highlights)
+          ? obj.vocab_highlights.map((v) => String(v || "").trim()).filter(Boolean)
+          : [];
+        return {
+          custom_response_zh: String(obj.custom_response_zh || "").trim(),
+          theme_suggestion: String(obj.theme_suggestion || "").trim(),
+          emotion_arc_suggestion: String(obj.emotion_arc_suggestion || "").trim(),
+          imagery_items: imgs,
+          hook_candidates: hooks,
+          vocab_highlights: vocabs,
+          alchemy_note_zh: String(obj.alchemy_note_zh || "").trim()
+        };
+      }
+
+      function formatAlchemyErrorHtml(err) {
+        const st = err?.status;
+        const code = err?.code || "";
+        const model = escapeHtml(err?.modelId || state.modelId || "");
+        const msg = escapeHtml(err?.message || String(err));
+        const tag = st ? `HTTP ${st}` : (code || "請求異常");
+
+        let tip = "已改以本機快抽顯示備援結果；你也可以點「複製煉金 Prompt」直接貼給網頁版 ChatGPT／Gemini 執行。";
+        if (st === 429) {
+          tip = "配額或每分鐘請求頻率超限（HTTP 429）。免費層建議稍候 15–30 秒再試，或在步驟 1 改選 <code>gemini-3.5-flash-lite</code>。";
+        } else if (st === 401 || st === 403) {
+          tip = "API Key 無效、無權限或受網域 Referrer 限制（HTTP " + st + "）。請檢查步驟 1 的 <code>AIza...</code> 金鑰是否正確，並確認 AI Studio 專案已啟用 Generative Language API。";
+        } else if (st === 404) {
+          tip = "找不到模型 <code>" + model + "</code> 或此金鑰無權使用。請於步驟 1 切換為 <code>gemini-4-hydrogen</code> 或 <code>gemini-3.5-flash-lite</code> 再試。";
+        } else if (st === 503 || st === 500 || st === 504) {
+          tip = "Google 伺服器端暫時忙碌（已自動重試過一次仍忙碌）。建議隔 5–10 秒重試，或暫切 <code>gemini-3.5-flash-lite</code>。";
+        } else if (code === "MAX_TOKENS") {
+          tip = "輸出觸及上限（MAX_TOKENS）。若已勾選大量長素材，建議先取消勾選部分較不相關的素材卡片再煉金。";
+        } else if (code === "TIMEOUT") {
+          tip = "連線逾時（超過 65 秒未回應）。請檢查網路環境或改用速度較快的 <code>gemini-4-hydrogen</code> / <code>gemini-3.5-flash-lite</code>。";
+        } else if (code === "SAFETY") {
+          tip = "內容觸發模型安全過濾。請微調素材內較敏感的字眼後再試。";
+        }
+        return `<div><strong>Gemini 素材煉金受阻（${escapeHtml(tag)}｜模型：<code>${model}</code>）</strong></div>`
+          + `<div style="margin-top:3px;">原因：${msg}</div>`
+          + `<div style="margin-top:3px;"><strong>建議處置：</strong>${tip}</div>`;
+      }
+
+      // ---- 有 Key：呼叫 Gemini API 執行結構化素材煉金（v31：8192 上限＋LOW 思考＋自動容錯重試） ----
       async function runGeminiNotebookAlchemy(sources) {
         const apiKey = state.apiKey.trim();
-        if (!apiKey) throw new Error("請先在步驟 1 輸入 Gemini API Key");
-        if (state.tier === "free_key" && Date.now() < state.cooldownUntil) {
-          throw new Error("免費層節流冷卻中，請稍候再點素材煉金");
+        if (!apiKey) {
+          const e = new Error("請先在步驟 1 輸入 Gemini API Key");
+          e.code = "NO_KEY";
+          throw e;
         }
+        const modelId = state.modelId || "gemini-4-hydrogen";
         const userQuery = (state.nbAlchemyQuery || "").trim();
         const refining = Boolean(userQuery && state.nbAlchemyRefine && state.nbLastAlchemy);
         state.nbAlchemyBusy = true;
         updateNotebookAlchemyModeUI();
         setNbAlchemyStatus(
           refining
-            ? `正在呼叫 ${state.modelId} 依你的指示修訂目前煉金結果...`
-            : `正在呼叫 ${state.modelId} 提煉感官畫面、副歌 Hook 與情緒轉折...`,
-          true
+            ? `正在呼叫 ${modelId} 依你的指示修訂目前煉金結果...`
+            : `正在呼叫 ${modelId} 提煉感官畫面、副歌 Hook 與情緒轉折...`,
+          true,
+          "info"
         );
 
-        try {
-          const prompt = buildNotebookAlchemyPrompt(sources);
-          const endpoint = `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(state.modelId)}:generateContent`;
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ role: "user", parts: [{ text: prompt }] }],
-              generationConfig: {
-                temperature: 0.6,
-                maxOutputTokens: 2560,
-                responseMimeType: "application/json",
-                responseSchema: NB_ALCHEMY_SCHEMA
-              }
-            })
-          });
-          if (!res.ok) {
-            const errBody = await res.text().catch(() => "");
-            let cleanMsg = errBody;
-            try {
-              const pe = JSON.parse(errBody);
-              if (pe.error?.message) cleanMsg = pe.error.message;
-            } catch {}
-            throw createApiError(res.status, cleanMsg);
+        const endpoint = `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
+        const basePrompt = buildNotebookAlchemyPrompt(sources);
+        const supportsThinkingLevel = /^gemini-(?:4|3\.)/i.test(modelId) && !/flash-lite/i.test(modelId);
+
+        const sendOnce = async ({ promptText, useThinkingLow, useSchema, timeoutMs = 65000 }) => {
+          const genCfg = {
+            temperature: 0.6,
+            maxOutputTokens: 8192,
+            responseMimeType: "application/json"
+          };
+          if (useSchema) genCfg.responseSchema = NB_ALCHEMY_SCHEMA;
+          if (useThinkingLow) genCfg.thinkingConfig = { thinkingLevel: "LOW" };
+
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              signal: ctrl.signal,
+              headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts: [{ text: promptText }] }],
+                generationConfig: genCfg
+              })
+            });
+            if (!res.ok) {
+              const errBody = await res.text().catch(() => "");
+              let cleanMsg = errBody;
+              try {
+                const pe = JSON.parse(errBody);
+                if (pe.error?.message) cleanMsg = pe.error.message;
+              } catch {}
+              const apiErr = createApiError(res.status, cleanMsg || `HTTP ${res.status}`);
+              apiErr.modelId = modelId;
+              throw apiErr;
+            }
+            return await res.json();
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              const te = new Error("等待 Gemini 回應超過 65 秒（連線逾時）");
+              te.code = "TIMEOUT";
+              te.modelId = modelId;
+              throw te;
+            }
+            if (err && !err.modelId) err.modelId = modelId;
+            throw err;
+          } finally {
+            clearTimeout(timer);
           }
-          const data = await res.json();
-          const parts = Array.isArray(data?.candidates?.[0]?.content?.parts) ? data.candidates[0].content.parts : [];
-          const rawTxt = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("\n");
-          const parsed = parseJsonResilient(rawTxt);
-          parsed._mode = `gemini_api (${state.modelId})`;
+        };
+
+        const extractParsedOrThrow = (data) => {
+          const cand = data?.candidates?.[0];
+          if (!cand) {
+            const blockReason = data?.promptFeedback?.blockReason;
+            const e = new Error(blockReason ? `請求遭安全機制攔截（${blockReason}）` : "API 回傳空結果（未包含 candidates）");
+            e.code = blockReason ? "SAFETY" : "EMPTY_RESPONSE";
+            e.modelId = modelId;
+            throw e;
+          }
+          const fin = cand.finishReason || "";
+          if (fin === "SAFETY" || fin === "RECITATION" || fin === "PROHIBITED_CONTENT") {
+            const e = new Error(`輸出因安全或版權規則中止（finishReason: ${fin}）`);
+            e.code = "SAFETY";
+            e.finishReason = fin;
+            e.modelId = modelId;
+            throw e;
+          }
+          const parts = Array.isArray(cand.content?.parts) ? cand.content.parts : [];
+          const rawTxt = parts
+            .filter((p) => !p.thought && typeof p.text === "string")
+            .map((p) => p.text)
+            .join("\n")
+            .trim();
+          if (fin === "MAX_TOKENS") {
+            // 若碰巧已經閉合合法 JSON 仍嘗試救回，否則明確標記 MAX_TOKENS 觸發精簡重試
+            try {
+              return normalizeAlchemyPayload(parseJsonResilient(rawTxt));
+            } catch {
+              const e = new Error("輸出達到 Token 上限遭截斷（finishReason: MAX_TOKENS）");
+              e.code = "MAX_TOKENS";
+              e.finishReason = fin;
+              e.modelId = modelId;
+              throw e;
+            }
+          }
+          try {
+            return normalizeAlchemyPayload(parseJsonResilient(rawTxt));
+          } catch (parseErr) {
+            const e = new Error(parseErr.message || "回傳 JSON 格式異常");
+            e.code = "JSON_PARSE";
+            e.finishReason = fin;
+            e.modelId = modelId;
+            throw e;
+          }
+        };
+
+        try {
+          let useThinkingLow = supportsThinkingLevel;
+          let useSchema = true;
+          let promptText = basePrompt;
+          let transientRetried = false;
+          let compactRetried = false;
+          let parsed = null;
+
+          for (let attempt = 1; attempt <= 4; attempt++) {
+            try {
+              const data = await sendOnce({ promptText, useThinkingLow, useSchema });
+              parsed = extractParsedOrThrow(data);
+              break;
+            } catch (err) {
+              const msgLow = String(err?.message || "").toLowerCase();
+              // 1. 模型不支援 thinkingConfig / thinkingLevel → 移除後立即重試
+              if (err?.status === 400 && useThinkingLow && /(thinking|thinkinglevel|thinkingconfig)/i.test(msgLow)) {
+                useThinkingLow = false;
+                setNbAlchemyStatus(`${modelId} 不使用思考等級參數，自動相容重試中...`, true, "info");
+                continue;
+              }
+              // 2. 嚴格 responseSchema 參數相容問題 → 改純 JSON 模式立即重試
+              if (err?.status === 400 && useSchema && /(schema|propertyordering|response_schema|responseschema|json)/i.test(msgLow)) {
+                useSchema = false;
+                setNbAlchemyStatus("自動切換純 JSON 相容模式重試中...", true, "info");
+                continue;
+              }
+              // 3. 瞬時伺服器忙碌或短暫限流（503/500/504/429）→ 退避 2.5 秒自動重試一次
+              if (!transientRetried && (err?.status === 503 || err?.status === 500 || err?.status === 504 || err?.status === 429)) {
+                transientRetried = true;
+                setNbAlchemyStatus(`模型暫時忙碌（HTTP ${err.status}），2.5 秒後自動重試一次...`, true, "warn");
+                await sleep(2500);
+                continue;
+              }
+              // 4. MAX_TOKENS 或截斷導致 JSON 解析失敗 → 精簡輸出要求並改純 JSON 模式重試一次
+              if (!compactRetried && (err?.code === "MAX_TOKENS" || err?.code === "JSON_PARSE")) {
+                compactRetried = true;
+                useSchema = false;
+                promptText = basePrompt + "\n\n【重要輸出控管】請保持每項精簡扼要（每句 12–28 字），imagery_items 精選 6 項、hook_candidates 精選 4 句、vocab_highlights 精選 6 個詞彙，務必輸出完整閉合的純 JSON。";
+                setNbAlchemyStatus("輸出偏長遭截斷，自動以精簡 JSON 模式重試中...", true, "warn");
+                continue;
+              }
+              throw err;
+            }
+          }
+
+          if (!parsed) {
+            const e = new Error("未能取得有效的煉金 JSON 結果");
+            e.modelId = modelId;
+            throw e;
+          }
+          parsed._mode = `gemini_api (${modelId})`;
           parsed._query = userQuery;
           parsed._refined = refining;
           if (state.tier === "free_key") startCooldown(API_TIER_OPTIONS.free_key.minCooldownMs);
@@ -9003,6 +9465,8 @@ ${srcBlock}`;
 
         const fidelityPromptText = buildMaxFidelityRecreationPrompt(data, state.fidelityPromptTarget);
         const fTgt = state.fidelityPromptTarget || "both";
+        const fLyricCtx = getFidelityUserLyricsContext();
+        const fLyricUi = renderFidelityLyricsStatusBadgeInfo(fLyricCtx);
         (els.tabSunoFields || $("tab-suno-fields")).innerHTML = `
           <div class="fidelity-prompt-card">
             <div class="fidelity-prompt-kicker">測試上傳樂曲的分析與還原能力</div>
@@ -9021,7 +9485,17 @@ ${srcBlock}`;
                 <button type="button" class="sm" data-action="download-fidelity-prompt">下載 .txt</button>
               </div>
             </div>
-            <div class="hint" style="margin-bottom:8px;">端對端三環節整合（v25）：① <strong>分析端</strong>（雙引擎融合＋逐段局部變速／轉調偵測＋5 項深層 DNA）→ ② <strong>轉譯端</strong>（衝突仲裁＋A／B 雙軌 Styles＋微節奏氣口語法）→ ③ <strong>驗證端</strong>（下方雙音檔 DSP 還原評分＋一鍵二輪 Diff Patch）。</div>
+            <div class="hint" style="margin-bottom:8px;">端對端三環節整合（v32）：① <strong>分析端</strong>（雙引擎融合＋逐段局部變速／轉調偵測＋5 項深層 DNA）→ ② <strong>轉譯端</strong>（衝突仲裁＋A／B 雙軌 Styles＋可選帶入現成歌詞配樂）→ ③ <strong>驗證端</strong>（下方雙音檔 DSP 還原評分＋一鍵二輪 Diff Patch）。</div>
+            <div id="fidelityLyricsBar" class="fidelity-lyrics-bar${fLyricUi.barCls}">
+              <label class="fidelity-lyrics-toggle">
+                <input id="fidelityIncludeUserLyricsChk" type="checkbox"${fLyricCtx.checked ? " checked" : ""} />
+                <span>帶入上方「現成歌詞配樂區」的歌詞（沿用模式 2 逐字鎖定／模式 3 輕修對拍）</span>
+              </label>
+              <div class="fidelity-lyrics-meta">
+                <span id="fidelityLyricsStatusBadge" class="${fLyricUi.badgeCls}">${escapeHtml(fLyricUi.badgeText)}</span>
+                <button type="button" class="suno-mini-btn" data-action="jump-user-lyrics">前往編輯現成歌詞</button>
+              </div>
+            </div>
             <pre id="fidelityPromptOut" class="code-out">${escapeHtml(fidelityPromptText)}</pre>
             ${renderBenchmarkLabHtml()}
           </div>
@@ -9518,21 +9992,33 @@ ${srcBlock}`;
             return;
           }
           if (state.nbAlchemyBusy) return;
+          if (state.tier === "free_key" && Date.now() < state.cooldownUntil) {
+            const leftSec = Math.max(1, Math.ceil((state.cooldownUntil - Date.now()) / 1000));
+            setNbAlchemyStatus(
+              `免費層 12 秒節流冷卻中（剩 ${leftSec} 秒），請待右上角冷卻歸零後再點擊一次（本次未送出請求）。`,
+              true,
+              "warn"
+            );
+            showToast(`免費層冷卻中，請再等 ${leftSec} 秒`);
+            return;
+          }
           try {
             const apiRes = await runGeminiNotebookAlchemy(sources);
             renderNotebookAlchemyResult(apiRes);
             setNbAlchemyStatus(
               refining
-                ? "Gemini 迭代修改完成！可從結果區的階段二選單繼續精修，或點「釘選為新素材卡」。"
-                : "Gemini 素材煉金完成！可使用結果區的階段二選單精修，或點「帶入主題與情緒轉折」。",
-              true
+                ? `Gemini（${state.modelId}）迭代修改完成！可從結果區的階段二選單繼續精修，或點「釘選為新素材卡」。`
+                : `Gemini（${state.modelId}）素材煉金完成！可使用結果區的階段二選單精修，或點「帶入主題與情緒轉折」。`,
+              true,
+              "ok"
             );
             showToast(refining ? "Gemini 煉金結果迭代修改完成" : "Gemini 一鍵素材煉金完成");
           } catch (err) {
-            setNbAlchemyStatus(`Gemini 煉金失敗：${err.message || err}（已改跑本機快抽備援）`, true);
+            setNbAlchemyStatus(formatAlchemyErrorHtml(err), true, "err", true);
             const fallback = runLocalHeuristicAlchemy(sources);
             renderNotebookAlchemyResult(fallback);
-            showToast("API 煉金受阻，已改顯示本機快抽結果");
+            const shortCode = err?.status ? `HTTP ${err.status}` : (err?.code || "請見下方診斷");
+            showToast(`API 煉金受阻（${shortCode}），已改顯示本機快抽結果`);
           }
         };
 
@@ -10106,14 +10592,38 @@ ${srcBlock}`;
             return;
           }
 
+          const jumpUlBtn = e.target.closest('[data-action="jump-user-lyrics"]');
+          if (jumpUlBtn) {
+            if (state.sunoPackLyricMode === "ai_write") {
+              state.sunoPackLyricMode = "user_locked";
+              saveState();
+              syncLyricModeUI();
+              updateSunoPackPreview();
+            }
+            if (els.userLyricsPanel) {
+              els.userLyricsPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            if (els.userLyricsInput) {
+              setTimeout(() => els.userLyricsInput.focus(), 250);
+            }
+            showToast("已前往「現成歌詞配樂區」，貼上歌詞後下方還原 Prompt 會即時同步");
+            return;
+          }
+
           const fidCopyBtn = e.target.closest('[data-action="copy-fidelity-prompt"]');
           if (fidCopyBtn) {
             if (!state.lastResult) {
               showToast("請先分析音檔、匯入 JSON 或載入範例預覽");
               return;
             }
+            const ulCheck = getFidelityUserLyricsContext();
             const txt = buildMaxFidelityRecreationPrompt(state.lastResult, state.fidelityPromptTarget);
-            copyText(txt, `已複製高還原 Prompt（${txt.length.toLocaleString()} 字元）`);
+            const copyMsg = ulCheck.checked && !ulCheck.hasLyrics
+              ? `已複製（提醒：配樂區目前無歌詞，仍為原曲骨架版 · ${txt.length.toLocaleString()} 字元）`
+              : ulCheck.active
+              ? `已複製高還原 Prompt＋現成歌詞（${ulCheck.isPolish ? "輕修對拍" : "逐字鎖定"} · ${txt.length.toLocaleString()} 字元）`
+              : `已複製高還原 Prompt（${txt.length.toLocaleString()} 字元）`;
+            copyText(txt, copyMsg);
             const origLabel = fidCopyBtn.getAttribute("data-orig-label") || fidCopyBtn.textContent;
             fidCopyBtn.setAttribute("data-orig-label", origLabel);
             fidCopyBtn.textContent = "✓ 已複製";
@@ -10271,6 +10781,20 @@ ${srcBlock}`;
       }
 
       document.addEventListener("change", (e) => {
+        const fidUlChk = e.target.closest("#fidelityIncludeUserLyricsChk");
+        if (fidUlChk) {
+          state.fidelityIncludeUserLyrics = Boolean(fidUlChk.checked);
+          updateFidelityPromptUI();
+          const ctx = getFidelityUserLyricsContext();
+          if (ctx.checked && !ctx.hasLyrics) {
+            showToast("已勾選帶入現成歌詞；請先點右側「前往編輯現成歌詞」貼上內容");
+          } else if (ctx.active) {
+            showToast(`已將現成歌詞帶入高還原 Prompt（${ctx.isPolish ? "輕修對拍 85%+" : "100% 逐字鎖定"}）`);
+          } else {
+            showToast("已取消帶入現成歌詞（恢復依原曲骨架重寫）");
+          }
+          return;
+        }
         const evalInput = e.target.closest("#sunoEvalFileInput");
         if (evalInput && evalInput.files?.[0]) {
           const f = evalInput.files[0];
