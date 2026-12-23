@@ -858,6 +858,50 @@
       border: 1px solid var(--border);
     }
 
+    /* ============ Expand Page Bar (Collapsed State on Reload, v29) ============ */
+    .expand-page-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1.5px dashed var(--ok-border);
+      border-left: 5px solid var(--role-output);
+      box-shadow: var(--shadow-card);
+    }
+    .expand-page-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+    .expand-page-info strong {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+    .expand-page-btn {
+      background: var(--role-output);
+      border-color: var(--role-output);
+      color: var(--tier-paid-cta-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .expand-page-btn:hover:not(:disabled) {
+      filter: brightness(0.95);
+      background: var(--role-output);
+      border-color: var(--role-output);
+      color: var(--tier-paid-cta-text);
+    }
+
     /* ============ Section 4: Color-Coded Result Tabs ============ */
     .tabs {
       display: flex;
@@ -1803,6 +1847,8 @@
       .bench-ab-audio { grid-template-columns: 1fr; }
       .card { padding: 14px 13px 14px 12px; }
       .action-row button { flex: 1 1 auto; }
+      .expand-page-bar { padding: 12px 13px; }
+      .expand-page-btn { width: 100%; }
     }
     @media (max-width: 440px) {
       #copySunoPackBtn { white-space: normal; text-align: center; line-height: 1.35; }
@@ -2060,6 +2106,15 @@
       </details>
     </section>
 
+    <!-- 收合狀態時的展開頁面列（v29） -->
+    <div id="expandPageBar" class="expand-page-bar" role="region" aria-label="展開結果與工作區">
+      <div class="expand-page-info">
+        <strong>目前頁面為收合狀態（第 4 區儀表板尚未展開）</strong>
+        <span class="hint">點選右側按鍵即可展開「4. 歌曲分析結果與雙平台提示詞」（含 Suno AI 專區、現成歌詞配樂與作詞靈感素材本）。</span>
+      </div>
+      <button id="expandPageBtn" type="button" class="expand-page-btn">▾ 展開頁面</button>
+    </div>
+
     <!-- 4. 結果儀表板 -->
     <section id="resultsSection" class="card role-output hidden">
       <div class="card-title">
@@ -2069,6 +2124,7 @@
           <button id="downloadCsvBtn" type="button" class="sm">匯出時間軸 CSV</button>
           <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
           <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
+          <button id="collapsePageBtn" type="button" class="sm" title="收合第 4 區頁面">▴ 收合頁面</button>
         </div>
       </div>
 
@@ -3314,6 +3370,9 @@
         sunoPackPreviewArea: $("sunoPackPreviewArea"),
         tabSunoFields: $("tab-suno-fields"),
         loadDemoBtn: $("loadDemoBtn"),
+        expandPageBar: $("expandPageBar"),
+        expandPageBtn: $("expandPageBtn"),
+        collapsePageBtn: $("collapsePageBtn"),
         resultsSection: $("resultsSection"),
         downloadJsonBtn: $("downloadJsonBtn"),
         copyAllJsonBtn: $("copyAllJsonBtn"),
@@ -8742,10 +8801,75 @@ ${srcBlock}`;
           </div>`;
       }
 
+      function syncExpandPageBar() {
+        if (!els.expandPageBar || !els.resultsSection) return;
+        const isCollapsed = els.resultsSection.classList.contains("hidden");
+        els.expandPageBar.classList.toggle("hidden", !isCollapsed);
+      }
+
+      function renderEmptyDashboardPlaceholders() {
+        if (state.lastResult) return;
+        const overviewEl = $("tab-overview");
+        const musicEl = $("tab-music");
+        const sunoFieldsEl = els.tabSunoFields || $("tab-suno-fields");
+        const deevidEl = $("tab-deevid");
+        const rawEl = $("tab-raw");
+
+        if (overviewEl) {
+          overviewEl.innerHTML = `
+            <div class="alert info" style="margin-bottom:10px;">
+              <div><strong>頁面已展開（尚未載入歌曲分析資料）</strong></div>
+              <div>你可以在上方步驟 2 上傳音檔開始分析、點步驟 1「載入範例結果預覽」，或直接切換至「<strong>Suno AI 專區</strong>」使用現成歌詞配樂與作詞靈感素材本。</div>
+              <div class="action-row" style="margin-top:6px;">
+                <button type="button" class="primary sm" data-action="jump-tab-suno">前往 Suno AI 專區</button>
+                <button type="button" class="sm soft-accent" data-action="quick-load-demo">載入範例結果預覽</button>
+              </div>
+            </div>`;
+        }
+        if (musicEl) {
+          musicEl.innerHTML = `<div class="alert neutral">尚未載入歌曲分析結果。上傳音檔、匯入 JSON 或點「載入範例結果預覽」後，這裡會顯示 6 頻段光譜、調性候選、樂器編制與版權安全歌詞骨架。</div>`;
+        }
+        if (sunoFieldsEl) {
+          sunoFieldsEl.innerHTML = `<div class="alert neutral">尚未載入歌曲分析結果。完成分析或點「載入範例結果預覽」後，下方將展開「最高程度還原 Prompt」、「Suno 成品回測實驗室」與 Style／Exclude／Lyrics 快速複製區塊。</div>`;
+        }
+        if (deevidEl) {
+          deevidEl.innerHTML = `<div class="alert neutral">尚未載入歌曲分析結果。完成分析或載入範例後，這裡會顯示 AI 影音配樂專用的純淨風格標籤與分欄段落指令塊。</div>`;
+        }
+        if (rawEl) {
+          rawEl.innerHTML = `<div class="alert neutral">尚未載入歌曲分析結果。完成分析或匯入 JSON 後，這裡會顯示本次分析依據層級、估算信心限制與完整 JSON 輸出。</div>`;
+        }
+        updateSunoPackPreview();
+      }
+
+      function expandPageDashboard(shouldScroll = true) {
+        if (!els.resultsSection) return;
+        els.resultsSection.classList.remove("hidden");
+        if (!state.lastResult) {
+          renderEmptyDashboardPlaceholders();
+        }
+        syncExpandPageBar();
+        updateStepper();
+        if (shouldScroll) {
+          els.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function collapsePageDashboard() {
+        if (!els.resultsSection) return;
+        els.resultsSection.classList.add("hidden");
+        syncExpandPageBar();
+        updateStepper();
+        if (els.expandPageBar) {
+          els.expandPageBar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        showToast("已收合結果頁面");
+      }
+
       function renderResults(data) {
         state.lastResult = data;
         copyStore = [];
         els.resultsSection.classList.remove("hidden");
+        syncExpandPageBar();
 
         const ov = data.track_overview || {};
         const ea = data.emotion_arc || {};
@@ -8964,7 +9088,8 @@ ${srcBlock}`;
             const el = targetId ? $(targetId) : null;
             if (!el) return;
             if (targetId === "resultsSection" && el.classList.contains("hidden")) {
-              showToast("請先上傳音檔、匯入 JSON 或點「載入範例結果預覽」");
+              expandPageDashboard(true);
+              showToast("已展開頁面");
               return;
             }
             if (targetId === "stepCard3" && els.offlineDetails) {
@@ -10214,9 +10339,33 @@ ${srcBlock}`;
         }
       });
 
+      if (els.expandPageBtn) {
+        els.expandPageBtn.addEventListener("click", () => {
+          expandPageDashboard(true);
+          showToast("已展開頁面");
+        });
+      }
+      if (els.collapsePageBtn) {
+        els.collapsePageBtn.addEventListener("click", collapsePageDashboard);
+      }
+      document.addEventListener("click", (e) => {
+        if (e.target.closest('[data-action="jump-tab-suno"]')) {
+          els.tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === "suno"));
+          document.querySelectorAll(".tab-pane").forEach((pane) => {
+            pane.classList.toggle("active", pane.id === "tab-suno");
+          });
+          return;
+        }
+        if (e.target.closest('[data-action="quick-load-demo"]')) {
+          renderResults(DEMO_RESULT);
+          showToast("已載入範例分析結果");
+        }
+      });
+
       loadState();
       syncTierUI();
       bindEvents();
+      syncExpandPageBar();
     })();
   </script>
 </body>
