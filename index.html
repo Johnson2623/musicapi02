@@ -2162,6 +2162,7 @@
         <div class="badges">
           <button id="quickCopySunoPackBtn" type="button" class="primary sm">複製 Suno v6 指令包</button>
           <button id="downloadCsvBtn" type="button" class="sm">匯出時間軸 CSV</button>
+          <button id="resultsUploadJsonBtn" type="button" class="sm" title="匯入先前下載的 .json 分析檔（會自動清除舊本機 DSP 殘留避免混檔）">上傳 .json 分析檔</button>
           <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
           <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
           <button id="collapsePageBtn" type="button" class="sm" title="收合第 3 區頁面">▴ 收合頁面</button>
@@ -2620,7 +2621,7 @@
             <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞骨架」頁顯示橘色標記膠囊。</li>
             <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
             <li><strong>無 Key 離線偏好微調（免 Key 彈窗內）</strong>：點步驟 2 的「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」，可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動關閉視窗並刷新第 3 區提示詞。</li>
-            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角直接提供「<strong>上傳 .json 分析檔</strong>」（重整後一眼即可還原舊紀錄）；點步驟 2「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」（套用後自動關閉並展開第 3 區）；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角與第 3 區標題列皆提供「<strong>上傳 .json 分析檔</strong>」（匯入新檔時會自動清除舊音檔、試聽播放器、本機 DSP 數據與舊回測紀錄，避免新舊曲目混檔）；點步驟 2「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
           </ul>
         </section>
 
@@ -3522,6 +3523,7 @@
         expandPageBtn: $("expandPageBtn"),
         collapsePageBtn: $("collapsePageBtn"),
         resultsSection: $("resultsSection"),
+        resultsUploadJsonBtn: $("resultsUploadJsonBtn"),
         downloadJsonBtn: $("downloadJsonBtn"),
         copyAllJsonBtn: $("copyAllJsonBtn"),
         tabButtons: Array.from(document.querySelectorAll(".tab-btn")),
@@ -9347,6 +9349,7 @@ ${srcBlock}`;
               <div>你可以在上方步驟 2 上傳音檔開始分析、點步驟 1「載入範例結果預覽」，或直接切換至「<strong>Suno AI 專區</strong>」使用現成歌詞配樂與作詞靈感素材本。</div>
               <div class="action-row" style="margin-top:6px;">
                 <button type="button" class="primary sm" data-action="jump-tab-suno">前往 Suno AI 專區</button>
+                <button type="button" class="sm" data-action="quick-upload-json">上傳 .json 分析檔</button>
                 <button type="button" class="sm soft-accent" data-action="quick-load-demo">載入範例結果預覽</button>
               </div>
             </div>`;
@@ -9773,6 +9776,64 @@ ${srcBlock}`;
           }
         });
 
+        const clearLocalAudioAndDspResidual = () => {
+          const hadResidual = Boolean(
+            state.file ||
+            state.localMeta ||
+            state.audioObjectUrl ||
+            state.sunoEvalFile ||
+            state.sunoEvalReport
+          );
+          if (state.audioObjectUrl) {
+            try { URL.revokeObjectURL(state.audioObjectUrl); } catch {}
+          }
+          state.file = null;
+          state.mimeType = "";
+          state.localMeta = null;
+          state.fileFingerprint = "";
+          state.audioObjectUrl = "";
+
+          if (els.audioFileInput) els.audioFileInput.value = "";
+          if (els.dropZone) els.dropZone.classList.remove("has-file", "dragover");
+          if (els.fileMetaBox) {
+            els.fileMetaBox.innerHTML = "";
+            els.fileMetaBox.classList.add("hidden");
+          }
+          if (els.localEnergyBars) {
+            els.localEnergyBars.innerHTML = "";
+            els.localEnergyBars.classList.add("hidden");
+          }
+          if (els.audioPreviewPlayer) {
+            try { els.audioPreviewPlayer.pause(); } catch {}
+            els.audioPreviewPlayer.removeAttribute("src");
+            try { els.audioPreviewPlayer.load(); } catch {}
+          }
+          if (els.audioPreviewBox) els.audioPreviewBox.classList.add("hidden");
+          if (els.nowPlayingSection) els.nowPlayingSection.textContent = "目前段落：--";
+
+          if (state.sunoEvalUrl) {
+            try { URL.revokeObjectURL(state.sunoEvalUrl); } catch {}
+          }
+          state.sunoEvalFile = null;
+          state.sunoEvalMeta = null;
+          state.sunoEvalUrl = "";
+          state.sunoEvalReport = null;
+          state.sunoEvalRound1Styles = "";
+          state.sunoEvalSubjNote = "";
+          state.sunoEvalQuickIssues = [];
+
+          updateModelHint();
+          updateRouteBadge();
+          updateStepper();
+          return hadResidual;
+        };
+
+        if (els.resultsUploadJsonBtn && els.importJsonFileInput) {
+          els.resultsUploadJsonBtn.addEventListener("click", () => {
+            els.importJsonFileInput.click();
+          });
+        }
+
         if (els.importJsonFileInput) {
           els.importJsonFileInput.addEventListener("change", async (e) => {
             const jf = e.target.files?.[0];
@@ -9784,11 +9845,16 @@ ${srcBlock}`;
                 els.pasteJsonInput.value = raw;
               }
               const parsed = parseJsonResilient(raw);
+              const clearedResidual = clearLocalAudioAndDspResidual();
               closeOfflineModal(false);
               renderResults(parsed);
               els.tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === "suno"));
               document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.toggle("active", pane.id === "tab-suno"));
-              showToast(`已載入 ${jf.name}，可直接複製 Suno v6 指令包`);
+              showToast(
+                clearedResidual
+                  ? `已載入 ${jf.name}（已自動清除舊音檔與本機 DSP 殘留，避免混檔）`
+                  : `已載入 ${jf.name}，可直接複製 Suno v6 指令包`
+              );
             } catch (err) {
               showError(`<strong>匯入 JSON 檔案失敗：</strong>${escapeHtml(err.message)}`);
             } finally {
@@ -10988,6 +11054,10 @@ ${srcBlock}`;
         els.collapsePageBtn.addEventListener("click", collapsePageDashboard);
       }
       document.addEventListener("click", (e) => {
+        if (e.target.closest('[data-action="quick-upload-json"]')) {
+          if (els.importJsonFileInput) els.importJsonFileInput.click();
+          return;
+        }
         if (e.target.closest('[data-action="jump-tab-suno"]')) {
           els.tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === "suno"));
           document.querySelectorAll(".tab-pane").forEach((pane) => {
