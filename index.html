@@ -2480,13 +2480,13 @@
     </footer>
   </div>
 
-  <!-- 完整操作手冊視窗（v28） -->
+  <!-- 完整操作手冊視窗（v30 同步最新功能） -->
   <div id="manualModal" class="manual-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
     <div class="manual-dialog">
       <div class="manual-head">
         <div class="manual-head-left">
           <h2 id="manualModalTitle">AI 歌曲分析與雙平台提示詞工作站 · 完整操作手冊</h2>
-          <span class="hint">支援電腦與手機（iPhone／Android）· 本機離線 DSP ＋ Gemini API ＋ Suno v6 ＋ AI 影音配樂</span>
+          <span class="hint">支援電腦與手機（iPhone／Android）· 頁面展開／收合 ＋ 本機離線 DSP ＋ Gemini API ＋ 現成歌詞配樂 ＋ 高保真回測</span>
         </div>
         <div class="manual-head-actions">
           <button type="button" id="copyManualBtn" class="sm soft-accent">複製手冊全文</button>
@@ -2516,8 +2516,13 @@
               </thead>
               <tbody>
                 <tr>
+                  <td><strong>剛重整頁面，想先展開檢視或編輯歌詞／素材</strong></td>
+                  <td>重整後第 4 區預設為收合狀態，直接點「3 無 Key 模式專用…」下方的「<strong>▾ 展開頁面</strong>」按鍵（或頂部「4 結果與匯出」）即可展開；展開後可點「前往 Suno AI 專區」先貼現成歌詞／整理素材本，或點「載入範例結果預覽」</td>
+                  <td>0 元（免先上傳音檔）</td>
+                </tr>
+                <tr>
                   <td><strong>零成本快速拆歌</strong></td>
-                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算）→ 可直接使用離線結果，或點「匯出分析 Prompt＋Schema」貼給網頁版 ChatGPT／Gemini 再貼回 JSON</td>
+                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 4 區）→ 可直接使用離線結果，或點「匯出分析 Prompt＋Schema」貼給網頁版 ChatGPT／Gemini 再貼回 JSON</td>
                   <td>0 元（免 API Key）</td>
                 </tr>
                 <tr>
@@ -2539,11 +2544,12 @@
             </table>
           </div>
           <div class="manual-box">
-            <strong>頂部導覽與介面色彩說明</strong>
+            <strong>頂部導覽、頁面展開／收合與色彩主題說明</strong>
             <ul>
+              <li><strong>操作手冊按鍵（最上列「暖沙」左側）</strong>：點擊「<code>? 操作手冊</code>」可隨時開啟本手冊，支援 6 大章節分頁切換、「複製手冊全文」，按 <code>Esc</code> 或點擊視窗外側即可關閉。</li>
               <li><strong>色彩主題切換（右上角）</strong>：提供「<strong>暖沙</strong>（日間護眼預設）」、「<strong>星夜</strong>（深色專注模式）」與「<strong>高對比</strong>（清晰強化）」，切換後自動記憶於本機。</li>
-              <li><strong>四步驟導覽列</strong>：點擊「1 選使用模式 → 2 上傳與分析 → 3 離線／匯入 → 4 結果與匯出」可快速捲動定位，完成步驟會顯示翠綠勾號。</li>
-              <li><strong>即時預覽按鈕</strong>：尚未準備音檔時，可點擊步驟 1 右上角「<strong>載入範例結果預覽</strong>」先體驗所有儀表板與 Suno 指令包功能。</li>
+              <li><strong>頁面展開與收合切換</strong>：每次重新整理（Reload）後，第 4 區結果儀表板預設維持收合，並在「3 無 Key 模式專用…」下方顯示「<strong>▾ 展開頁面</strong>」按鍵；點選後即可展開並自動捲動定位。展開狀態下，第 4 區右上角提供「<strong>▴ 收合頁面</strong>」按鍵可隨時收合；一旦上傳分析音檔、匯入 JSON 或載入範例，系統會自動展開並隱藏展開列。</li>
+              <li><strong>四步驟導覽列</strong>：點擊「1 選使用模式 → 2 上傳與分析 → 3 離線／匯入 → 4 結果與匯出」可快速捲動定位；若第 4 區處於收合狀態，點擊「4 結果與匯出」也會直接幫你展開頁面。</li>
             </ul>
           </div>
         </section>
@@ -2573,8 +2579,8 @@
             <li><strong>本機實測項目（零 API 費用）</strong>：選檔後立即計算總長、BPM（附信心值與半拍／倍拍備選）、拍號與搖擺律動、Krumhansl-Schmuckler 24 調性 Top 3、平均 RMS／峰值／Crest Factor 動態範圍、6 頻段能量光譜（20Hz–16kHz）、立體聲寬度與人聲置中度。</li>
             <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞骨架」頁顯示橘色標記膠囊。</li>
             <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
-            <li><strong>無 Key 離線偏好微調（步驟 3）</strong>：可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），瞬間刷新 Suno 與影音配樂提示詞。</li>
-            <li><strong>匯出 Prompt／匯入 JSON／匯出 CSV</strong>：步驟 3 支援一鍵產生網頁版 AI 分析 Prompt＋Schema，並可貼回網頁版 AI 回傳的 JSON 或直接「<strong>上傳 .json 分析檔</strong>」載入先前紀錄；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+            <li><strong>無 Key 離線偏好微調（步驟 3）</strong>：可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動展開並瞬間刷新第 4 區的 Suno 與影音配樂提示詞。</li>
+            <li><strong>匯出 Prompt／匯入 JSON／匯出 CSV</strong>：步驟 3 支援一鍵產生網頁版 AI 分析 Prompt＋Schema，並可貼回網頁版 AI 回傳的 JSON 或直接「<strong>上傳 .json 分析檔</strong>」載入先前紀錄（套用後會自動展開第 4 區）；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
           </ul>
         </section>
 
@@ -2585,14 +2591,15 @@
             <strong>頂部「三種歌詞來源模式」切換</strong>
             <ol>
               <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂骨架與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、情緒轉折（A → B）、Styles 動態走向句、反陳腔濫調禁用詞表，以及單曲／Extend／A-B-C 三版本平行變奏。</li>
-              <li><strong>2. 鎖定現成歌詞（逐字不改）</strong>：當你已寫好定稿歌詞，切換此模式會自動隱藏衝突的寫詞欄位，改以「<strong>100% 逐字鎖定鐵律</strong>」打包——禁止 AI 改動任何一字，只沿用原曲音樂分析配出 <code>Styles</code>、<code>Exclude Styles</code> 與段落動態標籤；自動偵測現成歌詞語系（華語／台語／英／韓／日），就算原曲是純樂器也會自動轉為人聲編曲並移除擋人聲的排除詞。</li>
+              <li><strong>2. 鎖定現成歌詞（逐字不改）</strong>：當你已寫好定稿歌詞，切換此模式會自動隱藏衝突的寫詞欄位（素材本、主題、視角、禁用詞表），改以「<strong>100% 逐字鎖定鐵律</strong>」打包——禁止 AI 改動任何一字，只沿用原曲音樂分析配出 <code>Styles</code>、<code>Exclude Styles</code> 與段落動態標籤；自動偵測現成歌詞語系（華語／台語／英／韓／日），就算原曲是純樂器也會自動轉為人聲編曲並移除擋人聲的排除詞。</li>
               <li><strong>3. 現成歌詞輕修對拍</strong>：保留 85% 以上原詞與金句，僅針對嚴重搶拍、高音閉口母音或台語入聲倒字做極小幅度對拍建議，並於結果附上「原句 → 建議對拍句」對照表由作者決定取捨。</li>
             </ol>
           </div>
-          <h4>本機一鍵自動套標（模式 2／3 專屬，0 API 費用）</h4>
+          <h4>現成歌詞設定與本機一鍵自動套標（模式 2／3 專屬，0 API 費用）</h4>
           <ul>
-            <li>可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔，即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻。</li>
-            <li>點擊「<strong>本機一鍵自動套標並預覽</strong>」會依原本的 <code>[Verse]</code>／<code>[主歌]</code> 標記（或空行自動辨識重複副歌），自動對映原曲分析的編曲進出變化並補上 <code>[Intro]</code>／<code>[Outro]</code>／<code>[End]</code>，免開外部 AI 即可單鍵「<strong>複製已套標 Lyrics</strong>」或「<strong>複製 Suno 三欄</strong>」直接貼進 Suno Custom 模式。</li>
+            <li><strong>歌名與人聲聲線覆寫</strong>：可自訂「這首歌的歌名」與「演唱人聲覆寫」（溫暖女中低音／清亮女高音／沉穩男中低音／明亮搖滾男聲／男女對唱／說唱），當原曲是純樂器或想更換演唱聲線時特別實用。</li>
+            <li><strong>貼字與檔案匯入</strong>：可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔（自動帶入檔名為歌名），即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻；內容會自動暫存於瀏覽器 <code>localStorage</code>。</li>
+            <li><strong>本機一鍵自動套標並預覽</strong>：可勾選「保留原本 <code>[Verse]</code>/<code>[Chorus]</code> 名稱（中文標記自動轉英文）」與「自動補齊開場 <code>[Intro | ...]</code> 與收尾 <code>[Outro | ...]</code>＋<code>[End]</code>」；未寫標記時會依空行切段並自動辨識重複副歌，對映原曲分析的編曲變化。免開外部 AI 即可單鍵「<strong>複製已套標 Lyrics</strong>」或「<strong>複製 Suno 三欄（Styles＋Exclude＋Lyrics）</strong>」直進 Suno Custom。</li>
           </ul>
           <h4>作詞靈感素材本（NotebookLM 模式 ＋ 一鍵素材煉金）</h4>
           <ul>
@@ -2626,12 +2633,13 @@
           </div>
           <h4>手機（iPhone／Android）順手操作建議</h4>
           <ul>
-            <li><strong>頂部與分頁橫向滑動</strong>：結果區的 5 個彩色分頁與手冊章節列在窄螢幕下可左右滑動切換，不會跑版或擠壓文字。</li>
+            <li><strong>頂部與分頁橫向滑動</strong>：最上列「<code>? 操作手冊</code> ＋ 暖沙／星夜／高對比」、結果區的 5 個彩色分頁與手冊章節列在窄螢幕下可流暢橫向滑動，不跑版、不擠壓文字；收合時的「<strong>▾ 展開頁面</strong>」在手機上會自動延伸為滿寬按鈕方便單手點擊。</li>
             <li><strong>本機檔案匯入</strong>：iOS Safari 可從「檔案」App 直接選取 MP3 / M4A / WAV 音檔與 <code>.txt</code> / <code>.docx</code> / <code>.pdf</code> 歌詞素材。</li>
             <li><strong>資料保存與備份</strong>：所有偏好設定、素材本與現成歌詞皆自動儲存在瀏覽器 <code>localStorage</code>；若素材很多建議定期使用「匯出素材本 .json」或「下載 JSON」備份。</li>
           </ul>
           <h4>常見問題與錯誤排解</h4>
           <ul>
+            <li><strong>重整（Reload）後第 4 區畫面收合看不見？</strong>：這是預設的收合省空間狀態。只要點選「3 無 Key 模式專用…」下方的「<strong>▾ 展開頁面</strong>」按鍵（或頂部「4 結果與匯出」）即可立刻展開；先前儲存的設定、素材本與現成歌詞都保留在本機不會遺失。</li>
             <li><strong>HTTP 429（配額或速率超限）</strong>：免費層每日請求額度（RPD）通常於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。請等待冷卻結束、改選 <code>gemini-3.5-flash-lite</code>，或開啟「重點段落切片」。</li>
             <li><strong>HTTP 401 / 403（金鑰權限錯誤）</strong>：確認貼上的 <code>AIza...</code> 金鑰前後無多餘空白、Google AI Studio 專案已啟用 Generative Language API，且未設定封鎖目前網址的 HTTP Referrer 限制。</li>
             <li><strong>HTTP 404（找不到模型）</strong>：若選到付費層模型但實際使用免費專案 Key，請改切「2. 有 Gemini API 免費 Key」並使用 <code>gemini-4-hydrogen</code>。</li>
