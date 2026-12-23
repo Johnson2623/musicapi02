@@ -420,6 +420,54 @@
     .subtitle { margin: 5px 0 0; font-size: 0.9rem; color: var(--text-secondary); }
     .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 
+    .header-top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .manual-trigger-btn {
+      min-height: 36px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--info-text);
+      box-shadow: var(--shadow-card);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .manual-trigger-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+    .manual-trigger-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--text-on-accent);
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .manual-trigger-btn:hover .manual-trigger-icon {
+      background: var(--bg-card);
+      color: var(--accent);
+    }
+
     .theme-switcher {
       display: inline-flex;
       align-items: center;
@@ -1570,6 +1618,143 @@
     }
     .deevid-usage-note strong { color: var(--tab-deevid); font-weight: 700; }
 
+    /* ============ Interactive User Manual Modal (v28) ============ */
+    .manual-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(11, 18, 32, 0.62);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px max(16px, env(safe-area-inset-bottom));
+    }
+    .manual-dialog {
+      width: 100%;
+      max-width: 880px;
+      max-height: min(88vh, 860px);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+      border-top: 5px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-toast);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .manual-head {
+      padding: 14px 16px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .manual-head-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .manual-head h2 { margin: 0; font-size: 1.08rem; color: var(--text-primary); }
+    .manual-head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .manual-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .manual-tab-btn {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 5px 11px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .manual-tab-btn:hover:not(.active) {
+      background: var(--bg-soft-hover);
+      color: var(--text-primary);
+    }
+    .manual-tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+    .manual-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.87rem;
+      line-height: 1.62;
+    }
+    .manual-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .manual-sec h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .manual-sec h4 {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+    .manual-sec p { margin: 0; color: var(--text-secondary); }
+    .manual-sec ul, .manual-sec ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: var(--text-secondary);
+    }
+    .manual-sec li strong { color: var(--text-primary); }
+    .manual-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .manual-box.suno { border-left-color: var(--tab-suno); background: var(--tab-suno-bg); }
+    .manual-box.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+    .manual-box.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+    .manual-box.deevid { border-left-color: var(--tab-deevid); background: var(--tab-deevid-bg); }
+    .manual-foot {
+      padding: 10px 16px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
     .hidden { display: none !important; }
 
     footer { font-size: 0.79rem; color: var(--text-muted); text-align: center; padding: 10px 6px 0; line-height: 1.65; }
@@ -1597,6 +1782,12 @@
 
     @media (max-width: 780px) {
       .header-right { align-items: flex-start; width: 100%; }
+      .header-top-controls { justify-content: flex-start; width: 100%; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .manual-trigger-btn { padding: 4px 10px; font-size: 0.75rem; min-height: 34px; }
+      .theme-btn { padding: 4px 8px; font-size: 0.74rem; }
+      .manual-overlay { padding: 10px 8px max(10px, env(safe-area-inset-bottom)); }
+      .manual-dialog { max-height: 92vh; }
+      .manual-body { padding: 13px 12px; }
       .badges { justify-content: flex-start; }
       .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tier-grid { grid-template-columns: 1fr; }
@@ -1626,16 +1817,21 @@
         <p class="subtitle">色彩管理導引介面 · 上傳含歌詞音檔，產出段落時間軸、情緒曲線、樂器編制、歌詞骨架與 Suno / AI 影音配樂提示詞</p>
       </div>
       <div class="header-right">
-        <div class="theme-switcher" role="group" aria-label="介面色彩主題切換">
-          <button type="button" class="theme-btn active" data-theme-set="warm_sand" title="暖沙畫布（日間護眼預設）">
-            <span class="swatch" style="background:#F5EFE4"></span>暖沙
+        <div class="header-top-controls">
+          <button type="button" id="openManualBtn" class="manual-trigger-btn" aria-haspopup="dialog" aria-controls="manualModal" title="開啟本程式完整操作手冊">
+            <span class="manual-trigger-icon" aria-hidden="true">?</span>操作手冊
           </button>
-          <button type="button" class="theme-btn" data-theme-set="starry_dark" title="星夜工作室（深色專注模式）">
-            <span class="swatch" style="background:#131D30"></span>星夜
-          </button>
-          <button type="button" class="theme-btn" data-theme-set="high_contrast" title="高對比清晰（無障礙加強）">
-            <span class="swatch" style="background:#003C9E"></span>高對比
-          </button>
+          <div class="theme-switcher" role="group" aria-label="介面色彩主題切換">
+            <button type="button" class="theme-btn active" data-theme-set="warm_sand" title="暖沙畫布（日間護眼預設）">
+              <span class="swatch" style="background:#F5EFE4"></span>暖沙
+            </button>
+            <button type="button" class="theme-btn" data-theme-set="starry_dark" title="星夜工作室（深色專注模式）">
+              <span class="swatch" style="background:#131D30"></span>星夜
+            </button>
+            <button type="button" class="theme-btn" data-theme-set="high_contrast" title="高對比清晰（無障礙加強）">
+              <span class="swatch" style="background:#003C9E"></span>高對比
+            </button>
+          </div>
         </div>
         <div class="badges">
           <span id="badgeTier" class="badge info">層級：讀取中</span>
@@ -2226,6 +2422,174 @@
       Gemini API Key 金鑰僅儲存於你的本機瀏覽器並直連 Google <code>generativelanguage.googleapis.com</code><br />
       免費層每日請求額度（RPD）一般於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。實際配額與單價請以 Google AI Studio 帳戶頁面為準；另留意 <code>gemini-3.8-flash</code> 目前優惠至 2026/12/31，2027/01/01 起預期調為 $1.50 / $7.50（每百萬 tokens）。
     </footer>
+  </div>
+
+  <!-- 完整操作手冊視窗（v28） -->
+  <div id="manualModal" class="manual-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="manual-dialog">
+      <div class="manual-head">
+        <div class="manual-head-left">
+          <h2 id="manualModalTitle">AI 歌曲分析與雙平台提示詞工作站 · 完整操作手冊</h2>
+          <span class="hint">支援電腦與手機（iPhone／Android）· 本機離線 DSP ＋ Gemini API ＋ Suno v6 ＋ AI 影音配樂</span>
+        </div>
+        <div class="manual-head-actions">
+          <button type="button" id="copyManualBtn" class="sm soft-accent">複製手冊全文</button>
+          <button type="button" id="closeManualBtn" class="sm danger" aria-label="關閉操作手冊">關閉 ✕</button>
+        </div>
+      </div>
+
+      <div class="manual-tabs" role="tablist" aria-label="操作手冊章節切換">
+        <button type="button" class="manual-tab-btn active" data-manual-tab="all">全部章節</button>
+        <button type="button" class="manual-tab-btn" data-manual-tab="start">1. 快速上手</button>
+        <button type="button" class="manual-tab-btn" data-manual-tab="tier">2. API 層級與選檔</button>
+        <button type="button" class="manual-tab-btn" data-manual-tab="dsp">3. 本機分析與試聽</button>
+        <button type="button" class="manual-tab-btn" data-manual-tab="suno">4. Suno 與現成歌詞</button>
+        <button type="button" class="manual-tab-btn" data-manual-tab="fidelity">5. 高保真還原回測</button>
+        <button type="button" class="manual-tab-btn" data-manual-tab="faq">6. 影音配樂與排錯</button>
+      </div>
+
+      <div id="manualBody" class="manual-body">
+        <!-- 第 1 章：快速上手 -->
+        <section class="manual-sec" data-manual-sec="start">
+          <h3>一、30 秒快速上手與常見情境選擇</h3>
+          <p>本工作站為純前端單檔網頁工具（無後端伺服器），上傳任何參考歌曲後即可拆解速度（BPM）、24 調性、段落時間軸、情緒起伏、樂器編制、歌詞格律骨架，並轉換為 <strong>Suno v6</strong> 與 <strong>AI 影音配樂</strong>可直接貼上的提示詞。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>你的使用目標</th><th>建議操作路徑</th><th>費用／需不需要 Key</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>零成本快速拆歌</strong></td>
+                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算）→ 可直接使用離線結果，或點「匯出分析 Prompt＋Schema」貼給網頁版 ChatGPT／Gemini 再貼回 JSON</td>
+                  <td>0 元（免 API Key）</td>
+                </tr>
+                <tr>
+                  <td><strong>有參考曲，想讓 AI 寫新詞做新歌</strong></td>
+                  <td>完成分析 → 進「Suno AI 專區」選「<strong>1. AI 原創寫詞</strong>」→（選用）在「作詞靈感素材本」貼入筆記／檔案並煉金 → 複製 Suno v6 指令包貼給 ChatGPT／Gemini</td>
+                  <td>視第 1 步所選層級</td>
+                </tr>
+                <tr>
+                  <td><strong>我已經寫好現成歌詞，只想套原曲風格譜曲</strong></td>
+                  <td>完成分析 → 進「Suno AI 專區」選「<strong>2. 鎖定現成歌詞（逐字不改）</strong>」或「<strong>3. 現成歌詞輕修對拍</strong>」→ 貼上歌詞 → 點「<strong>本機一鍵自動套標</strong>」直進 Suno，或複製指令包交給 AI 精修</td>
+                  <td>本機套標 0 元</td>
+                </tr>
+                <tr>
+                  <td><strong>實測原曲分析與 Suno 還原極限</strong></td>
+                  <td>完成分析 → 進「Suno AI 專區」捲至「<strong>最高程度還原 Prompt</strong>」→ 複製貼給 AI 產出 Track A/B Styles 送進 Suno → 把 Suno 音檔上傳至「<strong>Suno 成品回測實驗室</strong>」打分並產出二輪修補 Patch</td>
+                  <td>回測打分 0 元</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="manual-box">
+            <strong>頂部導覽與介面色彩說明</strong>
+            <ul>
+              <li><strong>色彩主題切換（右上角）</strong>：提供「<strong>暖沙</strong>（日間護眼預設）」、「<strong>星夜</strong>（深色專注模式）」與「<strong>高對比</strong>（清晰強化）」，切換後自動記憶於本機。</li>
+              <li><strong>四步驟導覽列</strong>：點擊「1 選使用模式 → 2 上傳與分析 → 3 離線／匯入 → 4 結果與匯出」可快速捲動定位，完成步驟會顯示翠綠勾號。</li>
+              <li><strong>即時預覽按鈕</strong>：尚未準備音檔時，可點擊步驟 1 右上角「<strong>載入範例結果預覽</strong>」先體驗所有儀表板與 Suno 指令包功能。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 第 2 章：API 層級與選檔 -->
+        <section class="manual-sec" data-manual-sec="tier">
+          <h3>二、步驟 1 &amp; 2：Gemini API Key 三層分流、音檔上傳與切片</h3>
+          <ol>
+            <li><strong>沒有 Gemini API Key（青灰｜本機免費）</strong>：所有解碼、FFT 光譜、BPM、24 調性與段落切分皆於瀏覽器離線執行，音檔不會上傳外部；適合零費用拆歌與匯出 Prompt 給網頁版 AI。</li>
+            <li><strong>有 Gemini API 免費 Key（琥珀｜單次節流）</strong>：支援 <code>gemini-4-hydrogen（推薦）</code> 與 <code>gemini-3.5-flash-lite（省額度備援）</code>；單次輸出上限 6,144 tokens，每次呼叫結束後啟用 12 秒冷卻。超過 4 分鐘歌曲建議開啟「重點段落／副歌切片」以節省額度。</li>
+            <li><strong>有 Gemini API 付費 Key（翠綠｜完整解鎖）</strong>：輸出上限提升至 8,192 tokens、免冷卻，並解鎖 <code>gemini-4-carbon</code>（旗艦深度編曲）、<code>gemini-4-neon</code>、<code>gemini-3.1-pro-preview</code>、<code>gemini-3.8-flash</code> 等完整模型選單，且分析前會依音檔長度粗估輸入 tokens 與參考費用。</li>
+          </ol>
+          <div class="manual-box warn">
+            <strong>隱私、通道與切片原則</strong>
+            <ul>
+              <li><strong>金鑰安全</strong>：你的 Gemini API Key 僅儲存於本機瀏覽器 <code>localStorage</code>（可取消勾選記住或隨時點「清除」），並直接連線至 Google 官方 <code>generativelanguage.googleapis.com</code>。</li>
+              <li><strong>自動通道分流</strong>：原始檔約 <strong>14.5 MB 以下</strong>走 <code>inlineData</code>（Base64 直傳）；<strong>超過 14.5 MB</strong> 自動改走 <code>Gemini Files API</code>（上限約 2 GB），勾選「分析完自動刪除暫存檔」會在完成後自動清理雲端暫存。</li>
+              <li><strong>重點段落／副歌切片</strong>：長曲或高密度 RAP 建議改選「重點段落／副歌切片」並勾選「本機 16 kHz 單聲道 WAV 實際裁切後上傳」，可大幅減少 Token 消耗並避免 <code>MAX_TOKENS</code> 截斷。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 第 3 章：本機 DSP 分析、試聽與離線工具 -->
+        <section class="manual-sec" data-manual-sec="dsp">
+          <h3>三、本機深度聲學引擎（DSP）、試聽播放器與步驟 3 離線工具</h3>
+          <ul>
+            <li><strong>本機實測項目（零 API 費用）</strong>：選檔後立即計算總長、BPM（附信心值與半拍／倍拍備選）、拍號與搖擺律動、Krumhansl-Schmuckler 24 調性 Top 3、平均 RMS／峰值／Crest Factor 動態範圍、6 頻段能量光譜（20Hz–16kHz）、立體聲寬度與人聲置中度。</li>
+            <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞骨架」頁顯示橘色標記膠囊。</li>
+            <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
+            <li><strong>無 Key 離線偏好微調（步驟 3）</strong>：可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），瞬間刷新 Suno 與影音配樂提示詞。</li>
+            <li><strong>匯出 Prompt／匯入 JSON／匯出 CSV</strong>：步驟 3 支援一鍵產生網頁版 AI 分析 Prompt＋Schema，並可貼回網頁版 AI 回傳的 JSON 或直接「<strong>上傳 .json 分析檔</strong>」載入先前紀錄；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+          </ul>
+        </section>
+
+        <!-- 第 4 章：Suno AI 專區、現成歌詞配樂與 NotebookLM 素材本 -->
+        <section class="manual-sec" data-manual-sec="suno">
+          <h3>四、Suno AI 專區：三種歌詞模式、本機一鍵套標與 NotebookLM 素材本</h3>
+          <div class="manual-box suno">
+            <strong>頂部「三種歌詞來源模式」切換</strong>
+            <ol>
+              <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂骨架與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、情緒轉折（A → B）、Styles 動態走向句、反陳腔濫調禁用詞表，以及單曲／Extend／A-B-C 三版本平行變奏。</li>
+              <li><strong>2. 鎖定現成歌詞（逐字不改）</strong>：當你已寫好定稿歌詞，切換此模式會自動隱藏衝突的寫詞欄位，改以「<strong>100% 逐字鎖定鐵律</strong>」打包——禁止 AI 改動任何一字，只沿用原曲音樂分析配出 <code>Styles</code>、<code>Exclude Styles</code> 與段落動態標籤；自動偵測現成歌詞語系（華語／台語／英／韓／日），就算原曲是純樂器也會自動轉為人聲編曲並移除擋人聲的排除詞。</li>
+              <li><strong>3. 現成歌詞輕修對拍</strong>：保留 85% 以上原詞與金句，僅針對嚴重搶拍、高音閉口母音或台語入聲倒字做極小幅度對拍建議，並於結果附上「原句 → 建議對拍句」對照表由作者決定取捨。</li>
+            </ol>
+          </div>
+          <h4>本機一鍵自動套標（模式 2／3 專屬，0 API 費用）</h4>
+          <ul>
+            <li>可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔，即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻。</li>
+            <li>點擊「<strong>本機一鍵自動套標並預覽</strong>」會依原本的 <code>[Verse]</code>／<code>[主歌]</code> 標記（或空行自動辨識重複副歌），自動對映原曲分析的編曲進出變化並補上 <code>[Intro]</code>／<code>[Outro]</code>／<code>[End]</code>，免開外部 AI 即可單鍵「<strong>複製已套標 Lyrics</strong>」或「<strong>複製 Suno 三欄</strong>」直接貼進 Suno Custom 模式。</li>
+          </ul>
+          <h4>作詞靈感素材本（NotebookLM 模式 ＋ 一鍵素材煉金）</h4>
+          <ul>
+            <li><strong>多格式素材管理</strong>：於模式 1 展開素材本，可手動貼字或一次多選匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> / <code>.pdf</code>（純圖片掃描 PDF 在有 Key 時支援點選 Gemini OCR 辨識），支援勾選啟用、角色定位（故事場景／核心金句／語氣詞彙／轉折線索／既有歌詞初稿）與 <code>.json</code> 備份匯出／匯入。</li>
+            <li><strong>嚴格溯源防編造</strong>：勾選後全曲 70% 以上具體物件與觀點將錨定於 <code>[S1]</code>、<code>[S2]</code> 素材，且強制對照表只列於 (F) 檢核區，嚴禁把編號塞進 Lyrics 讓 Suno 誤唱。</li>
+            <li><strong>兩階段互動煉金</strong>：先從「階段一下拉選單」選擇體檢或改編方向（如對齊骨架、去套詞、台語倒字健檢、散文拆解）並執行一鍵煉金（有 Key 直呼 Gemini，無 Key 本機快抽＋複製 Prompt）；取得結果後可透過「階段二下拉選單」局部鎖定精修，並點「<strong>帶入主題與情緒轉折</strong>」或「<strong>釘選為新素材卡</strong>」節省 Tokens。</li>
+          </ul>
+        </section>
+
+        <!-- 第 5 章：高保真還原 Prompt 與 Suno 成品回測實驗室 -->
+        <section class="manual-sec" data-manual-sec="fidelity">
+          <h3>五、高保真還原測試套件（端對端三環節實測閉環）</h3>
+          <p>位於「Suno AI 專區」下方「<strong>測試上傳樂曲的分析與還原能力</strong>」卡片，專為實測「上傳原曲 → Gemini／本機 DSP → ChatGPT／Gemini → Suno v6」整條管線的還原極限而設計（全程版權安全：零真實藝人名、不抄寫原詞）。</p>
+          <div class="manual-box ok">
+            <strong>完整端對端測試 4 步驟</strong>
+            <ol>
+              <li><strong>取得雙引擎全維度藍圖</strong>：上傳原曲完成分析後，系統自動融合 Gemini 深層 DNA（和聲進行感、微律動、旋律輪廓、前中後景音場分層、唱腔音區轉換）與本機電腦 DSP 物理指紋（6 頻段、Crest 動態、立體聲寬度、逐段局部變速／轉調與小節數）。</li>
+              <li><strong>切換目標 AI 並複製最高程度還原 Prompt</strong>：可切換「雙平台通用／ChatGPT 版／Gemini 版」，內建<strong>雙引擎衝突仲裁（自動抓 BPM 倍半拍與關係大小調分歧）</strong>與 <strong>A／B 雙軌 Styles（Track A 高權重濃縮版 vs Track B 全景細節版）</strong>，貼給 AI 產出 Suno v6 指令。</li>
+              <li><strong>進入 Suno 兩步歸因測試</strong>：建議鎖定 <code>v6</code> 與 <code>Variety = 0</code>；含詞歌曲可先開 <code>Instrumental ON</code> 測純編曲音色，確認後再關 <code>Instrumental</code> 放入 Lyrics 跑 Track A／B。</li>
+              <li><strong>上傳 Suno 成品回測並產出二輪 Diff Patch</strong>：將 Suno 下載的 MP3／WAV 上傳至「<strong>Suno 成品回測實驗室</strong>」（純本機運算、0 費用），可直接原曲 (A) vs Suno (B) 試聽並取得 <strong>5 維度 0–100 客觀評分與 6 頻段差值</strong>；勾選主觀聽感落差後按「<strong>複製二輪偏差修補 Prompt（Diff Patch）</strong>」，鎖定 ≥80 分達標維度、只精準修補跑偏項目。</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 第 6 章：AI 影音配樂、手機操作與排錯 -->
+        <section class="manual-sec" data-manual-sec="faq">
+          <h3>六、AI 影音配樂專區、手機操作技巧與常見問題排解</h3>
+          <div class="manual-box deevid">
+            <strong>AI 影音配樂專區（DeeVid 等工具適用）</strong>
+            <p>所有標籤皆已自動清除中括號與多餘符號，提供「純淨風格標籤（逗號串）」、「曲風與情緒」、「樂器與人聲」、「速度／拍號／調性」、「單框整合英文提示詞」、「負面排除標籤」及「分欄段落指令塊」，皆可單鍵複製並依畫面節奏貼入影音配樂平台。</p>
+          </div>
+          <h4>手機（iPhone／Android）順手操作建議</h4>
+          <ul>
+            <li><strong>頂部與分頁橫向滑動</strong>：結果區的 5 個彩色分頁與手冊章節列在窄螢幕下可左右滑動切換，不會跑版或擠壓文字。</li>
+            <li><strong>本機檔案匯入</strong>：iOS Safari 可從「檔案」App 直接選取 MP3 / M4A / WAV 音檔與 <code>.txt</code> / <code>.docx</code> / <code>.pdf</code> 歌詞素材。</li>
+            <li><strong>資料保存與備份</strong>：所有偏好設定、素材本與現成歌詞皆自動儲存在瀏覽器 <code>localStorage</code>；若素材很多建議定期使用「匯出素材本 .json」或「下載 JSON」備份。</li>
+          </ul>
+          <h4>常見問題與錯誤排解</h4>
+          <ul>
+            <li><strong>HTTP 429（配額或速率超限）</strong>：免費層每日請求額度（RPD）通常於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。請等待冷卻結束、改選 <code>gemini-3.5-flash-lite</code>，或開啟「重點段落切片」。</li>
+            <li><strong>HTTP 401 / 403（金鑰權限錯誤）</strong>：確認貼上的 <code>AIza...</code> 金鑰前後無多餘空白、Google AI Studio 專案已啟用 Generative Language API，且未設定封鎖目前網址的 HTTP Referrer 限制。</li>
+            <li><strong>HTTP 404（找不到模型）</strong>：若選到付費層模型但實際使用免費專案 Key，請改切「2. 有 Gemini API 免費 Key」並使用 <code>gemini-4-hydrogen</code>。</li>
+            <li><strong>finishReason: MAX_TOKENS（輸出遭截斷）</strong>：常見於超長歌曲或高密度 RAP。請把步驟 2「音訊處理範圍」改選為「<strong>重點段落／副歌切片</strong>」，切取最具代表性的 1–3 分鐘精華段落上傳即可。</li>
+            <li><strong>GitHub Pages 更新後畫面還是舊版</strong>：因瀏覽器快取，請按 <code>Ctrl+Shift+R</code>（Mac 為 <code>Cmd+Shift+R</code>）強制重新整理，或在手機上關閉分頁後重新開啟網址。</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="manual-foot">
+        <span>提示：按鍵盤 <code>Esc</code> 或點擊視窗外側即可關閉手冊</span>
+        <button type="button" id="closeManualFooterBtn" class="primary sm">開始使用工作站</button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -2954,6 +3318,14 @@
         downloadJsonBtn: $("downloadJsonBtn"),
         copyAllJsonBtn: $("copyAllJsonBtn"),
         tabButtons: Array.from(document.querySelectorAll(".tab-btn")),
+        openManualBtn: $("openManualBtn"),
+        manualModal: $("manualModal"),
+        closeManualBtn: $("closeManualBtn"),
+        closeManualFooterBtn: $("closeManualFooterBtn"),
+        copyManualBtn: $("copyManualBtn"),
+        manualBody: $("manualBody"),
+        manualTabBtns: Array.from(document.querySelectorAll("[data-manual-tab]")),
+        manualSecs: Array.from(document.querySelectorAll("[data-manual-sec]")),
         toast: $("toast")
       };
 
@@ -9781,6 +10153,64 @@ ${srcBlock}`;
         } else if (e.target && e.target.id === "benchSubjNoteInput") {
           state.sunoEvalSubjNote = e.target.value;
           refreshBenchPatchPreview();
+        }
+      });
+
+      function openManualModal() {
+        if (!els.manualModal) return;
+        els.manualModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        if (els.manualBody) els.manualBody.scrollTop = 0;
+        if (els.closeManualBtn) els.closeManualBtn.focus();
+      }
+
+      function closeManualModal() {
+        if (!els.manualModal || els.manualModal.classList.contains("hidden")) return;
+        els.manualModal.classList.add("hidden");
+        document.body.style.overflow = "";
+        if (els.openManualBtn) els.openManualBtn.focus();
+      }
+
+      function switchManualTab(tabKey) {
+        if (!els.manualTabBtns || !els.manualSecs) return;
+        els.manualTabBtns.forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-manual-tab") === tabKey);
+        });
+        els.manualSecs.forEach((sec) => {
+          const show = tabKey === "all" || sec.getAttribute("data-manual-sec") === tabKey;
+          sec.classList.toggle("hidden", !show);
+        });
+        if (els.manualBody) els.manualBody.scrollTop = 0;
+      }
+
+      if (els.openManualBtn) els.openManualBtn.addEventListener("click", openManualModal);
+      if (els.closeManualBtn) els.closeManualBtn.addEventListener("click", closeManualModal);
+      if (els.closeManualFooterBtn) els.closeManualFooterBtn.addEventListener("click", closeManualModal);
+      if (els.manualModal) {
+        els.manualModal.addEventListener("click", (e) => {
+          if (e.target === els.manualModal) closeManualModal();
+        });
+      }
+      if (els.manualTabBtns) {
+        els.manualTabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            switchManualTab(btn.getAttribute("data-manual-tab") || "all");
+          });
+        });
+      }
+      if (els.copyManualBtn) {
+        els.copyManualBtn.addEventListener("click", () => {
+          if (!els.manualBody) return;
+          const prevHidden = els.manualSecs.filter((s) => s.classList.contains("hidden"));
+          prevHidden.forEach((s) => s.classList.remove("hidden"));
+          const txt = els.manualBody.innerText.trim();
+          prevHidden.forEach((s) => s.classList.add("hidden"));
+          copyText(txt, "已複製完整操作手冊文字");
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && els.manualModal && !els.manualModal.classList.contains("hidden")) {
+          closeManualModal();
         }
       });
 
