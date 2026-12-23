@@ -1098,6 +1098,17 @@
       padding: 14px;
       margin-bottom: 14px;
     }
+    .fidelity-prompt-kicker {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--tab-suno);
+      background: var(--tab-suno-bg);
+      border: 1px solid var(--tab-suno-border);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
     .fidelity-prompt-head {
       display: flex;
       flex-wrap: wrap;
@@ -6392,6 +6403,7 @@ ${srcBlock}`;
         const fTgt = state.fidelityPromptTarget || "both";
         (els.tabSunoFields || $("tab-suno-fields")).innerHTML = `
           <div class="fidelity-prompt-card">
+            <div class="fidelity-prompt-kicker">測試上傳樂曲的分析與還原能力</div>
             <div class="fidelity-prompt-head">
               <div class="fidelity-prompt-title">
                 <span>原曲樂曲元素＋歌詞風格訴求「最高程度還原」Prompt（ChatGPT / Gemini → Suno ,本單元目的在測試 Gemini/本機電腦 + Gemini/ChatGPT + SUNO 對上傳樂曲的分析與還原能力）</span>
