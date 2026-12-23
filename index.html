@@ -1936,7 +1936,8 @@
       .expand-page-btn { width: 100%; }
     }
     @media (max-width: 440px) {
-      #copySunoPackBtn { white-space: normal; text-align: center; line-height: 1.35; }
+      #copySunoPackBtn,
+      #exportPromptBtn { white-space: normal; text-align: center; line-height: 1.35; }
     }
   </style>
 </head>
@@ -2171,13 +2172,13 @@
         <div class="form-grid">
           <div class="field full">
             <div class="action-row" style="margin-top: 0;">
-              <button id="exportPromptBtn" type="button">產生並複製網頁版分析 Prompt＋Schema</button>
+              <button id="exportPromptBtn" type="button">一鍵打包：請網頁版 AI 幫忙分析這首歌</button>
               <button id="copyExportedBtn" type="button" class="sm">複製下方文字</button>
             </div>
             <textarea id="exportedPromptArea" readonly placeholder="點擊上方按鈕後，這裡會產生可直接連同音檔貼到 Gemini / ChatGPT 網頁版的完整指令與 Schema..."></textarea>
           </div>
           <div class="field full">
-            <label for="pasteJsonInput">將網頁版 AI 回傳的 JSON 貼到下方（自動剝離 Markdown 標記）</label>
+            <label for="pasteJsonInput">把 Gemini／ChatGPT 算好的分析整段貼回來</label>
             <textarea id="pasteJsonInput" placeholder='貼上 { "api_tier_context": ... } 或整段 ```json ... ``` 回覆'></textarea>
             <div class="action-row" style="margin-top: 8px;">
               <button id="applyPastedJsonBtn" type="button" class="primary sm">解析並套用進下方儀表板</button>
@@ -2607,7 +2608,7 @@
                 </tr>
                 <tr>
                   <td><strong>零成本快速拆歌</strong></td>
-                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 4 區）→ 可直接使用離線結果，或點「匯出分析 Prompt＋Schema」貼給網頁版 ChatGPT／Gemini 再貼回 JSON</td>
+                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 4 區）→ 可直接使用離線結果，或點「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」貼給網頁版 ChatGPT／Gemini 再貼回 JSON</td>
                   <td>0 元（免 API Key）</td>
                 </tr>
                 <tr>
@@ -2665,7 +2666,7 @@
             <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞骨架」頁顯示橘色標記膠囊。</li>
             <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
             <li><strong>無 Key 離線偏好微調（步驟 3）</strong>：可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動展開並瞬間刷新第 4 區的 Suno 與影音配樂提示詞。</li>
-            <li><strong>匯出 Prompt／匯入 JSON／匯出 CSV</strong>：步驟 3 支援一鍵產生網頁版 AI 分析 Prompt＋Schema，並可貼回網頁版 AI 回傳的 JSON 或直接「<strong>上傳 .json 分析檔</strong>」載入先前紀錄（套用後會自動展開第 4 區）；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 3 支援「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」，並可於「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」貼上整段回覆，或直接「<strong>上傳 .json 分析檔</strong>」載入先前紀錄（套用後會自動展開第 4 區）；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
           </ul>
         </section>
 
@@ -9691,7 +9692,7 @@ ${srcBlock}`;
 
         els.exportPromptBtn.addEventListener("click", () => {
           const txt = generateExportedPrompt();
-          copyText(txt, "已產生並複製完整 Prompt＋Schema");
+          copyText(txt, "已一鍵打包並複製！可直接連同音檔貼給網頁版 AI 分析");
         });
         els.copyExportedBtn.addEventListener("click", () => {
           if (!els.exportedPromptArea.value) generateExportedPrompt();
