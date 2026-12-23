@@ -517,7 +517,7 @@
     .badge.info { border-color: var(--info-border); background: var(--info-bg); color: var(--info-text); }
     .badge.nokey { border-color: var(--tier-nokey-border); background: var(--tier-nokey-bg); color: var(--tier-nokey-text); }
 
-    /* ============ Guided 4-Step Flow Stepper & Color Legend ============ */
+    /* ============ Guided 3-Step Flow Stepper & Color Legend (v35) ============ */
     .flow-shell {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -528,7 +528,7 @@
       flex-direction: column;
       gap: 8px;
     }
-    .stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .step-chip {
       display: flex;
       align-items: center;
@@ -564,8 +564,7 @@
     }
     .step-chip[data-step="1"] .step-num { background: var(--role-tier); }
     .step-chip[data-step="2"] .step-num { background: var(--role-input); }
-    .step-chip[data-step="3"] .step-num { background: var(--role-helper); }
-    .step-chip[data-step="4"] .step-num { background: var(--role-output); }
+    .step-chip[data-step="3"] .step-num { background: var(--role-output); }
     html[data-theme="starry_dark"] .step-num { color: #071226; }
 
     .step-chip.done { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
@@ -606,6 +605,27 @@
     .card.role-output { border-left-color: var(--role-output); }
 
     .card-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+    .card-title-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    button.helper-btn { background: var(--role-helper-bg); border-color: var(--role-helper-border); color: var(--role-helper); }
+    button.helper-btn:hover:not(:disabled) { background: var(--role-helper); border-color: var(--role-helper); color: var(--text-on-accent); }
+    .offline-modal-dialog { border-top-color: var(--role-helper); }
+    .offline-modal-sec {
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .offline-modal-sec h3 {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--role-helper);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
     .step-heading { display: inline-flex; align-items: center; gap: 9px; }
     .step-pill {
       width: 26px;
@@ -1918,7 +1938,8 @@
       .manual-dialog { max-height: 92vh; }
       .manual-body { padding: 13px 12px; }
       .badges { justify-content: flex-start; }
-      .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .step-chip { padding: 5px 7px; font-size: 0.76rem; gap: 5px; }
       .tier-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .offline-tune-grid { grid-template-columns: 1fr; }
@@ -1973,7 +1994,7 @@
       </div>
     </header>
 
-    <!-- 四步驟色彩導覽列與語意圖例 -->
+    <!-- 三步驟色彩導覽列與語意圖例（v35） -->
     <nav class="flow-shell" aria-label="操作流程與色彩圖例">
       <div class="stepper">
         <button type="button" class="step-chip current" data-step="1" data-scroll-to="stepCard1">
@@ -1982,11 +2003,8 @@
         <button type="button" class="step-chip" data-step="2" data-scroll-to="stepCard2">
           <span class="step-num" id="stepNum2">2</span><span class="step-label-txt">上傳與分析</span>
         </button>
-        <button type="button" class="step-chip" data-step="3" data-scroll-to="stepCard3">
-          <span class="step-num" id="stepNum3">3</span><span class="step-label-txt">離線／匯入</span>
-        </button>
-        <button type="button" class="step-chip" data-step="4" data-scroll-to="resultsSection">
-          <span class="step-num" id="stepNum4">4</span><span class="step-label-txt">結果與匯出</span>
+        <button type="button" class="step-chip" data-step="3" data-scroll-to="resultsSection">
+          <span class="step-num" id="stepNum3">3</span><span class="step-label-txt">結果與匯出</span>
         </button>
       </div>
       <div class="color-legend" aria-label="色彩含義說明">
@@ -2004,7 +2022,13 @@
     <section id="stepCard1" class="card role-tier" data-tier-style="no_key">
       <div class="card-title">
         <span class="step-heading"><span class="step-pill">1</span><span>Gemini API Key 層級與分析依據</span></span>
-        <button id="loadDemoBtn" type="button" class="sm soft-accent">載入範例結果預覽</button>
+        <div class="card-title-actions">
+          <label class="json-upload-label" title="直接匯入之前下載的 song-analysis-*.json 分析檔">
+            上傳 .json 分析檔
+            <input id="importJsonFileInput" type="file" accept=".json,application/json" />
+          </label>
+          <button id="loadDemoBtn" type="button" class="sm soft-accent">載入範例結果預覽</button>
+        </div>
       </div>
 
       <div class="tier-grid" id="tierSelector" role="radiogroup" aria-label="Gemini API Key 層級">
@@ -2110,6 +2134,7 @@
 
       <div class="action-row">
         <button id="analyzeBtn" type="button" class="primary">開始分析</button>
+        <button id="openOfflineModalBtn" type="button" class="helper-btn" aria-haspopup="dialog" aria-controls="offlineModal" title="免 API Key：一鍵打包給網頁版 AI 分析、貼回整段回覆，或微調離線偏好">免 Key 網頁版 AI 拆歌／離線微調</button>
         <button id="abortBtn" type="button" class="danger hidden">取消請求</button>
       </div>
 
@@ -2121,96 +2146,25 @@
       <div id="errorBox" class="alert err hidden" style="margin-top: 12px;"></div>
     </section>
 
-    <!-- 3. 無 Key 匯出 / 手動貼回解析器 -->
-    <section id="stepCard3" class="card role-helper">
-      <details id="offlineDetails" class="panel">
-        <summary><span class="step-pill" style="width:24px;height:24px;font-size:0.78rem;background:var(--role-helper)">3</span><span>無 Key 模式專用：離線偏好微調 ＋ 匯出分析 Prompt ＋ 貼回／上傳 JSON</span></summary>
-        <div class="offline-tune-grid">
-          <div class="field">
-            <label for="offLangSelect">目標語言（離線骨架提示）</label>
-            <select id="offLangSelect">
-              <option value="auto">自動／未指定</option>
-              <option value="zh-TW">繁體華語（Mandarin）</option>
-              <option value="nan-TW">台語（Taiwanese Hokkien）</option>
-              <option value="en">英語（English）</option>
-              <option value="ko">韓語（K-Pop / Korean）</option>
-              <option value="ja">日語（J-Pop / Japanese）</option>
-              <option value="instrumental">純樂器（Instrumental）</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="offVocalSelect">人聲類型偏好（選填）</label>
-            <select id="offVocalSelect">
-              <option value="auto">自動依聲學判斷</option>
-              <option value="female_warm">溫暖女中低音</option>
-              <option value="female_clear">清亮女高音</option>
-              <option value="male_warm">沉穩男聲</option>
-              <option value="male_bright">明亮男聲 / 搖滾</option>
-              <option value="duet">男女對唱 / 和聲</option>
-              <option value="rap">說唱 / 饒舌</option>
-              <option value="instrumental">無人聲純音樂</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="offGenreSelect">曲風傾向覆寫（選填）</label>
-            <select id="offGenreSelect">
-              <option value="auto">自動依 DSP 聲學推論</option>
-              <option value="ballad">抒情慢歌 Ballad</option>
-              <option value="pop">流行 Pop / City Pop</option>
-              <option value="rock">搖滾 / 樂團 Rock</option>
-              <option value="electronic">電音 / 舞曲 Electronic</option>
-              <option value="hiphop">嘻哈 / R&amp;B / Trap</option>
-              <option value="acoustic">民謠 / 木吉他 Acoustic</option>
-              <option value="cinematic">電影配樂 / 交響 Cinematic</option>
-            </select>
-          </div>
-          <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;">
-            <button id="recomputeOfflineBtn" type="button" class="primary sm">套用設定並秒速更新離線分析</button>
-            <span class="hint">修改後直接沿用本機 DSP 快取（免重解碼），立刻更新下方 Suno / AI 影音配樂提示詞與歌詞骨架。</span>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="field full">
-            <div class="action-row" style="margin-top: 0;">
-              <button id="exportPromptBtn" type="button">一鍵打包：請網頁版 AI 幫忙分析這首歌</button>
-              <button id="copyExportedBtn" type="button" class="sm">複製下方文字</button>
-            </div>
-            <textarea id="exportedPromptArea" readonly placeholder="點擊上方按鈕後，這裡會產生可直接連同音檔貼到 Gemini / ChatGPT 網頁版的完整指令與 Schema..."></textarea>
-          </div>
-          <div class="field full">
-            <label for="pasteJsonInput">把 Gemini／ChatGPT 算好的分析整段貼回來</label>
-            <textarea id="pasteJsonInput" placeholder='貼上 { "api_tier_context": ... } 或整段 ```json ... ``` 回覆'></textarea>
-            <div class="action-row" style="margin-top: 8px;">
-              <button id="applyPastedJsonBtn" type="button" class="primary sm">解析並套用進下方儀表板</button>
-              <label class="json-upload-label" title="直接匯入之前下載的 song-analysis-*.json 檔案">
-                上傳 .json 分析檔
-                <input id="importJsonFileInput" type="file" accept=".json,application/json" />
-              </label>
-            </div>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <!-- 收合狀態時的展開頁面列（v29） -->
+    <!-- 收合狀態時的展開頁面列（v35：第 3 區） -->
     <div id="expandPageBar" class="expand-page-bar" role="region" aria-label="展開結果與工作區">
       <div class="expand-page-info">
-        <strong>目前頁面為收合狀態（第 4 區儀表板尚未展開）</strong>
-        <span class="hint">點選右側按鍵即可展開「4. 歌曲分析結果與雙平台提示詞」（含 Suno AI 專區、現成歌詞配樂與作詞靈感素材本）。</span>
+        <strong>目前頁面為收合狀態（第 3 區儀表板尚未展開）</strong>
+        <span class="hint">點選右側按鍵即可展開「3. 歌曲分析結果與雙平台提示詞」（含 Suno AI 專區、現成歌詞配樂與作詞靈感素材本）。</span>
       </div>
       <button id="expandPageBtn" type="button" class="expand-page-btn">▾ 展開頁面</button>
     </div>
 
-    <!-- 4. 結果儀表板 -->
+    <!-- 3. 結果儀表板 -->
     <section id="resultsSection" class="card role-output hidden">
       <div class="card-title">
-        <span class="step-heading"><span class="step-pill">4</span><span>歌曲分析結果與雙平台提示詞</span></span>
+        <span class="step-heading"><span class="step-pill">3</span><span>歌曲分析結果與雙平台提示詞</span></span>
         <div class="badges">
           <button id="quickCopySunoPackBtn" type="button" class="primary sm">複製 Suno v6 指令包</button>
           <button id="downloadCsvBtn" type="button" class="sm">匯出時間軸 CSV</button>
           <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
           <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
-          <button id="collapsePageBtn" type="button" class="sm" title="收合第 4 區頁面">▴ 收合頁面</button>
+          <button id="collapsePageBtn" type="button" class="sm" title="收合第 3 區頁面">▴ 收合頁面</button>
         </div>
       </div>
 
@@ -2566,7 +2520,7 @@
     </footer>
   </div>
 
-  <!-- 完整操作手冊視窗（v30 同步最新功能） -->
+  <!-- 完整操作手冊視窗（v35 同步 3 步驟精簡流程） -->
   <div id="manualModal" class="manual-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
     <div class="manual-dialog">
       <div class="manual-head">
@@ -2603,12 +2557,12 @@
               <tbody>
                 <tr>
                   <td><strong>剛重整頁面，想先展開檢視或編輯歌詞／素材</strong></td>
-                  <td>重整後第 4 區預設為收合狀態，直接點「3 無 Key 模式專用…」下方的「<strong>▾ 展開頁面</strong>」按鍵（或頂部「4 結果與匯出」）即可展開；展開後可點「前往 Suno AI 專區」先貼現成歌詞／整理素材本，或點「載入範例結果預覽」</td>
+                  <td>重整後第 3 區預設為收合狀態，直接點步驟 2 下方的「<strong>▾ 展開頁面</strong>」按鍵（或頂部「3 結果與匯出」）即可展開；若要載入以前下載的舊檔，直接點步驟 1 右上角「<strong>上傳 .json 分析檔</strong>」即可秒還原</td>
                   <td>0 元（免先上傳音檔）</td>
                 </tr>
                 <tr>
                   <td><strong>零成本快速拆歌</strong></td>
-                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 4 區）→ 可直接使用離線結果，或點「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」貼給網頁版 ChatGPT／Gemini 再貼回 JSON</td>
+                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 3 區）→ 可直接使用離線結果，或點步驟 2「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」打包貼給網頁版 ChatGPT／Gemini 再貼回整段回覆</td>
                   <td>0 元（免 API Key）</td>
                 </tr>
                 <tr>
@@ -2634,8 +2588,8 @@
             <ul>
               <li><strong>操作手冊按鍵（最上列「暖沙」左側）</strong>：點擊「<code>? 操作手冊</code>」可隨時開啟本手冊，支援 6 大章節分頁切換、「複製手冊全文」，按 <code>Esc</code> 或點擊視窗外側即可關閉。</li>
               <li><strong>色彩主題切換（右上角）</strong>：提供「<strong>暖沙</strong>（日間護眼預設）」、「<strong>星夜</strong>（深色專注模式）」與「<strong>高對比</strong>（清晰強化）」，切換後自動記憶於本機。</li>
-              <li><strong>頁面展開與收合切換</strong>：每次重新整理（Reload）後，第 4 區結果儀表板預設維持收合，並在「3 無 Key 模式專用…」下方顯示「<strong>▾ 展開頁面</strong>」按鍵；點選後即可展開並自動捲動定位。展開狀態下，第 4 區右上角提供「<strong>▴ 收合頁面</strong>」按鍵可隨時收合；一旦上傳分析音檔、匯入 JSON 或載入範例，系統會自動展開並隱藏展開列。</li>
-              <li><strong>四步驟導覽列</strong>：點擊「1 選使用模式 → 2 上傳與分析 → 3 離線／匯入 → 4 結果與匯出」可快速捲動定位；若第 4 區處於收合狀態，點擊「4 結果與匯出」也會直接幫你展開頁面。</li>
+              <li><strong>頁面展開與收合切換</strong>：每次重新整理（Reload）後，第 3 區結果儀表板預設維持收合，並在步驟 2 下方顯示「<strong>▾ 展開頁面</strong>」按鍵；點選後即可展開並自動捲動定位。展開狀態下，第 3 區右上角提供「<strong>▴ 收合頁面</strong>」按鍵可隨時收合；一旦上傳分析音檔、匯入 JSON 或載入範例，系統會自動展開並隱藏展開列。</li>
+              <li><strong>三步驟精簡導覽列</strong>：點擊「1 選使用模式 → 2 上傳與分析 → 3 結果與匯出」可快速捲動定位；若第 3 區處於收合狀態，點擊「3 結果與匯出」也會直接幫你展開頁面。</li>
             </ul>
           </div>
         </section>
@@ -2660,13 +2614,13 @@
 
         <!-- 第 3 章：本機 DSP 分析、試聽與離線工具 -->
         <section class="manual-sec" data-manual-sec="dsp">
-          <h3>三、本機深度聲學引擎（DSP）、試聽播放器與步驟 3 離線工具</h3>
+          <h3>三、本機深度聲學引擎（DSP）、試聽播放器與免 Key 拆歌彈窗</h3>
           <ul>
             <li><strong>本機實測項目（零 API 費用）</strong>：選檔後立即計算總長、BPM（附信心值與半拍／倍拍備選）、拍號與搖擺律動、Krumhansl-Schmuckler 24 調性 Top 3、平均 RMS／峰值／Crest Factor 動態範圍、6 頻段能量光譜（20Hz–16kHz）、立體聲寬度與人聲置中度。</li>
             <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞骨架」頁顯示橘色標記膠囊。</li>
             <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
-            <li><strong>無 Key 離線偏好微調（步驟 3）</strong>：可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動展開並瞬間刷新第 4 區的 Suno 與影音配樂提示詞。</li>
-            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 3 支援「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」，並可於「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」貼上整段回覆，或直接「<strong>上傳 .json 分析檔</strong>」載入先前紀錄（套用後會自動展開第 4 區）；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+            <li><strong>無 Key 離線偏好微調（免 Key 彈窗內）</strong>：點步驟 2 的「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」，可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動關閉視窗並刷新第 3 區提示詞。</li>
+            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角直接提供「<strong>上傳 .json 分析檔</strong>」（重整後一眼即可還原舊紀錄）；點步驟 2「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」（套用後自動關閉並展開第 3 區）；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
           </ul>
         </section>
 
@@ -2725,7 +2679,7 @@
           </ul>
           <h4>常見問題與錯誤排解</h4>
           <ul>
-            <li><strong>重整（Reload）後第 4 區畫面收合看不見？</strong>：這是預設的收合省空間狀態。只要點選「3 無 Key 模式專用…」下方的「<strong>▾ 展開頁面</strong>」按鍵（或頂部「4 結果與匯出」）即可立刻展開；先前儲存的設定、素材本與現成歌詞都保留在本機不會遺失。</li>
+            <li><strong>重整（Reload）後第 3 區畫面收合看不見？</strong>：這是預設的收合省空間狀態。只要點選步驟 2 下方的「<strong>▾ 展開頁面</strong>」按鍵（或頂部「3 結果與匯出」）即可立刻展開；要匯入舊檔則直接點步驟 1 右上角「<strong>上傳 .json 分析檔</strong>」。先前儲存的設定、素材本與現成歌詞都保留在本機不會遺失。</li>
             <li><strong>HTTP 429（配額或速率超限）</strong>：免費層每日請求額度（RPD）通常於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。請等待冷卻結束、改選 <code>gemini-3.5-flash-lite</code>，或開啟「重點段落切片」。</li>
             <li><strong>HTTP 401 / 403（金鑰權限錯誤）</strong>：確認貼上的 <code>AIza...</code> 金鑰前後無多餘空白、Google AI Studio 專案已啟用 Generative Language API，且未設定封鎖目前網址的 HTTP Referrer 限制。</li>
             <li><strong>HTTP 404（找不到模型）</strong>：若選到付費層模型但實際使用免費專案 Key，請改切「2. 有 Gemini API 免費 Key」並使用 <code>gemini-4-hydrogen</code>。</li>
@@ -2738,6 +2692,101 @@
       <div class="manual-foot">
         <span>提示：按鍵盤 <code>Esc</code> 或點擊視窗外側即可關閉手冊</span>
         <button type="button" id="closeManualFooterBtn" class="primary sm">開始使用工作站</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 免 Key 網頁版 AI 拆歌與離線微調視窗（v35） -->
+  <div id="offlineModal" class="manual-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="offlineModalTitle">
+    <div class="manual-dialog offline-modal-dialog">
+      <div class="manual-head">
+        <div class="manual-head-left">
+          <h2 id="offlineModalTitle">免 Key 網頁版 AI 拆歌與離線偏好微調</h2>
+          <span class="hint">零 API 費用 · 一鍵打包指令貼給網頁版 Gemini／ChatGPT，把回覆整段貼回來即可還原完整儀表板</span>
+        </div>
+        <div class="manual-head-actions">
+          <button type="button" id="closeOfflineModalBtn" class="sm danger" aria-label="關閉免 Key 拆歌視窗">關閉 ✕</button>
+        </div>
+      </div>
+
+      <div id="offlineModalBody" class="manual-body">
+        <div id="offlineModalError" class="alert err hidden" style="margin:0;"></div>
+
+        <!-- 區塊 A：網頁版 AI 拆歌與貼回 -->
+        <div class="offline-modal-sec">
+          <h3>一、網頁版 AI 深度拆歌（免申請 API Key）</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <div class="action-row" style="margin-top: 0;">
+                <button id="exportPromptBtn" type="button" class="primary sm">一鍵打包：請網頁版 AI 幫忙分析這首歌</button>
+                <button id="copyExportedBtn" type="button" class="sm">複製下方文字</button>
+              </div>
+              <textarea id="exportedPromptArea" readonly placeholder="點擊上方按鈕後，這裡會產生可直接連同音檔貼到 Gemini / ChatGPT 網頁版的完整指令與格式規格..."></textarea>
+            </div>
+            <div class="field full">
+              <label for="pasteJsonInput">把 Gemini／ChatGPT 算好的分析整段貼回來</label>
+              <textarea id="pasteJsonInput" placeholder='直接整段貼上網頁版 AI 回覆（含 ```json ... ``` 或對話文字也沒關係，系統會自動過濾）'></textarea>
+              <div class="action-row" style="margin-top: 8px;">
+                <button id="applyPastedJsonBtn" type="button" class="primary sm">解析並套用進第 3 區儀表板</button>
+                <button id="modalUploadJsonTriggerBtn" type="button" class="sm">上傳 .json 分析檔</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 區塊 B：本機 DSP 離線偏好微調 -->
+        <div class="offline-modal-sec">
+          <h3>二、本機離線 DSP 偏好微調（不透過外部 AI 時使用）</h3>
+          <div class="offline-tune-grid" style="margin-bottom:0;">
+            <div class="field">
+              <label for="offLangSelect">目標語言（離線骨架提示）</label>
+              <select id="offLangSelect">
+                <option value="auto">自動／未指定</option>
+                <option value="zh-TW">繁體華語（Mandarin）</option>
+                <option value="nan-TW">台語（Taiwanese Hokkien）</option>
+                <option value="en">英語（English）</option>
+                <option value="ko">韓語（K-Pop / Korean）</option>
+                <option value="ja">日語（J-Pop / Japanese）</option>
+                <option value="instrumental">純樂器（Instrumental）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="offVocalSelect">人聲類型偏好（選填）</label>
+              <select id="offVocalSelect">
+                <option value="auto">自動依聲學判斷</option>
+                <option value="female_warm">溫暖女中低音</option>
+                <option value="female_clear">清亮女高音</option>
+                <option value="male_warm">沉穩男聲</option>
+                <option value="male_bright">明亮男聲 / 搖滾</option>
+                <option value="duet">男女對唱 / 和聲</option>
+                <option value="rap">說唱 / 饒舌</option>
+                <option value="instrumental">無人聲純音樂</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="offGenreSelect">曲風傾向覆寫（選填）</label>
+              <select id="offGenreSelect">
+                <option value="auto">自動依 DSP 聲學推論</option>
+                <option value="ballad">抒情慢歌 Ballad</option>
+                <option value="pop">流行 Pop / City Pop</option>
+                <option value="rock">搖滾 / 樂團 Rock</option>
+                <option value="electronic">電音 / 舞曲 Electronic</option>
+                <option value="hiphop">嘻哈 / R&amp;B / Trap</option>
+                <option value="acoustic">民謠 / 木吉他 Acoustic</option>
+                <option value="cinematic">電影配樂 / 交響 Cinematic</option>
+              </select>
+            </div>
+            <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button id="recomputeOfflineBtn" type="button" class="primary sm">套用設定並秒速更新離線分析</button>
+              <span class="hint">沿用本機 DSP 快取（免重解碼），立刻更新第 3 區的 Suno / AI 影音配樂提示詞與歌詞骨架。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="manual-foot">
+        <span>提示：套用結果後會自動關閉並展開第 3 區；按 <code>Esc</code> 或點擊視窗外側也可關閉</span>
+        <button type="button" id="closeOfflineModalFooterBtn" class="sm">關閉視窗</button>
       </div>
     </div>
   </div>
@@ -2774,8 +2823,8 @@
           unlocksPaidFeatures: false,
           dataTrainingPolicy: "local_only_no_api_upload",
           alertClass: "neutral",
-          privacyAlertZh: "音檔僅在瀏覽器本機讀取（估算時長、能量與粗估 BPM），不會透過 API 上傳至外部。可於下方「3. 無 Key 模式專用」匯出 Prompt＋Schema 手動貼給網頁版 AI，再貼回 JSON 解析。",
-          buttonLabel: "本機掃描並匯出分析 Prompt"
+          privacyAlertZh: "音檔僅在瀏覽器本機讀取（估算時長、能量、調性與段落），不會透過 API 上傳至外部。若需外部 AI 深度拆歌，可點步驟 2 的「免 Key 網頁版 AI 拆歌／離線微調」打包並貼回回覆。",
+          buttonLabel: "本機離線分析並看結果"
         },
         free_key: {
           code: "2",
@@ -3335,7 +3384,6 @@
         badgeCooldown: $("badgeCooldown"),
         stepCard1: $("stepCard1"),
         stepCard2: $("stepCard2"),
-        stepCard3: $("stepCard3"),
         themeColorMeta: $("themeColorMeta"),
         themeButtons: Array.from(document.querySelectorAll("[data-theme-set]")),
         stepChips: Array.from(document.querySelectorAll(".step-chip")),
@@ -3374,7 +3422,13 @@
         statusText: $("statusText"),
         progressFill: $("progressFill"),
         errorBox: $("errorBox"),
-        offlineDetails: $("offlineDetails"),
+        openOfflineModalBtn: $("openOfflineModalBtn"),
+        offlineModal: $("offlineModal"),
+        closeOfflineModalBtn: $("closeOfflineModalBtn"),
+        closeOfflineModalFooterBtn: $("closeOfflineModalFooterBtn"),
+        offlineModalBody: $("offlineModalBody"),
+        offlineModalError: $("offlineModalError"),
+        modalUploadJsonTriggerBtn: $("modalUploadJsonTriggerBtn"),
         exportPromptBtn: $("exportPromptBtn"),
         copyExportedBtn: $("copyExportedBtn"),
         exportedPromptArea: $("exportedPromptArea"),
@@ -3876,16 +3930,15 @@
         const stepStates = {
           1: { done: true, current: !hasFile && !hasResult },
           2: { done: hasFile, current: !hasFile || (hasFile && !hasResult) },
-          3: { done: false, current: state.tier === "no_key" && !hasResult },
-          4: { done: hasResult, current: hasResult }
+          3: { done: hasResult, current: hasResult }
         };
         els.stepChips.forEach((chip) => {
           const s = Number(chip.getAttribute("data-step"));
           const info = stepStates[s] || { done: false, current: false };
-          chip.classList.toggle("done", Boolean(info.done && s !== 3));
+          chip.classList.toggle("done", Boolean(info.done && s !== 1));
           chip.classList.toggle("current", Boolean(info.current));
           const numEl = chip.querySelector(".step-num");
-          if (numEl) numEl.textContent = info.done && s !== 3 && s !== 1 ? "✓" : String(s);
+          if (numEl) numEl.textContent = info.done && s !== 1 ? "✓" : String(s);
         });
       }
 
@@ -3914,9 +3967,6 @@
         if (!state.abortCtrl) {
           els.analyzeBtn.disabled = state.tier === "free_key" && Date.now() < state.cooldownUntil;
         }
-
-        // 無 Key 模式自動展開匯出 / 貼回面板
-        els.offlineDetails.open = state.tier === "no_key";
 
         // 動態重填模型選單
         els.modelSelect.innerHTML = "";
@@ -5657,7 +5707,7 @@ ${tierRule}`;
             audio_scope_strategy: "local_metadata_only",
             data_training_policy: "local_only_no_api_upload",
             paid_features_unlocked: false,
-            tier_recommendation_zh: `已完成本機 DSP 深度聲學分析（耗時 ${(m.elapsedMs / 1000).toFixed(2)} 秒，零 API 費用）。可在上方「3. 無 Key 模式專用」調整語系／人聲／曲風微調秒速重算；若需要真實辨識歌詞內容與具體樂器名稱，可點「匯出 Prompt＋Schema」貼給網頁版 AI，或切換至免費／付費 API Key。`
+            tier_recommendation_zh: `已完成本機 DSP 深度聲學分析（耗時 ${(m.elapsedMs / 1000).toFixed(2)} 秒，零 API 費用）。可點步驟 2「免 Key 網頁版 AI 拆歌／離線微調」調整語系／人聲／曲風秒速重算，或打包指令貼給網頁版 AI 補完歌詞與樂器細節。`
           },
           track_overview: {
             duration_mmss: fmtMMSS(m.durationSec),
@@ -9030,10 +9080,14 @@ ${srcBlock}`;
         hideError();
 
         if (state.tier === "no_key") {
-          els.offlineDetails.open = true;
-          const promptTxt = generateExportedPrompt();
-          await copyText(promptTxt, "已匯出分析 Prompt＋Schema 並複製");
+          if (!state.file && !state.localMeta) {
+            showToast("請先上傳音檔進行本機離線分析，或點右側「免 Key 網頁版 AI 拆歌」");
+            renderResults(buildOfflineSkeletonResult());
+            return;
+          }
+          generateExportedPrompt();
           renderResults(buildOfflineSkeletonResult());
+          showToast("已更新本機離線分析結果");
           return;
         }
 
@@ -9575,9 +9629,6 @@ ${srcBlock}`;
               showToast("已展開頁面");
               return;
             }
-            if (targetId === "stepCard3" && els.offlineDetails) {
-              els.offlineDetails.open = true;
-            }
             el.scrollIntoView({ behavior: "smooth", block: "start" });
           });
         });
@@ -9701,12 +9752,24 @@ ${srcBlock}`;
 
         els.applyPastedJsonBtn.addEventListener("click", () => {
           hideError();
+          if (els.offlineModalError) {
+            els.offlineModalError.classList.add("hidden");
+            els.offlineModalError.innerHTML = "";
+          }
           try {
             const parsed = parseJsonResilient(els.pasteJsonInput.value);
+            closeOfflineModal(false);
             renderResults(parsed);
-            showToast("JSON 解析成功，已套用至儀表板");
+            showToast("分析結果解析成功，已套用至第 3 區儀表板");
           } catch (err) {
-            showError(`<strong>貼回 JSON 解析失敗：</strong>${escapeHtml(err.message)}`);
+            const errHtml = `<strong>貼回分析內容解析失敗：</strong>${escapeHtml(err.message)}`;
+            if (els.offlineModal && !els.offlineModal.classList.contains("hidden") && els.offlineModalError) {
+              els.offlineModalError.innerHTML = errHtml;
+              els.offlineModalError.classList.remove("hidden");
+              if (els.offlineModalBody) els.offlineModalBody.scrollTop = 0;
+            } else {
+              showError(errHtml);
+            }
           }
         });
 
@@ -9721,6 +9784,7 @@ ${srcBlock}`;
                 els.pasteJsonInput.value = raw;
               }
               const parsed = parseJsonResilient(raw);
+              closeOfflineModal(false);
               renderResults(parsed);
               els.tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === "suno"));
               document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.toggle("active", pane.id === "tab-suno"));
@@ -10437,6 +10501,7 @@ ${srcBlock}`;
               showToast("請先上傳音檔以執行本機 DSP 分析");
               return;
             }
+            closeOfflineModal(false);
             renderResults(buildOfflineSkeletonResult());
             generateExportedPrompt();
             showToast("已依偏好與 DSP 快取秒速更新結果");
@@ -10866,8 +10931,49 @@ ${srcBlock}`;
           copyText(txt, "已複製完整操作手冊文字");
         });
       }
+      function openOfflineModal() {
+        if (!els.offlineModal) return;
+        if (els.offlineModalError) {
+          els.offlineModalError.classList.add("hidden");
+          els.offlineModalError.innerHTML = "";
+        }
+        generateExportedPrompt();
+        els.offlineModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        if (els.offlineModalBody) els.offlineModalBody.scrollTop = 0;
+        if (els.closeOfflineModalBtn) els.closeOfflineModalBtn.focus();
+      }
+
+      function closeOfflineModal(restoreFocus = true) {
+        if (!els.offlineModal || els.offlineModal.classList.contains("hidden")) return;
+        els.offlineModal.classList.add("hidden");
+        if (!els.manualModal || els.manualModal.classList.contains("hidden")) {
+          document.body.style.overflow = "";
+        }
+        if (restoreFocus && els.openOfflineModalBtn) els.openOfflineModalBtn.focus();
+      }
+
+      if (els.openOfflineModalBtn) els.openOfflineModalBtn.addEventListener("click", openOfflineModal);
+      if (els.closeOfflineModalBtn) els.closeOfflineModalBtn.addEventListener("click", () => closeOfflineModal(true));
+      if (els.closeOfflineModalFooterBtn) els.closeOfflineModalFooterBtn.addEventListener("click", () => closeOfflineModal(true));
+      if (els.offlineModal) {
+        els.offlineModal.addEventListener("click", (e) => {
+          if (e.target === els.offlineModal) closeOfflineModal(true);
+        });
+      }
+      if (els.modalUploadJsonTriggerBtn && els.importJsonFileInput) {
+        els.modalUploadJsonTriggerBtn.addEventListener("click", () => {
+          els.importJsonFileInput.click();
+        });
+      }
+
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && els.manualModal && !els.manualModal.classList.contains("hidden")) {
+        if (e.key !== "Escape") return;
+        if (els.offlineModal && !els.offlineModal.classList.contains("hidden")) {
+          closeOfflineModal(true);
+          return;
+        }
+        if (els.manualModal && !els.manualModal.classList.contains("hidden")) {
           closeManualModal();
         }
       });
