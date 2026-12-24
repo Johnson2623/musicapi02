@@ -846,6 +846,25 @@
 
     .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
 
+    .token-shield {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--ok);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .token-shield.is-warn { background: var(--warn-bg); border-color: var(--warn-border); border-left-color: var(--warn); color: var(--warn-text); }
+    .token-shield.is-cache { background: var(--ok-bg); border-color: var(--ok-border); border-left-color: var(--ok); color: var(--ok-text); }
+    .token-shield-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+    .token-shield-top strong { color: var(--text-primary); font-size: 0.83rem; }
+    .token-shield-metrics { display: flex; flex-wrap: wrap; gap: 5px 10px; font-family: var(--mono); font-size: 0.76rem; }
+    .token-shield-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; }
     .status-box {
       margin-top: 12px;
       padding: 10px 12px;
@@ -2058,7 +2077,7 @@
             <span class="t-title">有 Gemini API 免費 Key</span>
             <span class="tier-tag">留意額度</span>
           </div>
-          <span class="t-desc">單次節流分析（12 秒冷卻）＋建議副歌切片</span>
+          <span class="t-desc">瘦身 Schema＋SSM 精華拼貼＋MIR v4 雙引擎融合（省 50%+ Token）</span>
         </label>
         <label class="tier-option" data-tier="paid_key">
           <input type="radio" name="apiTier" value="paid_key" />
@@ -2123,7 +2142,8 @@
           <label for="scopeSelect">音訊處理範圍（audio_scope_strategy）</label>
           <select id="scopeSelect">
             <option value="full_track">全曲分析（full_track）</option>
-            <option value="sliced_highlight_segment">重點段落／副歌切片（省 Token）</option>
+            <option value="smart_ssm_montage">SSM 智慧精華拼貼（自動去重複段，省 50–65% Token｜免費層推薦）</option>
+            <option value="sliced_highlight_segment">手動指定段落／副歌切片（省 Token）</option>
           </select>
         </div>
 
@@ -2143,6 +2163,8 @@
           <input id="userNotesInput" type="text" placeholder="例：這是台語抒情 Demo，希望強調副歌長音與木吉他指彈細節，方便之後改寫新詞" />
         </div>
       </div>
+
+      <div id="tokenShieldBox" class="token-shield hidden" role="status"></div>
 
       <div class="action-row">
         <button id="analyzeBtn" type="button" class="primary">開始分析</button>
@@ -2612,7 +2634,7 @@
           <h3>二、步驟 1 &amp; 2：Gemini API Key 三層分流、音檔上傳與切片</h3>
           <ol>
             <li><strong>沒有 Gemini API Key（青灰｜本機免費）</strong>：所有解碼、FFT 光譜、BPM、24 調性與段落切分皆於瀏覽器離線執行，音檔不會上傳外部；適合零費用拆歌與匯出 Prompt 給網頁版 AI。</li>
-            <li><strong>有 Gemini API 免費 Key（琥珀｜單次節流）</strong>：支援 <code>gemini-4-hydrogen（推薦）</code> 與 <code>gemini-3.5-flash-lite（省額度備援）</code>；單次輸出上限 6,144 tokens，每次呼叫結束後啟用 12 秒冷卻。超過 4 分鐘歌曲建議開啟「重點段落／副歌切片」以節省額度。</li>
+            <li><strong>有 Gemini API 免費 Key（琥珀｜0 增 Token 強化模式）</strong>：支援 <code>gemini-4-hydrogen（推薦）</code> 與 <code>gemini-3.5-flash-lite（省額度備援）</code>；內建 <strong>6 大省 Token 與提質強化</strong>：① <strong>免費層極瘦身 Schema</strong>（省 ~2,000 輸出 tokens，固定與衍生欄位由瀏覽器 0 Token 重建）；② <strong>SSM 智慧精華拼貼</strong>（依重複群組自動去重複副歌與頭尾靜音，音訊省 50–65% Token 卻涵蓋全曲不重複段）；③ <strong>DSP4 單行指紋＋分工指令</strong>；④ <strong>思考額度鎖定（<code>thinkingBudget: 512</code>）＋降溫 0.2＋自動相容重試</strong>；⑤ <strong>Gemini＋MIR v4 雙引擎後處理融合</strong>；⑥ <strong>本機指紋快取（重按 0 Token 秒回、免冷卻）與送前 Token 預估護盾</strong>。</li>
             <li><strong>有 Gemini API 付費 Key（翠綠｜完整解鎖）</strong>：輸出上限提升至 8,192 tokens、免冷卻，並解鎖 <code>gemini-4-carbon</code>（旗艦深度編曲）、<code>gemini-4-neon</code>、<code>gemini-3.1-pro-preview</code>、<code>gemini-3.8-flash</code> 等完整模型選單，且分析前會依音檔長度粗估輸入 tokens 與參考費用。</li>
           </ol>
           <div class="manual-box warn">
@@ -2852,13 +2874,15 @@
             { id: "gemini-3.5-flash-lite", name: "gemini-3.5-flash-lite（省額度備援）", inPrice: 0, outPrice: 0, note: "配額較寬鬆，適合快速拆解或備援切換" }
           ],
           maxOutputTokens: 6144,
+          thinkingBudget: 512,
+          temperature: 0.2,
           minCooldownMs: 12000,
-          suggestSliceOverSec: 240,
+          suggestSliceOverSec: 115,
           unlocksPaidFeatures: false,
           dataTrainingPolicy: "unpaid_may_improve_products",
           alertClass: "warn",
-          privacyAlertZh: "隱私警示：免費層（Unpaid Services）提交的音檔與提示內容可能被 Google 用於改善產品，請避免上傳未公開原創機密 Demo。若歌曲超過 4 分鐘，建議改用「重點段落／副歌切片」以節省免費 TPM / RPD 額度。",
-          buttonLabel: "以免費 Key 單次分析歌曲"
+          privacyAlertZh: "隱私警示：免費層（Unpaid Services）提交的音檔與提示內容可能被 Google 用於改善產品，請避免上傳未公開機密 Demo。已自動啟用「免費層 0 增 Token 極限強化」：瘦身 Schema、DSP4 單行指紋、思考額度鎖定（512）、本機指紋快取與雙引擎融合；超過 2 分鐘歌曲強烈建議開啟「SSM 智慧精華拼貼」。",
+          buttonLabel: "以免費 Key 雙引擎省 Token 分析"
         },
         paid_key: {
           code: "3",
@@ -2941,7 +2965,7 @@
               selected_model_id: { type: "STRING" },
               audio_scope_strategy: {
                 type: "STRING",
-                enum: ["local_metadata_only", "sliced_highlight_segment", "full_track"]
+                enum: ["local_metadata_only", "sliced_highlight_segment", "smart_ssm_montage", "full_track"]
               },
               data_training_policy: {
                 type: "STRING",
@@ -3244,6 +3268,249 @@
       };
 
       /* ========================
+         2B. 免費層專用極瘦身語意 Schema（v38：砍掉固定與冗餘欄位，省 ~1,800–2,400 Output Tokens）
+             被省略的 api_tier_context / deevid_export / compliance_and_confidence / metatag_template / Extend 切點
+             皆於瀏覽器端以 0 API Token 確定性重建，並與本機 MIR v4 聲學數據雙引擎融合！
+      ======================== */
+      const FREE_TIER_LEAN_SCHEMA = {
+        type: "OBJECT",
+        propertyOrdering: [
+          "track_overview",
+          "sections",
+          "emotion_arc",
+          "instrumentation",
+          "lyric_blueprint",
+          "suno_export"
+        ],
+        required: [
+          "track_overview",
+          "sections",
+          "emotion_arc",
+          "instrumentation",
+          "lyric_blueprint",
+          "suno_export"
+        ],
+        properties: {
+          track_overview: {
+            type: "OBJECT",
+            required: [
+              "estimated_bpm",
+              "time_signature",
+              "estimated_key",
+              "genre_primary",
+              "genre_blend",
+              "era_vibe",
+              "vocal_gender_and_style",
+              "overall_arrangement_summary_zh"
+            ],
+            properties: {
+              estimated_bpm: { type: "INTEGER" },
+              time_signature: { type: "STRING" },
+              estimated_key: { type: "STRING" },
+              genre_primary: { type: "STRING" },
+              genre_blend: { type: "ARRAY", items: { type: "STRING" } },
+              era_vibe: { type: "STRING" },
+              vocal_gender_and_style: { type: "STRING" },
+              overall_arrangement_summary_zh: { type: "STRING" }
+            }
+          },
+          sections: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              required: [
+                "label",
+                "start_mmss",
+                "end_mmss",
+                "energy_level",
+                "vocal_presence",
+                "dynamic_role",
+                "arrangement_shift",
+                "transition_sfx"
+              ],
+              properties: {
+                label: {
+                  type: "STRING",
+                  enum: [
+                    "Intro", "Verse", "Pre-Chorus", "Chorus", "Post-Chorus",
+                    "Interlude", "Bridge", "Rap", "Instrumental Solo",
+                    "Breakdown", "Final Chorus", "Outro"
+                  ]
+                },
+                start_mmss: { type: "STRING" },
+                end_mmss: { type: "STRING" },
+                energy_level: { type: "INTEGER" },
+                vocal_presence: {
+                  type: "STRING",
+                  enum: ["instrumental", "spoken", "lead_only", "lead_with_backing", "choir_or_group", "adlib_humming"]
+                },
+                dynamic_role: { type: "STRING" },
+                arrangement_shift: { type: "STRING" },
+                transition_sfx: { type: "STRING" }
+              }
+            }
+          },
+          emotion_arc: {
+            type: "OBJECT",
+            required: [
+              "overall_mood_en",
+              "overall_mood_zh",
+              "valence_overall",
+              "arousal_overall",
+              "climax_mmss",
+              "emotional_turning_point_zh",
+              "curve_points"
+            ],
+            properties: {
+              overall_mood_en: { type: "STRING" },
+              overall_mood_zh: { type: "STRING" },
+              valence_overall: { type: "NUMBER" },
+              arousal_overall: { type: "INTEGER" },
+              climax_mmss: { type: "STRING" },
+              emotional_turning_point_zh: { type: "STRING" },
+              curve_points: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["mmss", "section_label", "emotion_tag_zh", "valence", "intensity", "tension_phase"],
+                  properties: {
+                    mmss: { type: "STRING" },
+                    section_label: { type: "STRING" },
+                    emotion_tag_zh: { type: "STRING" },
+                    valence: { type: "NUMBER" },
+                    intensity: { type: "INTEGER" },
+                    tension_phase: {
+                      type: "STRING",
+                      enum: ["setup", "build", "peak", "pullback", "release", "lingering"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          instrumentation: {
+            type: "OBJECT",
+            required: [
+              "core_instruments",
+              "percussion_groove",
+              "bass_behavior",
+              "vocal_production_profile",
+              "mix_and_space_impression",
+              "non_speech_sfx",
+              "harmonic_progression_feel",
+              "micro_groove_pattern",
+              "melodic_contour",
+              "mix_depth_layering",
+              "vocal_register_shift"
+            ],
+            properties: {
+              core_instruments: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["name_en", "name_zh", "role", "playing_style", "active_sections", "timbre_note"],
+                  properties: {
+                    name_en: { type: "STRING" },
+                    name_zh: { type: "STRING" },
+                    role: {
+                      type: "STRING",
+                      enum: [
+                        "lead_melody", "harmony_chords", "bass_foundation",
+                        "rhythm_groove", "counter_melody", "pad_texture", "percussion_accent"
+                      ]
+                    },
+                    playing_style: { type: "STRING" },
+                    active_sections: { type: "ARRAY", items: { type: "STRING" } },
+                    timbre_note: { type: "STRING" }
+                  }
+                }
+              },
+              percussion_groove: { type: "STRING" },
+              bass_behavior: { type: "STRING" },
+              vocal_production_profile: { type: "STRING" },
+              mix_and_space_impression: { type: "STRING" },
+              non_speech_sfx: { type: "ARRAY", items: { type: "STRING" } },
+              harmonic_progression_feel: { type: "STRING" },
+              micro_groove_pattern: { type: "STRING" },
+              melodic_contour: { type: "STRING" },
+              mix_depth_layering: { type: "STRING" },
+              vocal_register_shift: { type: "STRING" }
+            }
+          },
+          lyric_blueprint: {
+            type: "OBJECT",
+            required: [
+              "primary_language",
+              "secondary_languages",
+              "code_switching_note_zh",
+              "theme_summary_zh",
+              "hook_concept_zh",
+              "rhyme_pattern_overall",
+              "sections_skeleton"
+            ],
+            properties: {
+              primary_language: { type: "STRING" },
+              secondary_languages: { type: "ARRAY", items: { type: "STRING" } },
+              code_switching_note_zh: { type: "STRING" },
+              theme_summary_zh: { type: "STRING" },
+              hook_concept_zh: { type: "STRING" },
+              rhyme_pattern_overall: { type: "STRING" },
+              sections_skeleton: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["section_label", "rhyme_scheme", "syllable_density", "delivery_feel", "lines"],
+                  properties: {
+                    section_label: { type: "STRING" },
+                    rhyme_scheme: { type: "STRING" },
+                    syllable_density: { type: "STRING", enum: ["sparse", "moderate", "dense", "rapid_rap"] },
+                    delivery_feel: { type: "STRING" },
+                    lines: {
+                      type: "ARRAY",
+                      items: {
+                        type: "OBJECT",
+                        required: [
+                          "line_no",
+                          "char_or_syllable_count",
+                          "end_rhyme_vowel_hint",
+                          "phrasing_note",
+                          "imagery_function_zh"
+                        ],
+                        properties: {
+                          line_no: { type: "INTEGER" },
+                          char_or_syllable_count: { type: "INTEGER" },
+                          end_rhyme_vowel_hint: { type: "STRING" },
+                          phrasing_note: { type: "STRING" },
+                          imagery_function_zh: { type: "STRING" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          suno_export: {
+            type: "OBJECT",
+            required: [
+              "title_for_suno",
+              "title_zh",
+              "style_short",
+              "style_long",
+              "exclude_styles"
+            ],
+            properties: {
+              title_for_suno: { type: "STRING" },
+              title_zh: { type: "STRING" },
+              style_short: { type: "STRING" },
+              style_long: { type: "STRING" },
+              exclude_styles: { type: "STRING" }
+            }
+          }
+        }
+      };
+
+      /* ========================
          3. 範例資料（供立即預覽儀表板）
       ======================== */
       const DEMO_RESULT = {
@@ -3429,6 +3696,7 @@
         sliceEndInput: $("sliceEndInput"),
         localTrimChk: $("localTrimChk"),
         userNotesInput: $("userNotesInput"),
+        tokenShieldBox: $("tokenShieldBox"),
         analyzeBtn: $("analyzeBtn"),
         abortBtn: $("abortBtn"),
         statusBox: $("statusBox"),
@@ -3622,6 +3890,9 @@
       // 依檔案指紋快取本機 DSP 分析結果（最多保留 8 筆避免過度佔用記憶體）
       const dspCache = new Map();
       const DSP_CACHE_MAX = 8;
+      // 本機指紋快取：同一音檔＋設定重複按分析直接 0 Token 秒回，不觸發免費層冷卻
+      const apiResultCache = new Map();
+      const API_CACHE_MAX = 10;
 
       /* ========================
          5. 工具函式
@@ -3734,7 +4005,7 @@
           if (typeof saved.modelId === "string" && saved.modelId) state.modelId = saved.modelId;
           if (typeof saved.rememberKey === "boolean") state.rememberKey = saved.rememberKey;
           if (typeof saved.autoDeleteRemoteFile === "boolean") state.autoDeleteRemoteFile = saved.autoDeleteRemoteFile;
-          if (saved.scope === "full_track" || saved.scope === "sliced_highlight_segment") state.scope = saved.scope;
+          if (["full_track", "smart_ssm_montage", "sliced_highlight_segment"].includes(saved.scope)) state.scope = saved.scope;
           if (Number.isFinite(saved.sliceStart)) state.sliceStart = saved.sliceStart;
           if (Number.isFinite(saved.sliceEnd)) state.sliceEnd = saved.sliceEnd;
           if (typeof saved.localTrim === "boolean") state.localTrim = saved.localTrim;
@@ -3858,12 +4129,208 @@
       /* ========================
          7. UI 更新與動態模型 / 隱私警示
       ======================== */
+      // SSM 智慧精華拼貼規劃器：自動依重複群組與段落角色去重，保留全曲每一段獨一無二的編曲精華（目標 ~75–92 秒）
+      function planSmartSsmMontage(localMeta, targetMaxSec = 90) {
+        if (!localMeta || !localMeta.durationSec) return null;
+        const fullDur = Math.max(1, Number(localMeta.durationSec) || 0);
+        const secs = Array.isArray(localMeta.sections) ? localMeta.sections : [];
+        if (fullDur <= targetMaxSec + 8 || secs.length <= 2) {
+          return {
+            needed: false,
+            origDurationSec: fullDur,
+            totalMontageSec: fullDur,
+            savedPct: 0,
+            segments: [{ origStart: 0, origEnd: fullDur, montageStart: 0, montageEnd: fullDur, label: "Full", repeatGroup: "A" }],
+            mapLine: `M00:00-${fmtMMSS(fullDur)}<=O00:00-${fmtMMSS(fullDur)}[Full]`
+          };
+        }
+
+        const capByLabel = {
+          Intro: 10,
+          Verse: 18,
+          "Pre-Chorus": 12,
+          Chorus: 20,
+          "Post-Chorus": 10,
+          Interlude: 10,
+          Bridge: 16,
+          "Instrumental Solo": 15,
+          Breakdown: 12,
+          Rap: 18,
+          "Final Chorus": 16,
+          Outro: 11
+        };
+
+        const picked = [];
+        const seenGroups = new Set();
+        const seenLabels = new Set();
+
+        secs.forEach((s, idx) => {
+          const isFirst = idx === 0;
+          const isLast = idx === secs.length - 1;
+          const grp = s.repeat_group || `G${idx}`;
+          const lbl = s.label || "Verse";
+          const isImportantNew = !seenGroups.has(grp) || !seenLabels.has(lbl) || lbl === "Bridge" || lbl === "Instrumental Solo" || lbl === "Final Chorus" || isFirst || isLast;
+          if (!isImportantNew) return;
+          // 避免同群組的重複 Verse / Chorus 被重複選入（但保留 Final Chorus 若有轉調或高潮）
+          if (seenGroups.has(grp) && lbl !== "Final Chorus" && !isFirst && !isLast) return;
+          if (lbl === "Final Chorus" && seenLabels.has("Chorus") && !s.is_key_shift && secs.length >= 6 && !isLast) return;
+
+          seenGroups.add(grp);
+          seenLabels.add(lbl);
+          const s0 = Math.max(0, Number(s.start_sec) || 0);
+          const s1 = Math.min(fullDur, Math.max(s0 + 2, Number(s.end_sec) || s0 + 10));
+          const rawLen = s1 - s0;
+          const cap = capByLabel[lbl] || 15;
+          // Outro 取尾端，其餘取段落開頭精華
+          const takeDur = Math.min(rawLen, cap);
+          const clipStart = lbl === "Outro" ? Math.max(s0, s1 - takeDur) : s0;
+          const clipEnd = Math.min(s1, clipStart + takeDur);
+          picked.push({
+            order: idx,
+            origStart: Math.round(clipStart),
+            origEnd: Math.round(clipEnd),
+            label: lbl,
+            repeatGroup: grp
+          });
+        });
+
+        // 若總長仍超出目標上限，等比例收斂較長段落（每段至少保留 7 秒）
+        const sumDur = () => picked.reduce((acc, p) => acc + Math.max(1, p.origEnd - p.origStart), 0);
+        let guard = 0;
+        while (sumDur() > targetMaxSec && guard < 24) {
+          guard++;
+          let longest = null;
+          for (const p of picked) {
+            if ((p.origEnd - p.origStart) > 8 && (!longest || (p.origEnd - p.origStart) > (longest.origEnd - longest.origStart))) {
+              longest = p;
+            }
+          }
+          if (!longest) break;
+          if (longest.label === "Outro") longest.origStart += 2;
+          else longest.origEnd -= 2;
+        }
+
+        picked.sort((a, b) => a.origStart - b.origStart);
+        let cursor = 0;
+        const gapSec = 0.25;
+        const segments = picked.map((p, idx) => {
+          const d = Math.max(2, p.origEnd - p.origStart);
+          const mStart = cursor;
+          const mEnd = mStart + d;
+          cursor = mEnd + (idx < picked.length - 1 ? gapSec : 0);
+          return {
+            origStart: p.origStart,
+            origEnd: p.origEnd,
+            montageStart: Number(mStart.toFixed(2)),
+            montageEnd: Number(mEnd.toFixed(2)),
+            label: p.label,
+            repeatGroup: p.repeatGroup
+          };
+        });
+        const totalMontageSec = Math.max(1, Math.round(cursor));
+        const savedPct = Math.max(0, Math.round(((fullDur - totalMontageSec) / Math.max(1, fullDur)) * 100));
+        const mapLine = segments
+          .map((g) => `M${fmtMMSS(g.montageStart)}-${fmtMMSS(g.montageEnd)}<=O${fmtMMSS(g.origStart)}-${fmtMMSS(g.origEnd)}[${g.label}]`)
+          .join(";");
+
+        return {
+          needed: savedPct >= 12,
+          origDurationSec: fullDur,
+          totalMontageSec,
+          savedPct,
+          segments,
+          mapLine
+        };
+      }
+
+      function getApiCacheKey() {
+        if (!state.fileFingerprint) return "";
+        const notes = (els.userNotesInput?.value || "").trim();
+        const slicePart = state.scope === "sliced_highlight_segment"
+          ? `${state.sliceStart}-${state.sliceEnd}-${state.localTrim ? 1 : 0}`
+          : "";
+        return `${state.fileFingerprint}|${state.tier}|${state.modelId}|${state.scope}|${slicePart}|${notes}`;
+      }
+
       function getEffectiveDurationSec() {
         const full = state.localMeta?.durationSec || 0;
         if (state.scope === "sliced_highlight_segment") {
           return Math.max(1, (Number(state.sliceEnd) || 0) - (Number(state.sliceStart) || 0));
         }
+        if (state.scope === "smart_ssm_montage" && state.localMeta) {
+          const plan = planSmartSsmMontage(state.localMeta, 90);
+          return plan ? plan.totalMontageSec : full;
+        }
         return full;
+      }
+
+      function updateTokenShield() {
+        if (!els.tokenShieldBox) return;
+        if (state.tier === "no_key" || !state.file) {
+          els.tokenShieldBox.classList.add("hidden");
+          els.tokenShieldBox.innerHTML = "";
+          return;
+        }
+        const isFree = state.tier === "free_key";
+        const fullDur = state.localMeta?.durationSec || 0;
+        const effDur = getEffectiveDurationSec();
+        const montagePlan = state.localMeta ? planSmartSsmMontage(state.localMeta, 90) : null;
+
+        const audioTok = Math.round(effDur * AUDIO_TOKENS_PER_SEC);
+        const textSchemaTok = isFree ? 880 : 2300;
+        const estOutTok = isFree ? 2700 : 4500;
+        const thinkTok = isFree ? (API_TIER_OPTIONS.free_key.thinkingBudget || 512) : 1200;
+        const estTotal = audioTok + textSchemaTok + estOutTok + thinkTok;
+        const baselineTotal = Math.round(fullDur * AUDIO_TOKENS_PER_SEC) + 2300 + 4800 + 1800;
+        const savedPct = baselineTotal > 0 ? Math.max(0, Math.round(((baselineTotal - estTotal) / baselineTotal) * 100)) : 0;
+
+        const cacheKey = getApiCacheKey();
+        const hasCache = Boolean(cacheKey && apiResultCache.has(cacheKey));
+        const shouldSuggestMontage = isFree && state.scope === "full_track" && fullDur > 110 && montagePlan && montagePlan.needed;
+
+        els.tokenShieldBox.className = `token-shield${hasCache ? " is-cache" : shouldSuggestMontage ? " is-warn" : ""}`;
+        els.tokenShieldBox.classList.remove("hidden");
+
+        const titleBadge = hasCache
+          ? `<span class="badge ok">⚡ 命中本機指紋快取（0 Token · 免冷卻）</span>`
+          : isFree
+          ? `<span class="badge ok">免費層 0 增 Token 強化已啟用${savedPct >= 10 ? ` · 預估省 ~${savedPct}%` : ""}</span>`
+          : `<span class="badge info">付費層完整雙引擎融合</span>`;
+
+        const scopeDetail = state.scope === "smart_ssm_montage" && montagePlan?.needed
+          ? `SSM 智慧拼貼：抽取 ${montagePlan.segments.length} 個不重複代表段（${fmtMMSS(montagePlan.totalMontageSec)} / 原曲 ${fmtMMSS(fullDur)}，音訊省 ${montagePlan.savedPct}%）`
+          : state.scope === "sliced_highlight_segment"
+          ? `手動切片：${fmtMMSS(state.sliceStart)}–${fmtMMSS(state.sliceEnd)}（${effDur} 秒）`
+          : fullDur
+          ? `全曲上傳：${fmtMMSS(fullDur)}（${fullDur} 秒）`
+          : "等待本機解碼計算時長...";
+
+        const optLine = isFree
+          ? "極瘦身 Schema（省 ~2,000 輸出）＋ DSP4 單行指紋（省 ~500 輸入）＋ 思考上限 512 ＋ MIR v4 雙引擎融合"
+          : "完整 9 區 Schema ＋ MIR v4 雙引擎後處理融合";
+
+        const actionParts = [];
+        if (shouldSuggestMontage) {
+          actionParts.push(`<button type="button" class="sm primary" data-action="switch-smart-montage">一鍵改用 SSM 智慧精華拼貼（音訊省 ${montagePlan.savedPct}% Token）</button>`);
+        }
+        if (hasCache) {
+          actionParts.push(`<label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;cursor:pointer;margin:0;"><input id="bypassCacheChk" type="checkbox" style="width:15px;height:15px;accent-color:var(--accent);" />強制重新呼叫 API（略過本機快取）</label>`);
+        }
+
+        els.tokenShieldBox.innerHTML = `
+          <div class="token-shield-top">
+            <strong>送前 Token 預估護盾</strong>
+            ${titleBadge}
+          </div>
+          <div>${escapeHtml(scopeDetail)}｜${escapeHtml(optLine)}</div>
+          ${fullDur ? `<div class="token-shield-metrics">
+            <span>音訊輸入：~${audioTok.toLocaleString()}</span>
+            <span>文字/Schema：~${textSchemaTok.toLocaleString()}</span>
+            <span>輸出/思考：~${(estOutTok + thinkTok).toLocaleString()}</span>
+            <span><strong>單次預估總量：~${estTotal.toLocaleString()} tokens</strong></span>
+          </div>` : ""}
+          ${actionParts.length ? `<div class="token-shield-actions">${actionParts.join("")}</div>` : ""}
+        `;
       }
 
       function updateModelHint() {
@@ -3871,6 +4338,7 @@
         if (!tierObj.requiresApiKey) {
           els.modelHint.textContent = "";
           els.paidUnlockNote.textContent = "";
+          updateTokenShield();
           return;
         }
         const m = tierObj.allowedModels.find((x) => x.id === state.modelId) || tierObj.allowedModels[0];
@@ -3879,17 +4347,18 @@
         let estText = "";
         if (state.tier === "paid_key" && state.localMeta?.durationSec) {
           const dur = getEffectiveDurationSec();
-          const estIn = Math.round(dur * AUDIO_TOKENS_PER_SEC + 2600);
-          const estOut = 4200;
+          const estIn = Math.round(dur * AUDIO_TOKENS_PER_SEC + 2300);
+          const estOut = 4500;
           const usd = (estIn / 1e6) * m.inPrice + (estOut / 1e6) * m.outPrice;
           estText = `｜目前範圍約 ${estIn.toLocaleString()} 輸入 tokens，粗估 $${usd.toFixed(4)} USD（不含未來價格異動）。`;
         } else if (state.tier === "free_key") {
-          estText = `｜輸出上限 ${tierObj.maxOutputTokens} tokens；單次結束後冷卻 ${tierObj.minCooldownMs / 1000} 秒。`;
+          estText = `｜極瘦身 Schema ＋ 思考上限 ${tierObj.thinkingBudget || 512} ＋ 溫度 0.2 ＋ MIR v4 雙引擎融合；單次結束後冷卻 ${tierObj.minCooldownMs / 1000} 秒。`;
         }
         els.modelHint.textContent = `${m.note}${estText}`;
         els.paidUnlockNote.textContent = tierObj.unlocksPaidFeatures
           ? "已解鎖付費模型選項（本工具專注 Gemini 分析；如需純樂器基底編輯可另外串接 lyria-4 API，或用 gemini-transcribe-1 取逐字字幕）。"
           : "免費層未解鎖 gemini-4-carbon、gemini-4-neon、gemini-3.1-pro-preview、gemini-3.8-flash 與 lyria-4。";
+        updateTokenShield();
       }
 
       function updateRouteBadge() {
@@ -3903,11 +4372,10 @@
           els.badgeRoute.className = "badge";
           return;
         }
-        const willTrimLocal =
-          state.scope === "sliced_highlight_segment" &&
-          state.localTrim &&
+        const willLocalWav =
+          ((state.scope === "sliced_highlight_segment" && state.localTrim) || state.scope === "smart_ssm_montage") &&
           state.localMeta?.durationSec > 0;
-        const estBytes = willTrimLocal
+        const estBytes = willLocalWav
           ? Math.max(100000, getEffectiveDurationSec() * 16000 * 2 + 44)
           : state.file.size;
 
@@ -6140,7 +6608,7 @@
           state.localMeta = meta;
 
           if (state.tier === "free_key" && meta.durationSec > API_TIER_OPTIONS.free_key.suggestSliceOverSec && state.scope === "full_track") {
-            showToast("歌曲超過 4 分鐘，建議免費層改選「重點段落／副歌切片」省額度");
+            showToast("免費層省 Token 建議：可於下方護盾一鍵改用「SSM 智慧精華拼貼」");
           }
           if (state.sliceEnd > meta.durationSec && meta.durationSec > 10) {
             state.sliceEnd = Math.min(meta.durationSec, Math.max(15, state.sliceStart + 60));
@@ -6276,6 +6744,113 @@
         }
       }
 
+      // SSM 智慧多段精華拼貼 WAV 產生器（含頭尾靜音裁切、30ms 邊緣淡入淡出、0.25s 段落間隔）
+      async function buildSmartSsmMontageWavBlob(file, localMeta) {
+        const plan = planSmartSsmMontage(localMeta, 90);
+        if (!plan || !plan.needed) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!AudioCtx || !OfflineCtx) return null;
+
+        const ctx = new AudioCtx();
+        try {
+          const rawBuf = await file.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(rawBuf);
+          const targetSr = 16000;
+          const gapSamples = Math.round(0.25 * targetSr);
+          const fadeSamples = Math.round(0.03 * targetSr);
+
+          const clipArrays = [];
+          const actualSegments = [];
+          let cursorSec = 0;
+
+          for (let i = 0; i < plan.segments.length; i++) {
+            const g = plan.segments[i];
+            let s0 = clamp(g.origStart, 0, Math.max(0, decoded.duration - 1));
+            let s1 = clamp(g.origEnd, s0 + 1.5, decoded.duration);
+            const clipDur = s1 - s0;
+            const offline = new OfflineCtx(1, Math.max(1600, Math.ceil(clipDur * targetSr)), targetSr);
+            const src = offline.createBufferSource();
+            src.buffer = decoded;
+            src.connect(offline.destination);
+            src.start(0, s0, clipDur);
+            const rendered = await offline.startRendering();
+            let ch = rendered.getChannelData(0);
+
+            // 首段裁去前導靜音，尾段裁去尾端靜音（RMS < 0.008）
+            let trimStart = 0, trimEnd = ch.length;
+            const win = 800; // 50ms
+            if (i === 0) {
+              while (trimStart + win < trimEnd - targetSr * 2) {
+                let sq = 0;
+                for (let k = trimStart; k < trimStart + win; k += 4) sq += ch[k] * ch[k];
+                if (Math.sqrt(sq / (win / 4)) >= 0.008) break;
+                trimStart += win;
+              }
+            }
+            if (i === plan.segments.length - 1) {
+              while (trimEnd - win > trimStart + targetSr * 2) {
+                let sq = 0;
+                for (let k = trimEnd - win; k < trimEnd; k += 4) sq += ch[k] * ch[k];
+                if (Math.sqrt(sq / (win / 4)) >= 0.008) break;
+                trimEnd -= win;
+              }
+            }
+
+            const sliced = new Float32Array(trimEnd - trimStart);
+            sliced.set(ch.subarray(trimStart, trimEnd));
+            const fLen = Math.min(fadeSamples, sliced.length >> 2);
+            for (let k = 0; k < fLen; k++) {
+              const gain = k / Math.max(1, fLen);
+              sliced[k] *= gain;
+              sliced[sliced.length - 1 - k] *= gain;
+            }
+            clipArrays.push(sliced);
+
+            const adjOrigStart = Number((s0 + trimStart / targetSr).toFixed(1));
+            const adjOrigEnd = Number((s0 + trimEnd / targetSr).toFixed(1));
+            const mDur = sliced.length / targetSr;
+            actualSegments.push({
+              origStart: adjOrigStart,
+              origEnd: adjOrigEnd,
+              montageStart: Number(cursorSec.toFixed(2)),
+              montageEnd: Number((cursorSec + mDur).toFixed(2)),
+              label: g.label,
+              repeatGroup: g.repeatGroup
+            });
+            cursorSec += mDur + (i < plan.segments.length - 1 ? 0.25 : 0);
+          }
+
+          const totalSamples = clipArrays.reduce((acc, a) => acc + a.length, 0) + Math.max(0, clipArrays.length - 1) * gapSamples;
+          const merged = new Float32Array(totalSamples);
+          let off = 0;
+          for (let i = 0; i < clipArrays.length; i++) {
+            merged.set(clipArrays[i], off);
+            off += clipArrays[i].length + gapSamples;
+          }
+
+          const totalMontageSec = Math.max(1, Math.round(merged.length / targetSr));
+          const origDur = Math.max(1, Math.round(decoded.duration));
+          const savedPct = Math.max(0, Math.round(((origDur - totalMontageSec) / origDur) * 100));
+          const mapLine = actualSegments
+            .map((g) => `M${fmtMMSS(g.montageStart)}-${fmtMMSS(g.montageEnd)}<=O${fmtMMSS(g.origStart)}-${fmtMMSS(g.origEnd)}[${g.label}]`)
+            .join(";");
+
+          return {
+            blob: encodeMono16BitWav(merged, targetSr),
+            mimeType: "audio/wav",
+            name: `ssm_montage_${totalMontageSec}s.wav`,
+            totalMontageSec,
+            origDurationSec: origDur,
+            savedPct,
+            segments: actualSegments,
+            mapLine
+          };
+        } finally {
+          ctx.close().catch(() => {});
+        }
+      }
+
       function blobToBase64(blob) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -6345,17 +6920,59 @@
         ].join("\n");
       }
 
+      // MIR v4 單行極限壓縮機器指紋（約 120–160 tokens，專供免費層省 ~500 Input Tokens）
+      function buildCompactDsp4Fingerprint() {
+        const m = state.localMeta;
+        if (!m) return "";
+        const sp = m.specStats || {};
+        const bands = (sp.bands || []).map((b) => Math.round(b.ratio)).join("/");
+        const keyShort = String(m.estKey || "").replace(" major", "maj").replace(" minor", "min");
+        const relShort = String(m.keyRelative || "").replace(" major", "maj").replace(" minor", "min");
+        const ch = m.chords || {};
+        const g = m.groove || {};
+        const vm = m.vocalMir || {};
+        const tm = m.timbreMir || {};
+        const stStr = sp.isStereo
+          ? `st=${Math.round((sp.lowStereoWidth ?? sp.stereoWidth ?? 0) * 100)}/${Math.round((sp.midStereoWidth ?? sp.stereoWidth ?? 0) * 100)}/${Math.round((sp.highStereoWidth ?? sp.stereoWidth ?? 0) * 100)}%,vc=${Math.round((sp.vocalCenterFocus || 0.7) * 100)}%`
+          : "mono";
+        const secCompact = (m.sections || []).map((s) => `${s.start_mmss}${s.label[0]}${s.label.slice(1, 3)}(E${s.energy_level}${s.repeat_group ? `,${s.repeat_group}` : ""}${s.phrase_count ? `,${s.phrase_count}p` : ""})`).join(",");
+        const fams = (tm.instrumentFamilies || []).slice(0, 3).map((f) => f.id).join(",");
+        const parts = [
+          `DSP4`,
+          `dur=${m.durationSec}s(${fmtMMSS(m.durationSec)})`,
+          `bpm=${m.estBpm}(${m.meter},c${m.tempoConfidence},stab${g.tempoStabilityPct ?? 80}%,sw${g.swingPct ?? 50}%)`,
+          `key=${keyShort}(c${m.keyConfidence},A4=${m.tuning?.refA4Hz || 440},rel=${relShort})`,
+          ch.topProgression ? `ch=${ch.topProgression.replace(/\s*→\s*/g, "-")}(${ch.topRomanProgression || "-"},${ch.harmonicRhythmBeats || 4}b,d${ch.diatonicRatio ?? 80}%)` : "",
+          m.hpss ? `hpss=${Math.round(m.hpss.harmonicRatio * 100)}H/${Math.round(m.hpss.percussiveRatio * 100)}P` : "",
+          g.drumPatternId ? `grv=${g.drumPatternId}` : "",
+          vm.pitchRangeStr && vm.pitchRangeStr !== "-" ? `voc=${vm.autoVocalType}(${vm.pitchRangeStr.replace(/\s+/g, "")}${vm.chorusPitchLiftSemitones !== null ? `,lift${vm.chorusPitchLiftSemitones >= 0 ? "+" : ""}${vm.chorusPitchLiftSemitones}st` : ""}${vm.vibratoRateHz ? `,vib${vm.vibratoRateHz}Hz` : ""},${vm.totalPhrases}ph)` : "",
+          `eq=${bands}(c${sp.spectralCentroidHz || 0},cr${m.crestFactorDb}dB,${stStr})`,
+          fams ? `fam=${fams}` : "",
+          m.ssmFormString ? `ssm=${m.ssmFormString}` : "",
+          secCompact ? `secs=${secCompact}` : ""
+        ].filter(Boolean);
+        return parts.join("|");
+      }
+
       /* ========================
          10. 動態 System Instruction & Prompt 組裝
       ======================== */
       function buildSystemInstruction(tierKey, modelId, scope) {
-        const tierRule = tierKey === "free_key"
-          ? `
-【分析依據：2. 有 Gemini API 免費 Key（free_key）】
-- 將 api_tier_context.user_api_tier 設為 "free_key"、tier_label_zh 設為 "有 Gemini API 免費 Key"、execution_mode 設為 "single_pass_throttled"、selected_model_id 設為 "${modelId}"、audio_scope_strategy 設為 "${scope}"、data_training_policy 設為 "unpaid_may_improve_products"、paid_features_unlocked 設為 false。
-- 節省 Token：各段描述保持精煉具體，lyric_blueprint.lines 聚焦代表性句型（每段約 2–4 句示範骨架即可），確保 JSON 在 6,144 output tokens 內完整收斂不截斷。
-- 在 billing_privacy_warning_zh 提醒免費層內容可能被用於改善 Google 產品，建議避免上傳未公開機密 Demo；不要建議額外的付費限定功能。`
-          : tierKey === "paid_key"
+        if (tierKey === "free_key") {
+          return `你是資深音樂製作人與編曲分析師。請聆聽音檔並嚴格依精簡 JSON Schema 輸出繁中解說與英文 AI 提示詞。
+【雙引擎分工（Diff-Only 省 Token 規則）】
+- 本機 MIR DSP4 單行指紋已實測物理數據（時長/頻譜/動態/和弦/立體聲/樂句數），請直接採信（僅在聽感明顯為半倍拍或關係大小調時修正），將全部算力聚焦在 DSP 聽不到的 4 大核心：
+  1. 具體樂器名稱與演奏技法（例：nylon guitar fingerpicking / felt upright piano / legato cello，禁寫空泛名詞）。
+  2. 歌詞真實語系（華/台/英/日/韓/混語）、自然韻母與停頓切分骨架（嚴禁逐句抄寫原詞；每段精選 2–4 代表句型即可）。
+  3. 人聲唱腔質地、呼吸距離、音區轉換（vocal_register_shift）與和聲疊層。
+  4. 曲風年代美學、和聲進行感、微律動切分、前中後景音場分層與情緒轉折。
+【硬規則】
+- suno_export 嚴禁真實歌手/樂團/作曲人/原曲歌名；style_short 與 style_long 為純正面英文製作詞，exclude_styles 為純名詞逗號串。
+- 若音檔為 SSM 智慧精華拼貼（附 MAP 對照表），請依 O 原始時間軸標註 sections 與 climax_mmss，不要把拼貼秒數誤當全曲長度。
+- 各欄位精煉高密度、零廢話，確保 JSON 完整收斂不截斷。`;
+        }
+
+        const tierRule = tierKey === "paid_key"
           ? `
 【分析依據：3. 有 Gemini API 付費 Key（paid_key）】
 - 將 api_tier_context.user_api_tier 設為 "paid_key"、tier_label_zh 設為 "有 Gemini API 付費 Key"、execution_mode 設為 "full_multistage_api"、selected_model_id 設為 "${modelId}"、audio_scope_strategy 設為 "${scope}"、data_training_policy 設為 "paid_excluded_from_product_improvement"、paid_features_unlocked 設為 true。
@@ -6379,19 +6996,298 @@
 ${tierRule}`;
       }
 
-      function buildUserPromptText(clippedInfo) {
-        const lines = ["請分析這份音檔並嚴格依照 JSON Schema 回傳結果。"];
+      function buildUserPromptText(clippedInfo, tierKeyOverride) {
+        const activeTier = tierKeyOverride || state.tier;
+        const isFreeLean = activeTier === "free_key";
+        const lines = [isFreeLean ? "請分析此音檔並嚴格依精簡 JSON Schema 輸出。" : "請分析這份音檔並嚴格依照 JSON Schema 回傳結果。"];
         if (state.localMeta?.durationSec) {
-          lines.push(buildAcousticCoordinateSummary());
+          lines.push(isFreeLean ? buildCompactDsp4Fingerprint() : buildAcousticCoordinateSummary());
         }
-        if (clippedInfo?.trimmed) {
+        if (clippedInfo?.isMontage) {
+          lines.push(`MONTAGE(${clippedInfo.totalMontageSec}s/orig=${clippedInfo.origDurationSec}s,gap=0.25s) MAP: ${clippedInfo.mapLine}`);
+          lines.push("註：音檔為原曲各不重複段落精華拼貼，請依 O 原始時間軸輸出完整結構與高潮座標。");
+        } else if (clippedInfo?.trimmed) {
           lines.push(`注意：此音檔是從原曲 ${fmtMMSS(clippedInfo.startSec)}–${fmtMMSS(clippedInfo.endSec)} 裁切出的重點段落，請聚焦分析此段，並可在 sections 時間軸標記對應相對時間。`);
         } else if (state.scope === "sliced_highlight_segment") {
           lines.push(`請重點分析 ${fmtMMSS(state.sliceStart)} 至 ${fmtMMSS(state.sliceEnd)} 區間的結構、情緒與編曲細節。`);
         }
         const notes = els.userNotesInput.value.trim();
-        if (notes) lines.push(`使用者補充備註：${notes}`);
+        if (notes) lines.push(`備註：${notes}`);
         return lines.join("\n");
+      }
+
+      // =========================================================
+      // 10B. 0 Token 雙引擎後處理融合與免費層確定性重建（Hydration + MIR v4 Fusion）
+      // =========================================================
+      function mmssToSec(mmss) {
+        const s = String(mmss || "").trim();
+        const m = s.match(/(\d+)\s*:\s*(\d+)/);
+        if (!m) return 0;
+        return Math.max(0, parseInt(m[1], 10) * 60 + parseInt(m[2], 10));
+      }
+
+      function stripBracketsClean(str) {
+        return String(str || "").replace(/[\[\]()]/g, "").replace(/\s{2,}/g, " ").trim();
+      }
+
+      function fuseGeminiWithLocalMirV4(rawJson, localMeta, ctx) {
+        const tierKey = ctx?.tierKey || state.tier;
+        const modelId = ctx?.modelId || state.modelId;
+        const scope = ctx?.scope || state.scope;
+        const isFree = tierKey === "free_key";
+        const clippedInfo = ctx?.clippedInfo || {};
+        const usage = ctx?.usageMetadata || null;
+        const fromCache = Boolean(ctx?.fromCache);
+        const lm = localMeta || null;
+        const sp = lm?.specStats || null;
+
+        const out = JSON.parse(JSON.stringify(rawJson || {}));
+        out.track_overview = out.track_overview || {};
+        out.emotion_arc = out.emotion_arc || {};
+        out.instrumentation = out.instrumentation || {};
+        out.lyric_blueprint = out.lyric_blueprint || {};
+        out.suno_export = out.suno_export || {};
+
+        // 1. 補齊時長與總覽欄位
+        const durSec = Number(out.track_overview.duration_sec) || lm?.durationSec || (clippedInfo.origDurationSec || 0);
+        out.track_overview.duration_sec = Math.round(durSec);
+        out.track_overview.duration_mmss = out.track_overview.duration_mmss || fmtMMSS(durSec);
+        if (!out.track_overview.estimated_bpm && lm?.estBpm) out.track_overview.estimated_bpm = lm.estBpm;
+        if (!out.track_overview.time_signature && lm?.meter) out.track_overview.time_signature = lm.meter;
+        if (!out.track_overview.estimated_key && lm?.estKey) out.track_overview.estimated_key = lm.estKey;
+        if (!Array.isArray(out.track_overview.genre_blend)) out.track_overview.genre_blend = [];
+
+        // 2. 段落標準化 ＋ SSM 拼貼時間軸校準 ＋ MIR v4 局部變速/轉調/和弦掛載
+        let rawSecs = Array.isArray(out.sections) ? out.sections : [];
+        const maxAiEnd = rawSecs.reduce((mx, s) => Math.max(mx, Number(s.end_sec) || mmssToSec(s.end_mmss)), 0);
+        const aiLooksLikeMontageTime = Boolean(
+          clippedInfo?.isMontage &&
+          clippedInfo.origDurationSec > clippedInfo.totalMontageSec + 25 &&
+          maxAiEnd > 0 &&
+          maxAiEnd <= clippedInfo.totalMontageSec + 8
+        );
+
+        const remapMontageTime = (secVal) => {
+          const segs = clippedInfo.segments || [];
+          for (const g of segs) {
+            if (secVal >= g.montageStart - 0.6 && secVal <= g.montageEnd + 0.6) {
+              const frac = clamp((secVal - g.montageStart) / Math.max(0.5, g.montageEnd - g.montageStart), 0, 1);
+              return Math.round(g.origStart + frac * (g.origEnd - g.origStart));
+            }
+          }
+          return Math.round(clamp((secVal / Math.max(1, clippedInfo.totalMontageSec)) * clippedInfo.origDurationSec, 0, clippedInfo.origDurationSec));
+        };
+
+        const dspSecs = Array.isArray(lm?.sections) ? lm.sections : [];
+        out.sections = rawSecs.map((s, idx) => {
+          let st = Number.isFinite(Number(s.start_sec)) && Number(s.start_sec) >= 0 ? Number(s.start_sec) : mmssToSec(s.start_mmss);
+          let ed = Number.isFinite(Number(s.end_sec)) && Number(s.end_sec) > st ? Number(s.end_sec) : mmssToSec(s.end_mmss);
+          if (aiLooksLikeMontageTime) {
+            st = remapMontageTime(st);
+            ed = Math.max(st + 4, remapMontageTime(ed));
+          }
+          if (ed <= st) ed = st + 15;
+          const midT = (st + ed) * 0.5;
+          const dspMatch = dspSecs.find((ds) => midT >= ds.start_sec && midT <= ds.end_sec);
+          return {
+            id: s.id || `sec_${String(idx + 1).padStart(2, "0")}`,
+            order: Number(s.order) || (idx + 1),
+            label: s.label || "Verse",
+            start_mmss: aiLooksLikeMontageTime ? fmtMMSS(st) : (s.start_mmss || fmtMMSS(st)),
+            end_mmss: aiLooksLikeMontageTime ? fmtMMSS(ed) : (s.end_mmss || fmtMMSS(ed)),
+            start_sec: st,
+            end_sec: ed,
+            energy_level: clamp(Math.round(Number(s.energy_level) || 5), 1, 10),
+            vocal_presence: s.vocal_presence || "lead_only",
+            dynamic_role: s.dynamic_role || "",
+            arrangement_shift: s.arrangement_shift || "",
+            transition_sfx: s.transition_sfx || "none",
+            ...(dspMatch ? {
+              repeat_group: dspMatch.repeat_group,
+              local_bpm: dspMatch.local_bpm,
+              is_tempo_shift: dspMatch.is_tempo_shift,
+              local_key: dspMatch.local_key,
+              is_key_shift: dspMatch.is_key_shift,
+              local_chords: dspMatch.local_chords
+            } : {})
+          };
+        });
+
+        // 校準 climax_mmss（若誤寫成拼貼秒數）
+        if (aiLooksLikeMontageTime && out.emotion_arc.climax_mmss) {
+          const cSec = mmssToSec(out.emotion_arc.climax_mmss);
+          if (cSec <= clippedInfo.totalMontageSec + 5) {
+            out.emotion_arc.climax_mmss = fmtMMSS(remapMontageTime(cSec));
+          }
+        }
+        if (Array.isArray(out.emotion_arc.curve_points)) {
+          out.emotion_arc.curve_points = out.emotion_arc.curve_points.map((p) => {
+            let mm = p.mmss || "00:00";
+            if (aiLooksLikeMontageTime) {
+              const pSec = mmssToSec(mm);
+              if (pSec <= clippedInfo.totalMontageSec + 5) mm = fmtMMSS(remapMontageTime(pSec));
+            }
+            return { ...p, mmss: mm };
+          });
+        }
+
+        // 3. 雙引擎衝突仲裁（Gemini vs MIR v4）＋ 深層 DNA 物理補強
+        const arbitrationNotes = [];
+        if (lm) {
+          const aiBpm = Number(out.track_overview.estimated_bpm) || 0;
+          const dspBpm = Number(lm.estBpm) || 0;
+          if (aiBpm && dspBpm) {
+            if (Math.abs(aiBpm * 2 - dspBpm) <= 8 || Math.abs(aiBpm - dspBpm * 2) <= 8) {
+              arbitrationNotes.push(`速度半／倍拍提醒：Gemini 判 ${aiBpm} BPM、本機 MIR v4 測得 ~${dspBpm} BPM（信心 ${lm.tempoConfidence}%），試聽後可擇一鎖定。`);
+            } else if (Math.abs(aiBpm - dspBpm) > 8) {
+              arbitrationNotes.push(`速度差異參考：Gemini ${aiBpm} BPM vs MIR v4 ~${dspBpm} BPM（穩定度 ${lm.groove?.tempoStabilityPct ?? "-"}%）。`);
+            }
+          }
+          const aiKey = String(out.track_overview.estimated_key || "").split("（")[0].trim().toLowerCase();
+          const dspKey = String(lm.estKey || "").trim().toLowerCase();
+          const dspRel = String(lm.keyRelative || "").trim().toLowerCase();
+          if (aiKey && dspKey && aiKey !== dspKey) {
+            if (aiKey === dspRel) {
+              arbitrationNotes.push(`關係大小調提醒：Gemini 判 ${out.track_overview.estimated_key}，MIR v4 主判 ${lm.estKey}（兩者互為關係調）。`);
+            } else {
+              arbitrationNotes.push(`調性對照：Gemini ${out.track_overview.estimated_key} vs MIR v4 ${lm.estKey}（A4≈${lm.tuning?.refA4Hz || 440}Hz）。`);
+            }
+          }
+
+          // 以 0 Token 將 MIR v4 實測物理細節融入 instrumentation（保留 Gemini 聽覺為主、補入物理量化數據）
+          const inst = out.instrumentation;
+          if (lm.chords?.topProgression && !String(inst.harmonic_progression_feel || "").includes(lm.chords.topProgression)) {
+            inst.harmonic_progression_feel = `${inst.harmonic_progression_feel || ""} [MIR v4: ${lm.chords.topProgression} (${lm.chords.topRomanProgression}), ~${lm.chords.harmonicRhythmBeats} beats/chord, A4≈${lm.tuning?.refA4Hz || 440}Hz]`.trim();
+          }
+          if (lm.groove?.drumPatternEn && !String(inst.micro_groove_pattern || "").includes("MIR v4")) {
+            inst.micro_groove_pattern = `${inst.micro_groove_pattern || ""} [MIR v4: ${lm.groove.drumPatternEn}, swing ${lm.groove.swingPct}%, stability ${lm.groove.tempoStabilityPct}%, HPSS ${Math.round((lm.hpss?.percussiveRatio || 0) * 100)}% perc]`.trim();
+          }
+          if (lm.vocalMir?.pitchRangeStr && lm.vocalMir.pitchRangeStr !== "-" && !String(inst.vocal_register_shift || "").includes("MIR v4")) {
+            const liftS = lm.vocalMir.chorusPitchLiftSemitones !== null ? `, chorus lift ${lm.vocalMir.chorusPitchLiftSemitones >= 0 ? "+" : ""}${lm.vocalMir.chorusPitchLiftSemitones}st` : "";
+            inst.vocal_register_shift = `${inst.vocal_register_shift || ""} [MIR v4: range ${lm.vocalMir.pitchRangeStr}${liftS}${lm.vocalMir.vibratoRateHz ? `, vib ~${lm.vocalMir.vibratoRateHz}Hz` : ""}]`.trim();
+          }
+          if (sp?.isStereo && !String(inst.mix_depth_layering || "").includes("MIR v4")) {
+            const lw = Math.round((sp.lowStereoWidth ?? sp.stereoWidth) * 100);
+            const mw = Math.round((sp.midStereoWidth ?? sp.stereoWidth) * 100);
+            const hw = Math.round((sp.highStereoWidth ?? sp.stereoWidth) * 100);
+            inst.mix_depth_layering = `${inst.mix_depth_layering || ""} [MIR v4: stereo L/M/H ${lw}%/${mw}%/${hw}%, center focus ${Math.round((sp.vocalCenterFocus || 0.7) * 100)}%, Crest ${lm.crestFactorDb}dB]`.trim();
+          }
+        }
+
+        // 4. 補齊 lyric_blueprint.sections_skeleton 的 section_id
+        if (Array.isArray(out.lyric_blueprint.sections_skeleton)) {
+          out.lyric_blueprint.sections_skeleton = out.lyric_blueprint.sections_skeleton.map((ss, idx) => {
+            const secMatch = out.sections.find((s) => String(s.label).toLowerCase() === String(ss.section_label || "").toLowerCase());
+            return {
+              section_id: ss.section_id || secMatch?.id || `sec_${String(idx + 1).padStart(2, "0")}`,
+              ...ss
+            };
+          });
+        } else {
+          out.lyric_blueprint.sections_skeleton = [];
+        }
+
+        // 5. 0 Token 確定性重建 suno_export.metatag_template 與 Extend 切點（免費層瘦身 Schema 必跑）
+        const suno = out.suno_export;
+        if (!suno.metatag_template) {
+          const skels = out.lyric_blueprint.sections_skeleton || [];
+          const metaLines = out.sections.map((s) => {
+            const cues = [sanitizeDeltaCue(s.arrangement_shift)];
+            if (s.is_tempo_shift) cues.push(`tempo shift ~${s.local_bpm} BPM`);
+            if (s.is_key_shift) cues.push(`key lift to ${s.local_key}`);
+            if (s.transition_sfx && s.transition_sfx !== "none") cues.push(sanitizeDeltaCue(s.transition_sfx));
+            const tag = `[${s.label} | ${cues.filter(Boolean).join(", ") || "dynamic shift"}]`;
+            if (s.vocal_presence === "instrumental") return `${tag}\n`;
+            const sk = skels.find((x) => String(x.section_label || "").toLowerCase() === String(s.label || "").toLowerCase());
+            if (sk && Array.isArray(sk.lines) && sk.lines.length) {
+              const lns = sk.lines.map((ln) => `（第 ${ln.line_no} 句｜約 ${ln.char_or_syllable_count} 字｜韻母 ${ln.end_rhyme_vowel_hint || "-"}｜${ln.imagery_function_zh || s.dynamic_role}）`).join("\n");
+              return `${tag}\n${lns}\n`;
+            }
+            return `${tag}\n（填入原創詞句｜${s.dynamic_role || s.label}）\n`;
+          });
+          metaLines.push("[End]");
+          suno.metatag_template = metaLines.join("\n");
+        }
+        const midIdx = Math.max(1, Math.min(Math.max(1, out.sections.length - 1), Math.floor(out.sections.length * 0.5)));
+        const splitSec = out.sections[midIdx];
+        if (!suno.extend_part_1_cue) {
+          suno.extend_part_1_cue = splitSec
+            ? `00:00–${splitSec.start_mmss}（前半段共 ${midIdx} 段自然收尾）`
+            : `00:00–${fmtMMSS(Math.round(durSec * 0.5))}（前半段）`;
+        }
+        if (!suno.extend_part_2_cue) {
+          suno.extend_part_2_cue = splitSec
+            ? `自 ${splitSec.start_mmss} Extend 接續 ${splitSec.label} → 尾奏 [End]`
+            : `自 ${fmtMMSS(Math.round(durSec * 0.5))} Extend 接續至 [End]`;
+        }
+
+        // 6. 0 Token 確定性重建 deevid_export（完全移除中括號與多餘符號）
+        if (!out.deevid_export || !Array.isArray(out.deevid_export.pure_style_tags) || !out.deevid_export.pure_style_tags.length) {
+          const ov = out.track_overview;
+          const ea = out.emotion_arc;
+          const coreI = Array.isArray(out.instrumentation.core_instruments) ? out.instrumentation.core_instruments : [];
+          const moodParts = String(ea.overall_mood_en || "").split(",").map((x) => stripBracketsClean(x)).filter(Boolean);
+          const instNames = coreI.map((i) => stripBracketsClean(i.name_en)).filter(Boolean);
+          const pureTags = [
+            stripBracketsClean(ov.genre_primary),
+            ...moodParts.slice(0, 3),
+            ...instNames.slice(0, 3),
+            `${ov.estimated_bpm || 90} BPM`,
+            stripBracketsClean(ov.estimated_key)
+          ].filter(Boolean);
+          out.deevid_export = {
+            pure_style_tags: Array.from(new Set(pureTags)),
+            genre_mood_tags: [stripBracketsClean(ov.genre_primary), ...(ov.genre_blend || []).map(stripBracketsClean), ...moodParts].filter(Boolean).join(", "),
+            instrument_vocal_tags: [...instNames, stripBracketsClean(String(ov.vocal_gender_and_style || "").split(",")[0])].filter(Boolean).join(", "),
+            bpm_key_tag: `${ov.estimated_bpm || 90} BPM, ${stripBracketsClean(ov.time_signature || "4/4")}, ${stripBracketsClean(ov.estimated_key || "")}${lm?.chords?.topRomanProgression ? `, ${lm.chords.topRomanProgression}` : ""}`,
+            structure_cue_blocks: out.sections.map((s) => ({
+              section_tag: `[${s.label}]`,
+              copy_cue: stripBracketsClean(`${s.arrangement_shift || s.dynamic_role}${s.transition_sfx && s.transition_sfx !== "none" ? `, transition ${s.transition_sfx}` : ""}`)
+            })),
+            negative_tags: stripBracketsClean(suno.exclude_styles || "harsh distortion, clipping, auto-tune"),
+            combined_prompt_en: stripBracketsClean(suno.style_short || suno.style_long || "")
+          };
+        }
+
+        // 7. 0 Token 確定性重建 api_tier_context 與 compliance_and_confidence（附真實 Token 統計）
+        const tierObj = API_TIER_OPTIONS[tierKey] || API_TIER_OPTIONS.free_key;
+        const tokenTelemetry = usage
+          ? `實測消耗：輸入 ${(usage.promptTokenCount || 0).toLocaleString()} ＋ 輸出 ${(usage.candidatesTokenCount || 0).toLocaleString()}${usage.thoughtsTokenCount ? ` ＋ 思考 ${usage.thoughtsTokenCount.toLocaleString()}` : ""} ＝ 總計 ${(usage.totalTokenCount || 0).toLocaleString()} tokens`
+          : `預估範圍：${Math.round(getEffectiveDurationSec() * AUDIO_TOKENS_PER_SEC).toLocaleString()} 音訊 tokens`;
+        const montageNote = clippedInfo?.isMontage
+          ? `（已啟用 SSM 智慧精華拼貼：抽取 ${clippedInfo.segments?.length || 0} 個不重複代表段 ${clippedInfo.totalMontageSec}s／原曲 ${clippedInfo.origDurationSec}s，音訊省 ${clippedInfo.savedPct}% Token）`
+          : "";
+        const cacheNote = fromCache ? "【本次命中本機指紋快取：0 API Token、免冷卻】" : "";
+
+        out.api_tier_context = {
+          user_api_tier: tierKey,
+          tier_label_zh: tierObj.label,
+          execution_mode: tierObj.executionMode,
+          selected_model_id: `${modelId}${lm ? " + MIR-v4" : ""}`,
+          audio_scope_strategy: scope,
+          data_training_policy: tierObj.dataTrainingPolicy,
+          paid_features_unlocked: Boolean(tierObj.unlocksPaidFeatures),
+          tier_recommendation_zh: out.api_tier_context?.tier_recommendation_zh || (
+            isFree
+              ? `${cacheNote}已完成「免費層 0 增 Token 強化分析」：使用極瘦身 Schema、DSP4 單行指紋與思考上限 ${tierObj.thinkingBudget || 512}，並於本機以 0 Token 重建 DeeVid／Suno 標籤且融合 MIR v4 全維度聲學指紋${montageNote}。`
+              : `${cacheNote}已完成付費層完整解析並融合本機 MIR v4 聲學指紋${montageNote}。`
+          )
+        };
+
+        const existingCc = out.compliance_and_confidence || {};
+        out.compliance_and_confidence = {
+          artist_names_excluded: existingCc.artist_names_excluded !== false,
+          copyright_safe_skeleton_only: existingCc.copyright_safe_skeleton_only !== false,
+          estimated_fields_note_zh: [
+            existingCc.estimated_fields_note_zh || "已結合 Gemini 語意聆聽與本機 MIR v4 物理實測。",
+            ...arbitrationNotes
+          ].filter(Boolean).join(" "),
+          audio_analysis_limitations_zh: existingCc.audio_analysis_limitations_zh || "Gemini 雲端音訊經壓縮處理，立體聲像、6 頻段光譜、A4 調音與動態 Crest 已由本機 MIR v4 引擎實測補足。",
+          billing_privacy_warning_zh: existingCc.billing_privacy_warning_zh || tierObj.privacyAlertZh,
+          quota_budget_note_zh: `${cacheNote}${tokenTelemetry}${montageNote}${isFree ? "｜瘦身 Schema＋前端 0 Token 重建已幫你省下 ~1,800–2,400 輸出 tokens。" : ""}`
+        };
+
+        return out;
       }
 
       /* ========================
@@ -10273,7 +11169,24 @@ ${srcBlock}`;
         }
 
         const tierObj = API_TIER_OPTIONS[state.tier];
-        if (state.tier === "free_key" && Date.now() < state.cooldownUntil) {
+        const isFree = state.tier === "free_key";
+
+        // 模組 6：本機指紋快取檢查（0 Token 秒回，且免觸發 12 秒冷卻！）
+        const cacheKey = getApiCacheKey();
+        const bypassCache = Boolean($("bypassCacheChk")?.checked);
+        if (cacheKey && !bypassCache && apiResultCache.has(cacheKey)) {
+          const cached = apiResultCache.get(cacheKey);
+          const hydratedCached = fuseGeminiWithLocalMirV4(cached.rawJson, state.localMeta, {
+            ...cached.ctx,
+            fromCache: true
+          });
+          renderResults(hydratedCached);
+          updateTokenShield();
+          showToast("⚡ 已從本機指紋快取秒載入（0 API Token · 免冷卻）");
+          return;
+        }
+
+        if (isFree && Date.now() < state.cooldownUntil) {
           showToast("免費層節流冷卻中，請稍候再送出");
           return;
         }
@@ -10284,13 +11197,35 @@ ${srcBlock}`;
         els.abortBtn.classList.remove("hidden");
 
         let uploadedRemoteFileName = null;
+        let didCallApi = false;
         try {
           let payloadBlob = state.file;
           let payloadMime = state.mimeType;
           let payloadName = state.file.name;
-          let clippedInfo = { trimmed: false };
+          let clippedInfo = { trimmed: false, isMontage: false };
 
-          if (state.scope === "sliced_highlight_segment" && state.localTrim) {
+          if (state.scope === "smart_ssm_montage" && state.localMeta) {
+            setStatus("正在依 SSM 結構拼貼各不重複代表段落（16 kHz WAV）...", 10);
+            try {
+              const montage = await buildSmartSsmMontageWavBlob(state.file, state.localMeta);
+              if (montage && montage.blob.size > 1000) {
+                payloadBlob = montage.blob;
+                payloadMime = montage.mimeType;
+                payloadName = montage.name;
+                clippedInfo = {
+                  trimmed: true,
+                  isMontage: true,
+                  totalMontageSec: montage.totalMontageSec,
+                  origDurationSec: montage.origDurationSec,
+                  savedPct: montage.savedPct,
+                  segments: montage.segments,
+                  mapLine: montage.mapLine
+                };
+              }
+            } catch {
+              setStatus("SSM 拼貼略過（改用原始音檔送出）...", 12);
+            }
+          } else if (state.scope === "sliced_highlight_segment" && state.localTrim) {
             setStatus("正在於本機裁切重點段落為 16 kHz 單聲道 WAV...", 8);
             try {
               const sStart = Number(els.sliceStartInput.value) || 0;
@@ -10300,7 +11235,7 @@ ${srcBlock}`;
                 payloadBlob = trimmed.blob;
                 payloadMime = trimmed.mimeType;
                 payloadName = trimmed.name;
-                clippedInfo = { trimmed: true, startSec: trimmed.startSec, endSec: trimmed.endSec };
+                clippedInfo = { trimmed: true, isMontage: false, startSec: trimmed.startSec, endSec: trimmed.endSec };
               }
             } catch {
               setStatus("本機裁切不支援此格式，改用原始檔案並附註區間...", 10);
@@ -10318,7 +11253,7 @@ ${srcBlock}`;
               }
             };
           } else {
-            setStatus(`檔案 ${fmtMB(payloadBlob.size)}，正在編碼為 inlineData (Base64)...`, 28);
+            setStatus(`音訊 ${fmtMB(payloadBlob.size)}，正在編碼為 inlineData (Base64)...`, 28);
             const b64 = await blobToBase64(payloadBlob);
             audioPart = {
               inlineData: {
@@ -10328,7 +11263,16 @@ ${srcBlock}`;
             };
           }
 
-          setStatus(`呼叫 ${state.modelId} 進行結構化 JSON 分析中...`, 68);
+          const generationConfig = {
+            temperature: isFree ? (tierObj.temperature ?? 0.2) : 0.35,
+            maxOutputTokens: tierObj.maxOutputTokens,
+            responseMimeType: "application/json",
+            responseSchema: isFree ? FREE_TIER_LEAN_SCHEMA : RESPONSE_SCHEMA
+          };
+          if (isFree && Number.isFinite(tierObj.thinkingBudget)) {
+            generationConfig.thinkingConfig = { thinkingBudget: tierObj.thinkingBudget };
+          }
+
           const reqBody = {
             systemInstruction: {
               parts: [{ text: buildSystemInstruction(state.tier, state.modelId, state.scope) }]
@@ -10336,27 +11280,49 @@ ${srcBlock}`;
             contents: [
               {
                 role: "user",
-                parts: [audioPart, { text: buildUserPromptText(clippedInfo) }]
+                parts: [audioPart, { text: buildUserPromptText(clippedInfo, state.tier) }]
               }
             ],
-            generationConfig: {
-              temperature: 0.4,
-              maxOutputTokens: tierObj.maxOutputTokens,
-              responseMimeType: "application/json",
-              responseSchema: RESPONSE_SCHEMA
-            }
+            generationConfig
           };
 
           const endpoint = `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(state.modelId)}:generateContent`;
-          const res = await fetch(endpoint, {
+          setStatus(
+            isFree
+              ? `呼叫 ${state.modelId}（免費層極瘦身 Schema＋思考上限 ${tierObj.thinkingBudget || 512}）...`
+              : `呼叫 ${state.modelId} 進行完整結構化 JSON 分析中...`,
+            66
+          );
+          didCallApi = true;
+
+          const sendRequest = async (bodyObj) => fetch(endpoint, {
             method: "POST",
             signal,
             headers: {
               "x-goog-api-key": apiKey,
               "Content-Type": "application/json"
             },
-            body: JSON.stringify(reqBody)
+            body: JSON.stringify(bodyObj)
           });
+
+          let res = await sendRequest(reqBody);
+
+          // 自動相容降級：若所選模型不支援 thinkingConfig / thinkingBudget（HTTP 400），自動移除後無縫重試一次
+          if (!res.ok && res.status === 400 && reqBody.generationConfig.thinkingConfig) {
+            const firstErr = await res.text().catch(() => "");
+            if (/thinking|budget|Unknown name/i.test(firstErr)) {
+              setStatus("此模型不支援 thinkingBudget 參數，自動相容模式重送中...", 72);
+              delete reqBody.generationConfig.thinkingConfig;
+              res = await sendRequest(reqBody);
+            } else {
+              let cleanDetail = firstErr;
+              try {
+                const pe = JSON.parse(firstErr);
+                if (pe.error?.message) cleanDetail = pe.error.message;
+              } catch {}
+              throw createApiError(res.status, cleanDetail);
+            }
+          }
 
           if (!res.ok) {
             const errBody = await res.text().catch(() => "");
@@ -10368,7 +11334,7 @@ ${srcBlock}`;
             throw createApiError(res.status, cleanDetail);
           }
 
-          setStatus("正在解析與校驗回傳 JSON...", 90);
+          setStatus("正在解析 JSON 並融合本機 MIR v4 聲學指紋（0 Token）...", 88);
           const data = await res.json();
           const cand = data?.candidates?.[0];
           if (!cand) {
@@ -10383,16 +11349,41 @@ ${srcBlock}`;
             .join("\n");
 
           if (cand.finishReason === "MAX_TOKENS") {
-            const maxErr = new Error("輸出觸及上限被截斷（finishReason: MAX_TOKENS）。建議開啟「重點段落／副歌切片」或改用較精簡範圍後重試。");
+            const maxErr = new Error("輸出觸及上限被截斷（finishReason: MAX_TOKENS）。建議改用「SSM 智慧精華拼貼」或「手動指定段落切片」後重試。");
             maxErr.code = "MAX_TOKENS";
             throw maxErr;
           }
 
-          const parsedJson = parseJsonResilient(finalText);
-          setStatus("分析完成！", 100);
+          const rawParsed = parseJsonResilient(finalText);
+          const fusionCtx = {
+            tierKey: state.tier,
+            modelId: state.modelId,
+            scope: state.scope,
+            clippedInfo,
+            usageMetadata: data.usageMetadata || null,
+            fromCache: false
+          };
+          const finalJson = fuseGeminiWithLocalMirV4(rawParsed, state.localMeta, fusionCtx);
+
+          // 寫入本機指紋快取（LRU 最多 10 筆）
+          if (cacheKey) {
+            if (apiResultCache.size >= API_CACHE_MAX) {
+              const oldest = apiResultCache.keys().next().value;
+              apiResultCache.delete(oldest);
+            }
+            apiResultCache.set(cacheKey, { rawJson: rawParsed, ctx: fusionCtx });
+          }
+
+          const totTok = data.usageMetadata?.totalTokenCount;
+          setStatus("雙引擎融合分析完成！", 100);
           setTimeout(hideStatus, 1000);
-          renderResults(parsedJson);
-          showToast("分析完成，已更新下方儀表板");
+          renderResults(finalJson);
+          updateTokenShield();
+          showToast(
+            totTok
+              ? `分析完成（實測 ${totTok.toLocaleString()} tokens｜已融合 MIR v4 並快取）`
+              : "雙引擎融合分析完成，已更新第 3 區儀表板"
+          );
         } catch (err) {
           hideStatus();
           showError(formatFriendlyErrorHtml(err));
@@ -10413,7 +11404,7 @@ ${srcBlock}`;
           }
           els.abortBtn.classList.add("hidden");
           state.abortCtrl = null;
-          if (state.tier === "free_key") {
+          if (isFree && didCallApi) {
             startCooldown(tierObj.minCooldownMs);
           } else {
             els.analyzeBtn.disabled = false;
@@ -10916,7 +11907,14 @@ ${srcBlock}`;
           state.localTrim = els.localTrimChk.checked;
           saveState();
           updateRouteBadge();
+          updateTokenShield();
         });
+
+        if (els.userNotesInput) {
+          els.userNotesInput.addEventListener("input", () => {
+            updateTokenShield();
+          });
+        }
 
         const handleFileChosen = (file) => {
           if (!file) return;
@@ -12264,6 +13262,16 @@ ${srcBlock}`;
         els.collapsePageBtn.addEventListener("click", collapsePageDashboard);
       }
       document.addEventListener("click", (e) => {
+        if (e.target.closest('[data-action="switch-smart-montage"]')) {
+          state.scope = "smart_ssm_montage";
+          if (els.scopeSelect) els.scopeSelect.value = "smart_ssm_montage";
+          if (els.sliceRangeField) els.sliceRangeField.classList.add("hidden");
+          saveState();
+          updateModelHint();
+          updateRouteBadge();
+          showToast("已切換為 SSM 智慧精華拼貼（自動去重複段省 Token）");
+          return;
+        }
         if (e.target.closest('[data-action="quick-upload-json"]')) {
           if (els.importJsonFileInput) els.importJsonFileInput.click();
           return;
