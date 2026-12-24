@@ -1299,12 +1299,49 @@
       overflow: hidden;
     }
     .nb-item-preview.expanded { max-height: 260px; overflow-y: auto; }
+    .nb-singlepass-tip {
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-left: 4px solid var(--ok);
+      color: var(--ok-text);
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
     .nb-alchemy-box {
-      margin-top: 12px;
-      padding: 11px 12px;
+      margin-top: 10px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       background: var(--bg-soft);
-      border: 1.5px solid var(--tab-suno-border);
+      border: 1px dashed var(--tab-suno-border);
+    }
+    details.nb-alchemy-box[open] {
+      border-style: solid;
+      border-width: 1.5px;
+      padding: 11px 12px;
+    }
+    details.nb-alchemy-box > summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    details.nb-alchemy-box > summary::-webkit-details-marker { display: none; }
+    .nb-alchemy-sum-left { display: inline-flex; align-items: center; gap: 6px; color: var(--tab-suno); }
+    .nb-alchemy-sum-left::before { content: "▸"; font-size: 0.88rem; display: inline-block; }
+    details.nb-alchemy-box[open] > summary .nb-alchemy-sum-left::before { content: "▾"; }
+    details.nb-alchemy-box[open] > summary {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--tab-suno-border);
     }
     .nb-alchemy-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .nb-alchemy-head strong { font-size: 0.87rem; color: var(--tab-suno); }
@@ -2616,13 +2653,17 @@
               <label><input id="nbGroundedChk" type="checkbox" checked />嚴格溯源模式（70%+ 具體物件與觀點取自勾選素材，<code>[S1]</code> 對照表只放 (F) 自檢區、禁入 Lyrics）</label>
             </div>
 
-            <!-- 一鍵素材煉金工坊 -->
-            <div class="nb-alchemy-box">
-              <div class="nb-alchemy-head">
-                <strong>一鍵素材煉金（先抽感官畫面、副歌 Hook 與情緒轉折）</strong>
+            <div class="nb-singlepass-tip">
+              <strong>⚡ 極致省事（預設單輪整合）：</strong>貼上文字或匯入檔案並勾選後，直接往下點「<strong>交給 ChatGPT / Gemini 生成 Suno v6 指令包</strong>」即可！已預設勾選「單輪整合煉金」，讓 AI 在同一輪裡先提煉畫面與 Hook 再直接寫詞，免兩輪貼來貼去。
+            </div>
+
+            <!-- 獨立預先素材煉金工坊（預設收合，選用展開） -->
+            <details id="nbAlchemyDetails" class="nb-alchemy-box">
+              <summary>
+                <span class="nb-alchemy-sum-left">進階：獨立預先素材煉金工坊（v47 · 純文字模式直出 Suno 可用歌詞）</span>
                 <span id="nbAlchemyModeBadge" class="badge info">模式：無 Key 本機＋Prompt</span>
-              </div>
-              <p class="hint" style="margin:0 0 8px;">先從已勾選素材提煉出「具體感官物件（Show, Don't Tell）」、「副歌 Hook 候選」與「主題／情緒轉折」，可一鍵帶入下方欄位，或釘選成精煉素材卡省 Tokens。</p>
+              </summary>
+              <p class="hint" style="margin:0 0 8px;">若想在寫詞前先單獨把素材提煉成「感官畫面、副歌 Hook 與情緒轉折」並存成 <code>.txt</code> 或釘選為精煉素材卡，可使用下方工具；否則保持收合、直接走單輪整合最省事。</p>
 
               <!-- NotebookLM 風格：階段一修改方向下拉選單 ＋ 提問或創作內容輸入欄位 -->
               <div class="nb-query-box">
@@ -2667,8 +2708,8 @@
                 <div class="nb-fmt-row">
                   <label for="nbAlchemyOutputFmtSelect">網頁版 AI 煉金輸出格式：</label>
                   <select id="nbAlchemyOutputFmtSelect">
-                    <option value="text">1. 純文字好讀版（免 JSON｜可直接閱讀／存 .txt／亦支援貼回解析）</option>
-                    <option value="json" selected>2. JSON 貼回版（預設｜最精準一鍵貼回並轉下載 .txt）</option>
+                    <option value="text" selected>1. 純文字好讀版（預設｜免 JSON，直接產生 Suno 可用歌詞＋Styles）</option>
+                    <option value="json">2. JSON 貼回版（最精準一鍵貼回並轉下載 .txt）</option>
                     <option value="dual">3. 雙段版（上方繁中純文字閱讀 ＋ 下方精簡 JSON 方便貼回）</option>
                   </select>
                 </div>
@@ -2704,7 +2745,7 @@
               </div>
 
               <div id="nbAlchemyResultBox" class="nb-alchemy-result hidden"></div>
-            </div>
+            </details>
           </details>
 
           <div class="form-grid">
@@ -2737,11 +2778,14 @@
           </div>
 
           <div class="check-row" style="margin-top:10px;">
+            <label id="sunoPackSinglePassAlchemyWrap"><input id="sunoPackSinglePassAlchemyChk" type="checkbox" checked /><strong>單輪整合煉金</strong>：請 AI 先提煉素材畫面與 Hook 再直接寫詞（免兩輪來回）</label>
             <label><input id="sunoPackIncludeProgChk" type="checkbox" checked /><code>Styles</code> 尾端加一句動態走向句</label>
             <label><input id="sunoPackVisualChk" type="checkbox" checked />附加 1:1 專輯封面＋16:9 縮圖構圖 Prompt</label>
             <label><input id="sunoPackMvChk" type="checkbox" />附加 4–8 秒逐鏡 MV 分鏡＋9:16 短影音高潮建議</label>
             <label><input id="sunoPackCompactChk" type="checkbox" checked />緊湊壓縮 JSON（省 Tokens／減短貼上長度）</label>
           </div>
+
+          <div id="sunoPackAttachChecklist" class="nb-attach-checklist hidden"></div>
 
           <div class="action-row" style="margin-top:12px;">
             <button id="copySunoPackBtn" type="button" class="primary sm">交給ChatGPT / Gemini 生成 Suno v6 指令包</button>
@@ -2887,11 +2931,11 @@
             <li><strong>貼字與檔案匯入</strong>：可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔（自動帶入檔名為歌名），即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻；內容會自動暫存於瀏覽器 <code>localStorage</code>。</li>
             <li><strong>本機一鍵自動套標並預覽</strong>：可勾選「保留原本 <code>[Verse]</code>/<code>[Chorus]</code> 名稱（中文標記自動轉英文）」與「自動補齊開場 <code>[Intro | ...]</code> 與收尾 <code>[Outro | ...]</code>＋<code>[End]</code>」；未寫標記時會依空行切段並自動辨識重複副歌，對映原曲分析的編曲變化。免開外部 AI 即可單鍵「<strong>複製已套標 Lyrics</strong>」或「<strong>複製 Suno 三欄（Styles＋Exclude＋Lyrics）</strong>」直進 Suno Custom。</li>
           </ul>
-          <h4>作詞靈感素材本（v43 雙軌混合 ＋ 純文字輸出＆一鍵下載 .txt）</h4>
+          <h4>作詞靈感素材本（v45 單輪整合極致省事版 ＋ 雙軌附件）</h4>
           <ul>
-            <li><strong>小檔瀏覽器直讀 ＋ 大檔／PDF 自動轉「📎 外部附件卡」</strong>：手動貼上文字、小 <code>.txt</code> / <code>.md</code>（≤100 KB，內建 UTF-8／Big5 防亂碼解碼）與小 <code>.docx</code>（≤250 KB）均由瀏覽器離線直接讀成<strong>文字卡</strong>（0 上傳、不連外部 CDN）；<code>.pdf</code>、超大檔或無法解析的 Word 檔則 0 秒轉成輕量<strong>「📎 外部附件卡」</strong>（永不撐爆 <code>localStorage</code>），可點「備註」補寫重點頁數提示。</li>
-            <li><strong>三種煉金輸出格式 ＋ 雙格式貼回 ＋ 一鍵下載 <code>.txt</code></strong>：可於煉金區切換「<strong>1. 純文字好讀版</strong>（要求 ChatGPT／Gemini 不輸出 JSON、直接給乾淨繁中條列）」、「<strong>2. JSON 貼回版</strong>（預設）」或「<strong>3. 雙段版</strong>（上方繁中純文字＋下方精簡 JSON）」。貼回框同時相容 <strong>JSON 與純文字條列</strong>自動拆解，解析完成後可直接按「<strong>下載煉金摘要 .txt</strong>」、「帶入主題與情緒轉折」或「釘選為新素材卡」。</li>
-            <li><strong>混合式附件煉金 Prompt ＆ 3 道防呆修繕</strong>：點選煉金或複製 Prompt 時，① 輸入框未按「新增」的文字會<strong>自動收編為文字卡</strong>不空轉；② <strong>優先執行剪貼簿複製</strong>並提供「預覽／全選／下載 .txt」與「待夾帶檔案核對清單」；③ 純附件狀態略過空殼快抽，直接產出帶 <code>[S#]</code> 對照表的混合 Prompt，並無縫打通最終「Suno v6 指令包」的夾帶檔案提醒。</li>
+            <li><strong>預設單輪整合（免兩輪來回）</strong>：把文字貼上或匯入檔案並勾選後，直接點下方「<strong>交給 ChatGPT / Gemini 生成 Suno v6 指令包</strong>」即可（已預設勾選「<strong>單輪整合煉金</strong>」），AI 會在同一輪回覆先輸出 <code>(0) 素材快速煉金摘要</code>（具體感官畫面、副歌 Hook 候選與情緒轉折），緊接著直接產出 <code>(A)–(F)</code> 完整 Suno v6 詞曲方案；就算忘按「新增至素材本」，點複製指令包時也會自動收編文字。</li>
+            <li><strong>小檔瀏覽器直讀 ＋ 大檔／PDF 自動轉「📎 外部附件卡」</strong>：手動貼上文字、小 <code>.txt</code> / <code>.md</code>（≤100 KB，內建 UTF-8／Big5 防亂碼解碼）與小 <code>.docx</code>（≤250 KB）由瀏覽器離線直接讀成<strong>文字卡</strong>（0 上傳）；<code>.pdf</code>、超大檔或無法解析的 Word 檔 0 秒轉成輕量<strong>「📎 外部附件卡」</strong>，並在生成指令包上方顯示「待夾帶實體檔案核對清單」。</li>
+            <li><strong>進階獨立預先煉金工坊（預設收合、選用展開｜v46 純文字直接產詞）</strong>：輸出格式預設為「<strong>1. 純文字好讀版</strong>」，點選「<strong>複製煉金 Prompt（交給網頁版 AI）</strong>」貼給 ChatGPT／Gemini 即可免 JSON **直接產生完整歌詞**與煉金摘要；貼回本工具後支援解析完整歌詞、一鍵下載 <code>.txt</code>、複製歌詞或一鍵帶入「現成歌詞配樂區」；亦支援切換 JSON／雙段版與階段一／二迭代微調。</li>
           </ul>
         </section>
 
@@ -4086,6 +4130,10 @@
         fillProgressionBtn: $("fillProgressionBtn"),
         sunoPackClicheInput: $("sunoPackClicheInput"),
         resetClicheBtn: $("resetClicheBtn"),
+        sunoPackSinglePassAlchemyWrap: $("sunoPackSinglePassAlchemyWrap"),
+        sunoPackSinglePassAlchemyChk: $("sunoPackSinglePassAlchemyChk"),
+        sunoPackAttachChecklist: $("sunoPackAttachChecklist"),
+        nbAlchemyDetails: $("nbAlchemyDetails"),
         sunoPackIncludeProgChk: $("sunoPackIncludeProgChk"),
         sunoPackVisualChk: $("sunoPackVisualChk"),
         sunoPackMvChk: $("sunoPackMvChk"),
@@ -4149,6 +4197,7 @@
         sunoPackStyleNote: "",
         sunoPackProgression: "",
         sunoPackCliche: "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜",
+        sunoPackSinglePassAlchemy: true,
         sunoPackIncludeProg: true,
         sunoPackVisual: true,
         sunoPackMv: false,
@@ -4178,7 +4227,7 @@
         nbStage2Dir: "",
         nbAlchemyQuery: "",
         nbAlchemyRefine: true,
-        nbAlchemyOutputFmt: "json",
+        nbAlchemyOutputFmt: "text",
         nbEditingId: null,
         nbExpandedIds: {},
         nbLastAlchemy: null,
@@ -4347,6 +4396,7 @@
           if (typeof saved.sunoPackStyleNote === "string") state.sunoPackStyleNote = saved.sunoPackStyleNote;
           if (typeof saved.sunoPackProgression === "string") state.sunoPackProgression = saved.sunoPackProgression;
           if (typeof saved.sunoPackCliche === "string") state.sunoPackCliche = saved.sunoPackCliche;
+          if (typeof saved.sunoPackSinglePassAlchemy === "boolean") state.sunoPackSinglePassAlchemy = saved.sunoPackSinglePassAlchemy;
           if (typeof saved.sunoPackIncludeProg === "boolean") state.sunoPackIncludeProg = saved.sunoPackIncludeProg;
           if (typeof saved.sunoPackVisual === "boolean") state.sunoPackVisual = saved.sunoPackVisual;
           if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
@@ -4363,7 +4413,7 @@
           if (typeof saved.nbStage2Dir === "string") state.nbStage2Dir = saved.nbStage2Dir;
           if (typeof saved.nbAlchemyQuery === "string") state.nbAlchemyQuery = saved.nbAlchemyQuery;
           if (typeof saved.nbAlchemyRefine === "boolean") state.nbAlchemyRefine = saved.nbAlchemyRefine;
-          if (["text", "json", "dual"].includes(saved.nbAlchemyOutputFmt)) state.nbAlchemyOutputFmt = saved.nbAlchemyOutputFmt;
+          if (Number(saved.nbAlchemyFmtVer) >= 47 && ["text", "json", "dual"].includes(saved.nbAlchemyOutputFmt)) state.nbAlchemyOutputFmt = saved.nbAlchemyOutputFmt;
         } catch {
           // 忽略損壞的 localStorage 資料
         }
@@ -4423,6 +4473,7 @@
             sunoPackStyleNote: state.sunoPackStyleNote,
             sunoPackProgression: state.sunoPackProgression,
             sunoPackCliche: state.sunoPackCliche,
+            sunoPackSinglePassAlchemy: state.sunoPackSinglePassAlchemy,
             sunoPackIncludeProg: state.sunoPackIncludeProg,
             sunoPackVisual: state.sunoPackVisual,
             sunoPackMv: state.sunoPackMv,
@@ -4439,7 +4490,8 @@
             nbStage2Dir: state.nbStage2Dir,
             nbAlchemyQuery: state.nbAlchemyQuery,
             nbAlchemyRefine: state.nbAlchemyRefine,
-            nbAlchemyOutputFmt: state.nbAlchemyOutputFmt
+            nbAlchemyOutputFmt: state.nbAlchemyOutputFmt,
+            nbAlchemyFmtVer: 47
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch {
@@ -4947,6 +4999,7 @@
         if (els.sunoPackStyleNoteInput) els.sunoPackStyleNoteInput.value = state.sunoPackStyleNote;
         if (els.sunoPackProgressionInput) els.sunoPackProgressionInput.value = state.sunoPackProgression;
         if (els.sunoPackClicheInput) els.sunoPackClicheInput.value = state.sunoPackCliche;
+        if (els.sunoPackSinglePassAlchemyChk) els.sunoPackSinglePassAlchemyChk.checked = state.sunoPackSinglePassAlchemy;
         if (els.sunoPackIncludeProgChk) els.sunoPackIncludeProgChk.checked = state.sunoPackIncludeProg;
         if (els.sunoPackVisualChk) els.sunoPackVisualChk.checked = state.sunoPackVisual;
         if (typeof updateSunoPackModelTip === "function") updateSunoPackModelTip();
@@ -9030,11 +9083,14 @@
         }
 
         if (els.notebookDetails) els.notebookDetails.classList.toggle("hidden", isUserMode);
+        if (els.sunoPackSinglePassAlchemyWrap) els.sunoPackSinglePassAlchemyWrap.classList.toggle("hidden", isUserMode);
+        if (els.sunoPackAttachChecklist && isUserMode) els.sunoPackAttachChecklist.classList.add("hidden");
         if (els.sunoPackThemeField) els.sunoPackThemeField.classList.toggle("hidden", isUserMode);
         if (els.sunoPackClicheField) els.sunoPackClicheField.classList.toggle("hidden", isLocked);
         if (els.sunoPackPovField) els.sunoPackPovField.classList.toggle("hidden", isLocked);
 
         updateUserLyricsStatsUI();
+        if (typeof renderNbAttachChecklist === "function") renderNbAttachChecklist();
       }
 
       function updateUserLyricsStatsUI() {
@@ -9444,10 +9500,19 @@ ${jsonStr}
         const nbQueryPackLine = (hasNbSources && nbQueryTrim)
           ? nbDraftLine + "\n- 素材本提問／創作重點指示：" + nbQueryTrim
           : nbDraftLine;
+        const useSinglePassAlchemy = Boolean(hasNbSources && state.sunoPackSinglePassAlchemy);
+        const nbSinglePassCoordNote = useSinglePassAlchemy
+          ? "\n- **單輪整合煉金（已啟用）**：請在同一輪回覆中「先煉金、再寫詞」——先輸出 `(0) 素材單輪快速煉金摘要`（提煉具體感官物件、副歌 Hook 候選與情緒轉折），再直接用這些提煉結果寫出 `(A)`–`(F)`，一步到位免兩輪來回。"
+          : "";
         const nbCoordLine = hasNbSources
           ? (state.nbGrounded
-              ? "\n- 作詞靈感素材本（NotebookLM 嚴格溯源模式）：已勾選 " + nbSummaryDesc + "。全曲至少 **70% 以上的具體物件、場景動作、關鍵詞彙與核心觀點**必須取自下方 `[S1]`–`[S" + activeNbSources.length + "]` 素材（含隨本訊息夾帶的實體檔案），禁止憑空編造無關情節或照抄散文原句。" + nbQueryPackLine
-              : "\n- 作詞靈感素材本（NotebookLM 參考模式）：已勾選 " + nbSummaryDesc + "，請自由融合下方 `[S1]`–`[S" + activeNbSources.length + "]`（含夾帶實體檔案）的畫面細節、金句觀點與口氣詞彙。" + nbQueryPackLine)
+              ? "\n- 作詞靈感素材本（NotebookLM 嚴格溯源模式）：已勾選 " + nbSummaryDesc + "。全曲至少 **70% 以上的具體物件、場景動作、關鍵詞彙與核心觀點**必須取自下方 `[S1]`–`[S" + activeNbSources.length + "]` 素材（含隨本訊息夾帶的實體檔案），禁止憑空編造無關情節或照抄散文原句。" + nbQueryPackLine + nbSinglePassCoordNote
+              : "\n- 作詞靈感素材本（NotebookLM 參考模式）：已勾選 " + nbSummaryDesc + "，請自由融合下方 `[S1]`–`[S" + activeNbSources.length + "]`（含夾帶實體檔案）的畫面細節、金句觀點與口氣詞彙。" + nbQueryPackLine + nbSinglePassCoordNote)
+          : "";
+        const singlePassStep0Line = useSinglePassAlchemy
+          ? `   (0) 素材單輪快速煉金摘要（先提煉再寫詞，不需輸出 JSON）：\n`
+            + `       - 從下方 \`[S1]\`–\`[S${activeNbSources.length}]\`（含隨本訊息夾帶上傳的實體檔案）先濃縮提煉：① **4–6 個具體感官物件／動作畫面（Show, Don't Tell）**並標註 \`[S#]\` 與建議落點（Verse 1 / Verse 2 / Bridge）；② **2–3 句精煉副歌 Hook 候選**（標註 \`[S#]\`、確保禁用詞零命中${lang.isHokkien ? "、台語長音避開入聲短韻" : ""}，並指明最終選定哪 1 句作為主 Hook）；③ **1 句核心主題與 A → B 情緒轉折**（若上方使用者已指定主題／轉折則以其為主軸融合）。\n`
+            + `       - 緊接著請把 \`(0)\` 提煉的物件畫面與選定 Hook 直接貫徹寫入下方 \`(A)\`–\`(E)\`（\`[S#]\` 僅限 \`(0)\` 與 \`(F)\`，嚴禁出現在 \`(E) Lyrics\`）。\n`
           : "";
         const nbLyricNoRefRule = hasNbSources
           ? "\n       - **素材引用禁區**：嚴禁將 `[S1]`、`[S2]` 等素材編號寫入 `(E) Lyrics`（避免 Suno 誤唱標記）；請轉化為自然唱詞，並把溯源對照表集中在 `(F)` 自檢區。"
@@ -9504,7 +9569,7 @@ ${jsonStr}
 
 【Suno v6 創作與格式硬規則】
 1. 輸出順序固定如下：
-   (A) 原創歌名：英文 Title + 繁體中文歌名（網頁版上限 100 字元，跨工具建議 80 字元內）；若為有詞歌曲，指定歌名核心 Hook 句在副歌的位置。
+${singlePassStep0Line}   (A) 原創歌名：英文 Title + 繁體中文歌名（網頁版上限 100 字元，跨工具建議 80 字元內）；若為有詞歌曲，指定歌名核心 Hook 句在副歌的位置。
    (B) Styles：單行英文，**純正面描述，聚焦 5–10 個具體聲音概念**，**避免互相矛盾的情緒詞**（如同時寫 dark 與 cheerful），嚴禁出現 \`"no ..."\` 否定句與滑桿數字。權重由前至後排序：**語言 → 曲風／年代感 → 情緒 → BPM → 調性色彩詞（建議如 \`${keyColor}\`，不要只寫原始調名）→ 2–4 種具體樂器＋演奏動作（如 \`felt upright piano arpeggios\`）→ 人聲質感 → 製作氛圍**，${stylesProgRule}。硬上限 1,000 字元，實用甜區建議 **250–450 字元**，並標出實際字元數。
    (C) Exclude Styles：單行英文逗號分隔，只填**純名詞排除詞**（不加 \`"no"\`），精選 **4–6 個**關鍵項（若想乾脆收尾不拖拍，可加入 \`fade out\`；硬上限 1,000 字元）。
    (D) 模型、人聲性別與滑桿建議：明確列出建議使用的 Suno 模型（\`${modelInfo.id}\` / \`v6\` / \`v6-wild\` / \`v6-mini\`）、進階選項 **\`Vocal Gender\`**、**結尾收法（Ending）**，以及 \`Variety\` / \`Weirdness\` / \`Style Influence\` 建議區間（實測備註：想忠實保留標籤不被自動改寫，可將 \`Variety\` 設為 \`0\`；流行結構常見 \`Weirdness\` 約 30–50%、\`Style Influence\` 約 75–85%，實際效果仍會隨曲風與版本差異波動）。
@@ -11814,22 +11879,25 @@ ${snippet}`;
       }
 
       function renderNbAttachChecklist(sources) {
-        if (!els.nbAlchemyAttachChecklist) return;
         const list = Array.isArray(sources) ? sources : getEnabledNotebookSources();
         const atts = list
           .map((s, idx) => ({ s, ref: `[S${idx + 1}]` }))
           .filter((x) => isAttachmentSource(x.s));
-        if (!atts.length) {
-          els.nbAlchemyAttachChecklist.classList.add("hidden");
-          els.nbAlchemyAttachChecklist.innerHTML = "";
-          return;
+        const htmlContent = atts.length
+          ? `<div><strong>📎 前往 ChatGPT / Gemini 網頁版時，請記得一併把以下 ${atts.length} 個檔案拖進對話框再貼上指令包／Prompt：</strong></div>
+             <ul>
+               ${atts.map((x) => `<li><code>${escapeHtml(x.ref)}</code> <strong>${escapeHtml(x.s.fileName || x.s.title)}</strong>${x.s.fileSize ? `（${escapeHtml(fmtFileSizeShort(x.s.fileSize))}）` : ""}${x.s.content?.trim() ? ` — 備註：${escapeHtml(x.s.content.trim())}` : ""}</li>`).join("")}
+             </ul>`
+          : "";
+        if (els.nbAlchemyAttachChecklist) {
+          els.nbAlchemyAttachChecklist.innerHTML = htmlContent;
+          els.nbAlchemyAttachChecklist.classList.toggle("hidden", !atts.length);
         }
-        els.nbAlchemyAttachChecklist.innerHTML = `
-          <div><strong>📎 前往 ChatGPT / Gemini 網頁版時，請記得一併把以下 ${atts.length} 個檔案拖進對話框再貼上 Prompt：</strong></div>
-          <ul>
-            ${atts.map((x) => `<li><code>${escapeHtml(x.ref)}</code> <strong>${escapeHtml(x.s.fileName || x.s.title)}</strong>${x.s.fileSize ? `（${escapeHtml(fmtFileSizeShort(x.s.fileSize))}）` : ""}${x.s.content?.trim() ? ` — 備註：${escapeHtml(x.s.content.trim())}` : ""}</li>`).join("")}
-          </ul>`;
-        els.nbAlchemyAttachChecklist.classList.remove("hidden");
+        if (els.sunoPackAttachChecklist) {
+          const isUserMode = (state.sunoPackLyricMode || "ai_write") !== "ai_write";
+          els.sunoPackAttachChecklist.innerHTML = htmlContent;
+          els.sunoPackAttachChecklist.classList.toggle("hidden", !atts.length || isUserMode);
+        }
       }
 
       function renderNotebookSources() {
@@ -12010,18 +12078,40 @@ ${snippet}`;
         }
       }
 
-      // ---- 一鍵素材煉金：建構混合式（內嵌文字＋夾帶實體檔案）網頁版 AI Prompt（v43 支援 純文字／JSON／雙段三種輸出格式） ----
+      // ---- 一鍵素材煉金：建構混合式（內嵌文字＋夾帶實體檔案）網頁版 AI Prompt（v46：純文字好讀版預設直接產出完整歌詞） ----
       function buildNotebookAlchemyPrompt(sources, fmtOverride = null) {
         const outFmt = ["text", "json", "dual"].includes(fmtOverride)
           ? fmtOverride
-          : (["text", "json", "dual"].includes(state.nbAlchemyOutputFmt) ? state.nbAlchemyOutputFmt : "json");
+          : (["text", "json", "dual"].includes(state.nbAlchemyOutputFmt) ? state.nbAlchemyOutputFmt : "text");
+        const isDirectLyricsText = outFmt === "text";
         const lang = resolveSunoPackLanguage(state.lastResult);
+        const lyricLangLabel = (isDirectLyricsText && lang.isInstrumental)
+          ? "繁體華語（如需改為台語或其他語言請依下方指示調整）"
+          : lang.label;
         const moodHint = state.lastResult?.emotion_arc?.overall_mood_zh
-          ? `參考原曲氛圍：${state.lastResult.emotion_arc.overall_mood_zh}（BPM ~${state.lastResult?.track_overview?.estimated_bpm || "-"}）`
-          : "（尚未載入歌曲 JSON，請直接依素材本身的情緒與節奏提煉）";
+          ? `參考原曲氛圍：${state.lastResult.emotion_arc.overall_mood_zh}（BPM ~${state.lastResult?.track_overview?.estimated_bpm || "-"}｜拍號 ${state.lastResult?.track_overview?.time_signature || "4/4"}｜調性 ${state.lastResult?.track_overview?.estimated_key || "-"}）`
+          : "（尚未載入歌曲 JSON，請直接依素材本身的情緒與節奏提煉並作詞）";
         const clicheTxt = state.sunoPackCliche.trim() || "星辰大海, 心中的光, 破碎的心, 眼淚滑落";
         const userQuery = (state.nbAlchemyQuery || "").trim();
         const refining = Boolean(userQuery && state.nbAlchemyRefine && state.nbLastAlchemy);
+
+        // 若已載入原曲分析且採純文字直接產詞模式，附帶精簡曲式與字數節奏骨架方便 AI 對齊段落與氣口
+        let songStructureHint = "";
+        if (isDirectLyricsText && state.lastResult) {
+          const secs = Array.isArray(state.lastResult.sections) ? state.lastResult.sections : [];
+          const secFlow = secs.length ? secs.map((s) => s.label).filter(Boolean).join(" → ") : "";
+          const skels = Array.isArray(state.lastResult?.lyric_blueprint?.sections_skeleton)
+            ? state.lastResult.lyric_blueprint.sections_skeleton
+            : [];
+          const skelSummary = skels.slice(0, 4).map((sk) => {
+            const counts = Array.isArray(sk.lines) ? sk.lines.map((l) => l.char_or_syllable_count).filter(Boolean).join("/") : "";
+            return `${sk.section_label || "段落"}（密度 ${sk.syllable_density || "moderate"}${counts ? `｜約 ${counts} 字` : ""}）`;
+          }).join("；");
+          const parts = [];
+          if (secFlow) parts.push(`- 原曲段落流程參考：${secFlow}`);
+          if (skelSummary) parts.push(`- 節奏字數骨架參考（允許 ±1–2 字自然彈性）：${skelSummary}`);
+          if (parts.length) songStructureHint = "\n" + parts.join("\n");
+        }
 
         const numbered = sources.map((s, idx) => ({
           s,
@@ -12053,9 +12143,13 @@ ${snippet}`;
           ? "我隨本訊息夾帶上傳的實體檔案"
           : "下方已勾選的靈感素材";
 
-        const taskLead = refining
-          ? `你是資深華語／台語／跨界作詞人與 NotebookLM 互動協作專家。你正在進行**「修改與優化既有素材煉金結果」**：請嚴格依據下方使用者的【提問或創作／修改指示】，在【目前煉金結果】的基礎上保留表現佳且未要求更動的項目，並精準修改或改寫指定內容，同時所有新增畫面與 Hook 仍須嚴格溯源於${hybridScopeNote}（[S1]–[S${sources.length}]）。`
-          : `你是資深華語／台語／跨界作詞人與 NotebookLM 素材提煉專家。請嚴格根據${hybridScopeNote}（[S1]–[S${sources.length}]）${userQuery ? "與使用者的【提問或創作指示】" : ""}，執行「作詞前素材煉金」，幫我提煉真正能入詞、具體有畫面感且好唱的核心原料。`;
+        const taskLead = isDirectLyricsText
+          ? (refining
+              ? `你是資深華語／台語／跨界作詞人與 Suno v6 提示詞工程師。你正在進行**「修改既有煉金結果並直接輸出 Suno Custom 可直接複製貼上使用的完整歌詞與風格標籤」**：請嚴格依據下方使用者的【提問或創作／修改指示】，在【目前煉金結果】基礎上精準修改，並**務必直接產出完整 Suno 可用歌詞（含 [Section | 動態編曲標籤] 與 [End]）**，所有核心意象須溯源於${hybridScopeNote}（[S1]–[S${sources.length}]）。`
+              : `你是資深華語／台語／跨界作詞人與 Suno v6 提示詞工程師。請嚴格根據${hybridScopeNote}（[S1]–[S${sources.length}]）${userQuery ? "與使用者的【提問或創作指示】" : ""}，**直接為我創作一首可複製貼進 Suno Custom 模式直接生成的完整歌曲**（含 Suno \`Title\`、\`Styles\`、\`Exclude Styles\` 與完整分段 \`【完整歌詞】\`；嚴禁輸出 JSON）。`)
+          : (refining
+              ? `你是資深華語／台語／跨界作詞人與 NotebookLM 互動協作專家。你正在進行**「修改與優化既有素材煉金結果」**：請嚴格依據下方使用者的【提問或創作／修改指示】，在【目前煉金結果】的基礎上保留表現佳且未要求更動的項目，並精準修改或改寫指定內容，同時所有新增畫面與 Hook 仍須嚴格溯源於${hybridScopeNote}（[S1]–[S${sources.length}]）。`
+              : `你是資深華語／台語／跨界作詞人與 NotebookLM 素材提煉專家。請嚴格根據${hybridScopeNote}（[S1]–[S${sources.length}]）${userQuery ? "與使用者的【提問或創作指示】" : ""}，執行「作詞前素材煉金」，幫我提煉真正能入詞、具體有畫面感且好唱的核心原料。`);
 
         const queryBlock = userQuery
           ? `\n【使用者提問或創作／修改指示（最高優先遵守）】\n${userQuery}\n`
@@ -12063,11 +12157,11 @@ ${snippet}`;
 
         const prevResultBlock = refining
           ? (outFmt === "text"
-              ? `\n【目前煉金結果（請在此基礎上依上方指示修改並輸出更新後的純文字版）】\n${formatAlchemyAsMarkdown(state.nbLastAlchemy)}\n`
+              ? `\n【目前煉金結果（請在此基礎上依上方指示修改並輸出更新後的純文字版與完整歌詞）】\n${formatAlchemyAsMarkdown(state.nbLastAlchemy)}\n`
               : `\n【目前煉金結果（請在此基礎上依上方指示修改並輸出更新後的完整結果）】\n\`\`\`json\n${JSON.stringify(stripAlchemyInternalMeta(state.nbLastAlchemy), null, 2)}\n\`\`\`\n`)
           : "";
 
-        const textTemplate = `【回應與修改重點】針對使用者「提問或創作／修改指示」的直接回覆與本次煉金切入角度（2–4 句）
+        const textSummaryTemplate = `【回應與修改重點】針對使用者「提問或創作／修改指示」的直接回覆與本次煉金切入角度（2–4 句）
 【主題方向】一句 25–45 字的新歌主題與具體場景構想
 【情緒轉折】從 A 狀態 → B 狀態的情緒轉折（15–25 字）
 
@@ -12081,6 +12175,61 @@ ${snippet}`;
 
 【核心詞彙】詞1、詞2、詞3、詞4、詞5、詞6（從素材提煉 6–10 個高辨識度動詞、名詞或地道詞彙，以頓號分隔）
 【結構建議】1–2 句作詞結構建議（如何安排 Verse 2 推進與 Bridge 轉折）`;
+
+        const sunoStyleRef = state.lastResult?.suno_export?.style_short
+          ? `（可參考原曲風格：${state.lastResult.suno_export.style_short}）`
+          : "";
+        const textDirectLyricsTemplate = `【原創歌名】中英文歌名提案（可直接貼入 Suno Title，80 字元內）
+【Suno Styles（直接貼入 Suno Styles 欄）】單行純正面英文風格標籤（${lang.stylesPrefix} 開頭，含曲風、情緒、BPM、2–4 種具體樂器與人聲質感，250–420 字元，嚴禁真實藝人名與 "no ..." 否定詞）${sunoStyleRef}
+【Suno Exclude Styles（直接貼入 Suno Exclude 欄）】4–6 個逗號分隔的純英文名詞排除詞（不加 "no"）
+
+【完整歌詞】（以下整段可直接全選複製貼入 Suno Custom 的 Lyrics 欄，嚴禁出現 [S1] 編號、解釋文字或舞台括號指示）
+[Intro | 簡短英文開場樂器與氛圍標籤]
+
+[Verse 1 | 簡短英文主歌編曲與人聲動態標籤]
+（直接寫出完整可唱的第 1 段主歌，4–6 句）
+
+[Pre-Chorus | 簡短英文蓄力推進標籤]
+（直接寫出 2–4 句情緒推升句）
+
+[Chorus | 簡短英文副歌爆發與和聲標籤]
+（直接寫出 4–6 句記憶點副歌，核心 Hook 句重複 2–3 次）
+
+[Verse 2 | 簡短英文第二段編曲變化標籤]
+（直接寫出推動時間／空間／情感進展的第 2 段主歌，不可重複 Verse 1）
+
+[Pre-Chorus | 簡短英文再次蓄力標籤]
+（直接寫出 2–4 句）
+
+[Chorus | 簡短英文副歌標籤]
+（直接寫出副歌）
+
+[Bridge | 簡短英文抽鼓或視角翻轉標籤]
+（直接寫出 2–4 句張力翻轉橋段）
+
+[Final Chorus | 簡短英文全曲最高潮標籤]
+（直接寫出昇華版最終副歌）
+
+[Outro | 簡短英文收尾淡出或留白標籤]
+[End]
+
+--- 以下為素材煉金摘要（供檢核與貼回本工具用，不需貼入 Suno） ---
+【回應與修改重點】本次作詞切入角度與對使用者指示的回應（2–3 句）
+【主題方向】一句 25–45 字的新歌主題與具體場景構想
+【情緒轉折】從 A 狀態 → B 狀態的情緒轉折（15–25 字）
+【感官畫面與物件】
+1. [S1] 本曲實際採用的具體物件或動作畫面（建議落點：Verse 1）
+（精選 5–6 項並標註 [S#]）
+【副歌 Hook 候選】
+1. [S1] 「本曲副歌核心 Hook 句」— 尾音開放母音／氣口簡評
+（列出 3 句並標註 [S#]）
+【核心詞彙】詞1、詞2、詞3、詞4、詞5、詞6（以頓號分隔）
+【結構建議】1–2 句演唱氣口、Suno 滑桿（Variety / Weirdness / Style Influence）與試聽調整建議
+
+（Suno 直出作詞硬規則：
+1. 【完整歌詞】區塊必須是「100% 可直接複製進 Suno Custom 的完稿歌詞」，每個中括號 [Section | ...] 獨立一行、段落間空一行，結尾務必加上 [End]。
+2. 嚴禁將 [S1]、[S2] 等來源編號或任何中文解說寫入【完整歌詞】本體；圓括號 () 內只能放真的要唱出來的和聲或襯詞，不可放演奏指示。
+3. 全曲 70% 以上具體物件與意象須融合 [S1]–[S${sources.length}] 素材，禁止照搬冗長散文原句，嚴禁命中上方禁用詞表。${lang.isHokkien ? "\n4. 台語歌詞請使用地道台語口語漢字，副歌長拍句尾避開入聲短韻（-p/-t/-k/-h）。" : ""}）`;
 
         const jsonTemplate = `\`\`\`json
 {
@@ -12100,16 +12249,16 @@ ${snippet}`;
 （請產出 8–10 個 imagery_items 與 5 句 hook_candidates）`;
 
         const outputFormatBlock = outFmt === "text"
-          ? `【輸出格式鐵律：純文字好讀版（嚴禁輸出 JSON、大括號或程式碼框）】
-請完全依照下方繁體中文標題與條列格式輸出純文字，方便我直接閱讀、存成 .txt 文字檔，或整段貼回本工具自動解析帶入欄位：
+          ? `【輸出格式鐵律：純文字好讀版＋直接產生完整歌詞（嚴禁輸出 JSON、大括號或程式碼框）】
+請完全依照下方繁體中文標題與格式直接產出煉金重點與【完整歌詞】，方便我直接閱讀、存成 .txt 文字檔、直接貼去譜曲，或整段貼回本工具自動解析帶入欄位：
 
-${textTemplate}`
+${textDirectLyricsTemplate}`
           : outFmt === "dual"
           ? `【輸出格式鐵律：雙段版（第一段繁中純文字閱讀 ＋ 第二段精簡 JSON 方便貼回）】
 請依序輸出以下兩段：
 
 --- 第一部分：繁體中文純文字摘要（供直接閱讀或另存 .txt） ---
-${textTemplate}
+${textSummaryTemplate}
 
 --- 第二部分：對應精簡 JSON（供直接貼回本工具自動解析與釘選） ---
 ${jsonTemplate}`
@@ -12118,13 +12267,13 @@ ${jsonTemplate}`;
 
         return `${taskLead}
 ${queryBlock}${attBlock}
-【煉金條件】
-- 目標語言：${lang.label}
-- 音樂背景：${moodHint}
-- 反陳腔濫調禁用詞（嚴禁出現在結果中）：${clicheTxt}
+【煉金${isDirectLyricsText ? "與作詞" : ""}條件】
+- 目標語言：${lyricLangLabel}
+- 音樂背景：${moodHint}${songStructureHint}
+- 反陳腔濫調禁用詞（嚴禁出現在結果${isDirectLyricsText ? "與歌詞" : ""}中）：${clicheTxt}
 - 嚴格溯源原則：所有感官畫面與副歌 Hook 候選都必須明確標註來源編號（如 [S1]、[S2]），禁止憑空編造素材裡完全沒提到的無關情節，也不要直接照搬冗長散文原句。
 ${sources.some((s) => s.role === "draft") ? "- 既有歌詞初稿體檢模式：已勾選素材包含「既有歌詞初稿（待體檢與修改）」，請優先針對該初稿診斷可唱性、字數氣口、說教套詞與段落推進，保留原創情感核心與佳句再提出具體改寫方向。" : ""}
-${lang.isHokkien ? "- 台語注意：Hook 候選請使用地道台語口語，句尾避開入聲短韻（-p/-t/-k/-h），優先挑選舒聲開放韻母。" : ""}
+${lang.isHokkien ? "- 台語注意：Hook 候選與歌詞請使用地道台語口語，句尾避開入聲短韻（-p/-t/-k/-h），優先挑選舒聲開放韻母。" : ""}
 
 ${outputFormatBlock}
 ${prevResultBlock}${srcBlock}`;
@@ -12333,7 +12482,7 @@ ${prevResultBlock}${srcBlock}`;
         };
       }
 
-      // v43：純文字煉金結果解析器（相容 【標題】、Markdown ### / **標題** 與項目編號，轉成標準煉金結構）
+      // v46：純文字煉金與直接產詞結果解析器（相容 【標題】、Markdown ### / **標題** 與 【完整歌詞】 保留段落空行）
       function parsePlainTextAlchemy(rawText) {
         const cleaned = String(rawText || "")
           .replace(/\r\n/g, "\n")
@@ -12342,35 +12491,43 @@ ${prevResultBlock}${srcBlock}`;
         if (!cleaned) return null;
 
         const out = {
+          song_title: "",
           custom_response_zh: "",
           theme_suggestion: "",
           emotion_arc_suggestion: "",
           imagery_items: [],
           hook_candidates: [],
           vocab_highlights: [],
+          generated_lyrics: "",
           alchemy_note_zh: ""
         };
 
         const detectSectionKey = (hdr) => {
           const h = String(hdr || "").replace(/[*#_`：:\s\[\]【】]/g, "");
           if (!h) return null;
+          if (/(原創歌名|歌名提案|^歌名$|曲名)/.test(h)) return "song_title";
+          if (/(sunostyles|sunoexclude|排除詞|風格標籤)/i.test(h)) return "_suno_meta";
           if (/(回應|修改重點|切入角度|回覆)/.test(h)) return "custom_response_zh";
           if (/(主題方向|新歌主題|創作主題|核心主題|^主題$)/.test(h)) return "theme_suggestion";
           if (/(情緒轉折|情緒弧線|情感轉折|^轉折$)/.test(h)) return "emotion_arc_suggestion";
           if (/(感官畫面|畫面與物件|具體畫面|物件畫面|具體物件|感官細節)/.test(h)) return "imagery_items";
           if (/(副歌|hook|金句候選)/i.test(h)) return "hook_candidates";
           if (/(核心詞彙|詞彙精華|高辨識度詞彙|關鍵詞彙|關鍵詞)/.test(h)) return "vocab_highlights";
+          if (/(完整歌詞|原創歌詞|^歌詞$|歌詞正文|歌詞草稿)/.test(h)) return "generated_lyrics";
           if (/(結構建議|作詞結構|段落建議|創作建議)/.test(h)) return "alchemy_note_zh";
           return null;
         };
 
         const buckets = {
+          _suno_meta: [],
+          song_title: [],
           custom_response_zh: [],
           theme_suggestion: [],
           emotion_arc_suggestion: [],
           imagery_items: [],
           hook_candidates: [],
           vocab_highlights: [],
+          generated_lyrics: [],
           alchemy_note_zh: []
         };
 
@@ -12378,7 +12535,14 @@ ${prevResultBlock}${srcBlock}`;
         const lines = cleaned.split("\n");
         for (const rawLine of lines) {
           const line = rawLine.trim();
-          if (!line || /^[-=—_]{3,}$/.test(line)) continue;
+          if (!line) {
+            if (curSec === "generated_lyrics") buckets.generated_lyrics.push("");
+            continue;
+          }
+          if (/^[-=—_]{3,}$/.test(line) || /^[-=—_]{2,}\s*以下為素材煉金摘要/.test(line)) {
+            if (curSec === "generated_lyrics" && /以下為素材煉金摘要/.test(line)) curSec = null;
+            continue;
+          }
           if (/^第[一二]部分[：:]/.test(line)) continue;
 
           // 格式 A：【標題】內容
@@ -12390,6 +12554,23 @@ ${prevResultBlock}${srcBlock}`;
               if (mBracket[2].trim()) buckets[k].push(mBracket[2].trim());
               continue;
             }
+          }
+
+          // 若目前正處於【完整歌詞】區段，避免將歌詞中的 [Verse] / 冒號對白誤判成新段落，只放行明確的 ### / **標題** 或 【標題】
+          if (curSec === "generated_lyrics") {
+            if (/^(?:#{1,4}\s+|\*\*[^*]{2,18}\*\*\s*[：:]?)/.test(line)) {
+              const mH = line.match(/^(?:#{1,4}\s*|\*\*)([^*：:\n]{2,18})(?:\*\*)?\s*[：:]?\s*(.*)$/);
+              if (mH) {
+                const k = detectSectionKey(mH[1]);
+                if (k && k !== "generated_lyrics") {
+                  curSec = k;
+                  if (mH[2].trim()) buckets[k].push(mH[2].trim());
+                  continue;
+                }
+              }
+            }
+            buckets.generated_lyrics.push(rawLine.replace(/\s+$/, ""));
+            continue;
           }
 
           // 格式 B：Markdown ### 標題 或 **標題**：內容 或 標題：內容
@@ -12415,9 +12596,11 @@ ${prevResultBlock}${srcBlock}`;
           if (curSec) buckets[curSec].push(line);
         }
 
+        out.song_title = buckets.song_title.join(" ").replace(/^[「『"']|[」』"']$/g, "").trim();
         out.custom_response_zh = buckets.custom_response_zh.join(" ").trim();
         out.theme_suggestion = buckets.theme_suggestion.join(" ").replace(/^[「『"']|[」』"']$/g, "").trim();
         out.emotion_arc_suggestion = buckets.emotion_arc_suggestion.join(" ").trim();
+        out.generated_lyrics = buckets.generated_lyrics.join("\n").replace(/^\n+|\n+$/g, "").replace(/\n{3,}/g, "\n\n").trim();
         out.alchemy_note_zh = buckets.alchemy_note_zh.join(" ").trim();
 
         // 解析感官畫面與物件
@@ -12491,7 +12674,8 @@ ${prevResultBlock}${srcBlock}`;
           out.theme_suggestion ||
           out.imagery_items.length ||
           out.hook_candidates.length ||
-          out.vocab_highlights.length
+          out.vocab_highlights.length ||
+          out.generated_lyrics
         );
         return hasMeaningful ? normalizeAlchemyPayload(out) : null;
       }
@@ -12552,12 +12736,14 @@ ${prevResultBlock}${srcBlock}`;
           ? obj.vocab_highlights.map((v) => String(v || "").trim()).filter(Boolean)
           : [];
         return {
+          song_title: String(obj.song_title || "").trim(),
           custom_response_zh: String(obj.custom_response_zh || "").trim(),
           theme_suggestion: String(obj.theme_suggestion || "").trim(),
           emotion_arc_suggestion: String(obj.emotion_arc_suggestion || "").trim(),
           imagery_items: imgs,
           hook_candidates: hooks,
           vocab_highlights: vocabs,
+          generated_lyrics: String(obj.generated_lyrics || "").trim(),
           alchemy_note_zh: String(obj.alchemy_note_zh || "").trim()
         };
       }
@@ -12776,6 +12962,7 @@ ${prevResultBlock}${srcBlock}`;
         const hooks = Array.isArray(res.hook_candidates) ? res.hook_candidates : [];
         const vocabs = Array.isArray(res.vocab_highlights) ? res.vocab_highlights : [];
         return [
+          res.song_title ? `【原創歌名】${res.song_title}` : "",
           res._query ? `【提問／創作指示】${res._query}` : "",
           res.custom_response_zh ? `【回應與修改重點】${res.custom_response_zh}` : "",
           `【主題方向】${res.theme_suggestion || ""}`,
@@ -12788,6 +12975,7 @@ ${prevResultBlock}${srcBlock}`;
           ...hooks.map((h, i) => `${i + 1}. ${h.source_ref || ""} 「${h.line || ""}」${h.singability_note ? ` — ${h.singability_note}` : ""}`),
           "",
           vocabs.length ? `【核心詞彙】${vocabs.join("、")}` : "",
+          res.generated_lyrics ? `\n【完整歌詞】\n${res.generated_lyrics}\n` : "",
           res.alchemy_note_zh ? `【結構建議】${res.alchemy_note_zh}` : ""
         ].filter((x) => x !== null && x !== undefined && x !== "").join("\n").trim();
       }
@@ -12862,6 +13050,16 @@ ${prevResultBlock}${srcBlock}`;
             </ol>
           </div>
           ${vocabs.length ? `<div><div class="nb-alchemy-sec-title">高辨識度詞彙精華</div><div class="chip-list">${vocabs.map((v) => `<span class="chip">${escapeHtml(v)}</span>`).join("")}</div></div>` : ""}
+          ${res.generated_lyrics ? `<div class="local-autotag-block">
+            <div class="suno-field-head" style="margin-bottom:6px;">
+              <strong style="font-size:0.83rem;color:var(--tab-suno);">完整歌詞${res.song_title ? `（${escapeHtml(res.song_title)}）` : ""}</strong>
+              <div class="nb-item-actions">
+                <button type="button" class="suno-mini-btn" data-action="nb-copy-alchemy-lyrics">複製完整歌詞</button>
+                <button type="button" class="suno-mini-btn soft-accent" data-action="nb-send-alchemy-lyrics">帶入「現成歌詞配樂」</button>
+              </div>
+            </div>
+            <pre class="code-out">${escapeHtml(res.generated_lyrics)}</pre>
+          </div>` : ""}
           ${res.alchemy_note_zh ? `<div class="hint">${escapeHtml(res.alchemy_note_zh)}</div>` : ""}
         `;
         els.nbAlchemyResultBox.classList.remove("hidden");
@@ -14404,7 +14602,7 @@ ${prevResultBlock}${srcBlock}`;
         if (els.nbAlchemyOutputFmtSelect) {
           els.nbAlchemyOutputFmtSelect.addEventListener("change", () => {
             const v = els.nbAlchemyOutputFmtSelect.value;
-            state.nbAlchemyOutputFmt = ["text", "json", "dual"].includes(v) ? v : "json";
+            state.nbAlchemyOutputFmt = ["text", "json", "dual"].includes(v) ? v : "text";
             saveState();
             if (els.nbAlchemyPromptPreviewWrap && !els.nbAlchemyPromptPreviewWrap.classList.contains("hidden")) {
               const srcs = getEnabledNotebookSources();
@@ -14413,7 +14611,7 @@ ${prevResultBlock}${srcBlock}`;
               }
             }
             const lbl = state.nbAlchemyOutputFmt === "text"
-              ? "純文字好讀版（免 JSON，可直接閱讀與存 .txt）"
+              ? "純文字好讀版（免 JSON｜交給 ChatGPT／Gemini 直接產生完整歌詞）"
               : state.nbAlchemyOutputFmt === "dual"
               ? "雙段版（上方繁中純文字＋下方精簡 JSON）"
               : "JSON 貼回版（最精準解析並可一鍵下載 .txt）";
@@ -14671,20 +14869,27 @@ ${prevResultBlock}${srcBlock}`;
             }
             const promptTxt = buildNotebookAlchemyPrompt(sources);
             const attCnt = sources.filter((s) => isAttachmentSource(s)).length;
-            const copiedOk = await copyText(
-              promptTxt,
-              attCnt > 0
-                ? `已複製混合附件煉金 Prompt（${promptTxt.length.toLocaleString()} 字元｜記得夾帶 ${attCnt} 個檔）`
-                : `已複製素材煉金 Prompt（${promptTxt.length.toLocaleString()} 字元）`
-            );
+            const isTextLyrics = state.nbAlchemyOutputFmt === "text";
+            const toastMsg = attCnt > 0
+              ? (isTextLyrics
+                  ? `已複製純文字煉金＋直接產詞 Prompt（${promptTxt.length.toLocaleString()} 字元｜記得夾帶 ${attCnt} 個檔）`
+                  : `已複製混合附件煉金 Prompt（${promptTxt.length.toLocaleString()} 字元｜記得夾帶 ${attCnt} 個檔）`)
+              : (isTextLyrics
+                  ? `已複製純文字煉金＋直接產詞 Prompt（${promptTxt.length.toLocaleString()} 字元｜貼給 ChatGPT／Gemini 直接生成完整歌詞）`
+                  : `已複製素材煉金 Prompt（${promptTxt.length.toLocaleString()} 字元）`);
+            const copiedOk = await copyText(promptTxt, toastMsg);
             populateNbPromptPreview(promptTxt, !copiedOk);
             renderNbAttachChecklist(sources);
             if (attCnt > 0 && els.nbAlchemyPasteWrap) els.nbAlchemyPasteWrap.classList.remove("hidden");
-            if (autoCaptured || attCnt > 0 || !copiedOk) {
+            if (autoCaptured || attCnt > 0 || !copiedOk || isTextLyrics) {
               setNbAlchemyStatus(
                 attCnt > 0
-                  ? `${copiedOk ? "已複製混合附件煉金 Prompt！" : "剪貼簿受限，已自動展開下方 Prompt 預覽框！"}請連同上方核對清單的 ${attCnt} 個實體檔案貼給 ChatGPT／Gemini 網頁版，完成後把回傳結果貼進下方「貼回網頁版煉金 JSON」。`
-                  : (copiedOk ? "已自動收編輸入框文字並複製煉金 Prompt。" : "剪貼簿受限，已自動展開下方 Prompt 預覽框供全選或下載 .txt。"),
+                  ? `${copiedOk ? (isTextLyrics ? "已複製混合附件「直接產詞」Prompt！" : "已複製混合附件煉金 Prompt！") : "剪貼簿受限，已自動展開下方 Prompt 預覽框！"}請連同上方核對清單的 ${attCnt} 個實體檔案貼給 ChatGPT／Gemini 網頁版，完成後可直接閱讀或貼回下方解析。`
+                  : (copiedOk
+                      ? (isTextLyrics
+                          ? `${autoCaptured ? "已自動收編輸入框文字！" : ""}已複製「純文字好讀版＋直接產詞」Prompt，貼給 ChatGPT／Gemini 網頁版即可免 JSON 直接產生完整歌詞（亦可貼回解析並一鍵存 .txt 或帶入現成歌詞配樂）。`
+                          : "已自動收編輸入框文字並複製煉金 Prompt。")
+                      : "剪貼簿受限，已自動展開下方 Prompt 預覽框供全選或下載 .txt。"),
                 true,
                 copiedOk ? "ok" : "warn"
               );
@@ -14801,6 +15006,7 @@ ${prevResultBlock}${srcBlock}`;
         bindSunoPackField(els.sunoPackStyleNoteInput, "sunoPackStyleNote", false, "input");
         bindSunoPackField(els.sunoPackProgressionInput, "sunoPackProgression", false, "input");
         bindSunoPackField(els.sunoPackClicheInput, "sunoPackCliche", false, "input");
+        bindSunoPackField(els.sunoPackSinglePassAlchemyChk, "sunoPackSinglePassAlchemy", true);
         bindSunoPackField(els.sunoPackIncludeProgChk, "sunoPackIncludeProg", true);
         bindSunoPackField(els.sunoPackVisualChk, "sunoPackVisual", true);
 
@@ -14978,9 +15184,22 @@ ${prevResultBlock}${srcBlock}`;
             if (els.userLyricsInput) els.userLyricsInput.focus();
             return;
           }
+          let autoCap = false;
+          if (state.sunoPackLyricMode === "ai_write" && typeof autoCaptureUnsavedNbInput === "function") {
+            autoCap = autoCaptureUnsavedNbInput();
+          }
           const txt = ensureSunoPackText();
           if (!txt) return;
-          await copyText(txt, `已複製 Suno v6 指令包（${txt.length.toLocaleString()} 字元）`);
+          const activeNb = state.sunoPackLyricMode === "ai_write" ? getEnabledNotebookSources() : [];
+          const attCnt = activeNb.filter((s) => isAttachmentSource(s)).length;
+          const spTag = activeNb.length > 0 && state.sunoPackSinglePassAlchemy ? "（含單輪煉金）" : "";
+          const capTag = autoCap ? "已收編素材並" : "已";
+          const attTag = attCnt > 0 ? `｜記得把 ${attCnt} 個附件拖進對話框` : "";
+          const copiedOk = await copyText(txt, `${capTag}複製 Suno v6 指令包${spTag}（${txt.length.toLocaleString()} 字元${attTag}）`);
+          if (!copiedOk && els.sunoPackPreviewWrap) {
+            els.sunoPackPreviewWrap.classList.remove("hidden");
+            if (els.toggleSunoPackPreviewBtn) els.toggleSunoPackPreviewBtn.textContent = "收合指令內容";
+          }
         };
         if (els.copySunoPackBtn) els.copySunoPackBtn.addEventListener("click", handleCopySunoPack);
         if (els.quickCopySunoPackBtn) els.quickCopySunoPackBtn.addEventListener("click", handleCopySunoPack);
@@ -14988,7 +15207,12 @@ ${prevResultBlock}${srcBlock}`;
         if (els.toggleSunoPackPreviewBtn && els.sunoPackPreviewWrap) {
           els.toggleSunoPackPreviewBtn.addEventListener("click", () => {
             const willOpen = els.sunoPackPreviewWrap.classList.contains("hidden");
-            if (willOpen) ensureSunoPackText();
+            if (willOpen) {
+              if (state.sunoPackLyricMode === "ai_write" && typeof autoCaptureUnsavedNbInput === "function") {
+                autoCaptureUnsavedNbInput();
+              }
+              ensureSunoPackText();
+            }
             els.sunoPackPreviewWrap.classList.toggle("hidden", !willOpen);
             els.toggleSunoPackPreviewBtn.textContent = willOpen ? "收合指令內容" : "預覽／收合指令內容";
           });
@@ -14996,6 +15220,9 @@ ${prevResultBlock}${srcBlock}`;
 
         if (els.downloadSunoPackBtn) {
           els.downloadSunoPackBtn.addEventListener("click", () => {
+            if (state.sunoPackLyricMode === "ai_write" && typeof autoCaptureUnsavedNbInput === "function") {
+              autoCaptureUnsavedNbInput();
+            }
             const txt = ensureSunoPackText();
             if (!txt) return;
             const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
@@ -15183,6 +15410,34 @@ ${prevResultBlock}${srcBlock}`;
             const res = state.nbLastAlchemy;
             if (!res) return;
             copyText(formatAlchemyAsMarkdown(res), "已複製素材煉金摘要（純文字）");
+            return;
+          }
+
+          const nbCopyAlcLyricsBtn = e.target.closest('[data-action="nb-copy-alchemy-lyrics"]');
+          if (nbCopyAlcLyricsBtn) {
+            const res = state.nbLastAlchemy;
+            if (!res || !res.generated_lyrics) return;
+            copyText(res.generated_lyrics, "已複製完整歌詞");
+            return;
+          }
+
+          const nbSendAlcLyricsBtn = e.target.closest('[data-action="nb-send-alchemy-lyrics"]');
+          if (nbSendAlcLyricsBtn) {
+            const res = state.nbLastAlchemy;
+            if (!res || !res.generated_lyrics) return;
+            state.userLyricsText = res.generated_lyrics;
+            if (els.userLyricsInput) els.userLyricsInput.value = state.userLyricsText;
+            if (res.song_title) {
+              state.userLyricsTitle = res.song_title;
+              if (els.userLyricsTitleInput) els.userLyricsTitleInput.value = state.userLyricsTitle;
+            }
+            state.sunoPackLyricMode = "user_locked";
+            saveState();
+            syncLyricModeUI();
+            updateSunoPackButtonLabel();
+            updateSunoPackPreview();
+            if (els.userLyricsPanel) els.userLyricsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast("已將完整歌詞帶入「2. 鎖定現成歌詞配樂區」，可直接本機自動套標或打包 Suno");
             return;
           }
 
