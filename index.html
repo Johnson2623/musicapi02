@@ -2485,7 +2485,6 @@
         <div class="badges">
           <button id="quickCopySunoPackBtn" type="button" class="primary sm">複製 Suno v6 指令包</button>
           <button id="downloadCsvBtn" type="button" class="sm">匯出時間軸 CSV</button>
-          <button id="copyReelListBtn" type="button" class="sm soft-accent" title="從目前分析結果計算 15–30 秒 9:16 短影音高潮候選區間與字幕切點並複製">複製 9:16 切片清單</button>
           <button id="resultsUploadJsonBtn" type="button" class="sm" title="匯入先前下載的 .json 分析檔（會自動清除舊本機 DSP 殘留避免混檔）">上傳 .json 分析檔</button>
           <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
           <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
@@ -15905,32 +15904,6 @@ ${prevResultBlock}${srcBlock}`;
             showToast("已匯出時間軸 CSV（含 9:16 短影音欄）");
           });
         }
-
-        const copyReelListBtn = $("copyReelListBtn");
-        if (copyReelListBtn) {
-          copyReelListBtn.addEventListener("click", async () => {
-            const res = state.lastResult;
-            const secs = res?.sections || [];
-            if (!secs.length) { showToast("目前沒有分析段落可產生 9:16 切片清單"); return; }
-            const { bpm, barSec, candidates } = buildReelCandidates(res);
-            const title = res?.suno_export?.title_zh || res?.suno_export?.title_for_suno || state.file?.name || "未命名曲目";
-            const lines = [
-              `【9:16 短影音高潮切片與字幕切點清單】${title}`,
-              `基準：BPM ~${bpm}｜4/4 拍 1 小節 ≈ ${barSec}s｜建議字幕行長 8–12 字（放畫面中下安全區）`,
-              ""
-            ];
-            if (!candidates.length) {
-              lines.push("目前未偵測到高能量副歌段，建議手動挑最耐聽的 20–25 秒段落。");
-            } else {
-              candidates.slice(0, 4).forEach((c, idx) => {
-                lines.push(`${idx + 1}. [${c.label} · E${c.energy}] 候選區間 ${c.windowText}（約 ${c.clipDur}s，含前 3s 助跑；原段 ${c.origRange}）`);
-                lines.push(`   字幕切點：約 ${c.estBars} 小節，每 ${c.subStepSec}s 換 1 行字幕；前 3s 放鉤子標題，尾端留 0.5–1s 淡出。`);
-              });
-            }
-            await copyText(lines.join("\n"), "已複製 9:16 切片清單");
-          });
-        }
-
         if (els.audioPreviewPlayer) {
           els.audioPreviewPlayer.addEventListener("timeupdate", () => {
             const cur = els.audioPreviewPlayer.currentTime || 0;
