@@ -1085,6 +1085,56 @@
       gap: 8px;
     }
     .user-lyrics-head strong { font-size: 0.9rem; color: var(--tab-suno); }
+    .suno-tag-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 6px;
+      margin: 2px 0 2px;
+      scrollbar-width: thin;
+    }
+    .suno-tag-chip {
+      flex: 0 0 auto;
+      min-height: 30px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--tab-suno-border);
+      background: var(--tab-suno-bg);
+      color: var(--tab-suno);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .suno-tag-chip:hover {
+      background: var(--tab-suno);
+      border-color: var(--tab-suno);
+      color: var(--tab-suno-cta-text);
+    }
+    .suno-tag-chip.is-template {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .suno-tag-chip.is-template:hover {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    .suno-tag-chip.is-help {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--info-text);
+    }
+    .suno-tag-chip.is-help:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--text-on-accent);
+    }
     .user-lyrics-textarea {
       min-height: 168px !important;
       font-family: var(--sans) !important;
@@ -2422,6 +2472,7 @@
         <div class="badges">
           <button id="quickCopySunoPackBtn" type="button" class="primary sm">複製 Suno v6 指令包</button>
           <button id="downloadCsvBtn" type="button" class="sm">匯出時間軸 CSV</button>
+          <button id="copyReelListBtn" type="button" class="sm soft-accent" title="從目前分析結果計算 15–30 秒 9:16 短影音高潮候選區間與字幕切點並複製">複製 9:16 切片清單</button>
           <button id="resultsUploadJsonBtn" type="button" class="sm" title="匯入先前下載的 .json 分析檔（會自動清除舊本機 DSP 殘留避免混檔）">上傳 .json 分析檔</button>
           <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
           <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
@@ -2501,6 +2552,22 @@
                   <button id="clearUserLyricsBtn" type="button" class="suno-mini-btn danger">清空歌詞</button>
                 </div>
               </div>
+              <div id="sunoQuickTagBar" class="suno-tag-bar" role="toolbar" aria-label="快速插入 Suno 段落標籤">
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Intro | soft ambient opening]">+ Intro</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Verse 1 | intimate close-mic vocal, sparse chords]">+ Verse 1</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Pre-Chorus | rising tension, gentle build]">+ Pre-Chorus</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Chorus | full band lift, wide harmonies]">+ Chorus</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Verse 2 | tighter groove, arrangement builds]">+ Verse 2</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Bridge | drums drop out, sparse contrast]">+ Bridge</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Final Chorus | emotional peak, wide harmonies]">+ Final Chorus</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[Outro | fade out]">+ Outro</button>
+                <button type="button" class="suno-tag-chip" data-insert-tag="[End]">+ End</button>
+                <button type="button" class="suno-tag-chip is-template" id="applySunoSkeletonBtn" title="套用一套乾淨的標準 Suno 段落骨架">套用標準骨架</button>
+                <button type="button" class="suno-tag-chip is-template" id="extendTo35Btn" title="不改原詞，自動補入器樂段與結尾標籤將短歌詞撐長至約 3.5 分鐘">3.5分器樂撐長</button>
+                <button type="button" class="suno-tag-chip" id="applyPart1Btn" title="套用兩段式 Extend 的 Part 1（約 1:50，尾端不放 [End]）">Part 1 (無 End)</button>
+                <button type="button" class="suno-tag-chip" id="applyPart2Btn" title="套用兩段式 Extend 的 Part 2（接續到約 3:30，結尾含 [End]）">Part 2 Extend</button>
+                <button type="button" class="suno-tag-chip is-help" id="openSunoTagHelpBtn" title="開啟操作手冊第 4 章：Suno 常用段落標籤速查表">? 標籤說明</button>
+              </div>
               <textarea id="userLyricsInput" class="user-lyrics-textarea" rows="8" placeholder="在此貼上你寫好的完整歌詞...&#10;&#10;（範例格式）&#10;[Verse 1]&#10;第一段歌詞...&#10;&#10;[Chorus]&#10;副歌歌詞..."></textarea>
             </div>
 
@@ -2525,6 +2592,7 @@
                 <button id="copyLocalBundleBtn" type="button" class="sm">複製 Suno 三欄（Styles＋Exclude＋Lyrics）</button>
               </div>
               <div id="localAutoTagResultWrap" class="local-autotag-result hidden"></div>
+              <div id="shortLyricsTip" class="hint hidden" style="margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);"></div>
             </div>
           </div>
 
@@ -2660,7 +2728,7 @@
             <!-- 獨立預先素材煉金工坊（預設收合，選用展開） -->
             <details id="nbAlchemyDetails" class="nb-alchemy-box">
               <summary>
-                <span class="nb-alchemy-sum-left">進階：獨立預先素材煉金工坊（v47 · 純文字模式直出 Suno 可用歌詞）</span>
+                <span class="nb-alchemy-sum-left">進階：獨立預先素材煉金工坊（v51 · CSV 含 9:16 短影音欄＋一鍵複製切片清單）</span>
                 <span id="nbAlchemyModeBadge" class="badge info">模式：無 Key 本機＋Prompt</span>
               </summary>
               <p class="hint" style="margin:0 0 8px;">若想在寫詞前先單獨把素材提煉成「感官畫面、副歌 Hook 與情緒轉折」並存成 <code>.txt</code> 或釘選為精煉素材卡，可使用下方工具；否則保持收合、直接走單輪整合最省事。</p>
@@ -2931,6 +2999,32 @@
             <li><strong>貼字與檔案匯入</strong>：可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔（自動帶入檔名為歌名），即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻；內容會自動暫存於瀏覽器 <code>localStorage</code>。</li>
             <li><strong>本機一鍵自動套標並預覽</strong>：可勾選「保留原本 <code>[Verse]</code>/<code>[Chorus]</code> 名稱（中文標記自動轉英文）」與「自動補齊開場 <code>[Intro | ...]</code> 與收尾 <code>[Outro | ...]</code>＋<code>[End]</code>」；未寫標記時會依空行切段並自動辨識重複副歌，對映原曲分析的編曲變化。免開外部 AI 即可單鍵「<strong>複製已套標 Lyrics</strong>」或「<strong>複製 Suno 三欄（Styles＋Exclude＋Lyrics）</strong>」直進 Suno Custom。</li>
           </ul>
+          <h4>Suno 常用段落標籤速查表（Metatags｜亦可在「現成歌詞區」上方一鍵插入）</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>段落角色</th><th>常用標籤寫法</th><th>用途／避坑提醒</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>開場</strong></td><td><code>[Intro | soft ambient opening]</code></td><td>鋪氛圍與定調性；純過門不唱字可留空</td></tr>
+                <tr><td><strong>主歌</strong></td><td><code>[Verse 1 | intimate vocal]</code></td><td>敘事與具體物件；<code>Verse 2</code> 建議加編曲推進</td></tr>
+                <tr><td><strong>導歌</strong></td><td><code>[Pre-Chorus | rising tension]</code></td><td>拉高音區或節奏密度，替副歌蓄力</td></tr>
+                <tr><td><strong>副歌</strong></td><td><code>[Chorus | full band lift]</code></td><td>核心 Hook 與情緒釋放點（注意拼法是 Chorus）</td></tr>
+                <tr><td><strong>橋段</strong></td><td><code>[Bridge | drums drop out]</code></td><td>抽鼓、轉和弦或換視角，製造對比</td></tr>
+                <tr><td><strong>間奏／獨奏</strong></td><td><code>[Instrumental Solo]</code> / <code>[Interlude]</code></td><td>留給樂器表現空間，勿塞長段歌詞</td></tr>
+                <tr><td><strong>最終副歌</strong></td><td><code>[Final Chorus | emotional peak]</code></td><td>全曲最高張力收束，可搭升調或疊和聲</td></tr>
+                <tr><td><strong>尾奏與結尾</strong></td><td><code>[Outro | fade out]</code> / <code>[End]</code></td><td>收斂淡出；<code>[End]</code> 放最末行助於俐落收尾</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>短歌詞撐到 3.5 分鐘：兩段式 Extend 接力檢查清單</h4>
+          <div class="manual-box ok">
+            <ul>
+              <li><strong>單次硬撐容易偏短或鬼打牆</strong>：短歌詞建議改用「<strong>兩段式 Extend</strong>」：Part 1（約 <code>1:45–2:00</code>，尾端<strong>不放</strong> <code>[End]</code>），再用 Extend 接 Part 2（補器樂獨奏、橋段、重複副歌與 <code>[End]</code>，拉到約 <code>3:30</code>）。</li>
+              <li><strong>用器樂段與慢速延音撐時間</strong>：可點現成歌詞區上方的「<strong>3.5分器樂撐長</strong>」一鍵補入 <code>[Intro]</code>、<code>[Instrumental Solo]</code>、<code>[Interlude]</code> 與 <code>[Outro]</code>；並於 <code>Styles</code> 加上 <code>slow tempo, spacious arrangement, long sustained vowels</code> 讓每句留白更舒展。</li>
+              <li><strong>避開踩雷</strong>：不要在歌詞框寫「唱 3 分鐘」；若尾段開始走調或重複，提早切回 <code>[Outro]</code>＋<code>[End]</code> 再用 Extend 修補更省額度。</li>
+            </ul>
+          </div>
           <h4>作詞靈感素材本（v45 單輪整合極致省事版 ＋ 雙軌附件）</h4>
           <ul>
             <li><strong>預設單輪整合（免兩輪來回）</strong>：把文字貼上或匯入檔案並勾選後，直接點下方「<strong>交給 ChatGPT / Gemini 生成 Suno v6 指令包</strong>」即可（已預設勾選「<strong>單輪整合煉金</strong>」），AI 會在同一輪回覆先輸出 <code>(0) 素材快速煉金摘要</code>（具體感官畫面、副歌 Hook 候選與情緒轉折），緊接著直接產出 <code>(A)–(F)</code> 完整 Suno v6 詞曲方案；就算忘按「新增至素材本」，點複製指令包時也會自動收編文字。</li>
@@ -12043,12 +12137,11 @@ ${snippet}`;
         if (attCount > 0 && textCount === 0) {
           els.nbAlchemyModeBadge.textContent = `模式：附件外送煉金（${attCount} 份檔案交網頁版 AI）`;
           els.nbAlchemyModeBadge.className = "badge info";
-          els.nbAlchemyRunBtn.textContent = refining
-            ? `複製「附件修改煉金 Prompt」（附 ${attCount} 份檔）`
-            : `複製附件煉金 Prompt（連同 ${attCount} 份檔貼給網頁 AI）`;
+          els.nbAlchemyRunBtn.classList.add("hidden");
         } else if (attCount > 0 && textCount > 0) {
           els.nbAlchemyModeBadge.textContent = `模式：混合素材（${textCount} 文字＋${attCount} 附件 → 交網頁 AI）`;
           els.nbAlchemyModeBadge.className = "badge warn";
+          els.nbAlchemyRunBtn.classList.toggle("hidden", !hasKey);
           els.nbAlchemyRunBtn.textContent = refining
             ? "更新文字快抽＋複製「混合附件修改 Prompt」"
             : "文字快抽＋複製「混合附件煉金 Prompt」";
@@ -12057,6 +12150,7 @@ ${snippet}`;
             ? `模式：Gemini 迭代修改中（${state.modelId}）`
             : `模式：Gemini API 直出（${state.modelId}）`;
           els.nbAlchemyModeBadge.className = `badge ${state.tier === "paid_key" ? "ok" : "warn"}`;
+          els.nbAlchemyRunBtn.classList.remove("hidden");
           els.nbAlchemyRunBtn.textContent = state.nbAlchemyBusy
             ? "Gemini 素材煉金中..."
             : refining
@@ -12064,14 +12158,14 @@ ${snippet}`;
             : "以 Gemini 一鍵素材煉金（抽畫面＋Hook＋轉折）";
         } else {
           els.nbAlchemyModeBadge.textContent = refining
-            ? "模式：無 Key 迭代調整＋複製修改 Prompt"
-            : "模式：無 Key 本機快抽＋複製 Prompt";
+            ? "模式：無 Key（網頁版 AI 修改 Prompt）"
+            : "模式：無 Key（網頁版 AI 純文字直出）";
           els.nbAlchemyModeBadge.className = "badge nokey";
-          els.nbAlchemyRunBtn.textContent = refining
-            ? "依指令更新離線結果＋複製 AI 修改 Prompt"
-            : "離線快速煉金＋複製 AI 煉金 Prompt";
+          els.nbAlchemyRunBtn.classList.add("hidden");
         }
         if (els.nbAlchemyCopyPromptBtn) {
+          const isPrimary = els.nbAlchemyRunBtn.classList.contains("hidden");
+          els.nbAlchemyCopyPromptBtn.classList.toggle("primary", isPrimary);
           els.nbAlchemyCopyPromptBtn.textContent = attCount > 0
             ? (refining ? "複製「混合附件修改 Prompt」" : "複製混合附件煉金 Prompt")
             : (refining ? "複製「修改煉金結果」Prompt（交給網頁版 AI）" : "複製煉金 Prompt（交給網頁版 AI）");
@@ -12273,6 +12367,7 @@ ${queryBlock}${attBlock}
 - 反陳腔濫調禁用詞（嚴禁出現在結果${isDirectLyricsText ? "與歌詞" : ""}中）：${clicheTxt}
 - 嚴格溯源原則：所有感官畫面與副歌 Hook 候選都必須明確標註來源編號（如 [S1]、[S2]），禁止憑空編造素材裡完全沒提到的無關情節，也不要直接照搬冗長散文原句。
 ${sources.some((s) => s.role === "draft") ? "- 既有歌詞初稿體檢模式：已勾選素材包含「既有歌詞初稿（待體檢與修改）」，請優先針對該初稿診斷可唱性、字數氣口、說教套詞與段落推進，保留原創情感核心與佳句再提出具體改寫方向。" : ""}
+${isDirectLyricsText ? "- 3.5 分鐘長度策略：若素材或歌詞偏短，請在【完整歌詞】中合理安排器樂過門（[Intro]、[Instrumental Solo]、[Outro]）與最終副歌重複，並於【結構建議】說明兩段式 Extend（Part 1 約 1:50 不放 [End] → Part 2 接續到約 3:30 含 [End]）做法，避免生成過短。" : ""}
 ${lang.isHokkien ? "- 台語注意：Hook 候選與歌詞請使用地道台語口語，句尾避開入聲短韻（-p/-t/-k/-h），優先挑選舒聲開放韻母。" : ""}
 
 ${outputFormatBlock}
@@ -15076,6 +15171,181 @@ ${prevResultBlock}${srcBlock}`;
         bindUserLyricField(els.userLyricsKeepTagsChk, "userLyricsKeepTags", true, "change");
         bindUserLyricField(els.userLyricsAddIntroOutroChk, "userLyricsAddIntroOutro", true, "change");
 
+        const sunoQuickTagBar = $("sunoQuickTagBar");
+        if (sunoQuickTagBar && els.userLyricsInput) {
+          sunoQuickTagBar.addEventListener("click", (e) => {
+            const tagBtn = e.target.closest("[data-insert-tag]");
+            if (!tagBtn) return;
+            const tag = tagBtn.getAttribute("data-insert-tag") || "";
+            if (!tag) return;
+            const ta = els.userLyricsInput;
+            const start = Number.isInteger(ta.selectionStart) ? ta.selectionStart : ta.value.length;
+            const end = Number.isInteger(ta.selectionEnd) ? ta.selectionEnd : ta.value.length;
+            const before = ta.value.slice(0, start);
+            const after = ta.value.slice(end);
+            const prefix = before.length === 0 ? "" : (before.endsWith("\n\n") ? "" : before.endsWith("\n") ? "\n" : "\n\n");
+            const suffix = after.length === 0 ? "\n" : (after.startsWith("\n") ? "" : "\n");
+            const insertStr = prefix + tag + suffix;
+            ta.value = before + insertStr + after;
+            const nextPos = before.length + insertStr.length;
+            ta.focus();
+            ta.setSelectionRange(nextPos, nextPos);
+            state.userLyricsText = ta.value;
+            saveState();
+            if (typeof updateUserLyricsStats === "function") updateUserLyricsStats();
+            if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+            showToast(`已插入 ${tag}`);
+          });
+        }
+
+        const applySunoSkeletonBtn = $("applySunoSkeletonBtn");
+        if (applySunoSkeletonBtn && els.userLyricsInput) {
+          applySunoSkeletonBtn.addEventListener("click", () => {
+            const ta = els.userLyricsInput;
+            if (ta.value.trim() && !confirm("目前歌詞框已有內容，要用「標準 Suno 段落骨架」覆蓋嗎？（按取消可保留原內容）")) {
+              return;
+            }
+            const skeleton = [
+              "[Intro | soft ambient opening]",
+              "",
+              "[Verse 1 | intimate close-mic vocal, sparse chords]",
+              "（第 1 段主歌：交代時間、場景與物件）",
+              "",
+              "[Pre-Chorus | rising tension, gentle build]",
+              "（導歌：蓄力鋪陳情緒）",
+              "",
+              "[Chorus | full band lift, wide harmonies]",
+              "（副歌：核心 Hook 記憶句）",
+              "",
+              "[Verse 2 | tighter groove, arrangement builds]",
+              "（第 2 段主歌：推動劇情或空間進展）",
+              "",
+              "[Bridge | drums drop out, sparse contrast]",
+              "（橋段：轉折與視角翻轉）",
+              "",
+              "[Final Chorus | emotional peak, wide harmonies]",
+              "（最終副歌：最高張力收束）",
+              "",
+              "[Outro | fade out]",
+              "[End]"
+            ].join("\n");
+            ta.value = skeleton;
+            state.userLyricsText = skeleton;
+            saveState();
+            if (typeof updateUserLyricsStats === "function") updateUserLyricsStats();
+            if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+            ta.focus();
+            showToast("已套用標準 Suno 段落骨架");
+          });
+        }
+
+        const extendTo35Btn = $("extendTo35Btn");
+        if (extendTo35Btn && els.userLyricsInput) {
+          extendTo35Btn.addEventListener("click", () => {
+            const ta = els.userLyricsInput;
+            const raw = ta.value.trim();
+            if (!raw) {
+              showToast("請先在歌詞框貼上你的短歌詞，再點「3.5分器樂撐長」");
+              ta.focus();
+              return;
+            }
+            const cleanBody = raw.replace(/\[End\]\s*$/i, "").trim();
+            const hasIntro = /\[Intro/i.test(cleanBody);
+            const hasSolo = /\[Instrumental Solo|\[Interlude/i.test(cleanBody);
+            const hasOutro = /\[Outro/i.test(cleanBody);
+            const blocks = [];
+            if (!hasIntro) blocks.push("[Intro | warm piano arpeggios, soft room ambience]");
+            blocks.push(cleanBody);
+            if (!hasSolo) blocks.push("[Instrumental Solo | expressive cello or guitar lead]\n\n[Bridge | drums drop out, quiet reflection]");
+            if (!hasOutro) blocks.push("[Final Chorus | wide harmonies, emotional peak]\n（可於此重複貼上原詞核心 Hook 句）\n\n[Outro | solo piano fading out]");
+            blocks.push("[End]");
+            ta.value = blocks.join("\n\n");
+            state.userLyricsText = ta.value;
+            saveState();
+            if (typeof updateUserLyricsStats === "function") updateUserLyricsStats();
+            if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+            const tipEl = $("shortLyricsTip");
+            if (tipEl) {
+              tipEl.textContent = "已保留原詞並補入器樂與結尾段落。若希望穩定達到 ~3.5 分鐘，建議搭配上方「Part 1 (無 End)」與「Part 2 Extend」分兩段進 Suno，並在 Styles 加上 spacious arrangement, long sustained vowels。";
+              tipEl.classList.remove("hidden");
+            }
+            showToast("已補入器樂段與結尾標籤（原詞未改動）");
+          });
+        }
+
+        const applyPart1Btn = $("applyPart1Btn");
+        if (applyPart1Btn && els.userLyricsInput) {
+          applyPart1Btn.addEventListener("click", () => {
+            const ta = els.userLyricsInput;
+            const raw = ta.value.trim().replace(/\[End\]\s*$/i, "").trim();
+            if (!raw) {
+              ta.value = [
+                "[Intro | soft felt piano, warm room ambience]",
+                "",
+                "[Verse 1 | intimate vocal, sparse chords]",
+                "（貼上短歌詞前半）",
+                "",
+                "[Chorus | full band lift, open sustained vowels]",
+                "（貼上短歌詞核心 Hook）"
+              ].join("\n");
+            } else {
+              const hasIntro = /\[Intro/i.test(raw);
+              ta.value = (hasIntro ? "" : "[Intro | soft felt piano, warm room ambience]\n\n") + raw;
+            }
+            state.userLyricsText = ta.value;
+            saveState();
+            if (typeof updateUserLyricsStats === "function") updateUserLyricsStats();
+            if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+            const tipEl = $("shortLyricsTip");
+            if (tipEl) {
+              tipEl.textContent = "目前為 Part 1（目標約 1:45–2:00，尾端刻意不放 [End]）。生成並挑出最穩版本後，再點「Part 2 Extend」接續到 ~3:30。";
+              tipEl.classList.remove("hidden");
+            }
+            showToast("已切換為 Part 1（尾端不放 [End]）");
+          });
+        }
+
+        const applyPart2Btn = $("applyPart2Btn");
+        if (applyPart2Btn && els.userLyricsInput) {
+          applyPart2Btn.addEventListener("click", () => {
+            const ta = els.userLyricsInput;
+            if (ta.value.trim() && !confirm("要用「Part 2 Extend 接續範本」覆蓋目前歌詞框嗎？（按取消可先複製 Part 1）")) {
+              return;
+            }
+            ta.value = [
+              "[Instrumental Solo | expressive cello or guitar lead]",
+              "",
+              "[Bridge | drums drop out, quiet reflection]",
+              "（留白或短句轉折）",
+              "",
+              "[Final Chorus | wide harmonies, emotional peak]",
+              "（重複核心 Hook 句，推升尾音）",
+              "",
+              "[Outro | solo piano fading out]",
+              "[End]"
+            ].join("\n");
+            state.userLyricsText = ta.value;
+            saveState();
+            if (typeof updateUserLyricsStats === "function") updateUserLyricsStats();
+            if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+            const tipEl = $("shortLyricsTip");
+            if (tipEl) {
+              tipEl.textContent = "目前為 Part 2 Extend 接續段（建議從 Part 1 尾段附近開始 Extend，目標總長約 3:30–3:45，結尾已附 [End]）。";
+              tipEl.classList.remove("hidden");
+            }
+            showToast("已套用 Part 2 Extend 範本（含 [End]）");
+          });
+        }
+
+        const openSunoTagHelpBtn = $("openSunoTagHelpBtn");
+        if (openSunoTagHelpBtn) {
+          openSunoTagHelpBtn.addEventListener("click", () => {
+            if (els.openManualBtn) els.openManualBtn.click();
+            const sunoTabBtn = document.querySelector('[data-manual-tab="suno"]');
+            if (sunoTabBtn) sunoTabBtn.click();
+          });
+        }
+
         if (els.clearUserLyricsBtn) {
           els.clearUserLyricsBtn.addEventListener("click", () => {
             state.userLyricsText = "";
@@ -15286,13 +15556,62 @@ ${prevResultBlock}${srcBlock}`;
           });
         }
 
+        const buildReelCandidates = (res) => {
+          const secs = Array.isArray(res?.sections) ? res.sections : [];
+          const bpm = Math.max(40, Number(res?.track_overview?.estimated_bpm || state.localMeta?.estBpm || 72) || 72);
+          const barSec = Number(((60 / bpm) * 4).toFixed(2));
+          const maxEnd = Math.max(...secs.map((s) => Number(s.end_sec) || 0), Number(res?.track_overview?.duration_sec) || 0);
+          const candidates = secs
+            .filter((s) => (Number(s.energy_level) || 0) >= 7 || /Chorus/i.test(String(s.label || "")))
+            .map((s, idx) => {
+              const sStart = Math.max(0, Number(s.start_sec) || 0);
+              const sEnd = Math.max(sStart + 1, Number(s.end_sec) || sStart + 15);
+              const clipStart = Math.max(0, Math.round(sStart - 3));
+              const rawEnd = Math.min(maxEnd || (sStart + 28), Math.max(clipStart + 18, sStart + 24));
+              const clipEnd = Math.max(clipStart + 15, Math.min(maxEnd || (clipStart + 28), Math.round(rawEnd)));
+              const clipDur = Math.max(1, clipEnd - clipStart);
+              const estBars = Math.max(1, Number((clipDur / Math.max(0.5, barSec)).toFixed(1)));
+              const subStepSec = Math.max(2.5, Number((barSec * 1.5).toFixed(1)));
+              return {
+                rank: idx + 1,
+                label: s.label || "Chorus",
+                energy: Number(s.energy_level) || 8,
+                origRange: `${fmtMMSS(sStart)}–${fmtMMSS(sEnd)}`,
+                clipStart,
+                clipEnd,
+                clipDur,
+                windowText: `${fmtMMSS(clipStart)}–${fmtMMSS(clipEnd)}`,
+                estBars,
+                subStepSec
+              };
+            });
+          return { bpm, barSec, candidates };
+        };
+
         if (els.downloadCsvBtn) {
           els.downloadCsvBtn.addEventListener("click", () => {
             const secs = state.lastResult?.sections || [];
             if (!secs.length) { showToast("目前沒有段落時間軸可匯出"); return; }
+            const { barSec, candidates } = buildReelCandidates(state.lastResult);
+            const candByOrder = new Map(candidates.map((c) => [c.label, c]));
             const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-            const header = ["Order", "Label", "Start_MMSS", "End_MMSS", "Start_Sec", "End_Sec", "Energy_1_10", "Vocal_Presence", "Dynamic_Role", "Arrangement_Shift", "Transition_SFX"];
-            const rows = secs.map((s) => [s.order, s.label, s.start_mmss, s.end_mmss, s.start_sec, s.end_sec, s.energy_level, s.vocal_presence, s.dynamic_role, s.arrangement_shift, s.transition_sfx].map(esc).join(","));
+            const header = [
+              "Order", "Label", "Start_MMSS", "End_MMSS", "Start_Sec", "End_Sec",
+              "Energy_1_10", "Vocal_Presence", "Dynamic_Role", "Arrangement_Shift", "Transition_SFX",
+              "Reel_Candidate", "Suggested_Clip_Window", "Est_Clip_Sec", "Sub_Cut_Hint"
+            ];
+            const rows = secs.map((s) => {
+              const hit = (Number(s.energy_level) || 0) >= 7 ? (candByOrder.get(s.label) || buildReelCandidates({ sections: [s], track_overview: state.lastResult?.track_overview }).candidates[0]) : null;
+              const reelFlag = hit ? "YES" : "";
+              const clipWin = hit ? hit.windowText : "";
+              const clipDur = hit ? hit.clipDur : "";
+              const subHint = hit ? `${hit.estBars} bars (~${hit.subStepSec}s/cut, bar=${barSec}s)` : "";
+              return [
+                s.order, s.label, s.start_mmss, s.end_mmss, s.start_sec, s.end_sec,
+                s.energy_level, s.vocal_presence, s.dynamic_role, s.arrangement_shift, s.transition_sfx,
+                reelFlag, clipWin, clipDur, subHint
+              ].map(esc).join(",");
+            });
             const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
             const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
             const url = URL.createObjectURL(blob);
@@ -15303,7 +15622,32 @@ ${prevResultBlock}${srcBlock}`;
             a.click();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast("已匯出段落時間軸 CSV");
+            showToast("已匯出時間軸 CSV（含 9:16 短影音欄）");
+          });
+        }
+
+        const copyReelListBtn = $("copyReelListBtn");
+        if (copyReelListBtn) {
+          copyReelListBtn.addEventListener("click", async () => {
+            const res = state.lastResult;
+            const secs = res?.sections || [];
+            if (!secs.length) { showToast("目前沒有分析段落可產生 9:16 切片清單"); return; }
+            const { bpm, barSec, candidates } = buildReelCandidates(res);
+            const title = res?.suno_export?.title_zh || res?.suno_export?.title_for_suno || state.file?.name || "未命名曲目";
+            const lines = [
+              `【9:16 短影音高潮切片與字幕切點清單】${title}`,
+              `基準：BPM ~${bpm}｜4/4 拍 1 小節 ≈ ${barSec}s｜建議字幕行長 8–12 字（放畫面中下安全區）`,
+              ""
+            ];
+            if (!candidates.length) {
+              lines.push("目前未偵測到高能量副歌段，建議手動挑最耐聽的 20–25 秒段落。");
+            } else {
+              candidates.slice(0, 4).forEach((c, idx) => {
+                lines.push(`${idx + 1}. [${c.label} · E${c.energy}] 候選區間 ${c.windowText}（約 ${c.clipDur}s，含前 3s 助跑；原段 ${c.origRange}）`);
+                lines.push(`   字幕切點：約 ${c.estBars} 小節，每 ${c.subStepSec}s 換 1 行字幕；前 3s 放鉤子標題，尾端留 0.5–1s 淡出。`);
+              });
+            }
+            await copyText(lines.join("\n"), "已複製 9:16 切片清單");
           });
         }
 
