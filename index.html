@@ -2486,8 +2486,8 @@
           <button id="quickCopySunoPackBtn" type="button" class="primary sm">複製AI生成Suno音樂指令包</button>
           <button id="downloadCsvBtn" type="button" class="sm">匯出CSV檔</button>
           <button id="resultsUploadJsonBtn" type="button" class="sm" title="匯入先前下載的 .json 分析檔（會自動清除舊本機 DSP 殘留避免混檔）">上傳 .json 分析檔</button>
-          <button id="downloadJsonBtn" type="button" class="sm">下載 JSON</button>
-          <button id="copyAllJsonBtn" type="button" class="sm">複製完整 JSON</button>
+          <button id="downloadJsonBtn" type="button" class="sm">下載 .json</button>
+          <button id="copyAllJsonBtn" type="button" class="sm">複製完整 .json</button>
           <button id="collapsePageBtn" type="button" class="sm" title="收合第 3 區頁面">▴ 收合頁面</button>
         </div>
       </div>
@@ -3861,14 +3861,6 @@
       ======================== */
       const PAID_TIER_PRO_SCHEMA = {
         type: "OBJECT",
-        propertyOrdering: [
-          "track_overview",
-          "suno_export",
-          "instrumentation",
-          "sections",
-          "emotion_arc",
-          "lyric_blueprint"
-        ],
         required: [
           "track_overview",
           "suno_export",
@@ -3878,8 +3870,44 @@
           "lyric_blueprint"
         ],
         properties: {
-          track_overview: FREE_TIER_LEAN_SCHEMA.properties.track_overview,
-          suno_export: FREE_TIER_LEAN_SCHEMA.properties.suno_export,
+          track_overview: {
+            type: "OBJECT",
+            required: [
+              "estimated_bpm",
+              "time_signature",
+              "estimated_key",
+              "genre_primary",
+              "genre_blend",
+              "era_vibe",
+              "vocal_gender_and_style",
+              "overall_arrangement_summary_zh"
+            ],
+            properties: {
+              estimated_bpm: { type: "INTEGER" },
+              time_signature: { type: "STRING" },
+              estimated_key: { type: "STRING" },
+              genre_primary: { type: "STRING" },
+              genre_blend: { type: "ARRAY", items: { type: "STRING" } },
+              era_vibe: { type: "STRING" },
+              vocal_gender_and_style: { type: "STRING" },
+              overall_arrangement_summary_zh: { type: "STRING" }
+            }
+          },
+          suno_export: {
+            type: "OBJECT",
+            required: [
+              "title_for_suno",
+              "title_zh",
+              "style_long",
+              "exclude_styles"
+            ],
+            properties: {
+              title_for_suno: { type: "STRING" },
+              title_zh: { type: "STRING" },
+              style_long: { type: "STRING" },
+              exclude_styles: { type: "STRING" }
+            }
+          },
           instrumentation: {
             type: "OBJECT",
             required: [
@@ -3898,14 +3926,43 @@
               "mastering_and_reverb_profile"
             ],
             properties: {
-              ...FREE_TIER_LEAN_SCHEMA.properties.instrumentation.properties,
-              vocal_technique_detail: { type: "STRING", description: "<=30 words: chest/mix/falsetto shifts, breathiness, vibrato, harmony intervals, mic proximity" },
-              mastering_and_reverb_profile: { type: "STRING", description: "<=28 words: reverb room/tail, analog saturation, bus compression feel, era mix tone" }
+              core_instruments: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["name_en", "name_zh", "role", "playing_style", "active_sections", "timbre_note"],
+                  properties: {
+                    name_en: { type: "STRING" },
+                    name_zh: { type: "STRING" },
+                    role: {
+                      type: "STRING",
+                      enum: [
+                        "lead_melody", "harmony_chords", "bass_foundation",
+                        "rhythm_groove", "counter_melody", "pad_texture", "percussion_accent"
+                      ]
+                    },
+                    playing_style: { type: "STRING" },
+                    active_sections: { type: "ARRAY", items: { type: "STRING" } },
+                    timbre_note: { type: "STRING" }
+                  }
+                }
+              },
+              percussion_groove: { type: "STRING" },
+              bass_behavior: { type: "STRING" },
+              vocal_production_profile: { type: "STRING" },
+              mix_and_space_impression: { type: "STRING" },
+              non_speech_sfx: { type: "ARRAY", items: { type: "STRING" } },
+              harmonic_progression_feel: { type: "STRING" },
+              micro_groove_pattern: { type: "STRING" },
+              melodic_contour: { type: "STRING" },
+              mix_depth_layering: { type: "STRING" },
+              vocal_register_shift: { type: "STRING" },
+              vocal_technique_detail: { type: "STRING" },
+              mastering_and_reverb_profile: { type: "STRING" }
             }
           },
           sections: {
             type: "ARRAY",
-            maxItems: 10,
             items: {
               type: "OBJECT",
               required: [
@@ -3924,17 +3981,152 @@
                 "transition_sfx"
               ],
               properties: {
-                ...FREE_TIER_LEAN_SCHEMA.properties.sections.items.properties,
-                chords_feel: { type: "STRING", description: "<=16 words: section chords, sus/7th color or modulation" },
-                instrument_delta: { type: "STRING", description: "<=16 words: exact instruments added/dropped vs previous section" }
+                label: {
+                  type: "STRING",
+                  enum: [
+                    "Intro", "Verse", "Pre-Chorus", "Chorus", "Post-Chorus",
+                    "Interlude", "Bridge", "Rap", "Instrumental Solo",
+                    "Breakdown", "Final Chorus", "Outro"
+                  ]
+                },
+                start_mmss: { type: "STRING" },
+                end_mmss: { type: "STRING" },
+                energy_level: { type: "INTEGER" },
+                vocal_presence: {
+                  type: "STRING",
+                  enum: ["instrumental", "spoken", "lead_only", "lead_with_backing", "choir_or_group", "adlib_humming"]
+                },
+                emotion_tag_zh: { type: "STRING" },
+                valence: { type: "NUMBER" },
+                tension_phase: {
+                  type: "STRING",
+                  enum: ["setup", "build", "peak", "pullback", "release", "lingering"]
+                },
+                dynamic_role: { type: "STRING" },
+                arrangement_shift: { type: "STRING" },
+                chords_feel: { type: "STRING" },
+                instrument_delta: { type: "STRING" },
+                transition_sfx: { type: "STRING" }
               }
             }
           },
-          emotion_arc: FREE_TIER_LEAN_SCHEMA.properties.emotion_arc,
-          lyric_blueprint: FREE_TIER_LEAN_SCHEMA.properties.lyric_blueprint
+          emotion_arc: {
+            type: "OBJECT",
+            required: [
+              "overall_mood_en",
+              "overall_mood_zh",
+              "valence_overall",
+              "arousal_overall",
+              "climax_mmss",
+              "emotional_turning_point_zh"
+            ],
+            properties: {
+              overall_mood_en: { type: "STRING" },
+              overall_mood_zh: { type: "STRING" },
+              valence_overall: { type: "NUMBER" },
+              arousal_overall: { type: "INTEGER" },
+              climax_mmss: { type: "STRING" },
+              emotional_turning_point_zh: { type: "STRING" }
+            }
+          },
+          lyric_blueprint: {
+            type: "OBJECT",
+            required: [
+              "primary_language",
+              "secondary_languages",
+              "code_switching_note_zh",
+              "theme_summary_zh",
+              "hook_concept_zh",
+              "rhyme_pattern_overall",
+              "sections_skeleton"
+            ],
+            properties: {
+              primary_language: { type: "STRING" },
+              secondary_languages: { type: "ARRAY", items: { type: "STRING" } },
+              code_switching_note_zh: { type: "STRING" },
+              theme_summary_zh: { type: "STRING" },
+              hook_concept_zh: { type: "STRING" },
+              rhyme_pattern_overall: { type: "STRING" },
+              sections_skeleton: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  required: ["section_label", "rhyme_scheme", "syllable_density", "delivery_feel", "lines"],
+                  properties: {
+                    section_label: { type: "STRING" },
+                    rhyme_scheme: { type: "STRING" },
+                    syllable_density: { type: "STRING", enum: ["sparse", "moderate", "dense", "rapid_rap"] },
+                    delivery_feel: { type: "STRING" },
+                    lines: { type: "ARRAY", items: { type: "STRING" } }
+                  }
+                }
+              }
+            }
+          }
         }
       };
 
+      const PAID_TIER_COMPACT_SCHEMA = {
+        type: "OBJECT",
+        required: ["track_overview", "suno_export", "sections", "emotion_arc"],
+        properties: {
+          track_overview: PAID_TIER_PRO_SCHEMA.properties.track_overview,
+          suno_export: PAID_TIER_PRO_SCHEMA.properties.suno_export,
+          sections: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              required: ["label", "start_mmss", "end_mmss", "energy_level", "emotion_tag_zh", "dynamic_role"],
+              properties: {
+                label: { type: "STRING" },
+                start_mmss: { type: "STRING" },
+                end_mmss: { type: "STRING" },
+                energy_level: { type: "INTEGER" },
+                emotion_tag_zh: { type: "STRING" },
+                dynamic_role: { type: "STRING" }
+              }
+            }
+          },
+          emotion_arc: PAID_TIER_PRO_SCHEMA.properties.emotion_arc
+        }
+      };
+
+      function isSchemaStateOverflowError(err) {
+        const msg = String(err?.message || err || "").toLowerCase();
+        return (
+          msg.includes("too many states for serving") ||
+          (msg.includes("schema") && (msg.includes("constraint") || msg.includes("states") || msg.includes("invalid_argument")))
+        );
+      }
+
+
+      // v52-r8 付費層 Schema 狀態機防爆自動降級重試：
+      // 1) Pro Schema (去 propertyOrdering/description/maxItems) -> 2) Compact Schema -> 3) JSON MIME 無 Schema
+      async function runGeminiWithSchemaFallback(requestFn, initialSchema, isPaidTier) {
+        const schemas = isPaidTier
+          ? [
+              { name: "pro_lean", schema: initialSchema, useSchema: true },
+              { name: "paid_compact", schema: PAID_TIER_COMPACT_SCHEMA, useSchema: true },
+              { name: "json_mime_only", schema: null, useSchema: false }
+            ]
+          : [
+              { name: "default", schema: initialSchema, useSchema: true },
+              { name: "no_max_items", schema: stripSchemaMaxItems(initialSchema), useSchema: true }
+            ];
+        let lastErr = null;
+        for (let i = 0; i < schemas.length; i++) {
+          const step = schemas[i];
+          try {
+            return await requestFn(step);
+          } catch (err) {
+            lastErr = err;
+            if (!isSchemaStateOverflowError(err) || i === schemas.length - 1) {
+              throw err;
+            }
+          }
+        }
+        throw lastErr;
+      }
       // 相容備援：若極端舊版模型不認 Schema 內的 maxItems，自動遞迴移除後無縫重試
       function stripSchemaMaxItems(node) {
         if (!node || typeof node !== "object") return node;
