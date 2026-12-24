@@ -3027,7 +3027,7 @@
           </div>
           <h4>現成歌詞設定與本機一鍵自動套標（模式 2／3 專屬，0 API 費用）</h4>
           <ul>
-            <li><strong>歌名與人聲聲線覆寫</strong>：可自訂「這首歌的歌名」與「演唱人聲覆寫」（溫暖女中低音／清亮女高音／沉穩男中低音／明亮搖滾男聲／男女對唱／說唱），當原曲是純樂器或想更換演唱聲線時特別實用。</li>
+            <li><strong>歌名與人聲聲線覆寫（v52-r12 擴充至 26 種聲線）</strong>：可自訂「這首歌的歌名」與「演唱人聲覆寫」——除了基礎流行男女聲／對唱／說唱，已新增 <strong>10 種 Suno 常用特色聲線</strong>（氣聲耳語、靈魂藍調、城市流行、假音轉音、沙啞搖滾、低沉敘事、史詩大合唱、電音聲碼器、口白朗誦、戲曲／歌劇）、<strong>5 種福音／敬拜詩班與齊唱</strong>（黑人福音詩班、現代敬拜領唱、傳統聖詩四部合唱、福音靈魂男女對唱、會眾齊唱感）與 <strong>5 種高辨識度福音／敬拜獨唱</strong>（南美／黑人福音女聲爆發獨唱、午夜禱告女聲獨唱、泥土福音男聲獨唱、敬拜現場男聲獨唱、大教堂聖詩獨唱），當原曲是純樂器或想更換演唱聲線時特別實用。</li>
             <li><strong>貼字與檔案匯入</strong>：可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔（自動帶入檔名為歌名），即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻；內容會自動暫存於瀏覽器 <code>localStorage</code>。</li>
             <li><strong>本機一鍵自動套標並預覽</strong>：可勾選「保留原本 <code>[Verse]</code>/<code>[Chorus]</code> 名稱（中文標記自動轉英文）」與「自動補齊開場 <code>[Intro | ...]</code> 與收尾 <code>[Outro | ...]</code>＋<code>[End]</code>」；未寫標記時會依空行切段並自動辨識重複副歌，對映原曲分析的編曲變化。免開外部 AI 即可單鍵「<strong>複製已套標 Lyrics</strong>」或「<strong>複製 Suno 三欄（Styles＋Exclude＋Lyrics）</strong>」直進 Suno Custom。</li>
           </ul>
@@ -3099,6 +3099,7 @@
             <li><strong>HTTP 429（配額或速率超限）</strong>：免費層每日請求額度（RPD）通常於太平洋時間午夜重置（台灣冬季約 16:00、夏季約 15:00）。請等待冷卻結束、改選 <code>gemini-3.5-flash-lite</code>，或開啟「重點段落切片」。</li>
             <li><strong>HTTP 401 / 403（金鑰權限錯誤）</strong>：確認貼上的 <code>AIza...</code> 金鑰前後無多餘空白、Google AI Studio 專案已啟用 Generative Language API，且未設定封鎖目前網址的 HTTP Referrer 限制。</li>
             <li><strong>HTTP 404（找不到模型）</strong>：若選到付費層模型但實際使用免費專案 Key，請改切「2. 有 Gemini API 免費 Key」並使用 <code>gemini-4-hydrogen</code>。</li>
+            <li><strong>The specified schema produces a constraint that has too many states for serving（v52-r8 已修正）</strong>：與音檔切片長短（如只選 5 秒）無關，而是舊版付費層 Pro Schema 狀態數過多觸發 API 限制。v52-r8 起已精簡 <code>PAID_TIER_PRO_SCHEMA</code>（移除多餘 <code>propertyOrdering</code>、欄位描述與 <code>maxItems</code>），並內建三階自動降級梯隊（<code>pro_lean</code> → <code>paid_compact</code> → <code>json_mime_only</code>），避免再次報錯。</li>
             <li><strong>finishReason: MAX_TOKENS（防截斷與 0 Token 自動救援）</strong>：v40 已將免費／付費層輸出天花板放寬至 <strong>16,384 / 32,768 tokens</strong>（只算實耗、不增費用），並以 <code>thinkingLevel: LOW</code> 鎖住思考、合併重複情緒陣列、採單行管線歌詞骨架與 Suno 優先順序；若極端長曲仍觸及尾端截斷或重複迴圈，系統會自動啟用 <strong>SSE 迴圈熔斷＋0 Token JSON 救援引擎＋MIR v4 補全</strong>，直接呈現完整可用的結果不浪費額度。</li>
             <li><strong>GitHub Pages 更新後畫面還是舊版</strong>：因瀏覽器快取，請按 <code>Ctrl+Shift+R</code>（Mac 為 <code>Cmd+Shift+R</code>）強制重新整理，或在手機上關閉分頁後重新開啟網址。</li>
           </ul>
@@ -3694,10 +3695,10 @@
               time_signature: { type: "STRING" },
               estimated_key: { type: "STRING" },
               genre_primary: { type: "STRING" },
-              genre_blend: { type: "ARRAY", maxItems: 3, items: { type: "STRING" } },
+              genre_blend: { type: "ARRAY", maxItems: 5, items: { type: "STRING" } },
               era_vibe: { type: "STRING", description: "<=12 words" },
               vocal_gender_and_style: { type: "STRING", description: "<=20 words" },
-              overall_arrangement_summary_zh: { type: "STRING", description: "<=75字精煉總覽" }
+              overall_arrangement_summary_zh: { type: "STRING", description: "<=120字精煉總覽" }
             }
           },
           suno_export: {
@@ -3711,8 +3712,8 @@
             properties: {
               title_for_suno: { type: "STRING", description: "英文歌名<=50字元，禁原曲名" },
               title_zh: { type: "STRING", description: "繁中歌名<=16字" },
-              style_long: { type: "STRING", description: "260-480 chars pure positive English production style, no real artist names" },
-              exclude_styles: { type: "STRING", description: "4-7 comma-separated pure English nouns" }
+              style_long: { type: "STRING", description: "260-680 chars pure positive English production style, no real artist names" },
+              exclude_styles: { type: "STRING", description: "4-10 comma-separated pure English nouns" }
             }
           },
           instrumentation: {
@@ -3733,7 +3734,7 @@
             properties: {
               core_instruments: {
                 type: "ARRAY",
-                maxItems: 5,
+                maxItems: 8,
                 items: {
                   type: "OBJECT",
                   required: ["name_en", "name_zh", "role", "playing_style", "active_sections", "timbre_note"],
@@ -3748,7 +3749,7 @@
                       ]
                     },
                     playing_style: { type: "STRING", description: "<=10 words" },
-                    active_sections: { type: "ARRAY", maxItems: 5, items: { type: "STRING" } },
+                    active_sections: { type: "ARRAY", maxItems: 8, items: { type: "STRING" } },
                     timbre_note: { type: "STRING", description: "<=10 words" }
                   }
                 }
@@ -3757,7 +3758,7 @@
               bass_behavior: { type: "STRING", description: "<=18 words" },
               vocal_production_profile: { type: "STRING", description: "<=22 words" },
               mix_and_space_impression: { type: "STRING", description: "<=20 words" },
-              non_speech_sfx: { type: "ARRAY", maxItems: 4, items: { type: "STRING" } },
+              non_speech_sfx: { type: "ARRAY", maxItems: 6, items: { type: "STRING" } },
               harmonic_progression_feel: { type: "STRING", description: "<=22 words" },
               micro_groove_pattern: { type: "STRING", description: "<=22 words" },
               melodic_contour: { type: "STRING", description: "<=22 words" },
@@ -3767,7 +3768,7 @@
           },
           sections: {
             type: "ARRAY",
-            maxItems: 10,
+            maxItems: 16,
             items: {
               type: "OBJECT",
               required: [
@@ -3850,8 +3851,8 @@
               rhyme_pattern_overall: { type: "STRING", description: "<=36字" },
               sections_skeleton: {
                 type: "ARRAY",
-                maxItems: 4,
-                description: "僅列不重複段型（如 Verse/Pre-Chorus/Chorus/Bridge，最多4種，勿重複寫 Verse 2/Chorus 2）",
+                maxItems: 6,
+                description: "列不重複段型（如 Intro/Verse/Pre-Chorus/Chorus/Bridge/Outro，最多6種）",
                 items: {
                   type: "OBJECT",
                   required: ["section_label", "rhyme_scheme", "syllable_density", "delivery_feel", "lines"],
@@ -3862,7 +3863,7 @@
                     delivery_feel: { type: "STRING", description: "<=28字" },
                     lines: {
                       type: "ARRAY",
-                      maxItems: 4,
+                      maxItems: 8,
                       items: {
                         type: "STRING",
                         description: "單行管線格式：字數|韻母|切分|功能（例：8|-an|4+4|交代雨夜場景）"
