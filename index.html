@@ -14029,15 +14029,30 @@ ${prevResultBlock}${srcBlock}`;
 
           didCallApi = true;
 
-          // v40：免費層與付費層全面優先走 SSE 即時串流（0 額外 Token ＋ 三段思考相容降級 ＋ 鬼打牆迴圈熔斷）
+          // v52-r16：免費層與付費層全面優先走 SSE 即時串流
+          // 內建：1) Schema 狀態機防爆自動降級 2) 503/high demand 退避重試 3) 免費層自動切換備援模型 gemini-3.5-flash-lite
           let needFallbackNonStream = false;
-          for (let attempt = 0; attempt < 5; attempt++) {
-            const reqBody = buildReqBody();
-            thinkingModeUsed = thinkingLadder[thinkIdx]?.label || "預設";
-            setStatus(`SSE 串流連線 ${state.modelId}（${thinkingModeUsed}｜v40 抗截斷 Schema）...`, 64);
+          let activeModelId = state.modelId;
+          let freeModelSwitched = false;
+          let highDemandRetries = 0;
+          let schemaFallbackLevel = 0; // 0: default, 1: no_max_items, 2: compact, 3: json_mime_only
 
-            const sRes = await callGeminiGenerateContentStream(state.modelId, apiKey, reqBody, signal, (u) => {
-              setStatus(`SSE 串流接收中：${u.stageLabel}（已收 ${u.receivedChars.toLocaleString()} 字元）`, u.pct);
+          for (let attempt = 0; attempt < 8; attempt++) {
+            const reqBody = buildReqBody();
+            if (schemaFallbackLevel === 1 && reqBody.generationConfig?.responseSchema) {
+              reqBody.generationConfig.responseSchema = stripSchemaMaxItems(reqBody.generationConfig.responseSchema);
+            } else if (schemaFallbackLevel === 2 && reqBody.generationConfig) {
+              reqBody.generationConfig.responseSchema = PAID_TIER_COMPACT_SCHEMA;
+            } else if (schemaFallbackLevel >= 3 && reqBody.generationConfig) {
+              delete reqBody.generationConfig.responseSchema;
+              reqBody.generationConfig.responseMimeType = "application/json";
+            }
+
+            thinkingModeUsed = thinkingLadder[thinkIdx]?.label || "預設";
+            setStatus(`SSE 串流連線 ${activeModelId}（${thinkingModeUsed}｜Schema Lv.${schemaFallbackLevel}）...`, 64);
+
+            const sRes = await callGeminiGenerateContentStream(activeModelId, apiKey, reqBody, signal, (u) => {
+              setStatus(`SSE 串流接收中（${activeModelId}）：${u.stageLabel}（已收 ${u.receivedChars.toLocaleString()} 字元）`, u.pct);
             });
 
             if (sRes.ok) {
@@ -14053,8 +14068,14 @@ ${prevResultBlock}${srcBlock}`;
               needFallbackNonStream = true;
               break;
             }
+            const errTxt = sRes.errBody || "";
             if (sRes.status === 400) {
-              const errTxt = sRes.errBody || "";
+              if (schemaFallbackLevel < 3 && /too many states for serving|schema.*(constraint|states)/i.test(errTxt)) {
+                schemaFallbackLevel++;
+                const lvNames = ["default", "移除 maxItems", "Compact 精簡", "純 JSON MIME 無 Schema"];
+                setStatus(`偵測 Schema 狀態超限，自動降級為「${lvNames[schemaFallbackLevel]}」重送中...`, 66);
+                continue;
+              }
               if (!schemaStrippedMaxItems && /maxItems|max_items/i.test(errTxt)) {
                 schemaStrippedMaxItems = true;
                 setStatus("相容調整 Schema 陣列參數，自動重送中...", 66);
@@ -14065,6 +14086,20 @@ ${prevResultBlock}${srcBlock}`;
                 setStatus(`自動降級思考參數（${thinkingLadder[thinkIdx].label}）重送中...`, 67);
                 continue;
               }
+            }
+            if ((sRes.status === 503 || sRes.status === 429 || /high demand|overloaded|try again later|unavailable/i.test(errTxt)) && highDemandRetries < 3) {
+              highDemandRetries++;
+              if (state.tier === "free_key" && !freeModelSwitched && activeModelId !== "gemini-3.5-flash-lite") {
+                freeModelSwitched = true;
+                activeModelId = "gemini-3.5-flash-lite";
+                setStatus(`原模型目前尖峰壅塞（503），免費層自動切換至備援模型 ${activeModelId} 重試...`, 65);
+                await new Promise((r) => setTimeout(r, 1800));
+                continue;
+              }
+              const waitMs = 2000 * highDemandRetries;
+              setStatus(`伺服器暫時壅塞（${sRes.status || 503}），${(waitMs / 1000).toFixed(0)} 秒後自動重試（第 ${highDemandRetries} 次）...`, 65);
+              await new Promise((r) => setTimeout(r, waitMs));
+              continue;
             }
             let cleanDetail = sRes.errBody || "";
             try {
