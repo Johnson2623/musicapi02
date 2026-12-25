@@ -9365,7 +9365,27 @@
         male_warm: "warm grounded male baritone-tenor vocal, natural intimate delivery",
         male_bright: "bright expressive male tenor vocal, energetic emotional phrasing",
         duet: "expressive male and female duet with layered chorus harmonies",
-        rap: "tight rhythmic spoken-cadence rap vocal with crisp diction"
+        rap: "tight rhythmic spoken-cadence rap vocal with crisp diction",
+        female_whisper: "intimate whisper female vocal, soft airy close-mic delivery",
+        female_soul: "powerful soulful female vocal, rich gospel-blues phrasing and emotional belting",
+        female_citypop: "airy sweet city-pop female vocal, silky breezy phrasing",
+        male_falsetto: "smooth falsetto male tenor vocal, silky head-voice runs",
+        male_raspy: "raspy gritty male rock vocal, raw edgy delivery",
+        male_crooner: "deep velvet crooner male baritone vocal, warm vintage tone",
+        choir_anthem: "anthemic mixed choir vocals, wide layered harmonies",
+        vocoder_synth: "vocoder robotic synth vocal, crisp electronic processed voice",
+        spoken_poetry: "spoken word poetry narration, intimate expressive cadence",
+        opera_xiqu: "operatic xiqu theatrical vocal, dramatic ornamented phrasing",
+        gospel_choir: "uplifting black gospel choir with call-and-response harmonies",
+        ccm_worship_lead: "heartfelt contemporary worship leader vocal, warm reverent tone",
+        hymn_satb: "reverent SATB church hymn choir, balanced four-part harmonies",
+        gospel_soul_duet: "soulful gospel male and female duet with rich harmonies",
+        worship_congregation: "warm congregational worship sing-along, unified heartfelt voices",
+        gospel_female_belter: "soaring melismatic gospel female belter solo vocal with church organ",
+        worship_female_campfire: "whispery close-mic female worship solo vocal with raw vulnerability",
+        gospel_male_grit: "gritty smoky Southern gospel male baritone solo vocal with slide guitar",
+        worship_male_arena: "anthemic stadium worship male tenor solo vocal with soaring falsetto",
+        hymn_solo_cathedral: "crystalline solo female soprano vocal over reverberant pipe organ and choir echoes"
       };
 
       const USER_LYRICS_VOCAL_GENDER = {
@@ -9375,7 +9395,36 @@
         male_warm: "Male（沉穩男中低音）",
         male_bright: "Male（明亮男高音）",
         duet: "Duet（男女對唱，Suno 可不鎖單一性別）",
-        rap: "依說唱聲線指定（Male / Female）"
+        rap: "依說唱聲線指定（Male / Female）",
+        female_whisper: "Female（氣聲耳語女聲）",
+        female_soul: "Female（靈魂藍調女嗓）",
+        female_citypop: "Female（甜美城市流行女聲）",
+        male_falsetto: "Male（假音轉音男聲）",
+        male_raspy: "Male（沙啞搖滾男嗓）",
+        male_crooner: "Male（低沉敘事男聲）",
+        choir_anthem: "Choir（史詩大合唱）",
+        vocoder_synth: "Electronic（電音聲碼器）",
+        spoken_poetry: "Spoken（口白朗誦）",
+        opera_xiqu: "Theatrical（戲曲／歌劇唱腔）",
+        gospel_choir: "Choir（黑人福音詩班）",
+        ccm_worship_lead: "Lead Vocal（現代敬拜領唱）",
+        hymn_satb: "Choir（傳統聖詩四部合唱）",
+        gospel_soul_duet: "Duet（福音靈魂男女對唱）",
+        worship_congregation: "Choir（會眾齊唱感）",
+        gospel_female_belter: "Female（福音女聲爆發獨唱）",
+        worship_female_campfire: "Female（午夜禱告女聲獨唱）",
+        gospel_male_grit: "Male（泥土福音男聲獨唱）",
+        worship_male_arena: "Male（敬拜現場男聲獨唱）",
+        hymn_solo_cathedral: "Female（大教堂聖詩獨唱）"
+      };
+
+      const USER_LYRICS_VOCAL_POLARITY = {
+        female_warm: "female", female_clear: "female", female_whisper: "female",
+        female_soul: "female", female_citypop: "female",
+        gospel_female_belter: "female", worship_female_campfire: "female", hymn_solo_cathedral: "female",
+        male_warm: "male", male_bright: "male", male_falsetto: "male",
+        male_raspy: "male", male_crooner: "male",
+        gospel_male_grit: "male", worship_male_arena: "male"
       };
 
       function detectUserLyricsLanguage(rawText) {
@@ -9605,20 +9654,37 @@
           ? "expressive natural lead vocal"
           : "";
 
+        const vocalPolarity = USER_LYRICS_VOCAL_POLARITY[state.userLyricsVocal] || "";
+        if (vocalOverrideTag) {
+          // 強制剝離原曲可能殘留的相反性別／人聲描述詞，避免覆蓋失效
+          baseStyle = baseStyle
+            .replace(/\b(warm|deep|soft|bright|gritty|raspy|airy|breathy|expressive|soulful|smooth|intimate|energetic|gentle|tender|velvet|husky|clear|soaring|powerful|rich|clean|raw)?\s*(male|female|man|woman|boy|girl|baritone|tenor|alto|soprano|mezzo|falsetto|crooner|duet|choir|rapper|vocalist|singer|vocals?|voice)s?(\s*[-–]\s*(tenor|baritone|alto|soprano|mezzo))?\b/gi, "")
+            .replace(/\bwith\s*,/gi, "")
+            .replace(/,\s*,+/g, ", ")
+            .replace(/\s{2,}/g, " ")
+            .replace(/^[,;\s]+|[,;\s]+$/g, "");
+        }
+
+        // 將選定的覆寫聲線置頂於 Styles 最前面（Suno 對前 160 字元權重最高）
         const styleParts = [
+          vocalOverrideTag || fallbackVocal,
           lang.stylesPrefix,
           baseStyle,
-          vocalOverrideTag || fallbackVocal,
           extraStyleNote
         ].filter(Boolean);
-        let readyStyles = styleParts.join(", ").replace(/,\s*,/g, ", ").trim();
+        let readyStyles = styleParts.join(", ").replace(/,\s*,+/g, ", ").trim();
         if (progSentence && !readyStyles.toLowerCase().includes(progSentence.slice(0, 20).toLowerCase())) {
           readyStyles = `${readyStyles.replace(/[.,;\s]+$/, "")}. ${progSentence}`;
         }
         if (readyStyles.length > 980) readyStyles = readyStyles.slice(0, 980).trim();
 
         const rawExcl = String(suno.exclude_styles || "").split(",").map((x) => x.trim()).filter(Boolean);
-        const cleanedExcl = rawExcl.filter((x) => !/^(vocals?|singing|voice|choir|spoken\s*word|speech)$/i.test(x));
+        const cleanedExcl = rawExcl.filter((x) => !/^(vocals?|singing|voice|choir|spoken\s*word|speech|male\s+vocals?|female\s+vocals?|deep\s+male\s+voice|high\s+female\s+voice)$/i.test(x));
+        if (vocalPolarity === "female") {
+          cleanedExcl.unshift("male vocals", "deep male voice");
+        } else if (vocalPolarity === "male") {
+          cleanedExcl.unshift("female vocals");
+        }
         const readyExclude = cleanedExcl.join(", ") || "harsh distortion, clipping, robotic auto-tune";
 
         const titleOut = (state.userLyricsTitle || "").trim() || `${suno.title_for_suno || "Original Song"} / ${suno.title_zh || "自訂原創歌詞"}`;
