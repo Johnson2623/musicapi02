@@ -2457,7 +2457,7 @@
 
       <div class="action-row">
         <button id="analyzeBtn" type="button" class="primary">開始分析</button>
-        <button id="openOfflineModalBtn" type="button" class="helper-btn" aria-haspopup="dialog" aria-controls="offlineModal" title="免 API Key：一鍵打包給網頁版 AI 分析、貼回整段回覆，或微調離線偏好">免 Key 網頁版 AI 拆歌／離線微調</button>
+        <button id="openOfflineModalBtn" type="button" class="helper-btn" aria-haspopup="dialog" aria-controls="offlineModal" title="免 API Key：一鍵打包給網頁版 AI 分析、貼回整段回覆，或微調離線偏好">免 Key 網頁版 AI 分析／離線微調</button>
         <button id="abortBtn" type="button" class="danger hidden">取消請求</button>
       </div>
 
@@ -2595,6 +2595,20 @@
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Outro | fade out]">+ Outro</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[End]">+ End</button>
                 <button type="button" class="suno-tag-chip is-template" id="applySunoSkeletonBtn" title="套用一套乾淨的標準 Suno 段落骨架">套用標準骨架</button>
+                <select id="sunoSkeletonSelect" class="sm" title="選擇萬用或曲風專屬的 Suno 段落骨架" style="min-height:30px;padding:2px 8px;font-size:0.74rem;border-radius:999px;border:1px solid var(--tab-suno-border);background:var(--bg-card);color:var(--tab-suno);width:auto;flex:0 0 auto;">
+                  <option value="">選擇段落骨架模板…</option>
+                  <optgroup label="1. 最穩的萬用基準版">
+                    <option value="pop_rock_std">標準流行／搖滾骨架</option>
+                    <option value="epic_lift">完整拉高版（抒情／電影感／大合唱）</option>
+                  </optgroup>
+                  <optgroup label="2. 依曲風替換的常用組合">
+                    <option value="ballad">抒情歌／Ballad（少導歌、重情緒）</option>
+                    <option value="rock_solo">搖滾／樂團（加獨奏拉張力）</option>
+                    <option value="hiphop_trap">嘻哈／饒舌／Trap（Hook 取代副歌）</option>
+                    <option value="edm_drop">電音／舞曲（重 Build 與 Drop）</option>
+                    <option value="short_demo">短影音／Demo 精簡版</option>
+                  </optgroup>
+                </select>
                 <button type="button" class="suno-tag-chip is-template" id="extendTo35Btn" title="不改原詞，自動補入器樂段與結尾標籤將短歌詞撐長至約 3.5 分鐘">3.5分器樂撐長</button>
                 <button type="button" class="suno-tag-chip" id="applyPart1Btn" title="套用兩段式 Extend 的 Part 1（約 1:50，尾端不放 [End]）">Part 1 (無 End)</button>
                 <button type="button" class="suno-tag-chip" id="applyPart2Btn" title="套用兩段式 Extend 的 Part 2（接續到約 3:30，結尾含 [End]）">Part 2 Extend</button>
@@ -2952,7 +2966,7 @@
                 </tr>
                 <tr>
                   <td><strong>零成本快速拆歌</strong></td>
-                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 3 區）→ 可直接使用離線結果，或點步驟 2「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」打包貼給網頁版 ChatGPT／Gemini 再貼回整段回覆</td>
+                  <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 3 區）→ 可直接使用離線結果，或點步驟 2「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」打包貼給網頁版 ChatGPT／Gemini 再貼回整段回覆</td>
                   <td>0 元（免 API Key）</td>
                 </tr>
                 <tr>
@@ -3009,8 +3023,8 @@
             <li><strong>本機 MIR v4 深度聲學引擎（零 API 費用 · 內嵌 Web Worker 多執行緒不卡頓）</strong>：選檔後立即於背景執行 <strong>HPSS 諧波／打擊音軌分離</strong>、<strong>A4 調音校正＋Viterbi 真實和弦進行追蹤</strong>、<strong>中置人聲＋YIN 音高／音域／顫音／副歌音高跳升與真實樂句切分</strong>、<strong>DP 節拍追蹤＋16 分音符微律動矩陣與速度穩定度</strong>、<strong>樂器家族音色指紋＋低中高三頻段立體聲寬度</strong>、以及 <strong>SSM 全曲自相似重複副歌／獨奏辨識</strong>，並直接灌入 Suno、AI 影音配樂與最高程度還原 Prompt。</li>
             <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞骨架」頁顯示橘色標記膠囊。</li>
             <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
-            <li><strong>無 Key 離線偏好微調（免 Key 彈窗內）</strong>：點步驟 2 的「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」，可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動關閉視窗並刷新第 3 區提示詞。</li>
-            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角與第 3 區標題列皆提供「<strong>上傳 .json 分析檔</strong>」（匯入新檔時會自動清除舊音檔、試聽播放器、本機 DSP 數據與舊回測紀錄，避免新舊曲目混檔）；點步驟 2「<strong>免 Key 網頁版 AI 拆歌／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+            <li><strong>無 Key 離線偏好微調（免 Key 彈窗內）</strong>：點步驟 2 的「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」，可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動關閉視窗並刷新第 3 區提示詞。</li>
+            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角與第 3 區標題列皆提供「<strong>上傳 .json 分析檔</strong>」（匯入新檔時會自動清除舊音檔、試聽播放器、本機 DSP 數據與舊回測紀錄，避免新舊曲目混檔）；點步驟 2「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
           </ul>
         </section>
 
@@ -3240,7 +3254,7 @@
           unlocksPaidFeatures: false,
           dataTrainingPolicy: "local_only_no_api_upload",
           alertClass: "neutral",
-          privacyAlertZh: "音檔僅在瀏覽器本機讀取（估算時長、能量、調性與段落），不會透過 API 上傳至外部。若需外部 AI 深度拆歌，可點步驟 2 的「免 Key 網頁版 AI 拆歌／離線微調」打包並貼回回覆。",
+          privacyAlertZh: "音檔僅在瀏覽器本機讀取（估算時長、能量、調性與段落），不會透過 API 上傳至外部。若需外部 AI 深度拆歌，可點步驟 2 的「免 Key 網頁版 AI 分析／離線微調」打包並貼回回覆。",
           buttonLabel: "本機離線分析並看結果"
         },
         free_key: {
@@ -9230,7 +9244,7 @@
             audio_scope_strategy: "local_metadata_only",
             data_training_policy: "local_only_no_api_upload",
             paid_features_unlocked: false,
-            tier_recommendation_zh: `已完成本機 MIR DSP v4 深度聲學分析（${m.usedWorker ? "背景 Web Worker" : "主執行緒"}耗時 ${(m.elapsedMs / 1000).toFixed(2)} 秒，零 API 費用），涵蓋 HPSS 分離、Viterbi 和弦、YIN 音域樂句、16 格微律動、樂器家族指紋與 SSM 重複結構。可點步驟 2「免 Key 網頁版 AI 拆歌／離線微調」微調偏好或交給網頁版 AI 補完歌詞語意。`
+            tier_recommendation_zh: `已完成本機 MIR DSP v4 深度聲學分析（${m.usedWorker ? "背景 Web Worker" : "主執行緒"}耗時 ${(m.elapsedMs / 1000).toFixed(2)} 秒，零 API 費用），涵蓋 HPSS 分離、Viterbi 和弦、YIN 音域樂句、16 格微律動、樂器家族指紋與 SSM 重複結構。可點步驟 2「免 Key 網頁版 AI 分析／離線微調」微調偏好或交給網頁版 AI 補完歌詞語意。`
           },
           track_overview: {
             duration_mmss: fmtMMSS(m.durationSec),
@@ -16758,6 +16772,90 @@ ${prevResultBlock}${srcBlock}`;
       syncTierUI();
       bindEvents();
       syncExpandPageBar();
+
+      /* ========================
+         v52-r18：現成歌詞配樂區 — 7 套 Suno 常用段落骨架下拉選單
+      ======================== */
+      const SUNO_SKELETON_PRESETS = {
+        pop_rock_std: {
+          label: "標準流行／搖滾骨架",
+          text: [
+            "[Intro]", "", "[Verse 1]", "", "[Pre-Chorus]", "", "[Chorus]", "",
+            "[Verse 2]", "", "[Pre-Chorus]", "", "[Chorus]", "", "[Bridge]", "",
+            "[Chorus]", "", "[Outro]"
+          ].join("\n")
+        },
+        epic_lift: {
+          label: "完整拉高版（抒情／電影感／大合唱）",
+          text: [
+            "[Intro]", "", "[Verse 1]", "", "[Pre-Chorus]", "", "[Chorus]", "",
+            "[Verse 2]", "", "[Bridge]", "", "[Final Chorus]", "", "[Outro]", "[Fade Out]"
+          ].join("\n")
+        },
+        ballad: {
+          label: "抒情歌／Ballad",
+          text: [
+            "[Intro]", "", "[Verse 1]", "", "[Chorus]", "", "[Verse 2]", "",
+            "[Chorus]", "", "[Bridge]", "", "[Final Chorus]", "", "[Outro]"
+          ].join("\n")
+        },
+        rock_solo: {
+          label: "搖滾／樂團（加獨奏）",
+          text: [
+            "[Intro]", "", "[Verse 1]", "", "[Pre-Chorus]", "", "[Chorus]", "",
+            "[Verse 2]", "", "[Chorus]", "", "[Guitar Solo]", "", "[Bridge]", "",
+            "[Final Chorus]", "", "[Outro]"
+          ].join("\n")
+        },
+        hiphop_trap: {
+          label: "嘻哈／饒舌／Trap",
+          text: [
+            "[Intro]", "", "[Verse 1]", "", "[Hook]", "", "[Verse 2]", "",
+            "[Hook]", "", "[Breakdown]", "", "[Final Hook]", "", "[Outro]"
+          ].join("\n")
+        },
+        edm_drop: {
+          label: "電音／舞曲（Build & Drop）",
+          text: [
+            "[Intro]", "", "[Build-up]", "", "[Drop]", "", "[Verse]", "",
+            "[Build-up]", "", "[Drop]", "", "[Breakdown]", "", "[Final Drop]", "", "[Outro]"
+          ].join("\n")
+        },
+        short_demo: {
+          label: "短影音／Demo 精簡版",
+          text: [
+            "[Intro]", "", "[Verse 1]", "", "[Chorus]", "", "[Verse 2]", "",
+            "[Chorus]", "", "[Outro]"
+          ].join("\n")
+        }
+      };
+
+      const sunoSkeletonSelect = document.getElementById("sunoSkeletonSelect");
+      if (sunoSkeletonSelect) {
+        sunoSkeletonSelect.addEventListener("change", () => {
+          const key = sunoSkeletonSelect.value;
+          if (!key || !SUNO_SKELETON_PRESETS[key]) return;
+          const preset = SUNO_SKELETON_PRESETS[key];
+          const ta = document.getElementById("userLyricsInput");
+          if (!ta) return;
+
+          if (ta.value.trim().length > 0) {
+            const ok = window.confirm(`目前歌詞欄已有內容，是否以「${preset.label}」覆蓋？\n（按取消可保留原詞）`);
+            if (!ok) {
+              sunoSkeletonSelect.value = "";
+              return;
+            }
+          }
+
+          ta.value = preset.text;
+          state.userLyricsText = preset.text;
+          saveState();
+          ta.dispatchEvent(new Event("input", { bubbles: true }));
+          showToast(`已套用段落骨架：${preset.label}`);
+          sunoSkeletonSelect.value = "";
+        });
+      }
+
     })();
   </script>
 </body>
