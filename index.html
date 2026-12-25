@@ -2599,6 +2599,7 @@
                     <option value="short_demo">短影音／Demo 精簡版</option>
                   </optgroup>
                 </select>
+                <button type="button" class="suno-tag-chip" id="reapplySkeletonBtn" disabled title="重新套用目前下拉選單所選的段落骨架">重套目前模板</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Intro | soft ambient opening]">+ Intro</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Verse 1 | intimate close-mic vocal, sparse chords]">+ Verse 1</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Pre-Chorus | rising tension, gentle build]">+ Pre-Chorus</button>
@@ -16897,28 +16898,90 @@ ${prevResultBlock}${srcBlock}`;
       };
 
       const sunoSkeletonSelect = document.getElementById("sunoSkeletonSelect");
+      const reapplySkeletonBtn = document.getElementById("reapplySkeletonBtn");
+
+      function readSavedSkeletonKey() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          return parsed && typeof parsed.sunoSkeletonPreset === "string" ? parsed.sunoSkeletonPreset : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function persistSkeletonKey(key) {
+        state.sunoSkeletonPreset = key || "";
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          parsed.sunoSkeletonPreset = state.sunoSkeletonPreset;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        } catch {
+          saveState();
+        }
+      }
+
+      function syncReapplySkeletonBtn() {
+        if (!reapplySkeletonBtn || !sunoSkeletonSelect) return;
+        const activeKey = sunoSkeletonSelect.value;
+        reapplySkeletonBtn.disabled = !(activeKey && SUNO_SKELETON_PRESETS[activeKey]);
+      }
+
+      function applySkeletonPreset(key, { isReapply = false } = {}) {
+        const preset = SUNO_SKELETON_PRESETS[key];
+        const ta = document.getElementById("userLyricsInput");
+        if (!preset || !ta) return false;
+
+        if (ta.value.trim().length > 0) {
+          const msg = isReapply
+            ? `確定要以「${preset.label}」重新覆蓋目前歌詞欄嗎？\n（按取消可保留原詞）`
+            : `目前歌詞欄已有內容，是否以「${preset.label}」覆蓋？\n（按取消可保留原詞）`;
+          if (!window.confirm(msg)) {
+            if (sunoSkeletonSelect) {
+              sunoSkeletonSelect.value = state.sunoSkeletonPreset || "";
+            }
+            syncReapplySkeletonBtn();
+            return false;
+          }
+        }
+
+        ta.value = preset.text;
+        state.userLyricsText = preset.text;
+        persistSkeletonKey(key);
+        if (sunoSkeletonSelect) sunoSkeletonSelect.value = key;
+        syncReapplySkeletonBtn();
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        showToast(`${isReapply ? "已重套段落骨架" : "已套用段落骨架"}：${preset.label}`);
+        return true;
+      }
+
       if (sunoSkeletonSelect) {
+        const savedKey = readSavedSkeletonKey();
+        if (savedKey && SUNO_SKELETON_PRESETS[savedKey]) {
+          state.sunoSkeletonPreset = savedKey;
+          sunoSkeletonSelect.value = savedKey;
+        }
+        syncReapplySkeletonBtn();
+
         sunoSkeletonSelect.addEventListener("change", () => {
           const key = sunoSkeletonSelect.value;
-          if (!key || !SUNO_SKELETON_PRESETS[key]) return;
-          const preset = SUNO_SKELETON_PRESETS[key];
-          const ta = document.getElementById("userLyricsInput");
-          if (!ta) return;
-
-          if (ta.value.trim().length > 0) {
-            const ok = window.confirm(`目前歌詞欄已有內容，是否以「${preset.label}」覆蓋？\n（按取消可保留原詞）`);
-            if (!ok) {
-              sunoSkeletonSelect.value = "";
-              return;
-            }
+          if (!key || !SUNO_SKELETON_PRESETS[key]) {
+            syncReapplySkeletonBtn();
+            return;
           }
+          applySkeletonPreset(key, { isReapply: false });
+        });
+      }
 
-          ta.value = preset.text;
-          state.userLyricsText = preset.text;
-          saveState();
-          ta.dispatchEvent(new Event("input", { bubbles: true }));
-          showToast(`已套用段落骨架：${preset.label}`);
-          sunoSkeletonSelect.value = "";
+      if (reapplySkeletonBtn && sunoSkeletonSelect) {
+        reapplySkeletonBtn.addEventListener("click", () => {
+          const key = sunoSkeletonSelect.value || state.sunoSkeletonPreset || "";
+          if (!key || !SUNO_SKELETON_PRESETS[key]) {
+            syncReapplySkeletonBtn();
+            return;
+          }
+          applySkeletonPreset(key, { isReapply: true });
         });
       }
 
