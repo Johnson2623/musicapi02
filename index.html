@@ -4121,8 +4121,9 @@
       }
 
 
-      // v52-r8 付費層 Schema 狀態機防爆自動降級重試：
-      // 1) Pro Schema (去 propertyOrdering/description/maxItems) -> 2) Compact Schema -> 3) JSON MIME 無 Schema
+      // v52-r15 Schema 狀態機防爆自動降級重試（付費層＋免費層皆補齊 Compact 與無 Schema 兜底）：
+      // 付費層：1) Pro Lean -> 2) Compact -> 3) JSON MIME 無 Schema
+      // 免費層：1) Default Lean -> 2) 移除 maxItems -> 3) Compact -> 4) JSON MIME 無 Schema
       async function runGeminiWithSchemaFallback(requestFn, initialSchema, isPaidTier) {
         const schemas = isPaidTier
           ? [
@@ -4132,7 +4133,9 @@
             ]
           : [
               { name: "default", schema: initialSchema, useSchema: true },
-              { name: "no_max_items", schema: stripSchemaMaxItems(initialSchema), useSchema: true }
+              { name: "no_max_items", schema: stripSchemaMaxItems(initialSchema), useSchema: true },
+              { name: "free_compact", schema: PAID_TIER_COMPACT_SCHEMA, useSchema: true },
+              { name: "free_json_mime_only", schema: null, useSchema: false }
             ];
         let lastErr = null;
         for (let i = 0; i < schemas.length; i++) {
