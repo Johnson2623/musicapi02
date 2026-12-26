@@ -2924,10 +2924,10 @@
 
           <div class="check-row" style="margin-top:10px;">
             <label id="sunoPackSinglePassAlchemyWrap"><input id="sunoPackSinglePassAlchemyChk" type="checkbox" checked /><strong>單輪整合煉金</strong>：請 AI 先提煉素材畫面與 Hook 再直接寫詞（免兩輪來回）</label>
-            <label><input id="sunoPackIncludeProgChk" type="checkbox" checked /><code>Styles</code> 尾端加一句動態走向句</label>
-            <label><input id="sunoPackVisualChk" type="checkbox" checked />附加 1:1 專輯封面＋16:9 縮圖構圖 Prompt</label>
+            <label><input id="sunoPackIncludeProgChk" type="checkbox" /><code>Styles</code> 尾端加一句動態走向句</label>
+            <label><input id="sunoPackVisualChk" type="checkbox" />附加 1:1 專輯封面＋16:9 縮圖構圖 Prompt</label>
             <label><input id="sunoPackMvChk" type="checkbox" />附加 4–8 秒逐鏡 MV 分鏡＋9:16 短影音高潮建議</label>
-            <label><input id="sunoPackCompactChk" type="checkbox" checked />緊湊壓縮 JSON（省 Tokens／減短貼上長度）</label>
+            <label><input id="sunoPackCompactChk" type="checkbox" />緊湊壓縮 JSON（省 Tokens／減短貼上長度）</label>
           </div>
 
           <div id="sunoPackAttachChecklist" class="nb-attach-checklist hidden"></div>
@@ -4604,6 +4604,33 @@
       }
 
 
+
+      (function clearDefaultSunoPackChecksIfUnset() {
+        try {
+          const raw = localStorage.getItem("ai_song_analyzer_state_v1");
+          const saved = raw ? JSON.parse(raw) : null;
+          if (!saved || !Object.prototype.hasOwnProperty.call(saved, "sunoPackFlagsUncheckedV52R28")) {
+            state.sunoPackIncludeProg = false;
+            state.sunoPackVisual = false;
+            state.sunoPackMv = false;
+            state.sunoPackCompact = false;
+            const ids = ["sunoPackIncludeProgChk", "sunoPackVisualChk", "sunoPackMvChk", "sunoPackCompactChk"];
+            ids.forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.checked = false;
+            });
+            const nextSaved = Object.assign({}, saved || {}, {
+              sunoPackIncludeProg: false,
+              sunoPackVisual: false,
+              sunoPackMv: false,
+              sunoPackCompact: false,
+              sunoPackFlagsUncheckedV52R28: true
+            });
+            localStorage.setItem("ai_song_analyzer_state_v1", JSON.stringify(nextSaved));
+          }
+        } catch (e) {}
+      })();
+
       /* ========================
          4. DOM 參照與狀態管理
       ======================== */
@@ -4818,10 +4845,10 @@
         sunoPackProgression: "",
         sunoPackCliche: "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜",
         sunoPackSinglePassAlchemy: true,
-        sunoPackIncludeProg: true,
-        sunoPackVisual: true,
+        sunoPackIncludeProg: false,
+        sunoPackVisual: false,
         sunoPackMv: false,
-        sunoPackCompact: true,
+        sunoPackCompact: false,
         sunoPackLyricMode: "ai_write",
         userLyricsTitle: "",
         userLyricsVocal: "auto",
