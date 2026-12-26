@@ -2744,10 +2744,6 @@
               <div class="nb-empty">目前素材本是空的。貼上文字或匯入 .txt / .md / .docx / .pdf 即可啟用 NotebookLM 溯源作詞。</div>
             </div>
 
-            <div class="check-row" style="margin-top:9px;">
-              <label><input id="nbGroundedChk" type="checkbox" checked />嚴格溯源模式（70%+ 具體物件與觀點取自勾選素材，<code>[S1]</code> 對照表只放 (F) 自檢區、禁入 Lyrics）</label>
-            </div>
-
             <div class="nb-singlepass-tip">
               <strong>⚡ 極致省事（預設單輪整合）：</strong>貼上文字或匯入檔案並勾選後，直接往下點「<strong>交給 ChatGPT / Gemini 生成 Suno v6 指令包</strong>」即可！已預設勾選「單輪整合煉金」，讓 AI 在同一輪裡先提煉畫面與 Hook 再直接寫詞，免兩輪貼來貼去。
             </div>
@@ -5016,7 +5012,7 @@
           if (typeof saved.userLyricsKeepTags === "boolean") state.userLyricsKeepTags = saved.userLyricsKeepTags;
           if (typeof saved.userLyricsAddIntroOutro === "boolean") state.userLyricsAddIntroOutro = saved.userLyricsAddIntroOutro;
           if (["both", "chatgpt", "gemini"].includes(saved.fidelityPromptTarget)) state.fidelityPromptTarget = saved.fidelityPromptTarget;
-          if (typeof saved.nbGrounded === "boolean") state.nbGrounded = saved.nbGrounded;
+          state.nbGrounded = true;
           if (typeof saved.nbStage1Dir === "string") state.nbStage1Dir = saved.nbStage1Dir;
           if (typeof saved.nbStage2Dir === "string") state.nbStage2Dir = saved.nbStage2Dir;
           if (typeof saved.nbAlchemyQuery === "string") state.nbAlchemyQuery = saved.nbAlchemyQuery;
