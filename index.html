@@ -16928,31 +16928,81 @@ ${prevResultBlock}${srcBlock}`;
         reapplySkeletonBtn.disabled = !(activeKey && SUNO_SKELETON_PRESETS[activeKey]);
       }
 
+      function parseLyricsToTextBlocks(raw) {
+        // 移除舊的純標籤行，保留所有歌詞本文，並以空行分段
+        const normalized = String(raw || "").replace(/\r\n?/g, "\n");
+        const rawBlocks = normalized.split(/\n\s*\n+/);
+        const blocks = [];
+        for (const blk of rawBlocks) {
+          const lines = blk
+            .split("\n")
+            .map((line) => line.trimEnd())
+            .filter((line) => {
+              const t = line.trim();
+              if (!t) return false;
+              // 略過純 [Section] 或 [Section | ...] 標籤行
+              if (/^\[[^\]]+\]$/.test(t)) return false;
+              return true;
+            });
+          if (lines.length > 0) {
+            blocks.push(lines.join("\n"));
+          }
+        }
+        return blocks;
+      }
+
       function applySkeletonPreset(key, { isReapply = false } = {}) {
         const preset = SUNO_SKELETON_PRESETS[key];
         const ta = document.getElementById("userLyricsInput");
         if (!preset || !ta) return false;
 
-        if (ta.value.trim().length > 0) {
-          const msg = isReapply
-            ? `確定要以「${preset.label}」重新覆蓋目前歌詞欄嗎？\n（按取消可保留原詞）`
-            : `目前歌詞欄已有內容，是否以「${preset.label}」覆蓋？\n（按取消可保留原詞）`;
-          if (!window.confirm(msg)) {
-            if (sunoSkeletonSelect) {
-              sunoSkeletonSelect.value = state.sunoSkeletonPreset || "";
+        const currentRaw = ta.value.trim();
+        let nextText = preset.text;
+        let toastMsg = `${isReapply ? "已重套段落骨架" : "已套用段落骨架"}：${preset.label}`;
+
+        if (currentRaw.length > 0) {
+          // 智慧保留原詞：只抽換段落骨架標籤，不覆蓋已貼上的歌詞
+          const lyricBlocks = parseLyricsToTextBlocks(currentRaw);
+          if (lyricBlocks.length > 0) {
+            const presetTags = preset.text
+              .split("\n")
+              .map((s) => s.trim())
+              .filter((s) => /^\[[^\]]+\]$/.test(s));
+
+            // 這些純過門／尾奏標籤不吃掉使用者的歌詞段落
+            const nonLyricTags = new Set(["[Intro]", "[Guitar Solo]", "[Outro]", "[Fade Out]", "[Big Finish]", "[End]"]);
+            const outParts = [];
+            let blkIdx = 0;
+
+            for (const tag of presetTags) {
+              if (nonLyricTags.has(tag)) {
+                outParts.push(tag);
+              } else if (blkIdx < lyricBlocks.length) {
+                outParts.push(`${tag}\n${lyricBlocks[blkIdx]}`);
+                blkIdx++;
+              } else {
+                outParts.push(tag);
+              }
             }
-            syncReapplySkeletonBtn();
-            return false;
+
+            // 若原詞段落比骨架多，完整保留在後面避免遺失
+            while (blkIdx < lyricBlocks.length) {
+              outParts.push(lyricBlocks[blkIdx]);
+              blkIdx++;
+            }
+
+            nextText = outParts.join("\n\n");
+            toastMsg = `已保留原詞並套用「${preset.label}」標籤`;
           }
         }
 
-        ta.value = preset.text;
-        state.userLyricsText = preset.text;
+        ta.value = nextText;
+        state.userLyricsText = nextText;
         persistSkeletonKey(key);
         if (sunoSkeletonSelect) sunoSkeletonSelect.value = key;
         syncReapplySkeletonBtn();
         ta.dispatchEvent(new Event("input", { bubbles: true }));
-        showToast(`${isReapply ? "已重套段落骨架" : "已套用段落骨架"}：${preset.label}`);
+        showToast(toastMsg);
         return true;
       }
 
