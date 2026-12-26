@@ -2869,7 +2869,37 @@
               <input id="sunoPackThemeInput" type="text" placeholder="例：深夜下班搭車回家，手上拿著沒撕掉的車票，疲憊卻還留一點盼望" />
             </div>
             <div class="field">
-              <label for="sunoPackArcInput">情緒轉折（從 A → B，選填）</label>
+              <div class="suno-field-head">
+                <label for="sunoPackArcInput">情緒轉折（從 A → B，選填）</label>
+                <select id="sunoPackArcPresetSelect" class="sm" title="選擇常用情緒轉折快速帶入（可再手動微調自訂）" style="min-height:28px;padding:2px 8px;font-size:0.74rem;border-radius:999px;border:1px solid var(--tab-suno-border);background:var(--bg-card);color:var(--tab-suno);width:auto;max-width:210px;">
+                  <option value="">快速帶入情緒轉折…</option>
+                  <optgroup label="1. 抒情／治癒／民謠">
+                    <option value="嘴硬逞強 → 深夜鬆動與釋然">嘴硬逞強 → 深夜鬆動與釋然</option>
+                    <option value="壓抑隱忍 → 崩潰宣洩 → 溫柔接住">壓抑隱忍 → 崩潰宣洩 → 溫柔接住</option>
+                    <option value="惦惦思念 → 放下執念 → 平安開闊">惦惦思念 → 放下執念 → 平安開闊</option>
+                    <option value="疲憊麻木 → 微光亮起 → 願意再走一步">疲憊麻木 → 微光亮起 → 願意再走一步</option>
+                    <option value="孤單守候 → 聽見回應 → 眼眶泛淚卻安心">孤單守候 → 聽見回應 → 眼眶泛淚卻安心</option>
+                  </optgroup>
+                  <optgroup label="2. 都市／R&amp;B／City Pop">
+                    <option value="禮貌疏離 → 試探靠近 → 沉溺失重">禮貌疏離 → 試探靠近 → 沉溺失重</option>
+                    <option value="霓虹喧囂 → 獨處清醒 → 帶著餘韻退場">霓虹喧囂 → 獨處清醒 → 帶著餘韻退場</option>
+                    <option value="假裝不在意 → 酒精／夜色破防 → 坦白">假裝不在意 → 酒精／夜色破防 → 坦白</option>
+                  </optgroup>
+                  <optgroup label="3. 搖滾／流行／K-Pop／J-Pop">
+                    <option value="懷疑自我 → 咬牙衝刺 → 副歌炸裂 → 凱旋收尾">懷疑自我 → 咬牙衝刺 → 副歌炸裂 → 凱旋收尾</option>
+                    <option value="悶燒累積 → 橋段抽鼓翻轉 → 全場齊喊高潮">悶燒累積 → 橋段抽鼓翻轉 → 全場齊喊高潮</option>
+                    <option value="逃避退縮 → 迎面直球 → 不可逆轉">逃避退縮 → 迎面直球 → 不可逆轉</option>
+                  </optgroup>
+                  <optgroup label="4. 敘事嘻哈／電影感／戲劇反差">
+                    <option value="表面平靜 → 伏筆浮現 → 翻盤對質 → 冷靜收刀">表面平靜 → 伏筆浮現 → 翻盤對質 → 冷靜收刀</option>
+                    <option value="灰燼廢墟 → 號角集結 → 史詩升空">灰燼廢墟 → 號角集結 → 史詩升空</option>
+                  </optgroup>
+                  <optgroup label="5. 敬拜／福音／詩篇向">
+                    <option value="乾旱焦慮 → 呼求傾倒 → 蒙恩安息">乾旱焦慮 → 呼求傾倒 → 蒙恩安息</option>
+                    <option value="懼怕懷疑 → 聽見呼喚 → 緊握不放 → 讚美頌揚">懼怕懷疑 → 聽見呼喚 → 緊握不放 → 讚美頌揚</option>
+                  </optgroup>
+                </select>
+              </div>
               <input id="sunoPackArcInput" type="text" placeholder="例：嘴硬逞強 → 深夜鬆動與釋然" />
             </div>
             <div class="field">
@@ -5586,6 +5616,34 @@
         if (els.sunoPackModelSelect) els.sunoPackModelSelect.value = state.sunoPackModel;
         if (els.sunoPackThemeInput) els.sunoPackThemeInput.value = state.sunoPackTheme;
         if (els.sunoPackArcInput) els.sunoPackArcInput.value = state.sunoPackArc;
+        if (typeof syncArcPresetSelect === "function") syncArcPresetSelect();
+
+      function syncArcPresetSelect() {
+        const sel = $("sunoPackArcPresetSelect");
+        if (!sel || !els.sunoPackArcInput) return;
+        const val = (els.sunoPackArcInput.value || "").trim();
+        const opts = Array.from(sel.options).map((o) => o.value);
+        sel.value = opts.includes(val) ? val : "";
+      }
+
+      (function bindArcPresetSelect() {
+        const sel = $("sunoPackArcPresetSelect");
+        if (!sel || !els.sunoPackArcInput) return;
+        sel.addEventListener("change", () => {
+          const picked = sel.value;
+          if (!picked) return;
+          els.sunoPackArcInput.value = picked;
+          state.sunoPackArc = picked;
+          saveState();
+          if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+          showToast(`已帶入情緒轉折：${picked}`);
+        });
+        els.sunoPackArcInput.addEventListener("input", () => {
+          state.sunoPackArc = els.sunoPackArcInput.value;
+          syncArcPresetSelect();
+          saveState();
+        });
+      })();
         if (els.sunoPackStyleNoteInput) els.sunoPackStyleNoteInput.value = state.sunoPackStyleNote;
         if (els.sunoPackProgressionInput) els.sunoPackProgressionInput.value = state.sunoPackProgression;
         if (els.sunoPackClicheInput) els.sunoPackClicheInput.value = state.sunoPackCliche;
