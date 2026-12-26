@@ -2621,25 +2621,6 @@
               <span id="userLyricsStatsText">尚未輸入歌詞 · 0 字元 · 0 段</span>
               <span id="userLyricsWarnText" class="nb-budget-warn hidden"></span>
             </div>
-
-            <!-- 本機一鍵自動套標（免開 ChatGPT / Gemini，直接進 Suno） -->
-            <div class="local-autotag-box">
-              <div class="suno-field-head">
-                <strong style="font-size:0.84rem;color:var(--tab-suno);">本機一鍵自動套標（0 API 費用 · 100% 逐字不改 · 秒進 Suno Custom）</strong>
-                <span class="badge nokey">免開外部 AI</span>
-              </div>
-              <div class="check-row" style="margin-top:0;">
-                <label><input id="userLyricsKeepTagsChk" type="checkbox" checked />保留歌詞原本的 <code>[Verse]</code>/<code>[Chorus]</code> 名稱（僅補入原曲動態編曲描述）</label>
-                <label><input id="userLyricsAddIntroOutroChk" type="checkbox" checked />自動補齊開場 <code>[Intro | ...]</code> 與收尾 <code>[Outro | ...]</code>＋<code>[End]</code></label>
-              </div>
-              <div class="action-row" style="margin-top:2px;">
-                <button id="localAutoTagBtn" type="button" class="primary sm">本機一鍵自動套標並預覽</button>
-                <button id="copyLocalTaggedLyricsBtn" type="button" class="sm soft-accent">複製已套標 Lyrics</button>
-                <button id="copyLocalBundleBtn" type="button" class="sm">複製 Suno 三欄（Styles＋Exclude＋Lyrics）</button>
-              </div>
-              <div id="localAutoTagResultWrap" class="local-autotag-result hidden"></div>
-              <div id="shortLyricsTip" class="hint hidden" style="margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);"></div>
-            </div>
           </div>
 
           <div class="suno-pack-grid">
