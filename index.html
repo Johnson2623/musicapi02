@@ -2588,6 +2588,7 @@
                 <select id="sunoSkeletonSelect" class="sm" title="選擇萬用或曲風專屬的 Suno 段落骨架" style="min-height:30px;padding:2px 8px;font-size:0.74rem;border-radius:999px;border:1px solid var(--tab-suno-border);background:var(--bg-card);color:var(--tab-suno);width:auto;flex:0 0 auto;">
                   <option value="">選擇段落骨架模板…</option>
                   <optgroup label="1. 最穩的萬用基準版">
+                    <option value="standard_skeleton">套用標準骨架</option>
                     <option value="pop_rock_std">標準流行／搖滾骨架</option>
                     <option value="epic_lift">完整拉高版（抒情／電影感／大合唱）</option>
                   </optgroup>
@@ -2599,8 +2600,7 @@
                     <option value="short_demo">短影音／Demo 精簡版</option>
                   </optgroup>
                 </select>
-                <button type="button" class="suno-tag-chip is-template" id="applySunoSkeletonBtn" title="套用一套乾淨的標準 Suno 段落骨架">套用標準骨架</button>
-                <button type="button" class="suno-tag-chip is-template" id="extendTo35Btn" title="不改原詞，自動補入器樂段與結尾標籤將短歌詞撐長至約 3.5 分鐘">3.5分器樂撐長</button>
+                <button type="button" class="suno-tag-chip is-template" id="extendTo35Btn" title="不改原詞，自動補入器樂段與結尾標籤將短歌詞撐長至約 3.5 分鐘">將樂曲加長到3.5分</button>
                 <button type="button" class="suno-tag-chip" id="reapplySkeletonBtn" disabled title="確認並重新指定目前所選段落骨架給 ChatGPT / Gemini（不更動原詞）">重套目前模板</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Intro | soft ambient opening]">+ Intro</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Verse 1 | intimate close-mic vocal, sparse chords]">+ Verse 1</button>
@@ -3068,7 +3068,7 @@
           <div class="manual-box ok">
             <ul>
               <li><strong>單次硬撐容易偏短或鬼打牆</strong>：短歌詞建議改用「<strong>兩段式 Extend</strong>」：Part 1（約 <code>1:45–2:00</code>，尾端<strong>不放</strong> <code>[End]</code>），再用 Extend 接 Part 2（補器樂獨奏、橋段、重複副歌與 <code>[End]</code>，拉到約 <code>3:30</code>）。</li>
-              <li><strong>用器樂段與慢速延音撐時間</strong>：可點現成歌詞區上方的「<strong>3.5分器樂撐長</strong>」一鍵補入 <code>[Intro]</code>、<code>[Instrumental Solo]</code>、<code>[Interlude]</code> 與 <code>[Outro]</code>；並於 <code>Styles</code> 加上 <code>slow tempo, spacious arrangement, long sustained vowels</code> 讓每句留白更舒展。</li>
+              <li><strong>用器樂段與慢速延音撐時間</strong>：可點現成歌詞區上方的「<strong>將樂曲加長到3.5分</strong>」一鍵補入 <code>[Intro]</code>、<code>[Instrumental Solo]</code>、<code>[Interlude]</code> 與 <code>[Outro]</code>；並於 <code>Styles</code> 加上 <code>slow tempo, spacious arrangement, long sustained vowels</code> 讓每句留白更舒展。</li>
               <li><strong>避開踩雷</strong>：不要在歌詞框寫「唱 3 分鐘」；若尾段開始走調或重複，提早切回 <code>[Outro]</code>＋<code>[End]</code> 再用 Extend 修補更省額度。</li>
             </ul>
           </div>
@@ -15795,7 +15795,7 @@ ${prevResultBlock}${srcBlock}`;
           });
         }
 
-        const applySunoSkeletonBtn = $("applySunoSkeletonBtn");
+        const applySunoSkeletonBtn = null; // v52-r26: 已移入 #sunoSkeletonSelect 群組 1 最上方
         if (applySunoSkeletonBtn && els.userLyricsInput) {
           applySunoSkeletonBtn.addEventListener("click", () => {
             const ta = els.userLyricsInput;
@@ -15842,7 +15842,7 @@ ${prevResultBlock}${srcBlock}`;
             const ta = els.userLyricsInput;
             const raw = ta.value.trim();
             if (!raw) {
-              showToast("請先在歌詞框貼上你的短歌詞，再點「3.5分器樂撐長」");
+              showToast("請先在歌詞框貼上你的短歌詞，再點「將樂曲加長到3.5分」");
               ta.focus();
               return;
             }
@@ -16844,6 +16844,33 @@ ${prevResultBlock}${srcBlock}`;
          v52-r18：現成歌詞配樂區 — 7 套 Suno 常用段落骨架下拉選單
       ======================== */
       const SUNO_SKELETON_PRESETS = {
+          standard_skeleton: {
+            label: "套用標準骨架",
+            text: [
+              "[Intro | soft ambient opening]",
+              "",
+              "[Verse 1 | intimate close-mic vocal, sparse chords]",
+              "（第 1 段主歌：交代時間、場景與物件）",
+              "",
+              "[Pre-Chorus | rising tension, gentle build]",
+              "（導歌：蓄力鋪陳情緒）",
+              "",
+              "[Chorus | full band lift, wide harmonies]",
+              "（副歌：核心 Hook 記憶句）",
+              "",
+              "[Verse 2 | tighter groove, arrangement builds]",
+              "（第 2 段主歌：推動劇情或空間進展）",
+              "",
+              "[Bridge | drums drop out, sparse contrast]",
+              "（橋段：轉折與視角翻轉）",
+              "",
+              "[Final Chorus | emotional peak, wide harmonies]",
+              "（最終副歌：最高張力收束）",
+              "",
+              "[Outro | fade out]",
+              "[End]"
+            ].join("\n")
+          },
         pop_rock_std: {
           label: "標準流行／搖滾骨架",
           text: [
