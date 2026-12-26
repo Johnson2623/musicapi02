@@ -2460,6 +2460,7 @@
         <button id="openOfflineModalBtn" type="button" class="helper-btn" aria-haspopup="dialog" aria-controls="offlineModal" title="免 API Key：一鍵打包給網頁版 AI 分析、貼回整段回覆，或微調離線偏好">免 Key 網頁版 AI 分析／離線微調</button>
         <button id="abortBtn" type="button" class="danger hidden">取消請求</button>
       </div>
+      <p id="noKeyWebAiHint" class="hint hidden" style="margin:6px 0 0;">免 API Key 也可免費深度拆歌：點上方「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」，一鍵打包貼給網頁版 Gemini／ChatGPT 再貼回結果。</p>
 
       <div id="statusBox" class="status-box hidden">
         <div id="statusText">準備中...</div>
@@ -2506,9 +2507,13 @@
         <div id="sunoPackCard" class="suno-pack-card">
           <div class="suno-pack-head">
             <h3>一鍵打包：交給 ChatGPT / Gemini 生成 Suno v6 指令包</h3>
-            <span id="sunoPackSourceBadge" class="badge info">來源：待載入 JSON</span>
+            <div style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <span id="sunoPackSourceBadge" class="badge info">來源：待載入 JSON</span>
+              <button id="resetSunoRoundFieldsBtn" type="button" class="suno-mini-btn" title="清空本輪的新歌主題、情緒轉折、風格微調與走向句">重置本輪主題／轉折</button>
+              <button id="sunoPackTopCopyBtn" type="button" class="suno-mini-btn soft-accent" title="直接複製目前組裝好的 Suno v6 指令包">複製指令包</button>
+            </div>
           </div>
-          <p class="hint" style="margin:0 0 10px;">支援<strong>「AI 原創寫詞」</strong>與<strong>「現成歌詞配樂（逐字鎖定／輕修對拍 ＋ 本機一鍵自動套標）」</strong>，依上傳歌曲分析結果產生 Suno v6 曲風、動態標籤與指令包。</p>
+          <p class="hint" style="margin:0 0 10px;">支援<strong>「AI 原創寫詞」</strong>與<strong>「現成歌詞配樂（逐字鎖定／輕修對拍 ＋ 快捷段落標籤與骨架模板）」</strong>，依上傳歌曲分析結果產生 Suno v6 曲風、動態標籤與指令包。</p>
 
           <!-- 歌詞來源模式切換（v27） -->
           <div class="lyric-mode-bar" id="lyricModeBar" role="radiogroup" aria-label="歌詞來源與處理模式">
@@ -2532,7 +2537,7 @@
               <strong id="userLyricsPanelTitle">現成歌詞配樂區（逐字鎖定模式：嚴禁改動任何一字）</strong>
               <span id="userLyricsModeBadge" class="badge ok">100% 原詞鎖定</span>
             </div>
-            <div id="userLyricsModeHint" class="hint">請貼上或匯入你寫好的完整歌詞。程式會沿用上傳歌曲的音樂分析結果（曲風、BPM、調性、樂器編制、動態弧線），為你的歌詞自動配樂；支援「本機秒套標直進 Suno」或「交給 ChatGPT／Gemini 精細配標」。</div>
+            <div id="userLyricsModeHint" class="hint">請貼上或匯入你寫好的完整歌詞。程式會沿用上傳歌曲的音樂分析結果（曲風、BPM、調性、樂器編制、動態弧線），為你的歌詞自動配樂；可使用下方快捷段落標籤／骨架模板整理段落，再交給 ChatGPT／Gemini 精細配標與產出曲風。</div>
 
             <div class="form-grid">
               <div class="field">
@@ -2937,7 +2942,7 @@
       <div class="manual-head">
         <div class="manual-head-left">
           <h2 id="manualModalTitle">AI 歌曲分析與雙平台提示詞工作站 · 完整操作手冊</h2>
-          <span class="hint">支援電腦與手機（iPhone／Android）· 頁面展開／收合 ＋ 本機離線 DSP ＋ Gemini API ＋ 現成歌詞配樂 ＋ 高保真回測</span>
+          <span class="hint">v52-r40 · 支援電腦與手機（iPhone／Android）· 頁面展開／收合 ＋ 本機離線 DSP ＋ Gemini API ＋ 現成歌詞配樂 ＋ 高保真回測</span>
         </div>
         <div class="manual-head-actions">
           <button type="button" id="copyManualBtn" class="sm soft-accent">複製手冊全文</button>
@@ -2983,8 +2988,8 @@
                 </tr>
                 <tr>
                   <td><strong>我已經寫好現成歌詞，只想套原曲風格譜曲</strong></td>
-                  <td>完成分析 → 進「Suno AI 專區」選「<strong>2. 鎖定現成歌詞（逐字不改）</strong>」或「<strong>3. 將現成歌詞輕修後使更合拍</strong>」→ 貼上歌詞 → 點「<strong>本機一鍵自動套標</strong>」直進 Suno，或複製指令包交給 AI 精修</td>
-                  <td>本機套標 0 元</td>
+                  <td>完成分析 → 進「Suno AI 專區」選「<strong>2. 鎖定現成歌詞（逐字不改）</strong>」或「<strong>3. 將現成歌詞輕修後使更合拍</strong>」→ 貼上歌詞並可套用快捷標籤／骨架 → 複製指令包交給 AI 配標與產出曲風</td>
+                  <td>0 元（免費整理段落）</td>
                 </tr>
                 <tr>
                   <td><strong>實測原曲分析與 Suno 還原極限</strong></td>
@@ -3000,7 +3005,7 @@
               <li><strong>操作手冊按鍵（最上列「暖沙」左側）</strong>：點擊「<code>? 操作手冊</code>」可隨時開啟本手冊，支援 6 大章節分頁切換、「複製手冊全文」，按 <code>Esc</code> 或點擊視窗外側即可關閉。</li>
               <li><strong>色彩主題切換（右上角）</strong>：提供「<strong>暖沙</strong>（日間護眼預設）」、「<strong>星夜</strong>（深色專注模式）」與「<strong>高對比</strong>（清晰強化）」，切換後自動記憶於本機。</li>
               <li><strong>頁面展開與收合切換</strong>：每次重新整理（Reload）後，第 3 區結果儀表板預設維持收合，並在步驟 2 下方顯示「<strong>▾ 展開頁面</strong>」按鍵；點選後即可展開並自動捲動定位。展開狀態下，第 3 區右上角提供「<strong>▴ 收合頁面</strong>」按鍵可隨時收合；一旦上傳分析音檔、匯入 JSON 或載入範例，系統會自動展開並隱藏展開列。</li>
-              <li><strong>三步驟精簡導覽列</strong>：點擊「1 選使用模式 → 2 上傳與分析 → 3 結果與匯出」可快速捲動定位；若第 3 區處於收合狀態，點擊「3 結果與匯出」也會直接幫你展開頁面。</li>
+              <li><strong>三步驟精簡導覽列與總覽捷徑</strong>：點擊「1 選使用模式 → 2 上傳與分析 → 3 結果與匯出」可快速捲動定位；若第 3 區處於收合狀態，點擊「3 結果與匯出」也會直接幫你展開頁面。完成分析後，「總覽與情緒曲線」KPI 卡片下方亦提供「<strong>前往 Suno AI 專區 →</strong>」捷徑鈕，一鍵跳轉開始寫詞或配樂。</li>
             </ul>
           </div>
         </section>
@@ -3009,7 +3014,7 @@
         <section class="manual-sec" data-manual-sec="tier">
           <h3>二、步驟 1 &amp; 2：Gemini API Key 三層分流、音檔上傳與切片</h3>
           <ol>
-            <li><strong>沒有 Gemini API Key（青灰｜本機免費）</strong>：所有解碼、FFT 光譜、BPM、24 調性與段落切分皆於瀏覽器離線執行，音檔不會上傳外部；適合零費用拆歌與匯出 Prompt 給網頁版 AI。</li>
+            <li><strong>沒有 Gemini API Key（青灰｜本機免費）</strong>：所有解碼、FFT 光譜、BPM、24 調性與段落切分皆於瀏覽器離線執行，音檔不會上傳外部；選檔後步驟 2 下方會顯示導引提示，點「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」即可打包貼給網頁版 Gemini／ChatGPT 免費深度拆歌。</li>
             <li><strong>有 Gemini API 免費 Key（琥珀｜0 增 Token 強化模式）</strong>：支援 <code>gemini-4-hydrogen（推薦）</code> 與 <code>gemini-3.5-flash-lite（省額度備援）</code>；內建 <strong>6 大省 Token 與提質強化</strong>：① <strong>免費層極瘦身 Schema</strong>（省 ~2,000 輸出 tokens，固定與衍生欄位由瀏覽器 0 Token 重建）；② <strong>SSM 智慧精華拼貼</strong>（依重複群組自動去重複副歌與頭尾靜音，音訊省 50–65% Token 卻涵蓋全曲不重複段）；③ <strong>DSP4 單行指紋＋分工指令</strong>；④ <strong>思考額度鎖定（<code>thinkingBudget: 512</code>）＋降溫 0.2＋自動相容重試</strong>；⑤ <strong>Gemini＋MIR v4 雙引擎後處理融合</strong>；⑥ <strong>本機指紋快取（重按 0 Token 秒回、免冷卻）與送前 Token 預估護盾</strong>。</li>
             <li><strong>有 Gemini API 付費 Key（翠綠｜Pro 串流 0 增 Token 強化）</strong>：解鎖 <code>gemini-4-carbon</code>／<code>gemini-4-neon</code>／<code>gemini-3.1-pro-preview</code>／<code>gemini-3.8-flash</code> 完整模型，並內建 <strong>7 大 0 增 Token 升級</strong>：① <strong>Pro 深度瘦身 Schema（等量置換）</strong>，砍除制式與衍生欄位（瀏覽器 0 Token 重建），將省出額度全數轉投資<strong>逐段和弦色彩、逐段樂器進出差分、細部唱腔技法與母帶殘響質感</strong>；② <strong>依模型動態思考上限（768–2048）＋低溫 0.25</strong> 防思考爆表；③ <strong>DSP4 單行指紋＋異常錨點引導（FOCUS）</strong>；④ <strong>全曲頭尾靜音無損裁切＋&gt;14.5 MB 大檔 24 kHz WAV 快傳</strong>；⑤ <strong>SSE 即時串流進度回報</strong>；⑥ <strong>Files API 連結 30 分鐘重用＋前綴穩定化（最大化 Implicit Caching 命中）</strong>；⑦ <strong>MIR v4 曲目複雜度智慧路由推薦</strong>。</li>
           </ol>
@@ -3037,20 +3042,21 @@
 
         <!-- 第 4 章：Suno AI 專區、現成歌詞配樂與 NotebookLM 素材本 -->
         <section class="manual-sec" data-manual-sec="suno">
-          <h3>四、Suno AI 專區：三種歌詞模式、本機一鍵套標與 NotebookLM 素材本</h3>
+          <h3>四、Suno AI 專區：三種歌詞模式、快捷段落標籤與 NotebookLM 素材本</h3>
           <div class="manual-box suno">
             <strong>頂部「三種歌詞來源模式」切換</strong>
             <ol>
-              <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂骨架與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、情緒轉折（A → B）、Styles 動態走向句、反陳腔濫調禁用詞表，以及單曲／Extend／A-B-C 三版本平行變奏。</li>
+              <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂骨架與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、<strong>情緒轉折（A → B，含 5 大類快速帶入選單）</strong>、Styles 動態走向句、反陳腔濫調禁用詞表（已移除「治癒」，可自由增刪），以及單曲／Extend／A-B-C 三版本平行變奏。</li>
               <li><strong>2. 鎖定現成歌詞（逐字不改）</strong>：當你已寫好定稿歌詞，切換此模式會自動隱藏衝突的寫詞欄位（素材本、主題、視角、禁用詞表），改以「<strong>100% 逐字鎖定鐵律</strong>」打包——禁止 AI 改動任何一字，只沿用原曲音樂分析配出 <code>Styles</code>、<code>Exclude Styles</code> 與段落動態標籤；自動偵測現成歌詞語系（華語／台語／英／韓／日），就算原曲是純樂器也會自動轉為人聲編曲並移除擋人聲的排除詞。</li>
               <li><strong>3. 將現成歌詞輕修後使更合拍</strong>：保留 85% 以上原詞與金句，僅針對嚴重搶拍、高音閉口母音或台語入聲倒字做極小幅度對拍建議，並於結果附上「原句 → 建議對拍句」對照表由作者決定取捨。</li>
             </ol>
+            <p style="margin-top:4px;font-size:0.82rem;"><strong>預設勾選、右上角雙捷徑與語系防呆</strong>：指令包底部的 4 項附加選項（<code>Styles</code> 尾端加動態走向句、1:1 封面＋16:9 縮圖 Prompt、MV 分鏡＋短影音建議、緊湊壓縮 JSON）<strong>內定皆為空白（未勾選）</strong>；卡片右上角提供「<strong>複製指令包</strong>」（免滑到底即可複製）與「<strong>重置本輪主題／轉折</strong>」（兩段防誤觸確認，4 秒內再按一次才清空）。若參考音檔為純樂器／自然環境音（語系為 <code>None</code>）但處於自動對齊模式，系統會自動依素材本或新歌主題推斷目標語言，避免輸出 <code>目標語言：None</code>。</p>
           </div>
-          <h4>現成歌詞設定與本機一鍵自動套標（模式 2／3 專屬，0 API 費用）</h4>
+          <h4>現成歌詞設定與快捷段落標籤（模式 2／3 專屬）</h4>
           <ul>
             <li><strong>歌名與人聲聲線覆寫（v52-r12 擴充至 26 種聲線）</strong>：可自訂「這首歌的歌名」與「演唱人聲覆寫」——除了基礎流行男女聲／對唱／說唱，已新增 <strong>10 種 Suno 常用特色聲線</strong>（氣聲耳語、靈魂藍調、城市流行、假音轉音、沙啞搖滾、低沉敘事、史詩大合唱、電音聲碼器、口白朗誦、戲曲／歌劇）、<strong>5 種福音／敬拜詩班與齊唱</strong>（黑人福音詩班、現代敬拜領唱、傳統聖詩四部合唱、福音靈魂男女對唱、會眾齊唱感）與 <strong>5 種高辨識度福音／敬拜獨唱</strong>（南美／黑人福音女聲爆發獨唱、午夜禱告女聲獨唱、泥土福音男聲獨唱、敬拜現場男聲獨唱、大教堂聖詩獨唱），當原曲是純樂器或想更換演唱聲線時特別實用。</li>
             <li><strong>貼字與檔案匯入</strong>：可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔（自動帶入檔名為歌名），即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻；內容會自動暫存於瀏覽器 <code>localStorage</code>。</li>
-            <li><strong>本機一鍵自動套標並預覽</strong>：可勾選「保留原本 <code>[Verse]</code>/<code>[Chorus]</code> 名稱（中文標記自動轉英文）」與「自動補齊開場 <code>[Intro | ...]</code> 與收尾 <code>[Outro | ...]</code>＋<code>[End]</code>」；未寫標記時會依空行切段並自動辨識重複副歌，對映原曲分析的編曲變化。免開外部 AI 即可單鍵「<strong>複製已套標 Lyrics</strong>」或「<strong>複製 Suno 三欄（Styles＋Exclude＋Lyrics）</strong>」直進 Suno Custom。</li>
+            <li><strong>快捷標籤列與 8 套曲風骨架模板</strong>：歌詞框上方提供 8 套常用段落骨架下拉選單、「<strong>將樂曲加長到3.5分</strong>」、「<strong>Part 1 / Part 2 Extend</strong>」與各段落標籤一鍵插入，整理完即可複製指令包交給 ChatGPT／Gemini 精細配出 Suno v6 <code>Styles</code> 與動態標籤。</li>
           </ul>
           <h4>Suno 常用段落標籤速查表（Metatags｜亦可在「現成歌詞區」上方一鍵插入）</h4>
           <div class="table-wrap">
@@ -3078,8 +3084,9 @@
               <li><strong>避開踩雷</strong>：不要在歌詞框寫「唱 3 分鐘」；若尾段開始走調或重複，提早切回 <code>[Outro]</code>＋<code>[End]</code> 再用 Extend 修補更省額度。</li>
             </ul>
           </div>
-          <h4>作詞靈感素材本（v45 單輪整合極致省事版 ＋ 雙軌附件）</h4>
+          <h4>作詞靈感素材本（常駐嚴格溯源 ＋ 單輪整合 ＋ 雙軌附件）</h4>
           <ul>
+            <li><strong>常駐嚴格溯源模式與開合狀態記憶</strong>：已內定鎖定啟用並精簡版面——歌詞中的具體物件、場景細節、核心觀點與語氣詞彙，至少 <strong>70% 以上</strong>直接取材或轉化自勾選的文字卡／附件卡（<code>[S1]</code> 等來源對照表僅列於 <code>(F)</code> 自檢區，嚴禁寫入 <code>Lyrics</code>）。素材本的展開／收合狀態亦會自動記憶於瀏覽器 <code>localStorage</code>，重整頁面後維持你的習慣。</li>
             <li><strong>預設單輪整合（免兩輪來回）</strong>：把文字貼上或匯入檔案並勾選後，直接點下方「<strong>交給 ChatGPT / Gemini 生成 Suno v6 指令包</strong>」即可（已預設勾選「<strong>單輪整合煉金</strong>」），AI 會在同一輪回覆先輸出 <code>(0) 素材快速煉金摘要</code>（具體感官畫面、副歌 Hook 候選與情緒轉折），緊接著直接產出 <code>(A)–(F)</code> 完整 Suno v6 詞曲方案；就算忘按「新增至素材本」，點複製指令包時也會自動收編文字。</li>
             <li><strong>小檔瀏覽器直讀 ＋ 大檔／PDF 自動轉「📎 外部附件卡」</strong>：手動貼上文字、小 <code>.txt</code> / <code>.md</code>（≤100 KB，內建 UTF-8／Big5 防亂碼解碼）與小 <code>.docx</code>（≤250 KB）由瀏覽器離線直接讀成<strong>文字卡</strong>（0 上傳）；<code>.pdf</code>、超大檔或無法解析的 Word 檔 0 秒轉成輕量<strong>「📎 外部附件卡」</strong>，並在生成指令包上方顯示「待夾帶實體檔案核對清單」。</li>
             <li><strong>進階獨立預先煉金工坊（預設收合、選用展開｜v46 純文字直接產詞）</strong>：輸出格式預設為「<strong>1. 純文字好讀版</strong>」，點選「<strong>複製煉金 Prompt（交給網頁版 AI）</strong>」貼給 ChatGPT／Gemini 即可免 JSON **直接產生完整歌詞**與煉金摘要；貼回本工具後支援解析完整歌詞、一鍵下載 <code>.txt</code>、複製歌詞或一鍵帶入「現成歌詞配樂區」；亦支援切換 JSON／雙段版與階段一／二迭代微調。</li>
@@ -3112,6 +3119,7 @@
           <ul>
             <li><strong>頂部與分頁橫向滑動</strong>：最上列「<code>? 操作手冊</code> ＋ 暖沙／星夜／高對比」、結果區的 5 個彩色分頁與手冊章節列在窄螢幕下可流暢橫向滑動，不跑版、不擠壓文字；收合時的「<strong>▾ 展開頁面</strong>」在手機上會自動延伸為滿寬按鈕方便單手點擊。</li>
             <li><strong>本機檔案匯入</strong>：iOS Safari 可從「檔案」App 直接選取 MP3 / M4A / WAV 音檔與 <code>.txt</code> / <code>.docx</code> / <code>.pdf</code> 歌詞素材。</li>
+            <li><strong>單手快速操作與防誤觸</strong>：在「Suno AI 專區」右上角可直接點「<strong>複製指令包</strong>」免滑到底；「<strong>重置本輪主題／轉折</strong>」採 4 秒兩段確認防誤刪；素材本收合後會自動記住狀態，大幅節省手機畫面空間。</li>
             <li><strong>資料保存與備份</strong>：所有偏好設定、素材本與現成歌詞皆自動儲存在瀏覽器 <code>localStorage</code>；若素材很多建議定期使用「匯出素材本 .json」或「下載 JSON」備份。</li>
           </ul>
           <h4>常見問題與錯誤排解</h4>
@@ -4670,12 +4678,6 @@
         clearUserLyricsBtn: $("clearUserLyricsBtn"),
         userLyricsStatsText: $("userLyricsStatsText"),
         userLyricsWarnText: $("userLyricsWarnText"),
-        userLyricsKeepTagsChk: $("userLyricsKeepTagsChk"),
-        userLyricsAddIntroOutroChk: $("userLyricsAddIntroOutroChk"),
-        localAutoTagBtn: $("localAutoTagBtn"),
-        copyLocalTaggedLyricsBtn: $("copyLocalTaggedLyricsBtn"),
-        copyLocalBundleBtn: $("copyLocalBundleBtn"),
-        localAutoTagResultWrap: $("localAutoTagResultWrap"),
         sunoPackPovField: $("sunoPackPovField"),
         sunoPackThemeField: $("sunoPackThemeField"),
         sunoPackClicheField: $("sunoPackClicheField"),
@@ -4696,7 +4698,6 @@
         nbBudgetText: $("nbBudgetText"),
         nbBudgetWarn: $("nbBudgetWarn"),
         nbSourceList: $("nbSourceList"),
-        nbGroundedChk: $("nbGroundedChk"),
         nbAlchemyModeBadge: $("nbAlchemyModeBadge"),
         nbStage1DirSelect: $("nbStage1DirSelect"),
         nbStage1ApplyBtn: $("nbStage1ApplyBtn"),
@@ -4821,6 +4822,7 @@
         fidelityDirectBusy: false,
         nbSources: [],
         nbGrounded: true,
+        nbOpen: true,
         nbStage1Dir: "",
         nbStage2Dir: "",
         nbAlchemyQuery: "",
@@ -5013,6 +5015,7 @@
           if (typeof saved.userLyricsAddIntroOutro === "boolean") state.userLyricsAddIntroOutro = saved.userLyricsAddIntroOutro;
           if (["both", "chatgpt", "gemini"].includes(saved.fidelityPromptTarget)) state.fidelityPromptTarget = saved.fidelityPromptTarget;
           state.nbGrounded = true;
+          if (typeof saved.nbOpen === "boolean") state.nbOpen = saved.nbOpen;
           if (typeof saved.nbStage1Dir === "string") state.nbStage1Dir = saved.nbStage1Dir;
           if (typeof saved.nbStage2Dir === "string") state.nbStage2Dir = saved.nbStage2Dir;
           if (typeof saved.nbAlchemyQuery === "string") state.nbAlchemyQuery = saved.nbAlchemyQuery;
@@ -5090,6 +5093,7 @@
             userLyricsAddIntroOutro: state.userLyricsAddIntroOutro,
             fidelityPromptTarget: state.fidelityPromptTarget,
             nbGrounded: state.nbGrounded,
+            nbOpen: state.nbOpen,
             nbStage1Dir: state.nbStage1Dir,
             nbStage2Dir: state.nbStage2Dir,
             nbAlchemyQuery: state.nbAlchemyQuery,
@@ -5470,6 +5474,8 @@
       }
 
       function updateRouteBadge() {
+        const noKeyHintEl = $("noKeyWebAiHint");
+        if (noKeyHintEl) noKeyHintEl.classList.toggle("hidden", !(state.tier === "no_key" && state.file));
         if (!state.file) {
           els.badgeRoute.textContent = "通道：待選檔";
           els.badgeRoute.className = "badge";
@@ -5540,6 +5546,14 @@
         });
       }
 
+      function syncArcPresetSelect() {
+        const sel = $("sunoPackArcPresetSelect");
+        if (!sel || !els.sunoPackArcInput) return;
+        const val = (els.sunoPackArcInput.value || "").trim();
+        const opts = Array.from(sel.options).map((o) => o.value);
+        sel.value = opts.includes(val) ? val : "";
+      }
+
       function syncTierUI() {
         const tierObj = API_TIER_OPTIONS[state.tier];
 
@@ -5602,34 +5616,7 @@
         if (els.sunoPackModelSelect) els.sunoPackModelSelect.value = state.sunoPackModel;
         if (els.sunoPackThemeInput) els.sunoPackThemeInput.value = state.sunoPackTheme;
         if (els.sunoPackArcInput) els.sunoPackArcInput.value = state.sunoPackArc;
-        if (typeof syncArcPresetSelect === "function") syncArcPresetSelect();
-
-      function syncArcPresetSelect() {
-        const sel = $("sunoPackArcPresetSelect");
-        if (!sel || !els.sunoPackArcInput) return;
-        const val = (els.sunoPackArcInput.value || "").trim();
-        const opts = Array.from(sel.options).map((o) => o.value);
-        sel.value = opts.includes(val) ? val : "";
-      }
-
-      (function bindArcPresetSelect() {
-        const sel = $("sunoPackArcPresetSelect");
-        if (!sel || !els.sunoPackArcInput) return;
-        sel.addEventListener("change", () => {
-          const picked = sel.value;
-          if (!picked) return;
-          els.sunoPackArcInput.value = picked;
-          state.sunoPackArc = picked;
-          saveState();
-          if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
-          showToast(`已帶入情緒轉折：${picked}`);
-        });
-        els.sunoPackArcInput.addEventListener("input", () => {
-          state.sunoPackArc = els.sunoPackArcInput.value;
-          syncArcPresetSelect();
-          saveState();
-        });
-      })();
+        syncArcPresetSelect();
         if (els.sunoPackStyleNoteInput) els.sunoPackStyleNoteInput.value = state.sunoPackStyleNote;
         if (els.sunoPackProgressionInput) els.sunoPackProgressionInput.value = state.sunoPackProgression;
         if (els.sunoPackClicheInput) els.sunoPackClicheInput.value = state.sunoPackCliche;
@@ -5642,15 +5629,13 @@
         if (els.userLyricsTitleInput) els.userLyricsTitleInput.value = state.userLyricsTitle;
         if (els.userLyricsVocalSelect) els.userLyricsVocalSelect.value = state.userLyricsVocal;
         if (els.userLyricsInput) els.userLyricsInput.value = state.userLyricsText;
-        if (els.userLyricsKeepTagsChk) els.userLyricsKeepTagsChk.checked = state.userLyricsKeepTags;
-        if (els.userLyricsAddIntroOutroChk) els.userLyricsAddIntroOutroChk.checked = state.userLyricsAddIntroOutro;
         if (typeof syncLyricModeUI === "function") syncLyricModeUI();
-        if (els.nbGroundedChk) els.nbGroundedChk.checked = state.nbGrounded;
         if (els.nbStage1DirSelect) els.nbStage1DirSelect.value = state.nbStage1Dir;
         if (els.nbAlchemyQueryInput) els.nbAlchemyQueryInput.value = state.nbAlchemyQuery;
         if (els.nbAlchemyRefineChk) els.nbAlchemyRefineChk.checked = state.nbAlchemyRefine;
         if (els.nbAlchemyOutputFmtSelect) els.nbAlchemyOutputFmtSelect.value = state.nbAlchemyOutputFmt;
         if (typeof updateNbStage1Hint === "function") updateNbStage1Hint();
+        if (els.notebookDetails) els.notebookDetails.open = state.nbOpen !== false;
         if (typeof renderNotebookSources === "function") renderNotebookSources();
         if (typeof updateNotebookAlchemyModeUI === "function") updateNotebookAlchemyModeUI();
         els.sliceRangeField.classList.toggle("hidden", state.scope !== "sliced_highlight_segment");
@@ -5659,6 +5644,8 @@
         if (els.paidFastPrepField) els.paidFastPrepField.classList.toggle("hidden", !(state.tier === "paid_key" && state.scope === "full_track"));
         if (els.paidFastPrepChk) els.paidFastPrepChk.checked = state.paidFastPrep;
 
+        const noKeyHintEl = $("noKeyWebAiHint");
+        if (noKeyHintEl) noKeyHintEl.classList.toggle("hidden", !(state.tier === "no_key" && state.file));
         updateModelHint();
         updateRouteBadge();
       }
@@ -9778,7 +9765,7 @@
         }
         if (els.userLyricsModeHint) {
           els.userLyricsModeHint.textContent = isLocked
-            ? "貼上或匯入定稿歌詞後，可直接點下方「本機一鍵自動套標」零成本秒進 Suno，或按底部按鈕交給 ChatGPT／Gemini 精細配標並對齊曲風（AI 嚴禁改動任何一字）。"
+            ? "貼上或匯入定稿歌詞後，可使用上方快捷標籤列／骨架模板整理段落，再複製指令包交給 ChatGPT／Gemini 精細配標並對齊曲風（AI 嚴禁改動任何一字）。"
             : "貼上或匯入現成歌詞後，交給 ChatGPT／Gemini 產出 Suno v6 指令包時會保留 85%+ 原詞與金句，只對嚴重搶拍或拗口句提出「原句 → 建議對拍句」對照。";
         }
 
@@ -9823,41 +9810,6 @@
         }
       }
 
-      function renderLocalAutoTagPreview(res) {
-        state.lastLocalAutoTag = res;
-        if (!els.localAutoTagResultWrap) return;
-        if (!res) {
-          els.localAutoTagResultWrap.classList.add("hidden");
-          els.localAutoTagResultWrap.innerHTML = "";
-          return;
-        }
-        els.localAutoTagResultWrap.innerHTML = `
-          ${res.needsExtend ? `<div class="alert warn" style="margin:0;">${escapeHtml(res.extendHint)}</div>` : ""}
-          <div class="local-autotag-block">
-            <div class="copy-head">
-              <div><strong>Suno Styles（已對齊 ${escapeHtml(res.langLabel)}）</strong> <span class="char-count">${res.styles.length} 字元</span></div>
-              <button type="button" class="suno-mini-btn" data-action="copy-local-style">複製 Styles</button>
-            </div>
-            <pre class="code-out">${escapeHtml(res.styles)}</pre>
-          </div>
-          <div class="local-autotag-block">
-            <div class="copy-head">
-              <div><strong>Suno Exclude Styles（已確保不擋人聲）</strong></div>
-              <button type="button" class="suno-mini-btn" data-action="copy-local-exclude">複製 Exclude</button>
-            </div>
-            <pre class="code-out">${escapeHtml(res.exclude)}</pre>
-          </div>
-          <div class="local-autotag-block">
-            <div class="copy-head">
-              <div><strong>已自動套標 Suno Lyrics（100% 保留原詞 · ${res.blockCount} 段）</strong> <span class="char-count">${res.charCount.toLocaleString()} 字元</span></div>
-              <button type="button" class="suno-mini-btn soft-accent" data-action="copy-local-lyrics">複製 Lyrics</button>
-            </div>
-            <pre class="code-out">${escapeHtml(res.lyrics)}</pre>
-          </div>
-        `;
-        els.localAutoTagResultWrap.classList.remove("hidden");
-      }
-
       function resolveSunoPackLanguage(data) {
         const picked = state.sunoPackLang;
         const jsonLang = String(data?.lyric_blueprint?.primary_language || "");
@@ -9886,6 +9838,16 @@
         if (low.includes("ja") || low.includes("日")) return langDefs.ja;
         if (low.includes("zh") || low.includes("華語") || low.includes("mandarin") || low.includes("中文")) return langDefs["zh-TW"];
         if (low.includes("en") || low.includes("英")) return langDefs.en;
+        const isUnsetLang = !low || low === "none" || low === "n/a" || low === "無" || low === "unknown";
+        if (isUnsetLang) {
+          const nbSample = (state.nbSources || [])
+            .filter((s) => s.enabled !== false && s.kind !== "attachment" && s.content)
+            .map((s) => s.content.slice(0, 400))
+            .join("\n") + "\n" + (state.sunoPackTheme || "");
+          const inferred = detectUserLyricsLanguage(nbSample);
+          if (inferred) return inferred;
+          return langDefs["zh-TW"];
+        }
         return { code: "auto", label: jsonLang || "繁體華語（未明確偵測，預設中文）", stylesPrefix: "sung in Mandarin (or match JSON primary_language)", isHokkien: false, isInstrumental: false };
       }
 
@@ -10342,9 +10304,6 @@ ${jsonStr}
           : "AI 原創寫詞";
         els.sunoPackStats.textContent = `指令包長度：${charLen.toLocaleString()} 字元（${modeSuffix}）`;
         if (els.sunoPackPreviewArea) els.sunoPackPreviewArea.value = packText;
-        if (els.localAutoTagResultWrap && !els.localAutoTagResultWrap.classList.contains("hidden") && state.sunoPackLyricMode !== "ai_write") {
-          renderLocalAutoTagPreview(buildLocalAutoTaggedSunoResult(data));
-        }
         if (typeof updateFidelityPromptUI === "function") updateFidelityPromptUI();
       }
 
@@ -14548,6 +14507,10 @@ ${prevResultBlock}${srcBlock}`;
             <div class="kpi k-suno"><div class="k-label">主曲風</div><div class="k-val">${escapeHtml(ov.genre_primary)}</div></div>
             <div class="kpi k-peak"><div class="k-label">情緒高潮點</div><div class="k-val">${escapeHtml(ea.climax_mmss)}（張力 ${escapeHtml(ea.arousal_overall)}/10）</div></div>
           </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:9px 12px;border-radius:var(--radius-sm);background:var(--tab-suno-bg);border:1px solid var(--tab-suno-border);">
+            <span style="font-size:0.82rem;color:var(--text-secondary);">分析已完成，可直接前往 <strong>Suno AI 專區</strong> 寫新詞、套現成歌詞或生成指令包。</span>
+            <button type="button" class="sm" data-goto-tab="suno" style="background:var(--tab-suno);border-color:var(--tab-suno);color:var(--tab-suno-cta-text);">前往 Suno AI 專區 →</button>
+          </div>
           <div class="alert neutral" style="margin-bottom:12px;">
             <div><strong>編曲概覽：</strong>${escapeHtml(ov.overall_arrangement_summary_zh)}</div>
             <div><strong>人聲特色：</strong>${escapeHtml(ov.vocal_gender_and_style)}</div>
@@ -15248,11 +15211,10 @@ ${prevResultBlock}${srcBlock}`;
           });
         }
 
-        if (els.nbGroundedChk) {
-          els.nbGroundedChk.addEventListener("change", () => {
-            state.nbGrounded = els.nbGroundedChk.checked;
+        if (els.notebookDetails) {
+          els.notebookDetails.addEventListener("toggle", () => {
+            state.nbOpen = els.notebookDetails.open;
             saveState();
-            updateSunoPackPreview();
           });
         }
 
@@ -15739,6 +15701,69 @@ ${prevResultBlock}${srcBlock}`;
         bindSunoPackField(els.sunoPackModelSelect, "sunoPackModel");
         bindSunoPackField(els.sunoPackThemeInput, "sunoPackTheme", false, "input");
         bindSunoPackField(els.sunoPackArcInput, "sunoPackArc", false, "input");
+        const arcPresetSel = $("sunoPackArcPresetSelect");
+        if (arcPresetSel && els.sunoPackArcInput) {
+          arcPresetSel.addEventListener("change", () => {
+            const picked = arcPresetSel.value;
+            if (!picked) return;
+            els.sunoPackArcInput.value = picked;
+            state.sunoPackArc = picked;
+            saveState();
+            if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+            showToast(`已帶入情緒轉折：${picked}`);
+          });
+          els.sunoPackArcInput.addEventListener("input", () => {
+            syncArcPresetSelect();
+          });
+        }
+        const topCopyBtn = $("sunoPackTopCopyBtn");
+        if (topCopyBtn && els.copySunoPackBtn) {
+          topCopyBtn.addEventListener("click", () => els.copySunoPackBtn.click());
+        }
+        const resetRoundBtn = $("resetSunoRoundFieldsBtn");
+        if (resetRoundBtn) {
+          let resetArmedTimer = null;
+          const disarmReset = () => {
+            clearTimeout(resetArmedTimer);
+            resetArmedTimer = null;
+            resetRoundBtn.dataset.armed = "0";
+            resetRoundBtn.textContent = "重置本輪主題／轉折";
+            resetRoundBtn.classList.remove("danger");
+          };
+          resetRoundBtn.addEventListener("click", () => {
+            const hasAny = Boolean(
+              (state.sunoPackTheme || "").trim() ||
+              (state.sunoPackArc || "").trim() ||
+              (state.sunoPackStyleNote || "").trim() ||
+              (state.sunoPackProgression || "").trim()
+            );
+            if (!hasAny) {
+              showToast("本輪主題、情緒轉折與風格微調目前皆為空白");
+              return;
+            }
+            if (resetRoundBtn.dataset.armed !== "1") {
+              resetRoundBtn.dataset.armed = "1";
+              resetRoundBtn.textContent = "再按一次確認清空";
+              resetRoundBtn.classList.add("danger");
+              clearTimeout(resetArmedTimer);
+              resetArmedTimer = setTimeout(disarmReset, 4000);
+              return;
+            }
+            disarmReset();
+            state.sunoPackTheme = "";
+            state.sunoPackArc = "";
+            state.sunoPackStyleNote = "";
+            state.sunoPackProgression = "";
+            if (els.sunoPackThemeInput) els.sunoPackThemeInput.value = "";
+            if (els.sunoPackArcInput) els.sunoPackArcInput.value = "";
+            if (els.sunoPackStyleNoteInput) els.sunoPackStyleNoteInput.value = "";
+            if (els.sunoPackProgressionInput) els.sunoPackProgressionInput.value = "";
+            syncArcPresetSelect();
+            saveState();
+            if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+            showToast("已清空本輪主題、情緒轉折與風格微調");
+          });
+        }
         bindSunoPackField(els.sunoPackStyleNoteInput, "sunoPackStyleNote", false, "input");
         bindSunoPackField(els.sunoPackProgressionInput, "sunoPackProgression", false, "input");
         bindSunoPackField(els.sunoPackClicheInput, "sunoPackCliche", false, "input");
@@ -15809,8 +15834,6 @@ ${prevResultBlock}${srcBlock}`;
         bindUserLyricField(els.userLyricsTitleInput, "userLyricsTitle", false, "input");
         bindUserLyricField(els.userLyricsVocalSelect, "userLyricsVocal", false, "change");
         bindUserLyricField(els.userLyricsInput, "userLyricsText", false, "input");
-        bindUserLyricField(els.userLyricsKeepTagsChk, "userLyricsKeepTags", true, "change");
-        bindUserLyricField(els.userLyricsAddIntroOutroChk, "userLyricsAddIntroOutro", true, "change");
 
         const sunoQuickTagBar = $("sunoQuickTagBar");
         if (sunoQuickTagBar && els.userLyricsInput) {
@@ -16046,49 +16069,6 @@ ${prevResultBlock}${srcBlock}`;
           return res;
         };
 
-        if (els.localAutoTagBtn) {
-          els.localAutoTagBtn.addEventListener("click", () => {
-            const res = ensureLocalAutoTagReady();
-            if (res) showToast(`本機自動套標完成（${res.blockCount} 段 · ${res.charCount.toLocaleString()} 字元）`);
-          });
-        }
-
-        if (els.copyLocalTaggedLyricsBtn) {
-          els.copyLocalTaggedLyricsBtn.addEventListener("click", async () => {
-            const res = ensureLocalAutoTagReady();
-            if (!res) return;
-            await copyText(res.lyrics, `已複製已套標 Suno Lyrics（${res.charCount.toLocaleString()} 字元，100% 保留原詞）`);
-          });
-        }
-
-        if (els.copyLocalBundleBtn) {
-          els.copyLocalBundleBtn.addEventListener("click", async () => {
-            const res = ensureLocalAutoTagReady();
-            if (!res) return;
-            const bundle = [
-              `=== Title ===\n${res.title}`,
-              `=== Styles (${res.styles.length} chars) ===\n${res.styles}`,
-              `=== Exclude Styles ===\n${res.exclude}`,
-              `=== Lyrics (${res.charCount} chars, 100% verbatim) ===\n${res.lyrics}`
-            ].join("\n\n");
-            await copyText(bundle, "已複製完整 Suno 三欄（Styles＋Exclude＋已套標 Lyrics）");
-          });
-        }
-
-        if (els.localAutoTagResultWrap) {
-          els.localAutoTagResultWrap.addEventListener("click", async (e) => {
-            const res = state.lastLocalAutoTag;
-            if (!res) return;
-            if (e.target.closest('[data-action="copy-local-style"]')) {
-              await copyText(res.styles, `已複製 Suno Styles（${res.styles.length} 字元）`);
-            } else if (e.target.closest('[data-action="copy-local-exclude"]')) {
-              await copyText(res.exclude, "已複製 Suno Exclude Styles");
-            } else if (e.target.closest('[data-action="copy-local-lyrics"]')) {
-              await copyText(res.lyrics, `已複製已套標 Suno Lyrics（${res.charCount.toLocaleString()} 字元）`);
-            }
-          });
-        }
-
         const handleCopySunoPack = async () => {
           if (state.sunoPackLyricMode !== "ai_write" && !(state.userLyricsText || "").trim()) {
             showToast("請先貼上或匯入你的現成歌詞，再複製指令包");
@@ -16184,6 +16164,19 @@ ${prevResultBlock}${srcBlock}`;
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
+
+        if (els.resultsSection) {
+          els.resultsSection.addEventListener("click", (e) => {
+            const goBtn = e.target.closest("[data-goto-tab]");
+            if (!goBtn) return;
+            const targetTab = goBtn.getAttribute("data-goto-tab");
+            const tabBtn = els.tabButtons.find((b) => b.dataset.tab === targetTab);
+            if (tabBtn) {
+              tabBtn.click();
+              els.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        }
 
         els.tabButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -16410,7 +16403,7 @@ ${prevResultBlock}${srcBlock}`;
             updateSunoPackButtonLabel();
             updateSunoPackPreview();
             if (els.userLyricsPanel) els.userLyricsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-            showToast("已將完整歌詞帶入「2. 鎖定現成歌詞配樂區」，可直接本機自動套標或打包 Suno");
+            showToast("已將完整歌詞帶入「2. 鎖定現成歌詞配樂區」，可直接套用快捷標籤或打包 Suno");
             return;
           }
 
