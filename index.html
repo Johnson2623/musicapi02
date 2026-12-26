@@ -2266,7 +2266,7 @@
     <header>
       <div class="header-left">
         <h1>AI 歌曲分析與雙平台提示詞工作站</h1>
-        <p class="subtitle">色彩管理導引介面 · 上傳含歌詞音檔，產出段落時間軸、情緒曲線、樂器編制、歌詞骨架與 Suno / AI 影音配樂提示詞</p>
+        <p class="subtitle">色彩管理導引介面 · 上傳含歌詞音檔，產出段落時間軸、情緒曲線、樂器編制、歌詞音樂架構與 Suno / AI 影音配樂提示詞</p>
       </div>
       <div class="header-right">
         <div class="header-top-controls">
@@ -2460,7 +2460,7 @@
         <button id="openOfflineModalBtn" type="button" class="helper-btn" aria-haspopup="dialog" aria-controls="offlineModal" title="免 API Key：一鍵打包給網頁版 AI 分析、貼回整段回覆，或微調離線偏好">免 Key 網頁版 AI 分析／離線微調</button>
         <button id="abortBtn" type="button" class="danger hidden">取消請求</button>
       </div>
-      <p id="noKeyWebAiHint" class="hint hidden" style="margin:6px 0 0;">免 API Key 也可免費深度拆歌：點上方「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」，一鍵打包貼給網頁版 Gemini／ChatGPT 再貼回結果。</p>
+      <p id="noKeyWebAiHint" class="hint hidden" style="margin:6px 0 0;">免 API Key 也可免費深度分析樂曲：點上方「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」，一鍵打包貼給網頁版 Gemini／ChatGPT 再貼回結果。</p>
 
       <div id="statusBox" class="status-box hidden">
         <div id="statusText">準備中...</div>
@@ -2496,7 +2496,7 @@
       <div class="tabs" role="tablist">
         <button type="button" class="tab-btn" data-tab="suno"><span class="tab-dot"></span>Suno AI 專區</button>
         <button type="button" class="tab-btn active" data-tab="overview"><span class="tab-dot"></span>總覽與情緒曲線</button>
-        <button type="button" class="tab-btn" data-tab="music"><span class="tab-dot"></span>樂器與歌詞骨架</button>
+        <button type="button" class="tab-btn" data-tab="music"><span class="tab-dot"></span>樂器與歌詞音樂架構</button>
         <button type="button" class="tab-btn" data-tab="deevid"><span class="tab-dot"></span>AI 影音配樂專區</button>
         <button type="button" class="tab-btn" data-tab="raw"><span class="tab-dot"></span>這次怎麼分析的</button>
       </div>
@@ -2513,13 +2513,13 @@
               <button id="sunoPackTopCopyBtn" type="button" class="suno-mini-btn soft-accent" title="直接複製目前組裝好的 Suno v6 指令包">複製指令包</button>
             </div>
           </div>
-          <p class="hint" style="margin:0 0 10px;">支援<strong>「AI 原創寫詞」</strong>與<strong>「現成歌詞配樂（逐字鎖定／輕修對拍 ＋ 快捷段落標籤與骨架模板）」</strong>，依上傳歌曲分析結果產生 Suno v6 曲風、動態標籤與指令包。</p>
+          <p class="hint" style="margin:0 0 10px;">支援<strong>「AI 原創寫詞」</strong>與<strong>「現成歌詞配樂（逐字鎖定／輕修對拍 ＋ 快捷段落標籤與音樂架構模板）」</strong>，依上傳歌曲分析結果產生 Suno v6 曲風、動態標籤與指令包。</p>
 
           <!-- 歌詞來源模式切換（v27） -->
           <div class="lyric-mode-bar" id="lyricModeBar" role="radiogroup" aria-label="歌詞來源與處理模式">
             <button type="button" class="lyric-mode-btn active" data-lyric-mode="ai_write">
               <span class="lm-title">1. AI 原創寫詞</span>
-              <span class="lm-sub">依分析骨架與素材本全新作詞</span>
+              <span class="lm-sub">依分析音樂架構與素材本全新作詞</span>
             </button>
             <button type="button" class="lyric-mode-btn" data-lyric-mode="user_locked">
               <span class="lm-title">2. 鎖定現成歌詞（逐字不改）</span>
@@ -2537,7 +2537,7 @@
               <strong id="userLyricsPanelTitle">現成歌詞配樂區（逐字鎖定模式：嚴禁改動任何一字）</strong>
               <span id="userLyricsModeBadge" class="badge ok">100% 原詞鎖定</span>
             </div>
-            <div id="userLyricsModeHint" class="hint">請貼上或匯入你寫好的完整歌詞。程式會沿用上傳歌曲的音樂分析結果（曲風、BPM、調性、樂器編制、動態弧線），為你的歌詞自動配樂；可使用下方快捷段落標籤／骨架模板整理段落，再交給 ChatGPT／Gemini 精細配標與產出曲風。</div>
+            <div id="userLyricsModeHint" class="hint">請貼上或匯入你寫好的完整歌詞。程式會沿用上傳歌曲的音樂分析結果（曲風、BPM、調性、樂器編制、動態弧線），為你的歌詞自動配樂；可使用下方快捷段落標籤／音樂架構模板整理段落，再交給 ChatGPT／Gemini 精細配標與產出曲風。</div>
 
             <div class="form-grid">
               <div class="field">
@@ -2590,11 +2590,11 @@
                 </div>
               </div>
               <div id="sunoQuickTagBar" class="suno-tag-bar" role="toolbar" aria-label="快速插入 Suno 段落標籤">
-                <select id="sunoSkeletonSelect" class="sm" title="選擇萬用或曲風專屬的 Suno 段落骨架" style="min-height:30px;padding:2px 8px;font-size:0.74rem;border-radius:999px;border:1px solid var(--tab-suno-border);background:var(--bg-card);color:var(--tab-suno);width:auto;flex:0 0 auto;">
-                  <option value="">選擇段落骨架模板…</option>
+                <select id="sunoSkeletonSelect" class="sm" title="選擇萬用或曲風專屬的 Suno 段落音樂架構" style="min-height:30px;padding:2px 8px;font-size:0.74rem;border-radius:999px;border:1px solid var(--tab-suno-border);background:var(--bg-card);color:var(--tab-suno);width:auto;flex:0 0 auto;">
+                  <option value="">選擇段落音樂架構模板…</option>
                   <optgroup label="1. 最穩的萬用基準版">
-                    <option value="standard_skeleton">套用標準骨架</option>
-                    <option value="pop_rock_std">標準流行／搖滾骨架</option>
+                    <option value="standard_skeleton">套用標準音樂架構</option>
+                    <option value="pop_rock_std">標準流行／搖滾音樂架構</option>
                     <option value="epic_lift">完整拉高版（抒情／電影感／大合唱）</option>
                   </optgroup>
                   <optgroup label="2. 依曲風替換的常用組合">
@@ -2769,7 +2769,7 @@
                     <select id="nbStage1DirSelect">
                       <option value="">— 選擇修改方向或體檢建議（階段一：針對上傳歌詞／素材）—</option>
                       <optgroup label="曲詞對齊與可唱性">
-                        <option value="align_skeleton">對齊原曲骨架字數與氣口（±1–2 字彈性＋留白）</option>
+                        <option value="align_skeleton">對齊原曲音樂架構字數與氣口（±1–2 字彈性＋留白）</option>
                         <option value="vowel_highnote">高音與副歌長音母音健檢（改開放母音、去拗口連撞）</option>
                         <option value="density_contrast">強化段落節奏密度反差（主歌留白→導歌緊湊→副歌記憶點）</option>
                       </optgroup>
@@ -2942,7 +2942,7 @@
       <div class="manual-head">
         <div class="manual-head-left">
           <h2 id="manualModalTitle">AI 歌曲分析與雙平台提示詞工作站 · 完整操作手冊</h2>
-          <span class="hint">v52-r40 · 支援電腦與手機（iPhone／Android）· 頁面展開／收合 ＋ 本機離線 DSP ＋ Gemini API ＋ 現成歌詞配樂 ＋ 高保真回測</span>
+          <span class="hint">v52-r43 · 支援電腦與手機（iPhone／Android）· 頁面展開／收合 ＋ 本機離線 DSP ＋ Gemini API ＋ 現成歌詞配樂 ＋ 高保真回測</span>
         </div>
         <div class="manual-head-actions">
           <button type="button" id="copyManualBtn" class="sm soft-accent">複製手冊全文</button>
@@ -2964,7 +2964,21 @@
         <!-- 第 1 章：快速上手 -->
         <section class="manual-sec" data-manual-sec="start">
           <h3>一、30 秒快速上手與常見情境選擇</h3>
-          <p>本工作站為純前端單檔網頁工具（無後端伺服器），上傳任何參考歌曲後即可拆解速度（BPM）、24 調性、段落時間軸、情緒起伏、樂器編制、歌詞格律骨架，並轉換為 <strong>Suno v6</strong> 與 <strong>AI 影音配樂</strong>可直接貼上的提示詞。</p>
+          <div class="manual-box ok">
+            <strong>💡 省額度首選：先用「10首樂曲 .json分析檔」（免耗免費／付費 Gemini API Key Token）</strong>
+            <ul>
+              <li><strong>使用方式</strong>：在步驟 1 右上角選擇「<strong>10首樂曲 .json分析檔</strong>」（可隨機抽籤，或直接指定華語抒情、台語民謠、City Pop、K-Pop、獨立民謠、另類搖滾、Neo-Soul、敘事嘻哈、J-Pop、史詩流行等 10 種曲風）→ 點擊「<strong>載入範例結果預覽</strong>」即可立即展開第 3 區完整分析；若已有先前下載的檔案，亦可點「<strong>上傳 .json 分析檔</strong>」秒還原。</li>
+              <li><strong>大幅節省 Token</strong>：使用現成的 <code>.json</code> 音樂分析檔案完全不需重新上傳音檔呼叫 API，<strong>可徹底省下免費與付費 Gemini API Key 的 Token 消耗與每日額度</strong>（且切換範例不會覆蓋你已貼上的現成歌詞）。</li>
+            </ul>
+          </div>
+          <div class="manual-box suno">
+            <strong>⚡ 快速出歌捷徑：「3. 歌曲分析結果與雙平台提示詞」→「Suno AI 專區」→「測試上傳樂曲的分析與還原能力」</strong>
+            <ul>
+              <li><strong>快速得出樂曲創作結果</strong>：載入 <code>.json</code> 分析檔或完成音檔分析後，進入第 3 區「<strong>Suno AI 專區</strong>」並捲至「<strong>測試上傳樂曲的分析與還原能力</strong>」卡片。</li>
+              <li><strong>一鍵直達 Suno v6</strong>：系統已自動將分析數據轉譯為高訊噪比還原指令與預編譯黃金權重骨幹（支援勾選直接帶入你的現成歌詞），只要一鍵複製貼給 ChatGPT／Gemini，或點「<strong>⚡ 用 API Key 本頁直出還原包</strong>」，即可<strong>快速產出 Track A／B／C 的 <code>Styles</code>、<code>Exclude Styles</code> 與 <code>Lyrics</code></strong>，立刻貼進 Suno 生成成品。</li>
+            </ul>
+          </div>
+          <p>本工作站為純前端單檔網頁工具（無後端伺服器），除上述現成 <code>.json</code> 快速創作流程外，亦支援上傳任何參考歌曲拆解速度（BPM）、24 調性、段落時間軸、情緒起伏、樂器編制、歌詞格律音樂架構，並轉換為 <strong>Suno v6</strong> 與 <strong>AI 影音配樂</strong>可直接貼上的提示詞。</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -2977,7 +2991,7 @@
                   <td>0 元（免先上傳音檔）</td>
                 </tr>
                 <tr>
-                  <td><strong>零成本快速拆歌</strong></td>
+                  <td><strong>零成本快速分析樂曲</strong></td>
                   <td>選「1. 沒有 Gemini API Key」→ 上傳音檔（本機 DSP 秒算並自動展開第 3 區）→ 可直接使用離線結果，或點步驟 2「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」打包貼給網頁版 ChatGPT／Gemini 再貼回整段回覆</td>
                   <td>0 元（免 API Key）</td>
                 </tr>
@@ -2988,7 +3002,7 @@
                 </tr>
                 <tr>
                   <td><strong>我已經寫好現成歌詞，只想套原曲風格譜曲</strong></td>
-                  <td>完成分析 → 進「Suno AI 專區」選「<strong>2. 鎖定現成歌詞（逐字不改）</strong>」或「<strong>3. 將現成歌詞輕修後使更合拍</strong>」→ 貼上歌詞並可套用快捷標籤／骨架 → 複製指令包交給 AI 配標與產出曲風</td>
+                  <td>完成分析 → 進「Suno AI 專區」選「<strong>2. 鎖定現成歌詞（逐字不改）</strong>」或「<strong>3. 將現成歌詞輕修後使更合拍</strong>」→ 貼上歌詞並可套用快捷標籤／音樂架構 → 複製指令包交給 AI 配標與產出曲風</td>
                   <td>0 元（免費整理段落）</td>
                 </tr>
                 <tr>
@@ -3014,7 +3028,7 @@
         <section class="manual-sec" data-manual-sec="tier">
           <h3>二、步驟 1 &amp; 2：Gemini API Key 三層分流、音檔上傳與切片</h3>
           <ol>
-            <li><strong>沒有 Gemini API Key（青灰｜本機免費）</strong>：所有解碼、FFT 光譜、BPM、24 調性與段落切分皆於瀏覽器離線執行，音檔不會上傳外部；選檔後步驟 2 下方會顯示導引提示，點「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」即可打包貼給網頁版 Gemini／ChatGPT 免費深度拆歌。</li>
+            <li><strong>沒有 Gemini API Key（青灰｜本機免費）</strong>：所有解碼、FFT 光譜、BPM、24 調性與段落切分皆於瀏覽器離線執行，音檔不會上傳外部；選檔後步驟 2 下方會顯示導引提示，點「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」即可打包貼給網頁版 Gemini／ChatGPT 免費深度分析樂曲。</li>
             <li><strong>有 Gemini API 免費 Key（琥珀｜0 增 Token 強化模式）</strong>：支援 <code>gemini-4-hydrogen（推薦）</code> 與 <code>gemini-3.5-flash-lite（省額度備援）</code>；內建 <strong>6 大省 Token 與提質強化</strong>：① <strong>免費層極瘦身 Schema</strong>（省 ~2,000 輸出 tokens，固定與衍生欄位由瀏覽器 0 Token 重建）；② <strong>SSM 智慧精華拼貼</strong>（依重複群組自動去重複副歌與頭尾靜音，音訊省 50–65% Token 卻涵蓋全曲不重複段）；③ <strong>DSP4 單行指紋＋分工指令</strong>；④ <strong>思考額度鎖定（<code>thinkingBudget: 512</code>）＋降溫 0.2＋自動相容重試</strong>；⑤ <strong>Gemini＋MIR v4 雙引擎後處理融合</strong>；⑥ <strong>本機指紋快取（重按 0 Token 秒回、免冷卻）與送前 Token 預估護盾</strong>。</li>
             <li><strong>有 Gemini API 付費 Key（翠綠｜Pro 串流 0 增 Token 強化）</strong>：解鎖 <code>gemini-4-carbon</code>／<code>gemini-4-neon</code>／<code>gemini-3.1-pro-preview</code>／<code>gemini-3.8-flash</code> 完整模型，並內建 <strong>7 大 0 增 Token 升級</strong>：① <strong>Pro 深度瘦身 Schema（等量置換）</strong>，砍除制式與衍生欄位（瀏覽器 0 Token 重建），將省出額度全數轉投資<strong>逐段和弦色彩、逐段樂器進出差分、細部唱腔技法與母帶殘響質感</strong>；② <strong>依模型動態思考上限（768–2048）＋低溫 0.25</strong> 防思考爆表；③ <strong>DSP4 單行指紋＋異常錨點引導（FOCUS）</strong>；④ <strong>全曲頭尾靜音無損裁切＋&gt;14.5 MB 大檔 24 kHz WAV 快傳</strong>；⑤ <strong>SSE 即時串流進度回報</strong>；⑥ <strong>Files API 連結 30 分鐘重用＋前綴穩定化（最大化 Implicit Caching 命中）</strong>；⑦ <strong>MIR v4 曲目複雜度智慧路由推薦</strong>。</li>
           </ol>
@@ -3030,13 +3044,13 @@
 
         <!-- 第 3 章：本機 DSP 分析、試聽與離線工具 -->
         <section class="manual-sec" data-manual-sec="dsp">
-          <h3>三、本機深度聲學引擎（DSP）、試聽播放器與免 Key 拆歌彈窗</h3>
+          <h3>三、本機深度聲學引擎（DSP）、試聽播放器與免 Key 分析樂曲彈窗</h3>
           <ul>
             <li><strong>本機 MIR v4 深度聲學引擎（零 API 費用 · 內嵌 Web Worker 多執行緒不卡頓）</strong>：選檔後立即於背景執行 <strong>HPSS 諧波／打擊音軌分離</strong>、<strong>A4 調音校正＋Viterbi 真實和弦進行追蹤</strong>、<strong>中置人聲＋YIN 音高／音域／顫音／副歌音高跳升與真實樂句切分</strong>、<strong>DP 節拍追蹤＋16 分音符微律動矩陣與速度穩定度</strong>、<strong>樂器家族音色指紋＋低中高三頻段立體聲寬度</strong>、以及 <strong>SSM 全曲自相似重複副歌／獨奏辨識</strong>，並直接灌入 Suno、AI 影音配樂與最高程度還原 Prompt。</li>
-            <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞骨架」頁顯示橘色標記膠囊。</li>
+            <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞音樂架構」頁顯示橘色標記膠囊。</li>
             <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
             <li><strong>無 Key 離線偏好微調（免 Key 彈窗內）</strong>：點步驟 2 的「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」，可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動關閉視窗並刷新第 3 區提示詞。</li>
-            <li><strong>匯出拆歌指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角與第 3 區標題列皆提供「<strong>上傳 .json 分析檔</strong>」（匯入新檔時會自動清除舊音檔、試聽播放器、本機 DSP 數據與舊回測紀錄，避免新舊曲目混檔）；點步驟 2「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+            <li><strong>匯出分析樂曲指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角與第 3 區標題列皆提供「<strong>上傳 .json 分析檔</strong>」（匯入新檔時會自動清除舊音檔、試聽播放器、本機 DSP 數據與舊回測紀錄，避免新舊曲目混檔）；點步驟 2「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
           </ul>
         </section>
 
@@ -3046,7 +3060,7 @@
           <div class="manual-box suno">
             <strong>頂部「三種歌詞來源模式」切換</strong>
             <ol>
-              <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂骨架與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、<strong>情緒轉折（A → B，含 5 大類快速帶入選單）</strong>、Styles 動態走向句、反陳腔濫調禁用詞表（已移除「治癒」，可自由增刪），以及單曲／Extend／A-B-C 三版本平行變奏。</li>
+              <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂音樂架構與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、<strong>情緒轉折（A → B，含 5 大類快速帶入選單）</strong>、Styles 動態走向句、反陳腔濫調禁用詞表（已移除「治癒」，可自由增刪），以及單曲／Extend／A-B-C 三版本平行變奏。</li>
               <li><strong>2. 鎖定現成歌詞（逐字不改）</strong>：當你已寫好定稿歌詞，切換此模式會自動隱藏衝突的寫詞欄位（素材本、主題、視角、禁用詞表），改以「<strong>100% 逐字鎖定鐵律</strong>」打包——禁止 AI 改動任何一字，只沿用原曲音樂分析配出 <code>Styles</code>、<code>Exclude Styles</code> 與段落動態標籤；自動偵測現成歌詞語系（華語／台語／英／韓／日），就算原曲是純樂器也會自動轉為人聲編曲並移除擋人聲的排除詞。</li>
               <li><strong>3. 將現成歌詞輕修後使更合拍</strong>：保留 85% 以上原詞與金句，僅針對嚴重搶拍、高音閉口母音或台語入聲倒字做極小幅度對拍建議，並於結果附上「原句 → 建議對拍句」對照表由作者決定取捨。</li>
             </ol>
@@ -3056,7 +3070,7 @@
           <ul>
             <li><strong>歌名與人聲聲線覆寫（v52-r12 擴充至 26 種聲線）</strong>：可自訂「這首歌的歌名」與「演唱人聲覆寫」——除了基礎流行男女聲／對唱／說唱，已新增 <strong>10 種 Suno 常用特色聲線</strong>（氣聲耳語、靈魂藍調、城市流行、假音轉音、沙啞搖滾、低沉敘事、史詩大合唱、電音聲碼器、口白朗誦、戲曲／歌劇）、<strong>5 種福音／敬拜詩班與齊唱</strong>（黑人福音詩班、現代敬拜領唱、傳統聖詩四部合唱、福音靈魂男女對唱、會眾齊唱感）與 <strong>5 種高辨識度福音／敬拜獨唱</strong>（南美／黑人福音女聲爆發獨唱、午夜禱告女聲獨唱、泥土福音男聲獨唱、敬拜現場男聲獨唱、大教堂聖詩獨唱），當原曲是純樂器或想更換演唱聲線時特別實用。</li>
             <li><strong>貼字與檔案匯入</strong>：可直接貼上歌詞或匯入 <code>.txt</code> / <code>.md</code> / <code>.docx</code> 歌詞檔（自動帶入檔名為歌名），即時顯示字元數、行數、段落數與是否超過 2,800 字元 <code>Extend</code> 門檻；內容會自動暫存於瀏覽器 <code>localStorage</code>。</li>
-            <li><strong>快捷標籤列與 8 套曲風骨架模板</strong>：歌詞框上方提供 8 套常用段落骨架下拉選單、「<strong>將樂曲加長到3.5分</strong>」、「<strong>Part 1 / Part 2 Extend</strong>」與各段落標籤一鍵插入，整理完即可複製指令包交給 ChatGPT／Gemini 精細配出 Suno v6 <code>Styles</code> 與動態標籤。</li>
+            <li><strong>快捷標籤列與 8 套曲風音樂架構模板</strong>：歌詞框上方提供 8 套常用段落音樂架構下拉選單、「<strong>將樂曲加長到3.5分</strong>」、「<strong>Part 1 / Part 2 Extend</strong>」與各段落標籤一鍵插入，整理完即可複製指令包交給 ChatGPT／Gemini 精細配出 Suno v6 <code>Styles</code> 與動態標籤。</li>
           </ul>
           <h4>Suno 常用段落標籤速查表（Metatags｜亦可在「現成歌詞區」上方一鍵插入）</h4>
           <div class="table-wrap">
@@ -3129,7 +3143,7 @@
             <li><strong>HTTP 401 / 403（金鑰權限錯誤）</strong>：確認貼上的 <code>AIza...</code> 金鑰前後無多餘空白、Google AI Studio 專案已啟用 Generative Language API，且未設定封鎖目前網址的 HTTP Referrer 限制。</li>
             <li><strong>HTTP 404（找不到模型）</strong>：若選到付費層模型但實際使用免費專案 Key，請改切「2. 有 Gemini API 免費 Key」並使用 <code>gemini-4-hydrogen</code>。</li>
             <li><strong>The specified schema produces a constraint that has too many states for serving（v52-r8 已修正）</strong>：與音檔切片長短（如只選 5 秒）無關，而是舊版付費層 Pro Schema 狀態數過多觸發 API 限制。v52-r8 起已精簡 <code>PAID_TIER_PRO_SCHEMA</code>（移除多餘 <code>propertyOrdering</code>、欄位描述與 <code>maxItems</code>），並內建三階自動降級梯隊（<code>pro_lean</code> → <code>paid_compact</code> → <code>json_mime_only</code>），避免再次報錯。</li>
-            <li><strong>finishReason: MAX_TOKENS（防截斷與 0 Token 自動救援）</strong>：v40 已將免費／付費層輸出天花板放寬至 <strong>16,384 / 32,768 tokens</strong>（只算實耗、不增費用），並以 <code>thinkingLevel: LOW</code> 鎖住思考、合併重複情緒陣列、採單行管線歌詞骨架與 Suno 優先順序；若極端長曲仍觸及尾端截斷或重複迴圈，系統會自動啟用 <strong>SSE 迴圈熔斷＋0 Token JSON 救援引擎＋MIR v4 補全</strong>，直接呈現完整可用的結果不浪費額度。</li>
+            <li><strong>finishReason: MAX_TOKENS（防截斷與 0 Token 自動救援）</strong>：v40 已將免費／付費層輸出天花板放寬至 <strong>16,384 / 32,768 tokens</strong>（只算實耗、不增費用），並以 <code>thinkingLevel: LOW</code> 鎖住思考、合併重複情緒陣列、採單行管線歌詞音樂架構與 Suno 優先順序；若極端長曲仍觸及尾端截斷或重複迴圈，系統會自動啟用 <strong>SSE 迴圈熔斷＋0 Token JSON 救援引擎＋MIR v4 補全</strong>，直接呈現完整可用的結果不浪費額度。</li>
             <li><strong>GitHub Pages 更新後畫面還是舊版</strong>：因瀏覽器快取，請按 <code>Ctrl+Shift+R</code>（Mac 為 <code>Cmd+Shift+R</code>）強制重新整理，或在手機上關閉分頁後重新開啟網址。</li>
           </ul>
         </section>
@@ -3142,25 +3156,25 @@
     </div>
   </div>
 
-  <!-- 免 Key 網頁版 AI 拆歌與離線微調視窗（v35） -->
+  <!-- 免 Key 網頁版 AI 分析樂曲與離線微調視窗（v35） -->
   <div id="offlineModal" class="manual-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="offlineModalTitle">
     <div class="manual-dialog offline-modal-dialog">
       <div class="manual-head">
         <div class="manual-head-left">
-          <h2 id="offlineModalTitle">免 Key 網頁版 AI 拆歌與離線偏好微調</h2>
+          <h2 id="offlineModalTitle">免 Key 網頁版 AI 分析樂曲與離線偏好微調</h2>
           <span class="hint">零 API 費用 · 一鍵打包指令貼給網頁版 Gemini／ChatGPT，把回覆整段貼回來即可還原完整儀表板</span>
         </div>
         <div class="manual-head-actions">
-          <button type="button" id="closeOfflineModalBtn" class="sm danger" aria-label="關閉免 Key 拆歌視窗">關閉 ✕</button>
+          <button type="button" id="closeOfflineModalBtn" class="sm danger" aria-label="關閉免 Key 分析樂曲視窗">關閉 ✕</button>
         </div>
       </div>
 
       <div id="offlineModalBody" class="manual-body">
         <div id="offlineModalError" class="alert err hidden" style="margin:0;"></div>
 
-        <!-- 區塊 A：網頁版 AI 拆歌與貼回 -->
+        <!-- 區塊 A：網頁版 AI 分析樂曲與貼回 -->
         <div class="offline-modal-sec">
-          <h3>一、網頁版 AI 深度拆歌（免申請 API Key）</h3>
+          <h3>一、網頁版 AI 深度分析樂曲（免申請 API Key）</h3>
           <div class="form-grid">
             <div class="field full">
               <div class="action-row" style="margin-top: 0;">
@@ -3185,7 +3199,7 @@
           <h3>二、本機離線 DSP 偏好微調（不透過外部 AI 時使用）</h3>
           <div class="offline-tune-grid" style="margin-bottom:0;">
             <div class="field">
-              <label for="offLangSelect">目標語言（離線骨架提示）</label>
+              <label for="offLangSelect">目標語言（離線音樂架構提示）</label>
               <select id="offLangSelect">
                 <option value="auto">自動／未指定</option>
                 <option value="zh-TW">繁體華語（Mandarin）</option>
@@ -3224,7 +3238,7 @@
             </div>
             <div class="field full" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;">
               <button id="recomputeOfflineBtn" type="button" class="primary sm">套用設定並秒速更新離線分析</button>
-              <span class="hint">沿用本機 DSP 快取（免重解碼），立刻更新第 3 區的 Suno / AI 影音配樂提示詞與歌詞骨架。</span>
+              <span class="hint">沿用本機 DSP 快取（免重解碼），立刻更新第 3 區的 Suno / AI 影音配樂提示詞與歌詞音樂架構。</span>
             </div>
           </div>
         </div>
@@ -3269,7 +3283,7 @@
           unlocksPaidFeatures: false,
           dataTrainingPolicy: "local_only_no_api_upload",
           alertClass: "neutral",
-          privacyAlertZh: "音檔僅在瀏覽器本機讀取（估算時長、能量、調性與段落），不會透過 API 上傳至外部。若需外部 AI 深度拆歌，可點步驟 2 的「免 Key 網頁版 AI 分析／離線微調」打包並貼回回覆。",
+          privacyAlertZh: "音檔僅在瀏覽器本機讀取（估算時長、能量、調性與段落），不會透過 API 上傳至外部。若需外部 AI 深度分析樂曲，可點步驟 2 的「免 Key 網頁版 AI 分析／離線微調」打包並貼回回覆。",
           buttonLabel: "本機離線分析並看結果"
         },
         free_key: {
@@ -3293,7 +3307,7 @@
           unlocksPaidFeatures: false,
           dataTrainingPolicy: "unpaid_may_improve_products",
           alertClass: "warn",
-          privacyAlertZh: "隱私警示：免費層（Unpaid Services）提交的音檔與提示內容可能被 Google 用於改善產品，請避免上傳未公開機密 Demo。已啟用「v40 抗截斷＋極限省 Token 引擎」：思考三段控制（LOW→512）、16K 安全天花板（只算實耗）、超精簡壓縮骨架、SSE 串流＋迴圈熔斷與 0 Token 截斷救援；超過 2 分鐘歌曲建議開啟「SSM 智慧精華拼貼」。",
+          privacyAlertZh: "隱私警示：免費層（Unpaid Services）提交的音檔與提示內容可能被 Google 用於改善產品，請避免上傳未公開機密 Demo。已啟用「v40 抗截斷＋極限省 Token 引擎」：思考三段控制（LOW→512）、16K 安全天花板（只算實耗）、超精簡壓縮音樂架構、SSE 串流＋迴圈熔斷與 0 Token 截斷救援；超過 2 分鐘歌曲建議開啟「SSM 智慧精華拼貼」。",
           buttonLabel: "以免費 Key 抗截斷省 Token 分析"
         },
         paid_key: {
@@ -3320,7 +3334,7 @@
           unlocksPaidFeatures: true,
           dataTrainingPolicy: "paid_excluded_from_product_improvement",
           alertClass: "ok",
-          privacyAlertZh: "付費專案提示：一般 Standard / Batch 付費層內容不會用於改善 Google 產品。已啟用「v40 Pro 抗截斷＋0 增 Token 強化」：優先 thinkingLevel=LOW（防思考暴走）、32K 安全天花板（僅計實耗）、合併重複陣列與管線壓縮骨架、Suno 優先輸出、SSE 串流＋重複迴圈熔斷器與 0 Token 截斷救援。",
+          privacyAlertZh: "付費專案提示：一般 Standard / Batch 付費層內容不會用於改善 Google 產品。已啟用「v40 Pro 抗截斷＋0 增 Token 強化」：優先 thinkingLevel=LOW（防思考暴走）、32K 安全天花板（僅計實耗）、合併重複陣列與管線壓縮音樂架構、Suno 優先輸出、SSE 串流＋重複迴圈熔斷器與 0 Token 截斷救援。",
           buttonLabel: "以付費 Key Pro 抗截斷串流分析"
         }
       };
@@ -3685,7 +3699,7 @@
          2B. v40 免費層抗截斷極瘦身 Schema（較 v39 再省 ~35–45% 輸出 Token）
              - propertyOrdering 高價值優先：track_overview → suno_export → instrumentation → sections → emotion_arc → lyric_blueprint
              - 合併重複陣列：emotion_tag_zh / valence / tension_phase 併入 sections[]，徹底移除 emotion_arc.curve_points（前端 0 Token 還原）
-             - 歌詞骨架壓縮管線格式：lines[] 改為單行字串 "字數|韻母|切分|功能"，且只寫最多 4 種不重複段型（前端 0 Token 還原為 5 鍵物件）
+             - 歌詞音樂架構壓縮管線格式：lines[] 改為單行字串 "字數|韻母|切分|功能"，且只寫最多 4 種不重複段型（前端 0 Token 還原為 5 鍵物件）
              - 所有陣列鎖定 maxItems 上限，suno_export.style_short 由前端 0 Token 精煉衍生
       ======================== */
       const FREE_TIER_LEAN_SCHEMA = {
@@ -4199,7 +4213,7 @@
         {
           demo_meta: { id: "mandarin_ballad", index: 0, style_tag: "Mandarin Pop Ballad" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（Mandarin Pop Ballad）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 72, time_signature: "4/4", estimated_key: "A major", genre_primary: "Mandarin Pop Ballad", genre_blend: ["Mandarin Pop Ballad", "Modern Production"], era_vibe: "contemporary mandarin pop ballad production", vocal_gender_and_style: "female alto with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Mandarin Pop Ballad 示範骨架（72 BPM, A major）：以 Felt Upright Piano 與 Cello 建立辨識度，副歌加入 Chamber Strings 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 72, time_signature: "4/4", estimated_key: "A major", genre_primary: "Mandarin Pop Ballad", genre_blend: ["Mandarin Pop Ballad", "Modern Production"], era_vibe: "contemporary mandarin pop ballad production", vocal_gender_and_style: "female alto with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Mandarin Pop Ballad 示範音樂架構（72 BPM, A major）：以 Felt Upright Piano 與 Cello 建立辨識度，副歌加入 Chamber Strings 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "窗邊雨聲與鋼琴餘韻", arrangement_shift: "Felt Upright Piano opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Felt Upright Piano + Brushed Acoustic Kit", transition_sfx: "none" },
@@ -4236,7 +4250,7 @@
         {
           demo_meta: { id: "hokkien_folk", index: 1, style_tag: "Taiwanese Hokkien Ballad" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（Taiwanese Hokkien Ballad）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 68, time_signature: "4/4", estimated_key: "G major", genre_primary: "Taiwanese Hokkien Ballad", genre_blend: ["Taiwanese Hokkien Ballad", "Modern Production"], era_vibe: "contemporary taiwanese hokkien ballad production", vocal_gender_and_style: "warm male baritone with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Taiwanese Hokkien Ballad 示範骨架（68 BPM, G major）：以 Acoustic Fingerpicking Guitar 與 Harmonica 建立辨識度，副歌加入 Upright Bass 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 68, time_signature: "4/4", estimated_key: "G major", genre_primary: "Taiwanese Hokkien Ballad", genre_blend: ["Taiwanese Hokkien Ballad", "Modern Production"], era_vibe: "contemporary taiwanese hokkien ballad production", vocal_gender_and_style: "warm male baritone with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Taiwanese Hokkien Ballad 示範音樂架構（68 BPM, G major）：以 Acoustic Fingerpicking Guitar 與 Harmonica 建立辨識度，副歌加入 Upright Bass 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "海風與木吉他指彈", arrangement_shift: "Acoustic Fingerpicking Guitar opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Acoustic Fingerpicking Guitar + Light Cajon", transition_sfx: "none" },
@@ -4273,7 +4287,7 @@
         {
           demo_meta: { id: "city_pop", index: 2, style_tag: "City Pop / Synthwave" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（City Pop / Synthwave）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 104, time_signature: "4/4", estimated_key: "F major", genre_primary: "City Pop / Synthwave", genre_blend: ["City Pop / Synthwave", "Modern Production"], era_vibe: "contemporary city pop / synthwave production", vocal_gender_and_style: "smooth female mezzo with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "City Pop / Synthwave 示範骨架（104 BPM, F major）：以 Rhodes Electric Piano 與 Slap Bass 建立辨識度，副歌加入 Analog Synth Pad 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 104, time_signature: "4/4", estimated_key: "F major", genre_primary: "City Pop / Synthwave", genre_blend: ["City Pop / Synthwave", "Modern Production"], era_vibe: "contemporary city pop / synthwave production", vocal_gender_and_style: "smooth female mezzo with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "City Pop / Synthwave 示範音樂架構（104 BPM, F major）：以 Rhodes Electric Piano 與 Slap Bass 建立辨識度，副歌加入 Analog Synth Pad 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "夜色車燈與電貝斯律動", arrangement_shift: "Rhodes Electric Piano opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Rhodes Electric Piano + Crisp Linn Drum", transition_sfx: "none" },
@@ -4310,7 +4324,7 @@
         {
           demo_meta: { id: "kpop_dance", index: 3, style_tag: "K-Pop Electro-Pop" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（K-Pop Electro-Pop）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 124, time_signature: "4/4", estimated_key: "C minor", genre_primary: "K-Pop Electro-Pop", genre_blend: ["K-Pop Electro-Pop", "Modern Production"], era_vibe: "contemporary k-pop electro-pop production", vocal_gender_and_style: "energetic group vocal with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "K-Pop Electro-Pop 示範骨架（124 BPM, C minor）：以 Synth Lead 與 Sub Bass 建立辨識度，副歌加入 Pluck Arp 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 124, time_signature: "4/4", estimated_key: "C minor", genre_primary: "K-Pop Electro-Pop", genre_blend: ["K-Pop Electro-Pop", "Modern Production"], era_vibe: "contemporary k-pop electro-pop production", vocal_gender_and_style: "energetic group vocal with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "K-Pop Electro-Pop 示範音樂架構（124 BPM, C minor）：以 Synth Lead 與 Sub Bass 建立辨識度，副歌加入 Pluck Arp 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "節拍切換與合成器鉤子", arrangement_shift: "Synth Lead opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Synth Lead + Punchy Dance Kit", transition_sfx: "none" },
@@ -4347,7 +4361,7 @@
         {
           demo_meta: { id: "indie_folk", index: 4, style_tag: "Indie Folk Acoustic" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（Indie Folk Acoustic）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 84, time_signature: "4/4", estimated_key: "D major", genre_primary: "Indie Folk Acoustic", genre_blend: ["Indie Folk Acoustic", "Modern Production"], era_vibe: "contemporary indie folk acoustic production", vocal_gender_and_style: "intimate duet harmony with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Indie Folk Acoustic 示範骨架（84 BPM, D major）：以 Steel-String Guitar 與 Violin 建立辨識度，副歌加入 Warm Organ Pad 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 84, time_signature: "4/4", estimated_key: "D major", genre_primary: "Indie Folk Acoustic", genre_blend: ["Indie Folk Acoustic", "Modern Production"], era_vibe: "contemporary indie folk acoustic production", vocal_gender_and_style: "intimate duet harmony with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Indie Folk Acoustic 示範音樂架構（84 BPM, D major）：以 Steel-String Guitar 與 Violin 建立辨識度，副歌加入 Warm Organ Pad 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "木吉他雙聲和聲與呼吸感", arrangement_shift: "Steel-String Guitar opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Steel-String Guitar + Brushed Snare", transition_sfx: "none" },
@@ -4384,7 +4398,7 @@
         {
           demo_meta: { id: "alt_rock", index: 5, style_tag: "Alternative Rock" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（Alternative Rock）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 132, time_signature: "4/4", estimated_key: "E minor", genre_primary: "Alternative Rock", genre_blend: ["Alternative Rock", "Modern Production"], era_vibe: "contemporary alternative rock production", vocal_gender_and_style: "gritty expressive tenor with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Alternative Rock 示範骨架（132 BPM, E minor）：以 Overdriven Electric Guitar 與 Heavy Bass 建立辨識度，副歌加入 Feedback Pad 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 132, time_signature: "4/4", estimated_key: "E minor", genre_primary: "Alternative Rock", genre_blend: ["Alternative Rock", "Modern Production"], era_vibe: "contemporary alternative rock production", vocal_gender_and_style: "gritty expressive tenor with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Alternative Rock 示範音樂架構（132 BPM, E minor）：以 Overdriven Electric Guitar 與 Heavy Bass 建立辨識度，副歌加入 Feedback Pad 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "破音吉他牆與副歌炸裂", arrangement_shift: "Overdriven Electric Guitar opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Overdriven Electric Guitar + Driving Rock Kit", transition_sfx: "none" },
@@ -4421,7 +4435,7 @@
         {
           demo_meta: { id: "neosoul_rnb", index: 6, style_tag: "Lo-Fi R&B / Neo-Soul" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（Lo-Fi R&B / Neo-Soul）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 78, time_signature: "4/4", estimated_key: "Eb major", genre_primary: "Lo-Fi R&B / Neo-Soul", genre_blend: ["Lo-Fi R&B / Neo-Soul", "Modern Production"], era_vibe: "contemporary lo-fi r&b / neo-soul production", vocal_gender_and_style: "velvet breathy alto with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Lo-Fi R&B / Neo-Soul 示範骨架（78 BPM, Eb major）：以 Electric Piano 與 Warm Bass 建立辨識度，副歌加入 Vinyl Pad 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 78, time_signature: "4/4", estimated_key: "Eb major", genre_primary: "Lo-Fi R&B / Neo-Soul", genre_blend: ["Lo-Fi R&B / Neo-Soul", "Modern Production"], era_vibe: "contemporary lo-fi r&b / neo-soul production", vocal_gender_and_style: "velvet breathy alto with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Lo-Fi R&B / Neo-Soul 示範音樂架構（78 BPM, Eb major）：以 Electric Piano 與 Warm Bass 建立辨識度，副歌加入 Vinyl Pad 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "電鋼琴和弦與氣聲轉音", arrangement_shift: "Electric Piano opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Electric Piano + Pocket Drum Loop", transition_sfx: "none" },
@@ -4458,7 +4472,7 @@
         {
           demo_meta: { id: "hiphop_story", index: 7, style_tag: "Storytelling Hip-Hop" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（Storytelling Hip-Hop）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 92, time_signature: "4/4", estimated_key: "B minor", genre_primary: "Storytelling Hip-Hop", genre_blend: ["Storytelling Hip-Hop", "Modern Production"], era_vibe: "contemporary storytelling hip-hop production", vocal_gender_and_style: "rhythmic rap vocal with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Storytelling Hip-Hop 示範骨架（92 BPM, B minor）：以 808 Sub Bass 與 Muted Keys 建立辨識度，副歌加入 Tape Lo-Fi Pad 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 92, time_signature: "4/4", estimated_key: "B minor", genre_primary: "Storytelling Hip-Hop", genre_blend: ["Storytelling Hip-Hop", "Modern Production"], era_vibe: "contemporary storytelling hip-hop production", vocal_gender_and_style: "rhythmic rap vocal with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Storytelling Hip-Hop 示範音樂架構（92 BPM, B minor）：以 808 Sub Bass 與 Muted Keys 建立辨識度，副歌加入 Tape Lo-Fi Pad 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "低音大鼓與口語敘事節奏", arrangement_shift: "808 Sub Bass opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "808 Sub Bass + Boom-Bap Kit", transition_sfx: "none" },
@@ -4495,7 +4509,7 @@
         {
           demo_meta: { id: "jpop_anime", index: 8, style_tag: "J-Pop Anime Anthem" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（J-Pop Anime Anthem）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 164, time_signature: "4/4", estimated_key: "Bb major", genre_primary: "J-Pop Anime Anthem", genre_blend: ["J-Pop Anime Anthem", "Modern Production"], era_vibe: "contemporary j-pop anime anthem production", vocal_gender_and_style: "bright soaring soprano with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "J-Pop Anime Anthem 示範骨架（164 BPM, Bb major）：以 Bright Grand Piano 與 Electric Bass 建立辨識度，副歌加入 Strings Section 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 164, time_signature: "4/4", estimated_key: "Bb major", genre_primary: "J-Pop Anime Anthem", genre_blend: ["J-Pop Anime Anthem", "Modern Production"], era_vibe: "contemporary j-pop anime anthem production", vocal_gender_and_style: "bright soaring soprano with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "J-Pop Anime Anthem 示範音樂架構（164 BPM, Bb major）：以 Bright Grand Piano 與 Electric Bass 建立辨識度，副歌加入 Strings Section 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "高速琶音與明亮合唱衝刺", arrangement_shift: "Bright Grand Piano opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Bright Grand Piano + Fast Pop Kit", transition_sfx: "none" },
@@ -4532,7 +4546,7 @@
         {
           demo_meta: { id: "cinematic_pop", index: 9, style_tag: "Cinematic Choral Pop" },
           api_tier_context: { user_api_tier: "paid_key", tier_label_zh: "有 Gemini API 付費 Key", execution_mode: "full_multistage_api", selected_model_id: "gemini-4-hydrogen", audio_scope_strategy: "full_track", data_training_policy: "paid_excluded_from_product_improvement", paid_features_unlocked: true, tier_recommendation_zh: "內建 10 首 Suno 常用曲風範例之一（Cinematic Choral Pop）；切換範例不會覆蓋你已輸入的現成歌詞。" },
-          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 80, time_signature: "4/4", estimated_key: "A minor", genre_primary: "Cinematic Choral Pop", genre_blend: ["Cinematic Choral Pop", "Modern Production"], era_vibe: "contemporary cinematic choral pop production", vocal_gender_and_style: "anthemic mixed choir with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Cinematic Choral Pop 示範骨架（80 BPM, A minor）：以 Concert Piano 與 Cellos & Basses 建立辨識度，副歌加入 Full Orchestra 推升張力，尾奏收斂留白。" },
+          track_overview: { duration_mmss: "03:30", duration_sec: 210, estimated_bpm: 80, time_signature: "4/4", estimated_key: "A minor", genre_primary: "Cinematic Choral Pop", genre_blend: ["Cinematic Choral Pop", "Modern Production"], era_vibe: "contemporary cinematic choral pop production", vocal_gender_and_style: "anthemic mixed choir with dynamic verse-to-chorus lift", overall_arrangement_summary_zh: "Cinematic Choral Pop 示範音樂架構（80 BPM, A minor）：以 Concert Piano 與 Cellos & Basses 建立辨識度，副歌加入 Full Orchestra 推升張力，尾奏收斂留白。" },
           sections: [
             { id: "sec_01", order: 1, label: "Intro", start_mmss: "00:00", end_mmss: "00:20", start_sec: 0, end_sec: 20, energy_level: 3, vocal_presence: "instrumental", dynamic_role: "弦樂與合唱團層層堆疊", arrangement_shift: "Concert Piano opening motif", transition_sfx: "soft swell" },
             { id: "sec_02", order: 2, label: "Verse", start_mmss: "00:20", end_mmss: "00:55", start_sec: 20, end_sec: 55, energy_level: 5, vocal_presence: "lead_only", dynamic_role: "主歌敘事鋪陳", arrangement_shift: "Concert Piano + Timpani & Hits", transition_sfx: "none" },
@@ -5405,7 +5419,7 @@
 
         const optLine = isFree
           ? `v40 抗截斷壓縮 Schema（省 ~40% 輸出）＋ 思考 LOW→${activeThink} ＋ 16K 安全上限 ＋ SSE 串流＋迴圈熔斷＋0 Token 救援`
-          : `v40 Pro 抗截斷 Schema（Suno 優先＋管線骨架＋逐段和弦差分）＋ 思考 LOW→${activeThink} ＋ 32K 安全上限 ＋ SSE 串流＋迴圈熔斷＋救援`;
+          : `v40 Pro 抗截斷 Schema（Suno 優先＋管線音樂架構＋逐段和弦差分）＋ 思考 LOW→${activeThink} ＋ 32K 安全上限 ＋ SSE 串流＋迴圈熔斷＋救援`;
 
         const complexityLine = complexity
           ? `<div><strong>曲目複雜度路由：</strong>${escapeHtml(complexity.labelZh)}（${escapeHtml(complexity.reasons.join("、"))}）→ 建議 <code>${escapeHtml(complexity.recommendedModelId)}</code>${remoteCount ? `｜已暫留 ${remoteCount} 筆 Files API 連結可重用` : ""}</div>`
@@ -8221,7 +8235,7 @@
 【雙引擎分工（Diff-Only 省 Token ＋ 防截斷鐵律）】
 - 本機 MIR DSP4 單行指紋已實測物理數據，請直接採信（僅在聽感明顯為半倍拍或關係大小調時修正），將算力聚焦在 DSP 聽不到的 4 大核心：
   1. 具體樂器名稱與演奏技法（禁寫空泛名詞；core_instruments 最多 5 項）。
-  2. 歌詞真實語系（華/台/英/日/韓/混語）與壓縮管線骨架（嚴禁抄原詞）：sections_skeleton 僅列**不重複段型最多 4 種**（如 Verse/Pre-Chorus/Chorus/Bridge，勿重複寫 Verse 2/Chorus 2），每段 lines 最多 4 句、採緊湊單行格式 \`字數|韻母|切分|功能\`（例：\`8|-an|4+4|交代雨夜場景\`）。
+  2. 歌詞真實語系（華/台/英/日/韓/混語）與壓縮管線音樂架構（嚴禁抄原詞）：sections_skeleton 僅列**不重複段型最多 4 種**（如 Verse/Pre-Chorus/Chorus/Bridge，勿重複寫 Verse 2/Chorus 2），每段 lines 最多 4 句、採緊湊單行格式 \`字數|韻母|切分|功能\`（例：\`8|-an|4+4|交代雨夜場景\`）。
   3. 人聲唱腔質地、音區轉換（vocal_register_shift）與和聲疊層。
   4. 段落情緒點（直接填在 sections[].emotion_tag_zh / valence / tension_phase，sections 最多 10 段）。
 【硬規則】
@@ -8240,7 +8254,7 @@
   4. 母帶與空間質感（instrumentation.mastering_and_reverb_profile）：殘響尾音、類比飽和、壓縮呼吸與年代質感（<=28 words）。
 【硬規則與壓縮格式】
 - 版權隔離：suno_export 嚴禁真實歌手/樂團/作曲人/原曲歌名；style_long 為 280–480 字元純正面英文製作詞，exclude_styles 為純名詞逗號串。
-- 歌詞骨架（嚴禁抄原詞）：sections_skeleton 僅列**不重複段型最多 4 種**（勿重複抄寫 Verse 2/Chorus 2），每段 lines 最多 4 句、採緊湊單行管線格式 \`字數|韻母|切分|功能\`（例：\`8|-an|4+4|交代雨夜場景\`；台語於 delivery_feel 標明入聲與開放母音特性）。
+- 歌詞音樂架構（嚴禁抄原詞）：sections_skeleton 僅列**不重複段型最多 4 種**（勿重複抄寫 Verse 2/Chorus 2），每段 lines 最多 4 句、採緊湊單行管線格式 \`字數|韻母|切分|功能\`（例：\`8|-an|4+4|交代雨夜場景\`；台語於 delivery_feel 標明入聲與開放母音特性）。
 - 情緒點直接寫在 sections[]（最多 10 段）；若音檔附 TRIM_LEAD=+Xs 或 MONTAGE MAP，請將時間對齊原曲原始時間軸。`;
         }
 
@@ -8248,7 +8262,7 @@
 
 必須遵守以下規則：
 1. 版權與名稱隔離：所有 suno_export 與 deevid_export 欄位皆禁止出現真實歌手、作詞作曲人、樂團名稱、唱片公司或原曲歌名，改以音色、年代感、演奏技法、混音質感等純音樂詞彙描述。
-2. 歌詞骨架規則：lyric_blueprint 禁止逐句抄寫原曲完整歌詞；僅記錄每句字數／音節數、韻母類別提示、停頓切分與敘事功能。
+2. 歌詞音樂架構規則：lyric_blueprint 禁止逐句抄寫原曲完整歌詞；僅記錄每句字數／音節數、韻母類別提示、停頓切分與敘事功能。
 3. Suno metatag_template 格式：每段以標準中括號標示動態變化（例如 [Verse 1 - intimate close-mic vocal, sparse piano chords]），內附原創填詞字數提示佔位符，結尾加上 [End]。
 4. DeeVid 純淨標籤規則：pure_style_tags、genre_mood_tags、instrument_vocal_tags 不要混入中括號或多餘符號，確保可直接單鍵複製。
 5. 若遇台語、華語或混語歌曲，請在 primary_language 與 delivery_feel 標明氣口、聲調與開放母音延音特性。
@@ -8541,7 +8555,7 @@
           }
         }
 
-        // 4. 解壓縮 v40 單行管線歌詞骨架（"字數|韻母|切分|功能" → 標準 5 鍵物件，並完全向下相容既有物件格式）
+        // 4. 解壓縮 v40 單行管線歌詞音樂架構（"字數|韻母|切分|功能" → 標準 5 鍵物件，並完全向下相容既有物件格式）
         const parseCompactLine = (item, idx) => {
           if (item && typeof item === "object") {
             return {
@@ -8715,7 +8729,7 @@
           paid_features_unlocked: Boolean(tierObj.unlocksPaidFeatures),
           tier_recommendation_zh: out.api_tier_context?.tier_recommendation_zh || (
             isFree
-              ? `${cacheNote}${rescueBannerZh ? `【${rescueBannerZh}】` : ""}已完成「v40 免費層抗截斷省 Token 分析」：壓縮管線骨架、合併重複陣列、Suno 優先輸出${thinkUsedNote}${streamNote}${montageNote}，並以 0 Token 融合 MIR v4 全維度聲學指紋。`
+              ? `${cacheNote}${rescueBannerZh ? `【${rescueBannerZh}】` : ""}已完成「v40 免費層抗截斷省 Token 分析」：壓縮管線音樂架構、合併重複陣列、Suno 優先輸出${thinkUsedNote}${streamNote}${montageNote}，並以 0 Token 融合 MIR v4 全維度聲學指紋。`
               : `${cacheNote}${rescueBannerZh ? `【${rescueBannerZh}】` : ""}已完成「v40 付費層 Pro 抗截斷深度分析」：Pro 壓縮 Schema（逐段和弦／樂器差分／細部唱腔／母帶殘響）${thinkUsedNote}${streamNote}${remoteReuseNote}${montageNote}，並以 0 Token 融合 MIR v4 聲學指紋。`
           )
         };
@@ -9183,7 +9197,7 @@
         const avgValence = Number((curvePoints.reduce((a, p) => a + p.valence, 0) / Math.max(1, curvePoints.length)).toFixed(1));
         const avgArousal = Math.round(curvePoints.reduce((a, p) => a + p.intensity, 0) / Math.max(1, curvePoints.length));
 
-        // 結合 v4 真實 VAD 樂句與換氣統計組裝歌詞骨架
+        // 結合 v4 真實 VAD 樂句與換氣統計組裝歌詞音樂架構
         const barSec = (60 / Math.max(40, m.estBpm)) * (m.meter === "3/4" ? 3 : 4);
         const sectionsSkeleton = m.sections
           .filter((s) => s.vocal_presence !== "instrumental" && !isAutoInstrumental)
@@ -9319,7 +9333,7 @@
             code_switching_note_zh: "離線 MIR v4 模式不辨識歌詞文字內容，但已透過 YIN 音高與 VAD 實測各段真實樂句數、演唱時長與換氣停頓；建議指定目標語言或貼給網頁版 AI 補全語意。",
             theme_summary_zh: "（離線 MIR v4 聲學分析不含語意歌詞辨識；請自訂主題或貼回網頁版 AI 結果補完）",
             hook_concept_zh: `SSM 重複高潮段為 ${peakSeg?.label || "Chorus"}（${peakSeg?.start_mmss || "00:00"}，音域 ${vocalMir.pitchRangeStr}${liftZh}），建議將核心 Hook 句與開放母音長音安排在此段。`,
-            rhyme_pattern_overall: `已依實測 ${vocalMir.totalPhrases} 個樂句（均長 ${vocalMir.avgPhraseSec}s、換氣 ${vocalMir.avgPauseSec}s）自動對齊各段句數與字數骨架。`,
+            rhyme_pattern_overall: `已依實測 ${vocalMir.totalPhrases} 個樂句（均長 ${vocalMir.avgPhraseSec}s、換氣 ${vocalMir.avgPauseSec}s）自動對齊各段句數與字數音樂架構。`,
             sections_skeleton: sectionsSkeleton
           },
           suno_export: {
@@ -9348,7 +9362,7 @@
             artist_names_excluded: true,
             copyright_safe_skeleton_only: true,
             estimated_fields_note_zh: `MIR v4 引擎實測：BPM 信心 ${m.tempoConfidence}%（穩定度 ${groove.tempoStabilityPct}%）、調性信心 ${m.keyConfidence}%（A4≈${tuning.refA4Hz}Hz）、Viterbi 自然音階和弦吻合度 ${chords.diatonicRatio}%。樂器家族與人聲性別係依聲學指紋（HPSS/YIN/MFCC/HNR）推論，遇多聲部合唱或少見民族樂器時可能與主觀聽感略有差異。`,
-            audio_analysis_limitations_zh: "無 API Key 離線 MIR v4 不執行語音轉錄（ASR），無法讀取歌詞文字語意或精準指名特定樂器型號；如需完整語意拆解，可點步驟 2「免 Key 網頁版 AI 拆歌」或切換免費／付費 Gemini Key。",
+            audio_analysis_limitations_zh: "無 API Key 離線 MIR v4 不執行語音轉錄（ASR），無法讀取歌詞文字語意或精準指名特定樂器型號；如需完整語意拆解，可點步驟 2「免 Key 網頁版 AI 分析樂曲」或切換免費／付費 Gemini Key。",
             billing_privacy_warning_zh: "目前為無 Key 本機模式，所有解碼、HPSS、Viterbi 和弦、YIN 音高與 SSM 運算皆於本機瀏覽器 Web Worker 完成，音檔未上傳任何外部伺服器。",
             quota_budget_note_zh: `消耗 0 Gemini API 配額（本機 MIR v4 ${m.usedWorker ? "Web Worker" : "主執行緒"} 耗時 ${(m.elapsedMs / 1000).toFixed(2)} 秒，結果已快取）。`
           }
@@ -9765,7 +9779,7 @@
         }
         if (els.userLyricsModeHint) {
           els.userLyricsModeHint.textContent = isLocked
-            ? "貼上或匯入定稿歌詞後，可使用上方快捷標籤列／骨架模板整理段落，再複製指令包交給 ChatGPT／Gemini 精細配標並對齊曲風（AI 嚴禁改動任何一字）。"
+            ? "貼上或匯入定稿歌詞後，可使用上方快捷標籤列／音樂架構模板整理段落，再複製指令包交給 ChatGPT／Gemini 精細配標並對齊曲風（AI 嚴禁改動任何一字）。"
             : "貼上或匯入現成歌詞後，交給 ChatGPT／Gemini 產出 Suno v6 指令包時會保留 85%+ 原詞與金句，只對嚴重搶拍或拗口句提出「原句 → 建議對拍句」對照。";
         }
 
@@ -10134,7 +10148,7 @@ ${jsonStr}
           : "   (E) Lyrics（可唱性優先、全域與段落徹底分離）：\n"
             + "       - **段落標籤格式**：每個中括號獨立一行、段落之間空一行，只寫 `[Section | 1–2 個相較上一段的可聽見變化]`（例：`[Verse 2 | add light shaker, tighter vocal]`、`[Bridge | drums drop out, whispered]`）；**嚴禁重複全域曲風或寫 `energy 8/10` 等評分文字**，結尾明確設計 `[Outro | ...]` 收法（如乾脆單音、清唱留白或鼓點硬切）並加上 `[End]`。\n"
             + "       - **圓括號 `()` 禁區**：`()` 裡**只能放真的要唱出來的和聲／回聲／襯詞**（如 `(還記得嗎)`、`(ooh)`），嚴禁寫入演奏或舞台指示以免 Suno 直接唱出來。\n"
-            + "       - **可唱性與密度反差**：原 JSON 字數骨架採 **±1–2 字彈性**，允許長短句交替；主歌口語留白 → 導歌（Pre-Chorus）收短加速蓄力（可安排 `stop-time` 半拍靜音再進副歌）→ 副歌精煉好記、**歌名核心句落於首句或末句並重複 2–3 次** → 高音與長拍句尾優先選**開放母音**。\n"
+            + "       - **可唱性與密度反差**：原 JSON 字數音樂架構採 **±1–2 字彈性**，允許長短句交替；主歌口語留白 → 導歌（Pre-Chorus）收短加速蓄力（可安排 `stop-time` 半拍靜音再進副歌）→ 副歌精煉好記、**歌名核心句落於首句或末句並重複 2–3 次** → 高音與長拍句尾優先選**開放母音**。\n"
             + "       - **推進與翻轉**：**`Verse 2` 必須推動時間、空間或關係狀態往前一步**（不可換句話重講 `Verse 1`）；**`Bridge` 必須打破既有視角**（提問、承認真心或拉回當下）。\n"
             + "       - **Show, Don't Tell（畫面感）**：全曲至少置入 **2–3 個具體物件或感官細節**（如「沒撕掉的車票」、「便利商店發白的燈」），優先用「動詞＋具體名詞」推進情緒，不要空喊抽象口號。"
             + langProsodyRule + "\n"
@@ -10602,14 +10616,14 @@ ${jsonStr}
             badgeCls: "badge",
             badgeText: ctx.hasLyrics
               ? `未勾選（配樂區已有 ${ctx.parsed.charCount.toLocaleString()} 字歌詞，打勾即帶入）`
-              : "未勾選（依原曲骨架重寫原創詞）"
+              : "未勾選（依原曲音樂架構重寫原創詞）"
           };
         }
         if (!ctx.hasLyrics) {
           return {
             barCls: " is-warn",
             badgeCls: "badge warn",
-            badgeText: "⚠️ 配樂區尚無歌詞（目前仍沿用原曲骨架）"
+            badgeText: "⚠️ 配樂區尚無歌詞（目前仍沿用原曲音樂架構）"
           };
         }
         return {
@@ -10930,10 +10944,10 @@ ${jsonStr}
 ${ulCtx.raw}
 \`\`\``
           : `==============================
-【二、原曲歌詞情感訴求、語言氣口與格律骨架】
+【二、原曲歌詞情感訴求、語言氣口與格律音樂架構】
 - 語系：${rawLang || "依原曲"}${lb.secondary_languages?.length ? `（次要：${lb.secondary_languages.join(",")}）` : ""}｜${lb.code_switching_note_zh || "-"}（\`Styles\` 鎖定 \`${stylesLangTag}\`）
 - 主題訴求與 Hook：${lb.theme_summary_zh || "-"}｜Hook：${lb.hook_concept_zh || "-"}｜押韻：${lb.rhyme_pattern_overall || "-"}
-- 不重複段型骨架：
+- 不重複段型音樂架構：
 ${skeletonLines}`;
 
         const stepFCheck11And12 = useUserLyrics
@@ -11889,9 +11903,9 @@ ${subjLines}
       // 階段一：上傳歌詞／素材後的創作修改方向與建議
       const NB_STAGE1_DIRECTIONS = {
         align_skeleton: {
-          label: "對齊原曲骨架字數與氣口",
+          label: "對齊原曲音樂架構字數與氣口",
           hint: "依歌曲分析 JSON 的段落節奏密度與拍點，微調初稿每句字數（±1–2 字彈性）並補足換氣留白。",
-          prompt: "【曲詞對齊與可唱性】請對照目前歌曲分析的節奏密度與拍點骨架，檢查上傳歌詞／素材的每句長度與斷句氣口，提出微調至自然可唱（±1–2 字彈性、留出換氣空白）的副歌 Hook 與關鍵句型建議。"
+          prompt: "【曲詞對齊與可唱性】請對照目前歌曲分析的節奏密度與拍點音樂架構，檢查上傳歌詞／素材的每句長度與斷句氣口，提出微調至自然可唱（±1–2 字彈性、留出換氣空白）的副歌 Hook 與關鍵句型建議。"
         },
         vowel_highnote: {
           label: "高音與副歌長音母音健檢",
@@ -12754,7 +12768,7 @@ ${snippet}`;
         const userQuery = (state.nbAlchemyQuery || "").trim();
         const refining = Boolean(userQuery && state.nbAlchemyRefine && state.nbLastAlchemy);
 
-        // 若已載入原曲分析且採純文字直接產詞模式，附帶精簡曲式與字數節奏骨架方便 AI 對齊段落與氣口
+        // 若已載入原曲分析且採純文字直接產詞模式，附帶精簡曲式與字數節奏音樂架構方便 AI 對齊段落與氣口
         let songStructureHint = "";
         if (isDirectLyricsText && state.lastResult) {
           const secs = Array.isArray(state.lastResult.sections) ? state.lastResult.sections : [];
@@ -12768,7 +12782,7 @@ ${snippet}`;
           }).join("；");
           const parts = [];
           if (secFlow) parts.push(`- 原曲段落流程參考：${secFlow}`);
-          if (skelSummary) parts.push(`- 節奏字數骨架參考（允許 ±1–2 字自然彈性）：${skelSummary}`);
+          if (skelSummary) parts.push(`- 節奏字數音樂架構參考（允許 ±1–2 字自然彈性）：${skelSummary}`);
           if (parts.length) songStructureHint = "\n" + parts.join("\n");
         }
 
@@ -13828,7 +13842,7 @@ ${prevResultBlock}${srcBlock}`;
             { key: '"instrumentation"', label: "樂器編制／唱腔／母帶殘響", pct: 80 },
             { key: '"sections"', label: "逐段時間軸、情緒點與和弦差分", pct: 86 },
             { key: '"emotion_arc"', label: "整體情緒高潮摘要", pct: 90 },
-            { key: '"lyric_blueprint"', label: "壓縮管線歌詞骨架", pct: 93 }
+            { key: '"lyric_blueprint"', label: "壓縮管線歌詞音樂架構", pct: 93 }
           ];
           let lastStageIdx = -1;
 
@@ -13910,7 +13924,7 @@ ${prevResultBlock}${srcBlock}`;
 
         if (state.tier === "no_key") {
           if (!state.file && !state.localMeta) {
-            showToast("請先上傳音檔進行本機離線分析，或點右側「免 Key 網頁版 AI 拆歌」");
+            showToast("請先上傳音檔進行本機離線分析，或點右側「免 Key 網頁版 AI 分析樂曲」");
             renderResults(buildOfflineSkeletonResult());
             return;
           }
@@ -14445,7 +14459,7 @@ ${prevResultBlock}${srcBlock}`;
             </div>`;
         }
         if (musicEl) {
-          musicEl.innerHTML = `<div class="alert neutral">尚未載入歌曲分析結果。上傳音檔、匯入 JSON 或點「載入範例結果預覽」後，這裡會顯示 6 頻段光譜、調性候選、樂器編制與版權安全歌詞骨架。</div>`;
+          musicEl.innerHTML = `<div class="alert neutral">尚未載入歌曲分析結果。上傳音檔、匯入 JSON 或點「載入範例結果預覽」後，這裡會顯示 6 頻段光譜、調性候選、樂器編制與版權安全歌詞音樂架構。</div>`;
         }
         if (sunoFieldsEl) {
           sunoFieldsEl.innerHTML = `<div class="alert neutral">尚未載入歌曲分析結果。完成分析或點「載入範例結果預覽」後，下方將展開「最高程度還原 Prompt」、「Suno 成品回測實驗室」與 Style／Exclude／Lyrics 快速複製區塊。</div>`;
@@ -14632,7 +14646,7 @@ ${prevResultBlock}${srcBlock}`;
             ${inst.mastering_and_reverb_profile ? `<div><strong>母帶殘響與年代質感（Pro）：</strong>${escapeHtml(inst.mastering_and_reverb_profile)}</div>` : ""}
           </div>
 
-          <h3 class="section-subtitle">版權安全歌詞骨架（不照抄原詞）</h3>
+          <h3 class="section-subtitle">版權安全歌詞音樂架構（不照抄原詞）</h3>
           <div class="alert neutral" style="margin-bottom:10px;">
             <div><strong>語系：</strong>${escapeHtml(lb.primary_language)} ${lb.secondary_languages?.length ? `（次要：${escapeHtml(lb.secondary_languages.join(", "))}）` : ""}｜${escapeHtml(lb.code_switching_note_zh)}</div>
             <div><strong>主題與 Hook 概念：</strong>${escapeHtml(lb.theme_summary_zh)}；${escapeHtml(lb.hook_concept_zh)}</div>
@@ -14657,7 +14671,7 @@ ${prevResultBlock}${srcBlock}`;
                   </tbody>
                 </table>
               </div>
-            </div>`).join("") || `<div class="hint">尚無逐段骨架資料</div>`}
+            </div>`).join("") || `<div class="hint">尚無逐段音樂架構資料</div>`}
         `;
 
         const fidelityPromptText = buildMaxFidelityRecreationPrompt(data, state.fidelityPromptTarget);
@@ -14756,7 +14770,7 @@ ${prevResultBlock}${srcBlock}`;
             <div><strong>隱私與帳單提醒：</strong>${escapeHtml(cc.billing_privacy_warning_zh)}</div>
             <div><strong>配額與估量：</strong>${escapeHtml(cc.quota_budget_note_zh)}</div>
             <div><strong>估算信心與限制：</strong>${escapeHtml(cc.estimated_fields_note_zh)}｜${escapeHtml(cc.audio_analysis_limitations_zh)}</div>
-            <div><strong>合規檢查：</strong>排除藝人名=${excludedOk}｜僅保留歌詞骨架=${cc.copyright_safe_skeleton_only ? "是" : "否"}</div>
+            <div><strong>合規檢查：</strong>排除藝人名=${excludedOk}｜僅保留歌詞音樂架構=${cc.copyright_safe_skeleton_only ? "是" : "否"}</div>
           </div>
           ${renderCopyBlock("完整 JSON 輸出", JSON.stringify(data, null, 2))}
         `;
@@ -15866,7 +15880,7 @@ ${prevResultBlock}${srcBlock}`;
         if (applySunoSkeletonBtn && els.userLyricsInput) {
           applySunoSkeletonBtn.addEventListener("click", () => {
             const ta = els.userLyricsInput;
-            if (ta.value.trim() && !confirm("目前歌詞框已有內容，要用「標準 Suno 段落骨架」覆蓋嗎？（按取消可保留原內容）")) {
+            if (ta.value.trim() && !confirm("目前歌詞框已有內容，要用「標準 Suno 段落音樂架構」覆蓋嗎？（按取消可保留原內容）")) {
               return;
             }
             const skeleton = [
@@ -15899,7 +15913,7 @@ ${prevResultBlock}${srcBlock}`;
             if (typeof updateUserLyricsStats === "function") updateUserLyricsStats();
             if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
             ta.focus();
-            showToast("已套用標準 Suno 段落骨架");
+            showToast("已套用標準 Suno 段落音樂架構");
           });
         }
 
@@ -16483,7 +16497,7 @@ ${prevResultBlock}${srcBlock}`;
             const ulCheck = getFidelityUserLyricsContext();
             const txt = buildMaxFidelityRecreationPrompt(state.lastResult, state.fidelityPromptTarget);
             const copyMsg = ulCheck.checked && !ulCheck.hasLyrics
-              ? `已複製（提醒：配樂區目前無歌詞，仍為原曲骨架版 · ${txt.length.toLocaleString()} 字元）`
+              ? `已複製（提醒：配樂區目前無歌詞，仍為原曲音樂架構版 · ${txt.length.toLocaleString()} 字元）`
               : ulCheck.active
               ? `已複製高還原 Prompt＋現成歌詞（${ulCheck.isPolish ? "輕修對拍" : "逐字鎖定"} · ${txt.length.toLocaleString()} 字元）`
               : `已複製高還原 Prompt（${txt.length.toLocaleString()} 字元）`;
@@ -16689,7 +16703,7 @@ ${prevResultBlock}${srcBlock}`;
           } else if (ctx.active) {
             showToast(`已將現成歌詞帶入高還原 Prompt（${ctx.isPolish ? "輕修對拍 85%+" : "100% 逐字鎖定"}）`);
           } else {
-            showToast("已取消帶入現成歌詞（恢復依原曲骨架重寫）");
+            showToast("已取消帶入現成歌詞（恢復依原曲音樂架構重寫）");
           }
           return;
         }
@@ -16878,11 +16892,11 @@ ${prevResultBlock}${srcBlock}`;
       syncExpandPageBar();
 
       /* ========================
-         v52-r18：現成歌詞配樂區 — 7 套 Suno 常用段落骨架下拉選單
+         v52-r18：現成歌詞配樂區 — 7 套 Suno 常用段落音樂架構下拉選單
       ======================== */
       const SUNO_SKELETON_PRESETS = {
           standard_skeleton: {
-            label: "套用標準骨架",
+            label: "套用標準音樂架構",
             text: [
               "[Intro | soft ambient opening]",
               "",
@@ -16909,7 +16923,7 @@ ${prevResultBlock}${srcBlock}`;
             ].join("\n")
           },
         pop_rock_std: {
-          label: "標準流行／搖滾骨架",
+          label: "標準流行／搖滾音樂架構",
           text: [
             "[Intro]", "", "[Verse 1]", "", "[Pre-Chorus]", "", "[Chorus]", "",
             "[Verse 2]", "", "[Pre-Chorus]", "", "[Chorus]", "", "[Bridge]", "",
@@ -17029,15 +17043,15 @@ ${prevResultBlock}${srcBlock}`;
         const preset = SUNO_SKELETON_PRESETS[key];
         if (!preset) return false;
 
-        // v52-r23：不修改「貼上你的現成歌詞」輸入框，僅記錄指定骨架並交由 ChatGPT / Gemini 處理
+        // v52-r23：不修改「貼上你的現成歌詞」輸入框，僅記錄指定音樂架構並交由 ChatGPT / Gemini 處理
         persistSkeletonKey(key);
         if (sunoSkeletonSelect) sunoSkeletonSelect.value = key;
         syncReapplySkeletonBtn();
         if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
         const seq = getSkeletonSequenceString(key);
-        showToast(`${isReapply ? "已重新指定段落骨架" : "已指定段落骨架"}給 AI：${preset.label}（原詞保留不變）`);
+        showToast(`${isReapply ? "已重新指定段落音樂架構" : "已指定段落音樂架構"}給 AI：${preset.label}（原詞保留不變）`);
         if (seq && els.sunoPackStats) {
-          els.sunoPackStats.title = `指定骨架：${seq}`;
+          els.sunoPackStats.title = `指定音樂架構：${seq}`;
         }
         return true;
       }
