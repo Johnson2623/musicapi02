@@ -2599,7 +2599,7 @@
                     <option value="short_demo">短影音／Demo 精簡版</option>
                   </optgroup>
                 </select>
-                <button type="button" class="suno-tag-chip" id="reapplySkeletonBtn" disabled title="重新套用目前下拉選單所選的段落骨架">重套目前模板</button>
+                <button type="button" class="suno-tag-chip" id="reapplySkeletonBtn" disabled title="確認並重新指定目前所選段落骨架給 ChatGPT / Gemini（不更動原詞）">重套目前模板</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Intro | soft ambient opening]">+ Intro</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Verse 1 | intimate close-mic vocal, sparse chords]">+ Verse 1</button>
                 <button type="button" class="suno-tag-chip" data-insert-tag="[Pre-Chorus | rising tension, gentle build]">+ Pre-Chorus</button>
@@ -16951,58 +16951,30 @@ ${prevResultBlock}${srcBlock}`;
         return blocks;
       }
 
+      function getSkeletonSequenceString(key) {
+        const preset = SUNO_SKELETON_PRESETS[key];
+        if (!preset) return "";
+        return preset.text
+          .split("\n")
+          .map((s) => s.trim())
+          .filter((s) => /^\[[^\]]+\]$/.test(s))
+          .join(" → ");
+      }
+
       function applySkeletonPreset(key, { isReapply = false } = {}) {
         const preset = SUNO_SKELETON_PRESETS[key];
-        const ta = document.getElementById("userLyricsInput");
-        if (!preset || !ta) return false;
+        if (!preset) return false;
 
-        const currentRaw = ta.value.trim();
-        let nextText = preset.text;
-        let toastMsg = `${isReapply ? "已重套段落骨架" : "已套用段落骨架"}：${preset.label}`;
-
-        if (currentRaw.length > 0) {
-          // 智慧保留原詞：只抽換段落骨架標籤，不覆蓋已貼上的歌詞
-          const lyricBlocks = parseLyricsToTextBlocks(currentRaw);
-          if (lyricBlocks.length > 0) {
-            const presetTags = preset.text
-              .split("\n")
-              .map((s) => s.trim())
-              .filter((s) => /^\[[^\]]+\]$/.test(s));
-
-            // 這些純過門／尾奏標籤不吃掉使用者的歌詞段落
-            const nonLyricTags = new Set(["[Intro]", "[Guitar Solo]", "[Outro]", "[Fade Out]", "[Big Finish]", "[End]"]);
-            const outParts = [];
-            let blkIdx = 0;
-
-            for (const tag of presetTags) {
-              if (nonLyricTags.has(tag)) {
-                outParts.push(tag);
-              } else if (blkIdx < lyricBlocks.length) {
-                outParts.push(`${tag}\n${lyricBlocks[blkIdx]}`);
-                blkIdx++;
-              } else {
-                outParts.push(tag);
-              }
-            }
-
-            // 若原詞段落比骨架多，完整保留在後面避免遺失
-            while (blkIdx < lyricBlocks.length) {
-              outParts.push(lyricBlocks[blkIdx]);
-              blkIdx++;
-            }
-
-            nextText = outParts.join("\n\n");
-            toastMsg = `已保留原詞並套用「${preset.label}」標籤`;
-          }
-        }
-
-        ta.value = nextText;
-        state.userLyricsText = nextText;
+        // v52-r23：不修改「貼上你的現成歌詞」輸入框，僅記錄指定骨架並交由 ChatGPT / Gemini 處理
         persistSkeletonKey(key);
         if (sunoSkeletonSelect) sunoSkeletonSelect.value = key;
         syncReapplySkeletonBtn();
-        ta.dispatchEvent(new Event("input", { bubbles: true }));
-        showToast(toastMsg);
+        if (typeof updateSunoPackPreview === "function") updateSunoPackPreview();
+        const seq = getSkeletonSequenceString(key);
+        showToast(`${isReapply ? "已重新指定段落骨架" : "已指定段落骨架"}給 AI：${preset.label}（原詞保留不變）`);
+        if (seq && els.sunoPackStats) {
+          els.sunoPackStats.title = `指定骨架：${seq}`;
+        }
         return true;
       }
 
