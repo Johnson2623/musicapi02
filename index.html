@@ -4589,7 +4589,7 @@
         try {
           const raw = localStorage.getItem("ai_song_analyzer_state_v1");
           const saved = raw ? JSON.parse(raw) : null;
-          if (!saved || !Object.prototype.hasOwnProperty.call(saved, "sunoPackFlagsUncheckedV52R28")) {
+          if (!saved || !Object.prototype.hasOwnProperty.call(saved, "sunoPackFlagsUncheckedV52R31")) {
             state.sunoPackIncludeProg = false;
             state.sunoPackVisual = false;
             state.sunoPackMv = false;
@@ -4604,7 +4604,7 @@
               sunoPackVisual: false,
               sunoPackMv: false,
               sunoPackCompact: false,
-              sunoPackFlagsUncheckedV52R28: true
+              sunoPackFlagsUncheckedV52R31: true
             });
             localStorage.setItem("ai_song_analyzer_state_v1", JSON.stringify(nextSaved));
           }
@@ -9775,6 +9775,17 @@
       }
 
       function syncLyricModeUI() {
+        if (state.sunoPackLyricMode === "user_locked" && !state._userLockedFlagsTouched) {
+          state.sunoPackIncludeProg = false;
+          state.sunoPackVisual = false;
+          state.sunoPackMv = false;
+          state.sunoPackCompact = false;
+          if (els.sunoPackIncludeProgChk) els.sunoPackIncludeProgChk.checked = false;
+          if (els.sunoPackVisualChk) els.sunoPackVisualChk.checked = false;
+          if (els.sunoPackMvChk) els.sunoPackMvChk.checked = false;
+          if (els.sunoPackCompactChk) els.sunoPackCompactChk.checked = false;
+        }
+
         const mode = state.sunoPackLyricMode || "ai_write";
         const isUserMode = mode !== "ai_write";
         const isLocked = mode === "user_locked";
