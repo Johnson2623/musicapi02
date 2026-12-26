@@ -2521,7 +2521,7 @@
               <span class="lm-sub">100% 保留你的原詞，只配曲風與動態標籤</span>
             </button>
             <button type="button" class="lyric-mode-btn" data-lyric-mode="user_polish">
-              <span class="lm-title">3. 現成歌詞輕修對拍</span>
+              <span class="lm-title">3. 將現成歌詞輕修後使更合拍</span>
               <span class="lm-sub">保留 85%+ 原詞，僅微調搶拍與唱腔母音</span>
             </button>
           </div>
@@ -2987,7 +2987,7 @@
                 </tr>
                 <tr>
                   <td><strong>我已經寫好現成歌詞，只想套原曲風格譜曲</strong></td>
-                  <td>完成分析 → 進「Suno AI 專區」選「<strong>2. 鎖定現成歌詞（逐字不改）</strong>」或「<strong>3. 現成歌詞輕修對拍</strong>」→ 貼上歌詞 → 點「<strong>本機一鍵自動套標</strong>」直進 Suno，或複製指令包交給 AI 精修</td>
+                  <td>完成分析 → 進「Suno AI 專區」選「<strong>2. 鎖定現成歌詞（逐字不改）</strong>」或「<strong>3. 將現成歌詞輕修後使更合拍</strong>」→ 貼上歌詞 → 點「<strong>本機一鍵自動套標</strong>」直進 Suno，或複製指令包交給 AI 精修</td>
                   <td>本機套標 0 元</td>
                 </tr>
                 <tr>
@@ -3047,7 +3047,7 @@
             <ol>
               <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂骨架與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、情緒轉折（A → B）、Styles 動態走向句、反陳腔濫調禁用詞表，以及單曲／Extend／A-B-C 三版本平行變奏。</li>
               <li><strong>2. 鎖定現成歌詞（逐字不改）</strong>：當你已寫好定稿歌詞，切換此模式會自動隱藏衝突的寫詞欄位（素材本、主題、視角、禁用詞表），改以「<strong>100% 逐字鎖定鐵律</strong>」打包——禁止 AI 改動任何一字，只沿用原曲音樂分析配出 <code>Styles</code>、<code>Exclude Styles</code> 與段落動態標籤；自動偵測現成歌詞語系（華語／台語／英／韓／日），就算原曲是純樂器也會自動轉為人聲編曲並移除擋人聲的排除詞。</li>
-              <li><strong>3. 現成歌詞輕修對拍</strong>：保留 85% 以上原詞與金句，僅針對嚴重搶拍、高音閉口母音或台語入聲倒字做極小幅度對拍建議，並於結果附上「原句 → 建議對拍句」對照表由作者決定取捨。</li>
+              <li><strong>3. 將現成歌詞輕修後使更合拍</strong>：保留 85% 以上原詞與金句，僅針對嚴重搶拍、高音閉口母音或台語入聲倒字做極小幅度對拍建議，並於結果附上「原句 → 建議對拍句」對照表由作者決定取捨。</li>
             </ol>
           </div>
           <h4>現成歌詞設定與本機一鍵自動套標（模式 2／3 專屬，0 API 費用）</h4>
@@ -4585,31 +4585,6 @@
 
 
 
-      (function clearDefaultSunoPackChecksIfUnset() {
-        try {
-          const raw = localStorage.getItem("ai_song_analyzer_state_v1");
-          const saved = raw ? JSON.parse(raw) : null;
-          if (!saved || !Object.prototype.hasOwnProperty.call(saved, "sunoPackFlagsUncheckedV52R31")) {
-            state.sunoPackIncludeProg = false;
-            state.sunoPackVisual = false;
-            state.sunoPackMv = false;
-            state.sunoPackCompact = false;
-            const ids = ["sunoPackIncludeProgChk", "sunoPackVisualChk", "sunoPackMvChk", "sunoPackCompactChk"];
-            ids.forEach((id) => {
-              const el = document.getElementById(id);
-              if (el) el.checked = false;
-            });
-            const nextSaved = Object.assign({}, saved || {}, {
-              sunoPackIncludeProg: false,
-              sunoPackVisual: false,
-              sunoPackMv: false,
-              sunoPackCompact: false,
-              sunoPackFlagsUncheckedV52R31: true
-            });
-            localStorage.setItem("ai_song_analyzer_state_v1", JSON.stringify(nextSaved));
-          }
-        } catch (e) {}
-      })();
 
       /* ========================
          4. DOM 參照與狀態管理
@@ -4823,7 +4798,7 @@
         sunoPackArc: "",
         sunoPackStyleNote: "",
         sunoPackProgression: "",
-        sunoPackCliche: "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜",
+        sunoPackCliche: "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 奔赴, 迷茫的夜",
         sunoPackSinglePassAlchemy: true,
         sunoPackIncludeProg: false,
         sunoPackVisual: false,
@@ -5022,12 +4997,18 @@
           if (typeof saved.sunoPackArc === "string") state.sunoPackArc = saved.sunoPackArc;
           if (typeof saved.sunoPackStyleNote === "string") state.sunoPackStyleNote = saved.sunoPackStyleNote;
           if (typeof saved.sunoPackProgression === "string") state.sunoPackProgression = saved.sunoPackProgression;
-          if (typeof saved.sunoPackCliche === "string") state.sunoPackCliche = saved.sunoPackCliche;
+          if (typeof saved.sunoPackCliche === "string") {
+            state.sunoPackCliche = Number(saved.sunoPackClicheVer) >= 5234
+              ? saved.sunoPackCliche
+              : saved.sunoPackCliche.split(/[,，、]/).map((s) => s.trim()).filter((s) => s && s !== "治癒").join(", ");
+          }
           if (typeof saved.sunoPackSinglePassAlchemy === "boolean") state.sunoPackSinglePassAlchemy = saved.sunoPackSinglePassAlchemy;
-          if (typeof saved.sunoPackIncludeProg === "boolean") state.sunoPackIncludeProg = saved.sunoPackIncludeProg;
-          if (typeof saved.sunoPackVisual === "boolean") state.sunoPackVisual = saved.sunoPackVisual;
-          if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
-          if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
+          if (Number(saved.sunoPackFlagsVer) >= 5233) {
+            if (typeof saved.sunoPackIncludeProg === "boolean") state.sunoPackIncludeProg = saved.sunoPackIncludeProg;
+            if (typeof saved.sunoPackVisual === "boolean") state.sunoPackVisual = saved.sunoPackVisual;
+            if (typeof saved.sunoPackMv === "boolean") state.sunoPackMv = saved.sunoPackMv;
+            if (typeof saved.sunoPackCompact === "boolean") state.sunoPackCompact = saved.sunoPackCompact;
+          }
           if (["ai_write", "user_locked", "user_polish"].includes(saved.sunoPackLyricMode)) state.sunoPackLyricMode = saved.sunoPackLyricMode;
           if (typeof saved.userLyricsTitle === "string") state.userLyricsTitle = saved.userLyricsTitle;
           if (typeof saved.userLyricsVocal === "string") state.userLyricsVocal = saved.userLyricsVocal;
@@ -5118,7 +5099,9 @@
             nbAlchemyQuery: state.nbAlchemyQuery,
             nbAlchemyRefine: state.nbAlchemyRefine,
             nbAlchemyOutputFmt: state.nbAlchemyOutputFmt,
-            nbAlchemyFmtVer: 47
+            nbAlchemyFmtVer: 47,
+            sunoPackFlagsVer: 5233,
+            sunoPackClicheVer: 5234
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch {
@@ -9393,12 +9376,12 @@
          12B. Suno v6（ChatGPT / Gemini 轉譯）指令包產生器（v9 創作規則強化版）
       ======================== */
       const SUNO_CLICHE_DEFAULTS = {
-        "zh-TW": "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜",
-        "nan-TW": "星辰大海, 心中的光, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 治癒, 奔赴, 迷茫的夜",
+        "zh-TW": "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 奔赴, 迷茫的夜",
+        "nan-TW": "星辰大海, 心中的光, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 奔赴, 迷茫的夜",
         "en": "neon lights, shadows dancing, chasing echoes, broken pieces, hearts ignite, whispers in the night, electric skies",
         "ko": "neon lights, shadows dancing, chasing echoes, broken pieces, 星辰大海, 破碎的心",
         "ja": "neon lights, shadows dancing, chasing echoes, 時光流逝, 勇敢追夢",
-        "auto": "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 治癒, 奔赴, 迷茫的夜"
+        "auto": "星辰大海, 心中的光, 微風吹過, 破碎的心, 眼淚滑落, 勇敢追夢, 不離不棄, 時光流逝, 繁華落盡, 奔赴, 迷茫的夜"
       };
 
       const SUNO_ADAPT_DEFS = {
@@ -9775,17 +9758,6 @@
       }
 
       function syncLyricModeUI() {
-        if (state.sunoPackLyricMode === "user_locked" && !state._userLockedFlagsTouched) {
-          state.sunoPackIncludeProg = false;
-          state.sunoPackVisual = false;
-          state.sunoPackMv = false;
-          state.sunoPackCompact = false;
-          if (els.sunoPackIncludeProgChk) els.sunoPackIncludeProgChk.checked = false;
-          if (els.sunoPackVisualChk) els.sunoPackVisualChk.checked = false;
-          if (els.sunoPackMvChk) els.sunoPackMvChk.checked = false;
-          if (els.sunoPackCompactChk) els.sunoPackCompactChk.checked = false;
-        }
-
         const mode = state.sunoPackLyricMode || "ai_write";
         const isUserMode = mode !== "ai_write";
         const isLocked = mode === "user_locked";
@@ -15822,7 +15794,7 @@ ${prevResultBlock}${srcBlock}`;
               const msg = m === "user_locked"
                 ? "已切換：鎖定現成歌詞模式（100% 逐字不改）"
                 : m === "user_polish"
-                ? "已切換：現成歌詞輕修對拍模式（保留 85%+ 原詞）"
+                ? "已切換：將現成歌詞輕修後使更合拍（保留 85%+ 原詞）"
                 : "已切換：AI 原創寫詞模式";
               showToast(msg);
             });
