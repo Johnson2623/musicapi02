@@ -2756,7 +2756,7 @@
             <!-- 獨立預先素材煉金工坊（預設收合，選用展開） -->
             <details id="nbAlchemyDetails" class="nb-alchemy-box">
               <summary>
-                <span class="nb-alchemy-sum-left">進階/可選填：素材精煉工坊（10項 Suno 修改方向或體檢建議 隨機/指定＋不覆蓋現成歌詞）</span>
+                <span class="nb-alchemy-sum-left">進階/可選填：素材精煉工坊（10項 Suno 修改方向或體檢建議 隨機產生歌詞/指定歌詞＋不覆蓋現成歌詞）</span>
                 <span id="nbAlchemyModeBadge" class="badge info">模式：無 Key 本機＋Prompt</span>
               </summary>
               <p class="hint" style="margin:0 0 8px;">若想在寫詞前先單獨把素材提煉成「感官畫面、副歌 Hook 與情緒轉折」並存成 <code>.txt</code> 或釘選為精煉素材卡，可使用下方工具；否則保持收合、直接走單輪整合最省事。</p>
@@ -2799,10 +2799,10 @@
                 </div>
                 <textarea id="nbAlchemyQueryInput" class="nb-textarea" rows="2" placeholder="例：聚焦「深夜搭車」的畫面、副歌 Hook 改短成 7 字更口語、改用台語地道說法；或針對下方已產出的煉金結果下修改指令（如：保留第 1 句 Hook，把其餘改成溫柔釋然）..."></textarea>
                 <div class="check-row" style="margin-top:6px;">
-                  <label><input id="nbAlchemyRefineChk" type="checkbox" checked />已有煉金結果時，將上方內容視為「修改指令」迭代修訂目前結果（不勾則從素材重新煉金）</label>
+                  <label><input id="nbAlchemyRefineChk" type="checkbox" checked />已有調整結果時，將上方內容視為「修改指令」迭代修訂目前結果（不勾則放棄目前這份已經產出的結果，回到原始素材「砍掉重練」）</label>
                 </div>
                 <div class="nb-fmt-row">
-                  <label for="nbAlchemyOutputFmtSelect">網頁版 AI 煉金輸出格式：</label>
+                  <label for="nbAlchemyOutputFmtSelect">網頁版 AI 調整結果輸出格式：</label>
                   <select id="nbAlchemyOutputFmtSelect">
                     <option value="text" selected>1. 純文字好讀版（預設｜免 JSON，直接產生 Suno 可用歌詞＋Styles）</option>
                     <option value="json">2. JSON 貼回版（最精準一鍵貼回並轉下載 .txt）</option>
@@ -2815,7 +2815,7 @@
                 <button id="nbAlchemyRunBtn" type="button" class="primary sm">離線快速煉金＋複製 AI 煉金 Prompt</button>
                 <button id="nbAlchemyCopyPromptBtn" type="button" class="sm">複製煉金 Prompt（交給網頁版 AI）</button>
                 <button id="nbAlchemyTogglePromptBtn" type="button" class="sm">預覽／下載煉金 Prompt</button>
-                <button id="nbAlchemyTogglePasteBtn" type="button" class="sm">貼回網頁版煉金結果（JSON／純文字）</button>
+                <button id="nbAlchemyTogglePasteBtn" type="button" class="sm">貼回網頁版調整結果（JSON／純文字）</button>
               </div>
               <div id="nbAlchemyStatus" class="nb-alchemy-status hidden"></div>
               <div id="nbAlchemyAttachChecklist" class="nb-attach-checklist hidden"></div>
@@ -2942,7 +2942,7 @@
       <div class="manual-head">
         <div class="manual-head-left">
           <h2 id="manualModalTitle">AI 歌曲分析與雙平台提示詞工作站 · 完整操作手冊</h2>
-          <span class="hint">v52-r44 · 支援電腦與手機（iPhone／Android）· 頁面展開／收合 ＋ 本機離線 DSP ＋ Gemini API ＋ 現成歌詞配樂 ＋ 高保真回測</span>
+          <span class="hint">v52-r50 · 支援電腦與手機（iPhone／Android）· 頁面展開／收合 ＋ 本機離線 DSP ＋ Gemini API ＋ 現成歌詞配樂 ＋ 高保真回測</span>
         </div>
         <div class="manual-head-actions">
           <button type="button" id="copyManualBtn" class="sm soft-accent">複製手冊全文</button>
@@ -2997,7 +2997,7 @@
                 </tr>
                 <tr>
                   <td><strong>有參考曲，想讓 AI 寫新詞做新歌</strong></td>
-                  <td>完成分析 → 進「Suno AI 專區」選「<strong>1. AI 原創寫詞</strong>」→（選用）在「作詞靈感素材本」貼入筆記／檔案並煉金 → 複製 Suno v6 指令包貼給 ChatGPT／Gemini</td>
+                  <td>完成分析 → 進「Suno AI 專區」選「<strong>1. AI 原創寫詞</strong>」→（選用）在「作詞靈感素材本」貼入筆記／檔案，或展開「<strong>素材精煉工坊</strong>」微調 → 複製 Suno v6 指令包貼給 ChatGPT／Gemini</td>
                   <td>視第 1 步所選層級</td>
                 </tr>
                 <tr>
@@ -3050,7 +3050,7 @@
             <li><strong>逐段局部變速與轉調偵測</strong>：對自動切分出的各段落獨立檢查局部 BPM 與局部調性，若偵測到古典多樂章變速或最後副歌升調，會在「總覽時間軸」與「樂器與歌詞音樂架構」頁顯示橘色標記膠囊。</li>
             <li><strong>互動試聽與一鍵設切片</strong>：點擊能量波形條或總覽表格的 <code>▶ 00:00–00:22</code> 可立刻跳轉播放並高亮目前段落；點「<strong>設為切片</strong>」會自動把該段起訖秒數填入步驟 2 切片欄位。</li>
             <li><strong>無 Key 離線偏好微調（免 Key 彈窗內）</strong>：點步驟 2 的「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」，可手動指定目標語言、人聲類型偏好與曲風傾向，按「<strong>套用設定並秒速更新離線分析</strong>」直接沿用 DSP 快取（免重解碼），自動關閉視窗並刷新第 3 區提示詞。</li>
-            <li><strong>匯出分析樂曲指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角與第 3 區標題列皆提供「<strong>上傳 .json 分析檔</strong>」（匯入新檔時會自動清除舊音檔、試聽播放器、本機 DSP 數據與舊回測紀錄，避免新舊曲目混檔）；點步驟 2「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」；結果區上方亦可下載完整 JSON 與「<strong>匯出時間軸 CSV</strong>」。</li>
+            <li><strong>匯出分析樂曲指令／匯入 JSON／匯出 CSV</strong>：步驟 1 右上角與第 3 區標題列皆提供「<strong>上傳 .json 分析檔</strong>」（匯入新檔時會自動清除舊音檔、試聽播放器、本機 DSP 數據與舊回測紀錄，避免新舊曲目混檔）；點步驟 2「<strong>免 Key 網頁版 AI 分析／離線微調</strong>」則可開啟彈窗使用「<strong>一鍵打包：請網頁版 AI 幫忙分析這首歌</strong>」與「<strong>把 Gemini／ChatGPT 算好的分析整段貼回來</strong>」；結果區上方亦提供「<strong>複製AI生成Suno音樂指令包</strong>」、「<strong>匯出CSV檔</strong>」、「<strong>下載 .json</strong>」與「<strong>複製完整 .json</strong>」。</li>
           </ul>
         </section>
 
@@ -3060,7 +3060,7 @@
           <div class="manual-box suno">
             <strong>頂部「三種歌詞來源模式」切換</strong>
             <ol>
-              <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂音樂架構與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、<strong>情緒轉折（A → B，含 5 大類快速帶入選單）</strong>、Styles 動態走向句、反陳腔濫調禁用詞表（已移除「治癒」，可自由增刪），以及單曲／Extend／A-B-C 三版本平行變奏。</li>
+              <li><strong>1. AI 原創寫詞（預設）</strong>：依上傳曲的音樂架構與你的「作詞靈感素材本」，讓 ChatGPT／Gemini 產出原創歌詞、Suno v6 <code>Styles</code>、<code>Exclude Styles</code>、模型與滑桿參數。支援設定改編幅度（忠實致敬／跨界換皮／靈魂借用）、敘事視角（POV）、<strong>情緒轉折（A → B，含 5 大類快速帶入選單）</strong>、Styles 動態走向句、反陳腔濫調禁用詞表（已移除「治癒」，可自由增刪），以及單曲／Extend／A-B-C 三版本平行變奏。</li>
               <li><strong>2. 鎖定現成歌詞（逐字不改）</strong>：當你已寫好定稿歌詞，切換此模式會自動隱藏衝突的寫詞欄位（素材本、主題、視角、禁用詞表），改以「<strong>100% 逐字鎖定鐵律</strong>」打包——禁止 AI 改動任何一字，只沿用原曲音樂分析配出 <code>Styles</code>、<code>Exclude Styles</code> 與段落動態標籤；自動偵測現成歌詞語系（華語／台語／英／韓／日），就算原曲是純樂器也會自動轉為人聲編曲並移除擋人聲的排除詞。</li>
               <li><strong>3. 將現成歌詞輕修後使更合拍</strong>：保留 85% 以上原詞與金句，僅針對嚴重搶拍、高音閉口母音或台語入聲倒字做極小幅度對拍建議，並於結果附上「原句 → 建議對拍句」對照表由作者決定取捨。</li>
             </ol>
@@ -3103,7 +3103,7 @@
             <li><strong>常駐嚴格溯源模式與開合狀態記憶</strong>：已內定鎖定啟用並精簡版面——歌詞中的具體物件、場景細節、核心觀點與語氣詞彙，至少 <strong>70% 以上</strong>直接取材或轉化自勾選的文字卡／附件卡（<code>[S1]</code> 等來源對照表僅列於 <code>(F)</code> 自檢區，嚴禁寫入 <code>Lyrics</code>）。素材本的展開／收合狀態亦會自動記憶於瀏覽器 <code>localStorage</code>，重整頁面後維持你的習慣。</li>
             <li><strong>預設單輪整合（免兩輪來回）</strong>：把文字貼上或匯入檔案並勾選後，直接點下方「<strong>交給 ChatGPT / Gemini 生成 Suno v6 指令包</strong>」即可（已預設勾選「<strong>單輪整合煉金</strong>」），AI 會在同一輪回覆先輸出 <code>(0) 素材快速煉金摘要</code>（具體感官畫面、副歌 Hook 候選與情緒轉折），緊接著直接產出 <code>(A)–(F)</code> 完整 Suno v6 詞曲方案；就算忘按「新增至素材本」，點複製指令包時也會自動收編文字。</li>
             <li><strong>小檔瀏覽器直讀 ＋ 大檔／PDF 自動轉「📎 外部附件卡」</strong>：手動貼上文字、小 <code>.txt</code> / <code>.md</code>（≤100 KB，內建 UTF-8／Big5 防亂碼解碼）與小 <code>.docx</code>（≤250 KB）由瀏覽器離線直接讀成<strong>文字卡</strong>（0 上傳）；<code>.pdf</code>、超大檔或無法解析的 Word 檔 0 秒轉成輕量<strong>「📎 外部附件卡」</strong>，並在生成指令包上方顯示「待夾帶實體檔案核對清單」。</li>
-            <li><strong>進階獨立預先煉金工坊（預設收合、選用展開｜v46 純文字直接產詞）</strong>：輸出格式預設為「<strong>1. 純文字好讀版</strong>」，點選「<strong>複製煉金 Prompt（交給網頁版 AI）</strong>」貼給 ChatGPT／Gemini 即可免 JSON **直接產生完整歌詞**與煉金摘要；貼回本工具後支援解析完整歌詞、一鍵下載 <code>.txt</code>、複製歌詞或一鍵帶入「現成歌詞配樂區」；亦支援切換 JSON／雙段版與階段一／二迭代微調。</li>
+            <li><strong>進階/可選填：素材精煉工坊（10項 Suno 修改方向或體檢建議 隨機產生歌詞/指定歌詞＋不覆蓋現成歌詞）</strong>（預設收合、選用展開）：提供 10 項修改方向與體檢建議下拉選單；「<strong>網頁版 AI 調整結果輸出格式：</strong>」預設為「<strong>1. 純文字好讀版</strong>」（亦可切換 JSON 或雙段版），點選「<strong>複製煉金 Prompt（交給網頁版 AI）</strong>」貼給 ChatGPT／Gemini 即可免 JSON <strong>直接產生完整歌詞</strong>與調整摘要。勾選「<strong>已有調整結果時，將上方內容視為「修改指令」迭代修訂目前結果（不勾則放棄目前這份已經產出的結果，回到原始素材「砍掉重練」）</strong>」可在現有結果上局部微調，取消勾選則放棄舊稿、回到原始素材從頭重練；完成後點「<strong>貼回網頁版調整結果（JSON／純文字）</strong>」即可解析並一鍵下載 <code>.txt</code>、複製歌詞或帶入「現成歌詞配樂區」。</li>
           </ul>
         </section>
 
@@ -3134,7 +3134,7 @@
             <li><strong>頂部與分頁橫向滑動</strong>：最上列「<code>? 操作手冊</code> ＋ 暖沙／星夜／高對比」、結果區的 5 個彩色分頁與手冊章節列在窄螢幕下可流暢橫向滑動，不跑版、不擠壓文字；收合時的「<strong>▾ 展開頁面</strong>」在手機上會自動延伸為滿寬按鈕方便單手點擊。</li>
             <li><strong>本機檔案匯入</strong>：iOS Safari 可從「檔案」App 直接選取 MP3 / M4A / WAV 音檔與 <code>.txt</code> / <code>.docx</code> / <code>.pdf</code> 歌詞素材。</li>
             <li><strong>單手快速操作與防誤觸</strong>：在「Suno AI 專區」右上角可直接點「<strong>複製指令包</strong>」免滑到底；「<strong>重置本輪主題／轉折</strong>」採 4 秒兩段確認防誤刪；素材本收合後會自動記住狀態，大幅節省手機畫面空間。</li>
-            <li><strong>資料保存與備份</strong>：所有偏好設定、素材本與現成歌詞皆自動儲存在瀏覽器 <code>localStorage</code>；若素材很多建議定期使用「匯出素材本 .json」或「下載 JSON」備份。</li>
+            <li><strong>資料保存與備份</strong>：所有偏好設定、素材本與現成歌詞皆自動儲存在瀏覽器 <code>localStorage</code>；若素材很多建議定期使用「匯出素材本 .json」或「下載 .json」備份。</li>
           </ul>
           <h4>常見問題與錯誤排解</h4>
           <ul>
